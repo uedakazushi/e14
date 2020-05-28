@@ -1,3 +1,17 @@
+## 提案・相談・議論
+
+1. shiga_K3という名前は現状をあまり表していないと思うので、
+    - shiga_K3_IIと呼んでいたものはUE8X
+    - shigak_3_IIIと呼んでいたものはUE7
+  とする。
+2. UE8Xの目標は、XがA1~A9, D4~D9, E6~E8の時の
+  (指標なしの)保型形式環の生成元と関係式を決定すること。
+3. UE7の目標は、モジュライ空間を2つのopen subschemeの貼り合わせとして
+  「具体的」に記述すること。(その系として、保型形式環が
+  多項式環の部分環であることが(生成元は分からないものの)分かる。)
+
+---
+
 **Edit a file, create a new file, and clone from Bitbucket in under 2 minutes**
 
 When you're done, you can delete the content in this README and update the file with details for others getting started with your repository.
