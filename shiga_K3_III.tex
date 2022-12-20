@@ -2,7 +2,7 @@
 %\usepackage{showkeys}
 
 \pagestyle{plain}
-\usepackage{fullpage}
+\usepackage[cm]{fullpage}
 %\usepackage{typearea}
 %\typearea{15}
 
@@ -13,9 +13,9 @@
 \usepackage{mymacros,oitp}
 
 \usepackage[whole,autotilde]{bxcjkjatype}
-\usepackage[unicode,bookmarks]{hyperref}
+\usepackage[unicode,bookmarks,pagebackref]{hyperref}
 
-\includecomment{comment}
+% \includecomment{comment}
 
 %
 %---------- only in this paper ----------
@@ -55,7 +55,26 @@
 
 \section{}
 
-Giving a $U \bot E_6$-polarized K3 surface
+\begin{align} \label{eq:T_334}
+  \begin{tikzpicture}[baseline=3cm]
+    \foreach \x in {0,...,4}
+    \draw[xshift=\x cm,thick] (\x cm,0) circle (.1cm);
+    \foreach \x in {0.05,...,3.05}
+    \draw[xshift=\x cm,thick] (\x cm,0) -- +(1.8 cm,0);
+    \foreach \y in {1,...,3}
+    \draw[yshift=\y cm,thick] (4, \y cm) circle (.1cm);
+    \foreach \y in {0.05,...,2.05}
+    \draw[yshift=\y cm,thick] (4, \y cm) -- +(0, 1.8 cm);
+  \end{tikzpicture}
+\end{align}
+
+Giving a
+K3 surface
+polarizable
+by the even lattice
+$T_{3,3,4}=U \bot E_6$
+whose Coxeter--Dynkin diagram is shown
+in \pref{eq:T_334}
 is equivalent to
 giving an elliptic K3 surface
 with a section and
@@ -69,9 +88,22 @@ on the base $\bfP^1$.
 An elliptic K3 surface with a section
 admits a Weierstrass model of the form
 \begin{align} \label{eq:weierstrass1}
- z^2 = y^3 + g_2(x,w) y + g_3(x,w)
+Y_u
+\coloneqq
+\lc
+[x:y:z:w] \in \bfP(1,4,6,1)
+\relmid
+z^2 = y^3 + g_8(x,w;u) y + g_{12}(x,w;u)
+\rc
 \end{align}
 in $\bfP(1,4,6,1)$
+where
+\begin{align}
+ g_8(x,w;u)
+  &= \sum_{i=0}^8 u_{i,8-i} x^i w^{8-i}, \\
+  g_{12}(x,w;u)
+  &= \sum_{i=0}^{12} u_{i,12-i} x^i w^{12-i}
+\end{align}
 (cf.~e.g.~\cite[Section 4]{MR2732092}).
 It has a singular fiber of type
 $\mathrm{IV}^*$,
@@ -80,16 +112,16 @@ or $\mathrm{III}^*$
 at $\infty \in \bfP^1$
 only if
 $
- \ord_\infty g_2(x,w) \ge 3
+ \ord_\infty g_8(x,w;u) \ge 3
 $
 and
 $
- \ord_\infty g_3(x,w) \ge 4
+ \ord_\infty g_{12}(x,w;u) \ge 4
 $
 (cf.~e.g.~\cite[Table IV.3.1]{MR1078016}).
 This requires
 \begin{align}
- g_2(x,w)
+ g_8(x,w;u)
   &= \sum_{i=0}^5 u_{i,8-i} x^i w^{8-i} \\
   &= u_{5,3} x^5 w^3
   + u_{4,4} x^4 w^4
@@ -98,7 +130,7 @@ This requires
   + u_{1,7} x^1 w^7
   + u_{0,8} w^8,
   \label{eq:weierstrass2} \\
-  g_3(x,w)
+  g_{12}(x,w;u)
   &= \sum_{i=0}^8 u_{i,12-i} x^i w^{12-i} \\
   &= u_{8,4} x^8 w^4
   + u_{7,5} x^7 w^5
@@ -115,66 +147,113 @@ This requires
 It has a singularity worse than
 rational double points
 on the fiber at $a \in \bfP^1$
-if and only if $\ord_a(g_2) \ge 4$ and
-$\ord_a(g_3) \ge 6$
+if and only if $\ord_a(g_8;u) \ge 4$ and
+$\ord_a(g_{12};u) \ge 6$
 (cf.~e.g.~\cite[Proposition I\!I\!I.3.2]{MR1078016}).
 This is the case for $a = \infty$
 if and only if
 $u_{5,3}=u_{8,4}=u_{7,5}=0$.
-Let $U$ be
-the subset
+
+One can take a model of $Y$ in $\bfP(3,8,12,1)$
+instead of $\bfP(1,4,6,1)$,
+whose divisor at infinity is given by
+\begin{align}
+z^2 = y^3 + u_{8,4} x^8.
+\end{align}
+$Y$ has an $A_3$-singularity at
+$
+[x:y:z] = [0:-1:1]
+$
+and a pair of $A_2$-singularities at
+$
+[x:y:z] = [1:0:\pm \sqrt{u_{8,4}}].
+$
+By adding $u_{4,2} \coloneqq \sqrt{u_{8,4}}$,
+one can order these $A_2$-singularities,
+and hence equip $Y_u$ with a $T_{3,3,4}$-polarization.
+
+When $u_{8,4} =0$,
+then $Y_u$ is not only $T_{3,3,4}=U \bot E_6$-polarizable
+but also $T_{2,4,5}=U \bot E_7$-polarizable.
+This is consistent with the fact that
+the Coxeter--Dynkin diagram $T_{3,3,4}$ has an automorphism of order 2,
+whereas $T_{2,4,5}$ does not have an automorphism.
+The moduli space of $U \bot E_6$-polarized K3 surfaces
+is a double cover of the subspace of the moduli space of $U$-polarized K3 surfaces
+consisting of $U \bot E_6$-polarizable K3 surfaces,
+branched along the moduli space of $U \bot E_7$-polarizable K3 surfaces.
+
+Let
+\begin{align}
+U \subset
+\Spec \bC[
+u_{5,3},u_{4,4},u_{3,5},u_{2,6},u_{1,7},u_{0,8},
+u_{4,2},u_{7,5},u_{6,6},u_{5,7},u_{4,8},u_{3,9},u_{2,10},u_{1,11},u_{0,12}
+]
+\end{align}
+be the subspace
 of the $15$-dimensional affine space
 defined by the non-existence of
 singularities worse than rational double points
 above anywhere on $\bP^1$.
 It is covered by three open subsets $U_i \subset U$ for $i=1,2,3$,
-where $U_1$ is defined by $u_{5,3} \ne 0$,
-$U_2$ is defined by $u_{8,4} \ne 0$, and
-$U_3$ is defined by $u_{7,5} \ne 0$.
-
+where
+\begin{align}
+U_1 &\coloneqq \lc u \in U \relmid u_{5,3} \ne 0 \rc, \\
+U_2 &\coloneqq \lc u \in U \relmid u_{4,2} \ne 0 \rc, \\
+U_3 &\coloneqq \lc u \in U \relmid u_{7,5} \ne 0 \rc.
+\end{align}
 The group
 $
- G \coloneqq (\bCx)^2 \ltimes \bC
+G
+\coloneqq (\bCx)^2 \ltimes \bC
+\subset \GL_2(\bC)
 $
 consisting of upper-triangular
 coordinate transformations
 \begin{align}
-x \mapsto a x + b w \\
-w \mapsto \phantom{ax+} c w
+x &\mapsto a x + b w \\
+w &\mapsto \phantom{\  a x + } c w
 \end{align}
 preserving $[x:w] = [1:0]$
-acts on
-$
- u = (u_{i,j})_{i,j}
-$
-by
+acts on $U$ by
 \begin{align}
- u_{i,j} \mapsto
- \sum_{k=i}^{i+j} \binom{k}{i} a^k b^{i+j-k} c^j u_{k,i+j-k},
+g_i(x,w;h \cdot u) \coloneqq g_i(h^{-1} \cdot (x, w); u), \qquad
+i = 8, 12.
 \end{align}
-so that \eqref{eq:weierstrass1} is preserved;
-\begin{align}
-g_2(ax+bw,cw)
-&=\sum_{k=0}^5 u_{k,8-k} (ax+bw)^k (cw)^{8-k} \\
-&=\sum_{k=0}^5 \sum_{i=0}^k
- \binom{k}{i} a^i x^i b^{k-i} w^{k-i} u_{k,8-k} c^{8-k} w^{8-k} \\
-&=\sum_{k=0}^5 \sum_{i=0}^k
- \binom{k}{i} a^i b^{k-i} c^{8-k} u_{k,8-k} x^i w^{8-i} \\
-&=\sum_{i=0}^5 \sum_{k=i}^5
- \binom{k}{i} a^i b^{k-i} c^{8-k} u_{k,8-k} x^i w^{8-i},
-\end{align}
-and similarly for $g_3(x,w)$.
 
-The character $\chi$ of $G$
-associated with the holomorphic volume form
+Let $\Delta \subset U$ be the discriminant
+(i.e., the set of $u \in U$
+such that $Y_u$ is singular),
+and
+$
+(U \setminus \Delta)^\sim
+$
+be the universal cover of
+$
+U \setminus \Delta.
+$
+The period map
 \begin{align}
- \Omega= \Res \frac{w dx \wedge dy \wedge dz}{z^2 - y^3 - g_2(x,w;u) y - g_3(x,w;u)}
+\Pi \colon (U \setminus \Delta)^\sim \to \cDt
 \end{align}
-is given by $(a,b,c) \mapsto ac$
-coming from the numerator.
+defined by the holomorphic volume form
+\begin{align}
+ \Omega= \Res \frac{w dx \wedge dy \wedge dz}{z^2 - y^3 - g_8(x,w;u) y - g_{12}(x,w;u)}
+\end{align}
+is equivariant with respect to the character
+\begin{align}
+\chi \colon G \to \bCx, \qquad (a,b,c) \mapsto ac
+\end{align}
+coming from the numerator:
+\begin{align}
+\Pi(g \cdot u) = \chi(g) \Pi(u).
+\end{align}
 
-Let $V_1$ be the subscheme of $U_1$
-defined by $u_{4,4} = 0$.
+Set
+\begin{align}
+V_1 \coloneqq \lc u \in U_1 \relmid u_{4,4} = 0 \rc.
+\end{align}
 The action of the normal subgroup
 $N \cong \bC$ of $G$
 makes $U_1$ into a principal $N$-bundle
@@ -183,105 +262,328 @@ so that
 \begin{align}
   V_1 \cong U_1/N.
 \end{align}
-The residual action of $G/N \cong (\bCx)^2$
+The residual action of
+$
+H \coloneqq G/N \cong (\bCx)^2
+$
 on $V_1$ is diagonal;
 \begin{align}
-  (\bCx)^2 \ni (a, c) \colon
-  (u_{i,j})_{i,j} \mapsto (a^i c^j u_{i,j})_{i,j}.
+(u_{i,j})_{i,j} \mapsto (a^i c^j u_{i,j})_{i,j}.
 \end{align}
-Let
+Set
+\begin{align}
+W_1 \coloneqq \lc u \in V_1 \relmid u_{5,3} = 1 \rc
+\end{align}
+and let
+\begin{align}
+K_1 \coloneqq \lc (a,c) \in H \relmid a^5 c^3 = 1 \rc
+\cong \lc (\alpha^{-3}, \alpha^5) \in H \relmid \alpha \in \bCx \rc
+\end{align}
+be the subgroup of $H$
+acting trivially on $u_{5,3}$.
+One has
+\begin{align}
+K &\cong K_1 \times K_1'
+\end{align}
+where
+\begin{align}
+K_1' \coloneqq \lc (\beta^{-1},\beta^2) \in H \relmid \beta \in \bCx \rc
+\end{align}
+so that
+\begin{align}
+\alpha &= a^{-2} c^{-1}, & a &= \alpha^{-3} \beta^{-1}, \\
+\beta &= a^5 c^3, & c &= \alpha^5 \beta^2.
+\end{align}
+One has
+\begin{align}
+\ld U_1 / G \rd
+\simeq
+\ld V_1 / H \rd
+\simeq
+\ld W_1 / K_1 \rd.
+\end{align}
+Note that
+\begin{align}
+\chi|_K \colon \alpha \mapsto \alpha^2,
+\end{align}
+so that the space of modular forms of weight $k$
+is the degree $\frac{1}{2} k$-part of $\bC[W_1]$.
+One has
+\begin{align}
+\frac{1}{2} \deg u_{i,8-i}
+&= \frac{1}{2} \lb - 3 i + 5 (8-i) \rb \\
+&= 20 - 4 i \\
+&= 8, 12, 16, 20,\\
+i &= 3,2,1,0, \\
+\frac{1}{2} \deg u_{i,12-i}
+&= \frac{1}{2} \lb - 3 i + 5 (12-i) \rb \\
+&= 30 - 4 i \\
+&= 2, 6, 10, 14, 18, 22, 26, 30, \\
+i &= 7,6,5,4,3,2,1,0, \\
+\frac{1}{2} \deg u_{4,2}
+&= \frac{1}{4} \deg u_{8,4}
+= -1.
+\end{align}
+If $u_{i,8-i} = 0$ for $i \in \{ 0, 1, 2, 3 \}$
+and $u_{i,12-i} = 0$ for $i \in \{ 0, 1, 2, 3, 4, 5 \}$,
+then \pref{eq:weierstrass1} has a singularity worse than a rational double point
+on the fiber at $\bszero \in \bfP^1$.
+It follows that $[W_1/K]$ is an open substack of
+(the square root stack of)
+the total space of
 $
- H \coloneqq \{(a,a^{-1}) \mid a \in \bCx \}
+\cO_{\bfP(2,6,8,10,12,14,16,18,20,22,26,30)}(-1).
 $
-be the kernel of the restriction $\chi|_{(\bCx)^2}$.
-The invariant ring $\bC[V_1]^H$
-is the polynomial ring
-in
-$u_{i,j} u_{5,3}^{(j-i)/2}$
-for $(i,j)$ with ($i+j=8$ and $0 \le i \le 3$)
-or ($i+j=12$ and $0 \le i \le 8$),
-which has weight $i+5/2 (j-i)$
-with respect to $\chi$.
-Note that this weight is negative
-only for $(i,j) = (8,4)$
-where it is $-2$.
-The quotient $U_1/G$
-is an open subscheme
-of the total space of $\cO(-2)$-bundle
-on a weighted projective space.
+
+The isomorphisms
+\begin{align}
+\bfM^1_k
+\coloneqq
+H^0(\cO_{[U_1/G]}(k \chi))
+\simto
+H^0(\cO_{[V_1/H]}(k \chi))
+\simto
+H^0(\cO_{[W_1/K_1]}(k \chi))
+\end{align}
+are given by restriction to the sections
+of the principal bundles,
+whose inverses are given by extending functions
+on sections to the total spaces.
+For example,
+the section
+\begin{align}
+u_{i,8-i} \in H^0(\cO_{[W_1/K_1]}((20-4i)\chi))
+\end{align}
+extends to the section
+\begin{align}
+u_{5,3}^{4-i} u_{i,8-i} \in H^0(\cO_{[V_1/H]}((20-4i)\chi)),
+\end{align}
+and the section
+\begin{align}
+u_{i,12-i} \in H^0(\cO_{[W_1/K_1]}((30-4i)\chi))
+\end{align}
+extends to the section
+\begin{align}
+u_{5,3}^{6-i} u_{i,12-i} \in H^0(\cO_{[V_1/H]}((30-4i)\chi)).
+\end{align}
+To be more explicit,
+one has
+\begin{align}
+s_8 &= u_{5,3} u_{3,5}, \\
+s_{12} &= u_{5,3}^2 u_{2,6}, \\
+s_{16} &= u_{5,3}^3 u_{1,7}, \\
+s_{20} &= u_{5,3}^4 u_{0,8}, \\
+s_{-1} &= u_{5,3}^{-1} u_{4,2}, \\
+s_{2} &= u_{5,3}^{-1} u_{7,5}, \\
+s_{6} &= u_{6,6}, \\
+s_{10} &= u_{5,3}^{1} u_{5,7}, \\
+s_{14} &= u_{5,3}^{2} u_{4,8}, \\
+s_{18} &= u_{5,3}^{3} u_{3,9}, \\
+s_{22} &= u_{5,3}^{4} u_{2,10}, \\
+s_{26} &= u_{5,3}^{5} u_{1,11}, \\
+s_{30} &= u_{5,3}^{6} u_{0,12}.
+\end{align}
 
 Similarly,
-the subscheme $V_2$ of $U_2$
-defined by $u_{7,5} = 0$
-is isomorphic to $U_2/A$.
-Let $W_2$ be the double cover of $V_2$
-obtained by adding the square root $\sqrt{u_{8,4}}$
-to the coordinate ring.
-The invariant ring $\bC[W_2]^H$
-is the polynomial ring
-in $u_{ij} \sqrt{u_{8,4}}^{(j-i)/2}$
-for ($i+j=8$ and $0 \le i \le 5$)
-or ($i+j=12$ and $0 \le i \le 6$),
-which gives a modular form of weight
-$-i+2j$
-and character $\det^{j-i}$.
-The subring consisting of polynomials
-without the square root
-is the ring of meromorphic modular forms
-without characters
-which are holomorphic at $U_2$.
-
-Note that $U_3$ is not invariant
-under the action of $N$.
-Let $V_3$ be the subscheme of $U_3$
-defined by $u_{6,6} = 0$.
-The subscheme $U_3 \setminus (U_3 \cap U_2)$
-is invariant under the action of $N$,
-and the quotient is isomorphic to
-$V_3 \setminus (V_3 \cap U_2)$.
-In contrast,
-a general $N$-orbit intersecting $U_2 \cap U_3$
-intersects $V_3$ at two points.
-The quotient $N U_3 / N$
-is the push-out of the diagram
+one has
 \begin{align}
-   \begin{CD}
-     V_3 \cap U_2 @>>> V_3 \\
-     @VVV \\
-     V_2
-   \end{CD}
+\ld U_2 / G \rd
+\simeq
+\ld V_2 / H \rd
+\simeq
+\ld W_2 / K_2 \rd,
 \end{align}
-where the horizontal arrow is the inclusion
-and the vertical arrow is the inclusion to $U_2$
-composed with the quotient
-by the action of $N$.
-The quotient of $V_3$
-by the residual action of $(\bCx)^2$
-(which also acts on the diagram above)
-is an open subscheme
-of the total space
-of the direct sum of a pair of line bundles
-on a weighted projective space.
-
-The rings
+where
+\begin{align}
+V_2 &\coloneqq \lc u \in U_2 \relmid u_{7,5} = 0 \rc, \\
+W_2 &\coloneqq \lc u \in V_2 \relmid u_{4,2} = 1 \rc, \\
+K_2 &\coloneqq \lc (a,c) \in H \relmid a^4 c^2 = 1 \rc \\
+&\cong \lc (\gamma^{-1}, \gamma^2 \epsilon ) \relmid \gamma \in \bCx, \epsilon \in \bmu_2 \rc.
+\end{align}
+Since
+\begin{align}
+\chi|_K \colon (\gamma, \epsilon) \mapsto \gamma \epsilon,
+\end{align}
+the space
+of meromorphic modular forms of weight $k$
+which may have poles along $u_{8,4} = 0$
+is identified with
+the degree $(k,[k])$-part
+of $\bC[W_2]$;
+\begin{align}
+\bfM^2_k
+\coloneqq
+H^0
+\left(
+  \cO_{[U_2/G]}(k \chi)
+\right)
+\cong
+H^0
+\left(
+  \cO_{[W_2/K_2]}(k \chi)
+\right)
+\cong
+\bC[W_2]_{(k,[k])}.
+\end{align}
+One has
+\begin{align}
+\deg u_{i,8-i}
+&= (-i + 2(8-i),[8-i]) \\
+&= (16 - 3 i,[-i]) \\
+&= (1,[1]), (4,[0]), (7,[1]), (10,[0]), (13,[1]), (16,[0]), \\
+i &= 5,4,3,2,1,0,\\
+\deg u_{i,12-i}
+&= (-i + 2(12-i),[12-i]) \\
+&= (24 - 3 i,[12-i]) \\
+&= (6,[0]), (9,[1]), (12,[0]), (15,[1]), (18,[0]), (21,[1]), (24,[0]), \\
+i &= 6,5,4,3,2,1,0,
+\end{align}
+so that
+\begin{align}
+[W_2/K_2]
+\simeq
+\ld \bP(1, 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 21, 24) \middle/ \bmu_2 \rd.
+\end{align}
+The ring of meromorphic automorphic forms is generated by
+\begin{align}
+t_1 &= u_{4,2}^{-1} u_{5,3}, \\
+t_4 &= u_{4,4}, \\
+t_7 &= u_{4,2} u_{3,5}, \\
+t_{10} &= u_{4,2}^{2} u_{2,6}, \\
+t_{13} &= u_{4,2}^{3} u_{1,7}, \\
+t_{16} &= u_{4,2}^{4} u_{0,8}, \\
+t_{6} &= u_{6,6}, \\
+t_{9} &= u_{4,2} u_{5,7}, \\
+t_{12} &= u_{4,2}^{2} u_{4,8}, \\
+t_{15} &= u_{4,2}^{3} u_{3,9}, \\
+t_{18} &= u_{4,2}^{4} u_{2,10}, \\
+t_{21} &= u_{4,2}^{5} u_{1,11}, \\
+t_{24} &= u_{4,2}^{6} u_{0,12}.
+\end{align}
+The rational map $W_1 \dashrightarrow W_2$
+sends
+$(u_{i,j})_{(i,j) \in I_1}$
+to
+$(u_{i,j}')_{(i,j) \in I_2}$
+where
+\begin{align}
+I_1
+&=
+\{
+(5,3), (3,5), (2,6), (1,7), (0, 8),
+(4,2), (7,5), (6,6), (5,7), (4,8), (3,9), (2,10), (1,11), (0,12)
+\}, \\
+I_2
+&=
+\{
+(5,3), (4,4), (3,5), (2,6), (1,7), (0, 8),
+(4,2), (6,6), (5,7), (4,8), (3,9), (2,10), (1,11), (0,12)
+\},
+\end{align}
+and
+\begin{align}
+g_8(x,w;u') &= g_8 \lb x - \frac{1}{8} \frac{u_{7,5}}{u_{4,2}^2} w,w;u \rb, \\
+g_{12}(x,w;u') &= g_{12} \lb x - \frac{1}{8} \frac{u_{7,5}}{u_{4,2}^2} w,w;u \rb.
+\end{align}
+The relation between $s_i$ and $t_i$ are given by
+\begin{align}
+t_1 &= s_{-1}^{-1}, \\
+t_4 &= u_{4,4}', \\
+t_7 &= s_{-1} s_8', \\
+t_{10} &= s_{-1}^2 s_{12}', \\
+t_{13} &= s_{-1}^3 s_{16}', \\
+t_{16} &= s_{-1}^4 s_{20}', \\
+t_6 &= s_6', \\
+t_9 &= s_{-1} s_{10}', \\
+t_{12} &= s_{-1}^2 s_{14}', \\
+t_{15} &= s_{-1}^3 s_{18}', \\
+t_{18} &= s_{-1}^4 s_{22}', \\
+t_{21} &= s_{-1}^5 s_{26}', \\
+t_{24} &= s_{-1}^6 s_{30}',
+\end{align}
+where $s_i'$ is defined $u'$.
+One can get rid of a large power of $2$ is denominators
+by replacing $\frac{1}{8} u_{7,5}$ with $u_{7,5}$.
+In other words,
+$t_i$ can be computed by setting
+\begin{align}
+h_8(x;s)
+&= x^5 + s_8 x^3 + s_{12} x^2 + s_{16} x + s_{20}, \\
+h_{12}(x;s)
+&= s_{-1}^2 x^8 + 8 s_2 x^7 + s_6 x^6 + s_{10} x^5
+  + s_{14} x^4 + s_{18} x^3 + s_{22} x^2 + s_{26} x + s_{30},
+\end{align}
+and
+\begin{align}
+k_8(x;t)
+&= t_1 x^5 + t_4 x^4 + t_7 x^3 + t_{10} x^2 + t_{13} x + t_{16}, \\
+&= \frac{1}{s_{-1}} h_8 \lb x - \frac{s_2}{s_{-1}} \rb, \\
+k_{12}(x;t)
+&= x^8 + t_6 x^6 + t_9 x^5
+  + t_{12} x^4 + t_{15} x^3 + t_{18} x^2 + t_{21} x + t_{24}, \\
+&= \frac{1}{s_{-1}^2} h_{12} \lb x - \frac{s_2}{s_{-1}} \rb,
+\end{align}
+so that
+\begin{align}
+t_1 &= s_{-1}^{-1}, \\
+t_{4} &= s_{-1}^{-2} ( -5 s_{2} ) \\
+t_{7} &= s_{-1}^{-3} ( s_{8} s_{-1}^{4} + 10 s_{2}^{2} ) \\
+t_{10} &= s_{-1}^{-4} ( s_{12} s_{-1}^{6} - 3 s_{8} s_{-1}^{4} s_{2} - 10 s_{2}^{3} ) \\
+t_{13} &= s_{-1}^{-5} ( s_{16} s_{-1}^{8} - 2 s_{12} s_{-1}^{6} s_{2} + 3 s_{8} s_{-1}^{4} s_{2}^{2} + 5 s_{2}^{4} ) \\
+t_{16} &= s_{-1}^{-6} ( s_{20} s_{-1}^{10} - s_{16} s_{-1}^{8} s_{2} + s_{12} s_{-1}^{6} s_{2}^{2} - s_{8} s_{-1}^{4} s_{2}^{3} - s_{2}^{5} ) \\
+t_{6} &= s_{-1}^{-2} ( s_{-1}^{2} s_{6} - 28 s_{2}^{2} ) \\
+t_{9} &= s_{-1}^{-3} ( s_{-1}^{4} s_{10} - 6 s_{-1}^{2} s_{2} s_{6} + 112 s_{2}^{3} ) \\
+t_{12} &= s_{-1}^{-4} ( s_{-1}^{6} s_{14} - 5 s_{-1}^{4} s_{2} s_{10} + 15 s_{-1}^{2} s_{2}^{2} s_{6} - 210 s_{2}^{4} ) \\
+t_{15} &= s_{-1}^{-5} ( s_{-1}^{8} s_{18} - 4 s_{-1}^{6} s_{2} s_{14} + 10 s_{-1}^{4} s_{2}^{2} s_{10} - 20 s_{-1}^{2} s_{2}^{3} s_{6} + 224 s_{2}^{5} ) \\
+t_{18} &= s_{-1}^{-6} ( s_{-1}^{10} s_{22} - 3 s_{-1}^{8} s_{2} s_{18} + 6 s_{-1}^{6} s_{2}^{2} s_{14} - 10 s_{-1}^{4} s_{2}^{3} s_{10} + 15 s_{-1}^{2} s_{2}^{4} s_{6} - 140 s_{2}^{6} ) \\
+t_{21} &= s_{-1}^{-7} ( s_{-1}^{12} s_{26} - 2 s_{-1}^{10} s_{2} s_{22} + 3 s_{-1}^{8} s_{2}^{2} s_{18} - 4 s_{-1}^{6} s_{2}^{3} s_{14} + 5 s_{-1}^{4} s_{2}^{4} s_{10} - 6 s_{-1}^{2} s_{2}^{5} s_{6} + 48 s_{2}^{7} ) \\
+t_{24} &= s_{-1}^{-8} ( s_{-1}^{14} s_{30} - s_{-1}^{12} s_{2} s_{26} + s_{-1}^{10} s_{2}^{2} s_{22} - s_{-1}^{8} s_{2}^{3} s_{18} + s_{-1}^{6} s_{2}^{4} s_{14} - s_{-1}^{4} s_{2}^{5} s_{10} + s_{-1}^{2} s_{2}^{6} s_{6} - 7 s_{2}^{8} )
+\end{align}
+The induced rational map
+from the total space of
 $
-(\bC[V_1][u_{8,4}^{-1}])^H
+\cO_{\bfP(\bsw_{E_{13}})}(-1)
+$
+to
+$
+\bfP(\bsw_{E_{14}})
+$
+extends to a regular morphism
+by multiplying $t_i$ by $s_{-1}^i t_i$.
+Here
+\begin{align}
+\bsw_{E_{14}} &\coloneqq (1, 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 21, 24),\\
+\bsw_{E_{13}} &\coloneqq (2,6,8,10,12,14,16,18,20,22,26,30).
+\end{align}
+It contracts the zero-section
+(i.e., the divisor defined by $s_{-1} = 0$,
+which is the $U \bot E_7$-polarizable locus)
+to the point $[t_1:t_4:\cdots:t_{24}] = [1:0:\cdots:0]$,
+and is an isomorphism to the image outside that divisor.
+The ring of
+(holomorphic) automorphic forms
+is the intersection of the polynomial rings
+$
+\bC[\bss]
 $
 and
 $
-(\bC[V_2][u_{5,3}^{-1}]^H),
+\bC[\bst]
 $
-can be identified,
-and the ring of (holomorphic) automorphic forms
-is given by the intersection of
+inside the ring
 $
-\bC[V_1]^H
+\bC[\bss][s_{-1}^{-1}]
+=
+\bC[\bst][t_1^{-1}]
+$
+where
+$
+\bst = (t_i)_{i \in \bsw_{E_{14}}}
 $
 and
 $
-\bC[V_2]^H
+\bss = (s_i)_{i \in \bsw_{E_{13}}}.
 $
-inside this ring.
 
 \section{$E_{14}$-singularity}
 
@@ -326,6 +628,30 @@ Note that the term proportional to $x^6 y$
 in the semiuniversal deformation is omitted
 since the associated weight is $-2$.
 The root system $E_6$ has 72 roots.
+The divisor at infinity is given by
+\begin{align}
+\lb
+[x:y:z] \in \bP(3,8,12)
+\relmid
+x^8 + y^3 + z^2= 2
+\rc.
+\end{align}
+The intersections with the coordinate lines
+and the stabilizer groups are given by
+\begin{align}
+  &[0:-1:1] & \lc \alpha \in \bCx \relmid \alpha^8 = \alpha^{12} = 1 \rc &\cong \bmu_4, \\
+  &[1:0:\pm \sqrt{-1}] & \lc \alpha \in \bCx \relmid \alpha^3 = \alpha^{12} = 1 \rc &\cong \bmu_3, \\
+  &[1:-1:0] & \lc \alpha \in \bCx \relmid \alpha^3 = \alpha^8 = 1 \rc &\cong \bmu_1.
+\end{align}
+The ordering
+of the pair
+$[1:0:\pm \sqrt{-1}]$
+of points
+is fixed by the $T_{3,3,4}$-polarization,
+and the automorphism
+$[x:y:z] \mapsto [x:y:-z]$
+of $\bP(3,8,12)$
+interchanges these two points.
 
 One has
 \begin{align}
