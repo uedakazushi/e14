@@ -6,10 +6,6 @@
 %\usepackage{typearea}
 %\typearea{15}
 
-%
-%---------- Macros by Kazushi Ueda ----------
-%
-
 \usepackage{mymacros,oitp}
 
 \usepackage[whole,autotilde]{bxcjkjatype}
@@ -17,15 +13,10 @@
 
 % \includecomment{comment}
 
-%
-%---------- only in this paper ----------
-%
+\begin{document}
 
-%
-%-------------------- title -------------------------
-%
-
-\title[]{}
+\title[]{On the ring of modular forms
+for the lattice $\bfU \bot \bfU \bot \bfE_8 \bot \bfA_2$}
 %\author[K.~Ueda]{Kazushi Ueda}
 %\address{
 %Graduate School of Mathematical Sciences,
@@ -39,23 +30,19 @@
 \date{}
 \pagestyle{plain}
 
-%
-%-------------------- text stars --------------------
-%
+\begin{abstract}
+We describe the graded ring of modular forms
+for the lattice $\bfU \bot \bfU \bot \bfE_8 \bot \bfA_2$
+as an intersection of two polynomial rings.
+The corresponding modular variety has a divisorial contraction
+to a weighted projective space.
+\end{abstract}
 
-\begin{document}
+\maketitle
 
-%\maketitle
+\section{Introduction}
 
-%\begin{abstract}
-
-%\end{abstract}
-
-%\section{Introduction}
-
-\section{}
-
-\begin{align} \label{eq:T_334}
+\begin{figure}
   \begin{tikzpicture}[baseline=3cm]
     \foreach \x in {0,...,4}
     \draw[xshift=\x cm,thick] (\x cm,0) circle (.1cm);
@@ -66,23 +53,164 @@
     \foreach \y in {0.05,...,2.05}
     \draw[yshift=\y cm,thick] (4, \y cm) -- +(0, 1.8 cm);
   \end{tikzpicture}
-\end{align}
+\caption{The Coxeter--Dynkin diagram of the lattice $\bfT_{3,3,4} = \bfU \bot \bfE_6$}
+\label{fg:T_334}
+\end{figure}
 
-Giving a
-K3 surface
+Let
+$
+P = \bfT_{3,3,4} = \bfU \bot \bfE_6
+$
+be the lattice
+determined by the Coxeter--Dynkin diagram
+shown in \pref{fg:T_334}.
+Fix a primitive embedding of $\bfT_{3,3,4}$
+into the K3 lattice
+$
+\bfII_{3,19}
+= \bfU \bot \bfU \bot \bfU \bot \bfE_8 \bot \bfE_8,
+$
+which is unique up to the action of $\rO(\bfII_{3,19})$.
+We regard
+\begin{align}
+\Gamma
+=
+\lc g \in \rO(\bfII_{3,19}) \relmid
+g|_P = \id_P
+\rc
+\end{align}
+as a subgroup of $\rO(Q)$,
+where
+$
+Q = \bfU \bot \bfU \bot \bfE_8 \bot \bfA_2
+$
+is the orthogonal lattice.
+Let
+$
+\cDt
+$
+be a connected component of
+$
+\lc
+\Omega \in Q \otimes \bC
+\relmid
+(\Omega, \Omega) = 0, \ 
+(\Omega, \Omegabar) > 0
+\rc
+$
+and $\cD$ be its image in $\bfP(Q \otimes \bC)$.
+A \emph{modular form} of weight $k \in \bZ$
+and character
+$
+\chi \in \Char(\Gamma) \coloneqq \Hom(\Gamma, \bCx)
+$
+is a holomorphic function
+$
+ f \colon \cDt \to \bC
+$
+satisfying
+\begin{enumerate}[(i)]
+ \item
+$f(\alpha z) = \alpha^{-k} f(z)$
+for any $\alpha \in \bCx$, and
+ \item
+$f(\gamma z) = \chi(\gamma) f(z)$
+for any $\gamma \in \Gamma$.
+\end{enumerate}
+%\begin{align} \label{eq:mod1}
+% f(\lambda z) = \lambda^{-k} f(z)
+%\end{align}
+%for any $\lambda \in \bCx$ and
+%\begin{align} \label{eq:mod2}
+% f(\gamma z) = \chi(\gamma) f(z)
+%\end{align}
+%for any $\gamma \in \Gamma$.
+The vector spaces
+$A_k(\Gamma, \chi)$
+of such modular forms
+constitute the ring
+\begin{align}
+ \At(\Gamma)
+  \coloneqq \bigoplus_{k=0}^\infty \bigoplus_{\chi \in \Char(\Gamma)}
+      A_k(\Gamma, \chi)
+\end{align}
+of modular forms with characters.
+Note that $\Char(\Gamma) \cong \mathbb{Z}/2\mathbb{Z}$
+(cf.~e.g.~\cite[Corollary 1.8]{MR2529099}).
+The inclusion
+\begin{align}
+A(\Gamma)
+\coloneqq \bigoplus_{k=0}^\infty
+A_k(\Gamma, \bsone)
+\to \At(\Gamma)
+\end{align}
+of the ring of modular forms with the trivial character
+induces a morphism
+$
+\pi
+\colon
+\cN \coloneqq \Proj \At(\Gamma)
+\to
+\cM \coloneqq \Proj A(\Gamma)
+$
+of the corresponding projective varieties.
+
+The main result of this paper is the following:
+
+\begin{theorem}
+\begin{enumerate}
+\item
+There is a divisorial contraction
+$
+\varphi \colon \cM \to \bfP(\bsw_{E_{14}})
+$
+to the weighted projective space
+of weight
+\begin{align}
+\bsw_{E_{14}} &\coloneqq (1, 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 21, 24),
+\end{align}
+which contracts a divisor
+isomorphic to the weighted projective space
+$\bfP(\bsw_{E_{13}})$
+of weight
+\begin{align}
+\bsw_{E_{13}} &\coloneqq (2,6,8,10,12,14,16,18,20,22,26,30)
+\end{align}
+to the point
+$
+[1:0:\cdots:0].
+$
+\item
+The morphism
+$
+\pi \colon \cN \to \cM
+$
+is a double cover
+branched along a divisor
+defined by a modular form of weight $168$,
+which is obtained as the quasi-pull-back
+of the Borcherds $\Phi$ function.
+\end{enumerate}
+\end{theorem}
+
+\section{Moduli space of $\bfT_{3,3,4}$-polarized K3 surfaces}
+
+The modular variety $X$ is identified
+with the Satake--Baily--Borel compactification
+of the moduli space of $\bfT_{3,3,4}$-polarized K3 surfaces
+by the global Torelli theorem
+and the surjectivity of the period map.
+Giving a K3 surface
 polarizable
-by the even lattice
-$T_{3,3,4}=U \bot E_6$
-whose Coxeter--Dynkin diagram is shown
-in \pref{eq:T_334}
+by $\bfT_{3,3,4}$
 is equivalent to
 giving an elliptic K3 surface
 with a section and
-a singular fiber containing an $E_6$-configuration
+a singular fiber containing an $\bfE_6$-configuration
 (i.e., of Kodaira type
-$\mathrm{IV}^*$,
-$\mathrm{II}^*$,
-or $\mathrm{III}^*$),
+$\mathrm{I\!V}^*$,
+$\mathrm{I\!I}^*$,
+or $\mathrm{I\!I\!I}^*$),
 which we may assume to lie above $\infty$
 on the base $\bfP^1$.
 An elliptic K3 surface with a section
@@ -106,9 +234,9 @@ where
 \end{align}
 (cf.~e.g.~\cite[Section 4]{MR2732092}).
 It has a singular fiber of type
-$\mathrm{IV}^*$,
-$\mathrm{II}^*$,
-or $\mathrm{III}^*$
+$\mathrm{I\!V}^*$,
+$\mathrm{I\!I}^*$,
+or $\mathrm{I\!I\!I}^*$
 at $\infty \in \bfP^1$
 only if
 $
@@ -118,7 +246,7 @@ and
 $
  \ord_\infty g_{12}(x,w;u) \ge 4
 $
-(cf.~e.g.~\cite[Table IV.3.1]{MR1078016}).
+(cf.~e.g.~\cite[Table I\!V.3.1]{MR1078016}).
 This requires
 \begin{align}
  g_8(x,w;u)
@@ -154,34 +282,80 @@ This is the case for $a = \infty$
 if and only if
 $u_{5,3}=u_{8,4}=u_{7,5}=0$.
 
-One can take a model of $Y$ in $\bfP(3,8,12,1)$
-instead of $\bfP(1,4,6,1)$,
-whose divisor at infinity is given by
+One can take a model
 \begin{align}
-z^2 = y^3 + u_{8,4} x^8.
+\bY_u
+\coloneqq
+\lc
+[x:y:z:w] \in \bP(3,8,12,1)
+\relmid
+z^2 = y^3 + f_{12}(x,w;u) y + f_{24}(x,w;u)
+\rc
 \end{align}
-$Y$ has an $A_3$-singularity at
+of $Y_u$ where
+$
+\bP(3,8,12,1)
+=
+\ld \lb \bA^4 \setminus \bszero \rb / \Gm \rd
+$
+is the weighted projective space
+regarded as a smooth stack
+and
+\begin{align}
+ f_{12}(x,w;u) &=
+  u_{5,3} x^5 w
+  + u_{4,4} x^4 w^4
+  + u_{3,5} x^3 w^7
+  + u_{2,6} x^2 w^{10}
+  + u_{1,7} x w^{13}
+  + u_{0,8} w^{16} ,\\
+ f_{24}(x,w;u) &=
+  u_{8,4} x^8
+  + u_{6,6} x^6 w^6
+  + u_{5,7} x^5 w^9
+  + u_{4,8} x^4 w^{12}
+  + u_{3,9} x^3 w^{15} \\
+  &\qquad + u_{2,10} x^2 w^{18}
+  + u_{1,11} x w^{21}
+  + u_{0,12} w^{24}. \nonumber
+\end{align}
+The divisor
+\begin{align}
+\lb
+[x:y:z] \in \bP(3,8,12)
+\relmid
+z^2 = y^3 + u_{8,4} x^8
+\rc
+\end{align}
+at infinity has a stacky point
 $
 [x:y:z] = [0:-1:1]
 $
-and a pair of $A_2$-singularities at
+with a $\bmu_4$-stabilizer,
+which leads to an $A_3$-singularity
+on the coarse moduli scheme,
+and a pair
 $
 [x:y:z] = [1:0:\pm \sqrt{u_{8,4}}].
 $
+of stacky points
+with $\bmu_3$-stabilizers,
+which leads to $A_2$-singularities
+on the coarse moduli scheme.
 By adding $u_{4,2} \coloneqq \sqrt{u_{8,4}}$,
 one can order these $A_2$-singularities,
-and hence equip $Y_u$ with a $T_{3,3,4}$-polarization.
+and hence equip $Y_u$ with a $\bfT_{3,3,4}$-polarization.
 
-When $u_{8,4} =0$,
-then $Y_u$ is not only $T_{3,3,4}=U \bot E_6$-polarizable
-but also $T_{2,4,5}=U \bot E_7$-polarizable.
+If $u_{8,4} =0$,
+then $Y_u$ is not only $\bfT_{3,3,4}=\bfU \bot \bfE_6$-polarizable
+but also $\bfT_{2,4,5} = \bfU \bot \bfE_7$-polarizable.
 This is consistent with the fact that
-the Coxeter--Dynkin diagram $T_{3,3,4}$ has an automorphism of order 2,
-whereas $T_{2,4,5}$ does not have an automorphism.
-The moduli space of $U \bot E_6$-polarized K3 surfaces
+the Coxeter--Dynkin diagram $\bfT_{3,3,4}$ has an automorphism of order 2,
+whereas $\bfT_{2,4,5}$ does not have an automorphism.
+The moduli space of $\bfU \bot \bfE_6$-polarized K3 surfaces
 is a double cover of the subspace of the moduli space of $U$-polarized K3 surfaces
-consisting of $U \bot E_6$-polarizable K3 surfaces,
-branched along the moduli space of $U \bot E_7$-polarizable K3 surfaces.
+consisting of $\bfU \bot \bfE_6$-polarizable K3 surfaces,
+branched along the moduli space of $\bfU \bot \bfE_7$-polarizable K3 surfaces.
 
 Let
 \begin{align}
@@ -194,8 +368,7 @@ u_{4,2},u_{7,5},u_{6,6},u_{5,7},u_{4,8},u_{3,9},u_{2,10},u_{1,11},u_{0,12}
 be the subspace
 of the $15$-dimensional affine space
 defined by the non-existence of
-singularities worse than rational double points
-above anywhere on $\bP^1$.
+singularities worse than rational double points.
 It is covered by three open subsets $U_i \subset U$ for $i=1,2,3$,
 where
 \begin{align}
@@ -332,13 +505,11 @@ It follows that $[W_1/K]$ is an open substack of
 (the square root stack of)
 the total space of
 $
-\cO_{\bfP(2,6,8,10,12,14,16,18,20,22,26,30)}(-1).
+\cO_{\bP(2,6,8,10,12,14,16,18,20,22,26,30)}(-1).
 $
 
 The isomorphisms
 \begin{align}
-\bfM^1_k
-\coloneqq
 H^0(\cO_{[U_1/G]}(k \chi))
 \simto
 H^0(\cO_{[V_1/H]}(k \chi))
@@ -411,8 +582,6 @@ is identified with
 the degree $(k,[k])$-part
 of $\bC[W_2]$;
 \begin{align}
-\bfM^2_k
-\coloneqq
 H^0
 \left(
   \cO_{[U_2/G]}(k \chi)
@@ -526,18 +695,18 @@ k_{12}(x;t)
 so that
 \begin{align}
 t_1 &= s_{-1}^{-1}, \\
-t_{4} &= s_{-1}^{-2} ( -5 s_{2} ) \\
-t_{7} &= s_{-1}^{-3} ( s_{8} s_{-1}^{4} + 10 s_{2}^{2} ) \\
-t_{10} &= s_{-1}^{-4} ( s_{12} s_{-1}^{6} - 3 s_{8} s_{-1}^{4} s_{2} - 10 s_{2}^{3} ) \\
-t_{13} &= s_{-1}^{-5} ( s_{16} s_{-1}^{8} - 2 s_{12} s_{-1}^{6} s_{2} + 3 s_{8} s_{-1}^{4} s_{2}^{2} + 5 s_{2}^{4} ) \\
-t_{16} &= s_{-1}^{-6} ( s_{20} s_{-1}^{10} - s_{16} s_{-1}^{8} s_{2} + s_{12} s_{-1}^{6} s_{2}^{2} - s_{8} s_{-1}^{4} s_{2}^{3} - s_{2}^{5} ) \\
-t_{6} &= s_{-1}^{-2} ( s_{-1}^{2} s_{6} - 28 s_{2}^{2} ) \\
-t_{9} &= s_{-1}^{-3} ( s_{-1}^{4} s_{10} - 6 s_{-1}^{2} s_{2} s_{6} + 112 s_{2}^{3} ) \\
-t_{12} &= s_{-1}^{-4} ( s_{-1}^{6} s_{14} - 5 s_{-1}^{4} s_{2} s_{10} + 15 s_{-1}^{2} s_{2}^{2} s_{6} - 210 s_{2}^{4} ) \\
-t_{15} &= s_{-1}^{-5} ( s_{-1}^{8} s_{18} - 4 s_{-1}^{6} s_{2} s_{14} + 10 s_{-1}^{4} s_{2}^{2} s_{10} - 20 s_{-1}^{2} s_{2}^{3} s_{6} + 224 s_{2}^{5} ) \\
-t_{18} &= s_{-1}^{-6} ( s_{-1}^{10} s_{22} - 3 s_{-1}^{8} s_{2} s_{18} + 6 s_{-1}^{6} s_{2}^{2} s_{14} - 10 s_{-1}^{4} s_{2}^{3} s_{10} + 15 s_{-1}^{2} s_{2}^{4} s_{6} - 140 s_{2}^{6} ) \\
-t_{21} &= s_{-1}^{-7} ( s_{-1}^{12} s_{26} - 2 s_{-1}^{10} s_{2} s_{22} + 3 s_{-1}^{8} s_{2}^{2} s_{18} - 4 s_{-1}^{6} s_{2}^{3} s_{14} + 5 s_{-1}^{4} s_{2}^{4} s_{10} - 6 s_{-1}^{2} s_{2}^{5} s_{6} + 48 s_{2}^{7} ) \\
-t_{24} &= s_{-1}^{-8} ( s_{-1}^{14} s_{30} - s_{-1}^{12} s_{2} s_{26} + s_{-1}^{10} s_{2}^{2} s_{22} - s_{-1}^{8} s_{2}^{3} s_{18} + s_{-1}^{6} s_{2}^{4} s_{14} - s_{-1}^{4} s_{2}^{5} s_{10} + s_{-1}^{2} s_{2}^{6} s_{6} - 7 s_{2}^{8} )
+t_{4} &= s_{-1}^{-2} ( -5 s_{2} ), \\
+t_{7} &= s_{-1}^{-3} ( s_{8} s_{-1}^{4} + 10 s_{2}^{2} ), \\
+t_{10} &= s_{-1}^{-4} ( s_{12} s_{-1}^{6} - 3 s_{8} s_{-1}^{4} s_{2} - 10 s_{2}^{3} ), \\
+t_{13} &= s_{-1}^{-5} ( s_{16} s_{-1}^{8} - 2 s_{12} s_{-1}^{6} s_{2} + 3 s_{8} s_{-1}^{4} s_{2}^{2} + 5 s_{2}^{4} ), \\
+t_{16} &= s_{-1}^{-6} ( s_{20} s_{-1}^{10} - s_{16} s_{-1}^{8} s_{2} + s_{12} s_{-1}^{6} s_{2}^{2} - s_{8} s_{-1}^{4} s_{2}^{3} - s_{2}^{5} ), \\
+t_{6} &= s_{-1}^{-2} ( s_{-1}^{2} s_{6} - 28 s_{2}^{2} ), \\
+t_{9} &= s_{-1}^{-3} ( s_{-1}^{4} s_{10} - 6 s_{-1}^{2} s_{2} s_{6} + 112 s_{2}^{3} ), \\
+t_{12} &= s_{-1}^{-4} ( s_{-1}^{6} s_{14} - 5 s_{-1}^{4} s_{2} s_{10} + 15 s_{-1}^{2} s_{2}^{2} s_{6} - 210 s_{2}^{4} ), \\
+t_{15} &= s_{-1}^{-5} ( s_{-1}^{8} s_{18} - 4 s_{-1}^{6} s_{2} s_{14} + 10 s_{-1}^{4} s_{2}^{2} s_{10} - 20 s_{-1}^{2} s_{2}^{3} s_{6} + 224 s_{2}^{5} ), \\
+t_{18} &= s_{-1}^{-6} ( s_{-1}^{10} s_{22} - 3 s_{-1}^{8} s_{2} s_{18} + 6 s_{-1}^{6} s_{2}^{2} s_{14} - 10 s_{-1}^{4} s_{2}^{3} s_{10} + 15 s_{-1}^{2} s_{2}^{4} s_{6} - 140 s_{2}^{6} ), \\
+t_{21} &= s_{-1}^{-7} ( s_{-1}^{12} s_{26} - 2 s_{-1}^{10} s_{2} s_{22} + 3 s_{-1}^{8} s_{2}^{2} s_{18} - 4 s_{-1}^{6} s_{2}^{3} s_{14} + 5 s_{-1}^{4} s_{2}^{4} s_{10} - 6 s_{-1}^{2} s_{2}^{5} s_{6} + 48 s_{2}^{7} ), \\
+t_{24} &= s_{-1}^{-8} ( s_{-1}^{14} s_{30} - s_{-1}^{12} s_{2} s_{26} + s_{-1}^{10} s_{2}^{2} s_{22} - s_{-1}^{8} s_{2}^{3} s_{18} + s_{-1}^{6} s_{2}^{4} s_{14} - s_{-1}^{4} s_{2}^{5} s_{10} + s_{-1}^{2} s_{2}^{6} s_{6} - 7 s_{2}^{8} ).
 \end{align}
 The induced rational map
 from the total space of
@@ -557,11 +726,12 @@ Here
 \end{align}
 It contracts the zero-section
 (i.e., the divisor defined by $s_{-1} = 0$,
-which is the $U \bot E_7$-polarizable locus)
+which is the $\bfU \bot \bfE_7$-polarizable locus)
 to the point $[t_1:t_4:\cdots:t_{24}] = [1:0:\cdots:0]$,
 and is an isomorphism to the image outside that divisor.
-The ring of
-(holomorphic) automorphic forms
+The ring $M(\Gamma)$ of
+modular forms
+% (with the trivial character)
 is the intersection of the polynomial rings
 $
 \bC[\bss]
@@ -585,73 +755,7 @@ $
 \bss = (s_i)_{i \in \bsw_{E_{13}}}.
 $
 
-\section{$E_{14}$-singularity}
-
-Let $\bfP = \bfP(3,8,12,1)$ be the weighted projective space
-of weight $(3,8,12,1)$ and consider the family
-\begin{align}
- \varphi_{\Ttilde^*} \colon
- \frakYtilde^*
-  &= \lc ([x:y:z:w],t) \in \bfP \times \Ttilde^* \relmid
-   f(x,y,z,w;t) = 0 \rc
-  \to \Ttilde^*
-\end{align}
-of hypersurfaces of $\bfP$,
-where
-\begin{align}
- f(x,y,z,w;t) &= z^2 + y^3 + g_2(x,w;t) y + g_3(x,w;t), \\
- g_2(x,w;t) &=
-  t_1 x^5 w
-  + t_4 x^4 w^4
-  + t_7 x^3 w^7
-  + t_{10} x^2 w^{10}
-  + t_{13} x w^{13}
-  + t_{16} w^{16} ,\\
- g_3(x,w;t) &=
-  x^8
-  + t_6 x^6 w^6
-  + t_9 x^5 w^9
-  + t_{12} x^4 w^{12}
-  + t_{15} x^3 w^{15}
-  + t_{18} x^2 w^{18}
-  + t_{21} x w^{21}
-  + t_{24} w^{24} ,\\
- t &= (t_1, t_4, t_6, t_7, t_9, t_{10}, t_{12}, t_{13}, t_{15}, t_{16}, t_{18},
-  t_{21}, t_{24})
-   \in \Ttilde^* = \bA^{13} \setminus \bszero.
-\end{align}
-The Milnor number of the $E_{14}$-singularity
-$x^8 + y^3 + z^2$ is $(8-1) \cdot (3-1) \cdot (2-1) = 14$.
-The Milnor lattice is $T_{2,3,9} \cong U \bot E_8 \bot A_2$,
-whose K3-dual is $T_{3,3,4} \cong U \bot E_6$.
-Note that the term proportional to $x^6 y$
-in the semiuniversal deformation is omitted
-since the associated weight is $-2$.
-The root system $E_6$ has 72 roots.
-The divisor at infinity is given by
-\begin{align}
-\lb
-[x:y:z] \in \bP(3,8,12)
-\relmid
-x^8 + y^3 + z^2= 2
-\rc.
-\end{align}
-The intersections with the coordinate lines
-and the stabilizer groups are given by
-\begin{align}
-  &[0:-1:1] & \lc \alpha \in \bCx \relmid \alpha^8 = \alpha^{12} = 1 \rc &\cong \bmu_4, \\
-  &[1:0:\pm \sqrt{-1}] & \lc \alpha \in \bCx \relmid \alpha^3 = \alpha^{12} = 1 \rc &\cong \bmu_3, \\
-  &[1:-1:0] & \lc \alpha \in \bCx \relmid \alpha^3 = \alpha^8 = 1 \rc &\cong \bmu_1.
-\end{align}
-The ordering
-of the pair
-$[1:0:\pm \sqrt{-1}]$
-of points
-is fixed by the $T_{3,3,4}$-polarization,
-and the automorphism
-$[x:y:z] \mapsto [x:y:-z]$
-of $\bP(3,8,12)$
-interchanges these two points.
+\section{Discriminant}
 
 One has
 \begin{align}
@@ -697,14 +801,14 @@ and one has
   = 336.
 \end{align}
 
-There is a primitive embedding of $U \bot U \bot E_8 \bot A_2$
-into $II_{2,26}$
-with orthogonal complement $E_8 \bot E_6$.
-The number of roots of $E_8 \bot E_6$ is
+There is a primitive embedding of $\bfU \bot \bfU \bot \bfE_8 \bot \bfA_2$
+into $\bfI \! \bfI_{2,26}$
+with orthogonal complement $\bfE_8 \bot \bfE_6$.
+The number of roots of $\bfE_8 \bot \bfE_6$ is
 $240+72 = 312$.
 The weight of the quasi pull-back
 of the Borcherds $\Phi$ of weight 12
-on the symmetric domain of type IV for $II_{2,26}$
+on the symmetric domain of type IV for $\bfI \! \bfI_{2,26}$
 is given by
 \begin{align}
  12 + \frac{312}{2} = 12 + 156 = 168,
@@ -714,468 +818,7 @@ which satisfies
  336 = 168 \times 2.
 \end{align}
 
-\section{$E_{13}$-singularity}
-
-Let $\bfP = \bfP(4,10,15,1)$ be the weighted projective space
-of weight $(4,10,15,1)$ and consider the family
-\begin{align}
- \varphi_{\Ttilde^*} \colon
- \frakYtilde^*
-  &= \lc ([x:y:z:w],t) \in \bfP \times \Ttilde^* \relmid
-   f(x,y,z,w;t) = 0 \rc
-  \to \Ttilde^*
-\end{align}
-of hypersurfaces of $\bfP$,
-where
-\begin{align}
- f(x,y,z,w;t) &= z^2 + y^3 + g_2(x,w;t) y + g_3(x,w;t), \\
- g_2(x,w;t) &=
-  x^5
-  + t_8 x^3 w^8
-  + t_{12} x^2 w^{12}
-  + t_{16} x w^{16}
-  + t_{20} w^{20} ,\\
- g_3(x,w;t) &=
-  t_2 x^7 w^2
-  + t_6 x^6 w^6
-  + t_{10} x^5 w^{10}
-  + t_{14} x^4 w^{14}
-  + t_{18} x^3 w^{18}
-  + t_{22} x^2 w^{22}
-  + t_{26} x w^{26}
-  + t_{30} w^{30}.
-\end{align}
-The Milnor number of the $E_{13}$-singularity
-$x^5 y + y^3 + z^2$ is $13$.
-The Milnor lattice is $T_{2,3,8} \cong U \bot E_8 \bot A_1$
-whose K3-dual is $T_{2,4,5} \cong U \bot E_7$.
-Note that the term proportional to $x^8$
-in the semiuniversal deformation is omitted
-since the associated weight is $-2$.
-The root system $E_7$ has $126$ roots.
-
-One has
-\begin{align}
- \omega_\bM \cong \cO_\bM(11) \otimes \det,
-\end{align}
-since $\cD$ is an open subset of
-a quadric in $\bP^{12}$.
-One has
-\begin{align}
- \bsw
-  &= (2,6,8,10,12,14,16,18,20,22,26,30), \\
- |{\bsw}|
-  &= 32 \times 4 + 56 \\
-  &= 128 + 56 \\
-  &= 184.
-\end{align}
-To have
-\begin{align}
- -184+d/2 = 11,
-\end{align}
-one needs
-\begin{align}
- d = 2 \times 195 = 390.
-\end{align}
-
-$(4 g_2^3 + 27 g_3^2) / w^{60}$
-is a polynomial of degree 15 in $x/w^4$.
-Let $k(t)$ be the discriminant of this polynomial in one variable,
-which is a homogeneous polynomial of degree
-\begin{align}
- \deg D = 15 \cdot 14 \cdot 4 = 840.
-\end{align}
-The resultant of $g_2$ and $g_3$ is homogeneous
-of degree
-\begin{align}
- \deg D_2 = 30 \times 5 = 150,
-\end{align}
-and one has
-\begin{align}
- \deg D - 3 \deg D_2
-  = 840 - 3 \times 150
-  = 390.
-\end{align}
-
-There is a primitive embedding of $U \bot U \bot E_8 \bot A_1$
-into $II_{2,26}$
-with orthogonal complement $E_8 \bot E_7$.
-The number of roots of $E_8 \bot E_7$ is
-$240+126= 366$.
-The weight of the quasi pull-back
-of the Borcherds $\Phi$ of weight 12
-on the symmetric domain of type IV for $II_{2,26}$
-is given by
-\begin{align}
- 12 + \frac{366}{2} = 12 + 183 = 195,
-\end{align}
-which satisfies
-\begin{align}
- 390 = 195 \times 2.
-\end{align}
-
-\section{polynomial case}
-
-We consider the moduli of $4$ points up to transformation
- $x \mapsto \alpha x+\beta$.
-$4$ points are defined by
-\begin{equation}
- F=a x^4+b x^3+c x^2+d x+e=0.
-\end{equation}
-If no point is $\infty$, we may assume $a=1,b=0$.
-In this case, the parameter $[c,d,e]$ lives in $\mathbb{P}(2,3,4)$.
-If one point is $\infty$, we have $a=0$.
-So we fix $b=1,c,d,e$ and take $a \rightarrow 0$.
-After substitution $x=y-1/4a$, we get
-\begin{equation}
- f/a=y^4+\frac{8 a c-3}{8 {{a}^{2}}} y^2
- +\frac{8 {{a}^{2}} d-4 a c+1}{8 {{a}^{3}}} y
- +\frac{256 {{a}^{3}} e-64 {{a}^{2}} d+16 a c-3}{256 {{a}^{4}}}.
-\end{equation}
-When $a \rightarrow 0$, the resulting point is $[-6,8,-3]$,
- which corresponds to
-\begin{equation}
- (x-1)^3 (x+3)={{x}^{4}}-6 {{x}^{2}}+8 x-3.
-\end{equation}
-A similar thing happens for the case of $n$ points (it seems),
- that is, the limit is $(x-1)^{n-1} (x+(n-1))$.
- 
-\section{degeneration $E_{13} \rightarrow E_{12}$}
-
-\subsection{Point corresponding to $E_8$ degeneration}
-
-In our case, the locus for $E_{12}$ seems to be one point corresponding to
-\begin{equation}
- z^2+y^3+x^5 y+x^7,
-\end{equation}
- whose discriminant locus consists of $\infty,0$
- and other one point with multiplicity $9,14,1$, respectively.
-So it looks like $(x-1)^{n-1} (x+(n-1))$ as above.
-
-\subsection{blow-up and $\mathbb{C}^\times$-action}
-
-The blow-up of $\mathbb{C}^2$ at the origin is realized by
-\begin{equation}
- ( \mathbb{C}^2 - \{ 0 \} ) \times \mathbb{C}/\mathbb{C}^\times,
- \quad
- t \in \mathbb{C}^\times \colon
- (x,y;\lambda) \mapsto (tx, ty;t^{-1} \lambda).
-\end{equation}
-Moreover, we have
-\begin{equation}
- \operatorname{Bl}_{[0:0:1]} \mathbb{P}^2
- \cong \operatorname{Proj} \mathbb{C}[X,Y,XZ,YZ].
-\end{equation}
-
-\subsection{weighted blow-up}
-
-$E_7$ family is given by
-\begin{align}
- f &= z^2 + y^3 + g_2 y + g_3, \\
- g_2 &=
-  x^5
-  + s_8 x^3
-  + s_{12} x^2
-  + s_{16} x
-  + s_{20},\\
- g_3 &=
-  s_2 x^7
-  + s_6 x^6
-  + s_{10} x^5
-  + s_{14} x^4
-  + s_{18} x^3
-  + s_{22} x^2
-  + s_{26} x
-  + s_{30}
-\end{align}
-More generally,
-\begin{align}
- g_2 &= p_0 x^5 + p_4 x^4+ p_8 x^3 + p_{12} x^2 + p_{16} x + p_{20} \\
- g_3 &= q_2 x^7 + q_6  x^6 + q_{10} x^5 + q_{14} x^4
-  + q_{18} x^3 + q_{22} x^2 + q_{26} x + q_{30}
-\end{align}
-We have
-\begin{gather} \label{eq:u-action_to_tpq}
- (x,y,z) \mapsto (u^{-4} x,u^{-10} y,u^{-15} z), \quad
- f\mapsto u^{30} f \\
- \Rightarrow
- s_k \mapsto u^k s_k, \quad p_i \mapsto u^i p_i, \quad
- q_j \mapsto u^j q_j.
-\end{gather}
-By the following coordinate change
-\begin{equation}
- (z,y,x) \mapsto
- (\frac{z}{p_0^3},\frac{y}{p_0^2},\frac{x}{p_0}), \quad
- f \mapsto p_0^6 f,
-\end{equation}
- $g_2$ and $g_3$ become
-\begin{align}
- g_2 &= x^5+p_4 x^4+p_0 p_8 x^3+p_0^2 p_{12} x^2
-  +p_0^3 p_{16} x+p_0^4 p_{20}, \\
- g_3 &= \frac{q_2}{p_0} x^7+q_6 x^6+p_0 q_{10} x^5
-  +p_0^2 q_{14} x^4+p_0^3 q_{18} x^3+p_0^4 q_{22} x^2
-  +p_0^5 q_{26} x+p_0^6 q_{30}
-\end{align}
-Hence if $p_0 \rightarrow 0$, that is, $E_7 \rightarrow E_8$,
- we have $s_2=1$ and other $s_k=0$.
-
-\subsection{subfamily near $E_8$-family}
-
-We consider the following family:
-\begin{align}
- g_2 &= t_{-2} x_1^5 + t_{4} x_1^4+ t_{10} x_1^3 + t_{16} x_1^2
-  + t_{22}  x_1 + t_{28}, \\
- g_3 &= x_1^7 + t_{12} x_1^5 + t_{18} x_1^4
-  + t_{24} x_1^3 + t_{30} x_1^2 + t_{36} x_1 + t_{42}.
-\end{align}
-Of course we have $E_8$-family when $t_{-2}=0$.
-By the coordinate change
- $(x,y,z) \mapsto (u^{-6} x,u^{-14} y,u^{-21} z)$,
- we have $t_k \mapsto u^k t_k$.
-As the quotient by this $\mathbb{C}^\times$-action,
- we obtain the weighted blow-up with weight
- $(4,10,\ldots)$ (same as $E_8$-family)
- at $[t_{-2},t_4,\ldots]=[1,0,\ldots]$.
-\newpage
-By the coordinate change
- $(x_1,y_1,z_1) = (u^{-1} x,u^{-2} y,u^{-3} z)$
- with $u=t_{-2}$,
- we have
-\begin{align}
- g_2 &=(t_{-2})^{-4} (
-   x^5+t_{4} x^4+t_{10} t_{-2} x^3+t_{16} t_{-2}^2 x^2
-  +t_{22} t_{-2}^3 x+t_{28} t_{-2}^4
- ), \\
- g_3 &= (t_{-2})^{-6} (
-  \frac{1}{t_{-2}} x^7+t_{-2} t_{12} x^5+t_{-2}^2 t_{18} x^4
-  +t_{-2}^3 t_{24} x^3+t_{-2}^4 t_{30} x^2 \\
-  & +t_{-2}^5 t_{36} x+t_{-2}^6 t_{42}
- ), \\
- \Omega_1 &:= \operatorname{Res}
-  \frac{dx_1 \wedge dy_1 \wedge dz_1}{f(x_1,y_1,z_1)}
- =
- \Omega:=\operatorname{Res}
-  \frac{dx \wedge dy \wedge dz}{f(x,y,z)}.
-\end{align}
-We set
-\begin{align}
- & \bar{s}_4=t_4, ~ \bar{s}_8=t_{10} t_{-2}, \ldots,
- \bar{s}_{20}=t_{28} t_{-2}^4; \\
- & \bar{s}_2=1/t_{-2}, ~ \bar{s}_{10}=t_{-2} t_{12}, \ldots,
- \bar{s}_{30}=t_{-2}^6 t_{42}.
-\end{align}
-When $t_{-2} \neq 0$, $(s_k)$ and $(\bar{s}_k)$ are equivalent
- (and $\mathbb{C}^\times$-equivariant).
-In order to get $s_k$, we substitute $x-t_4/5$ for $x$
- (``E6,E7,E8を持つK3...''を参照):
-\begin{align}
- s_8 &= -( 2 \bar{s}_{4}^2-5 \bar{s}_{8} ) / 5, \\
- s_{12} &= ( 4 \bar{s}_{4}^3-15 \bar{s}_{8} \bar{s}_{4}
-  +25 \bar{s}_{12} ) / 25, \ldots, \\
- s_2 &= \bar{s}_{2}, \\
- s_6 &= -( 7 \bar{s}_{2} \bar{s}_{4} ) / 5, \\
- s_{10} &= ( 21 \bar{s}_{2} \bar{s}_{4}^2
-  +25 \bar{s}_{10} ) / 25, \ldots
-\end{align}
-\begin{align}
- \bar{s}_4 &= -\frac{5 s_{6}}{7 s_{2}}, \\
- \bar{s}_{8} &=
-  \frac{10 s_{6}^2+49 s_{8} s_{2}^2}{49 s_{2}^2}, \ldots, \\
- \bar{s}_2 &= s_{2}, \\
- \bar{s}_{10} &= - \frac{3 s_{6}^2-7 s_{10} s_{2}}{7 s_{2}}, \ldots
-\end{align}
-\begin{align}
- s_8 &= \frac{1}{5} (5 t_{10} t_{-2}-2 t_4^2), \\
- s_{12} &= \frac{1}{25}
-  (25 t_{16} t_{-2}^2-15 t_{10} t_{4} t_{-2}+4 t_{4}^3), \\
- s_{16} &= \ldots, \\
- s_{20} &= \frac{1}{3125}
-  (3125 t_{28} t_{-2}^4-625 t_{22} t_{4} t_{-2}^3
-  +125 t_{16} t_{4}^2 t_{-2}^2
-  -25 t_{10} t_{4}^3 t_{-2}+4 t_{4}^5), \\
- s_2 &= \frac{1}{t_{-2}}, \\
- s_6 &= - \frac{1}{5 t_{-2}}(7 t_{4}), \\
- s_{10} &= \frac{25 t_{-2}^2 t_{12}+21 t_4^2}{25 t_{-2}}, \ldots,
- s_{4l+2}=\text{const.} \, \frac{t_4^l}{t_{-2}}
-  + t_{-2} \cdot \text{(polynomial)}, \ldots, \\
- s_{30} &= \frac{1}{78125 t_{-2}}
-  (78125 t_{-2}^7 t_{42}-15625 t_{4} t_{-2}^6 t_{36}
-  +3125 t_{4}^2 t_{-2}^5 t_{30} \\
-  & -625 t_{4}^3 t_{-2}^4 t_{24}
-  +125 t_{4}^4 t_{-2}^3 t_{18}
-  -25 t_{4}^5 t_{-2}^2 t_{12}-t_{4}^7)
-\end{align}
-\newpage
-\begin{align}
- t_{-2} &= \frac{1}{s_2}, \\
- t_4 &= -\frac{5 s_{6}}{7 s_2}, \\
- t_{10} &= s_{2} s_{8}+\frac{1}{49 s_2}(10 s_{6}^2), \\
- t_{16} &= -(3 s_{2} s_{6} s_{8})/7-(10 s_{6}^3) \frac{1}{343 s_{2}}+s_{12} s_{2}^2, \\
- t_{22} &= (3 s_{2} s_{6}^2 s_{8})/49+(5 s_{6}^4) \frac{1}{2401 s_{2}}-(2 s_{12} s_{2}^2 s_{6})/7+s_{16} s_{2}^3, \\
- t_{28} &= -(s_{2} s_{6}^3 s_{8})/343-s_{6}^5 \frac{1}{16807 s_{2}}+(s_{12} s_{2}^2 s_{6}^2)/49-(s_{16} s_{2}^3 s_{6})/7+s_{2}^4 s_{20}; \\
- t_{12} &= s_{10} s_{2}-(3 s_{6}^2)/7, \\
- t_{18} &= (10 s_{6}^3)/49-(5 s_{10} s_{2} s_{6})/7+s_{14} s_{2}^2, \\
- t_{24} &= -(15 s_{6}^4)/343+(10 s_{10} s_{2} s_{6}^2)/49-(4 s_{14} s_{2}^2 s_{6})/7+s_{18} s_{2}^3, \\
- t_{30} &= (12 s_{6}^5)/2401-(10 s_{10} s_{2} s_{6}^3)/343+(6 s_{14} s_{2}^2 s_{6}^2)/49 -(3 s_{18} s_{2}^3 s_{6})/7+s_{2}^4 s_{22}, \\
- t_{36} &= -(5 s_{6}^6)/16807+(5 s_{10} s_{2} s_{6}^4)/2401-(4 s_{14} s_{2}^2 s_{6}^3)/343+(3 s_{18} s_{2}^3 s_{6}^2)/49 \\
-  & -(2 s_{2}^4 s_{22} s_{6})/7+s_{2}^5 s_{26}, \\
- t_{42} &= (6 s_{6}^7)/823543-(s_{10} s_{2} s_{6}^5)/16807+(s_{14} s_{2}^2 s_{6}^4)/2401-(s_{18} s_{2}^3 s_{6}^3)/343 \\
-  & +(s_{2}^4 s_{22} s_{6}^2)/49-(s_{2}^5 s_{26} s_{6})/7+s_{2}^6 s_{30},
-\end{align}
-For example, on the $(s_k)$-space,
- $s_2 \, \Omega^{\otimes 2}$ is holomorphic.
-(We rather consider $s_2 \, \Omega^{\otimes 2}$ (not $s_2$)
- lives in the ring of (meromorphic) automorphic forms.)
-However, we have
-\begin{equation}
- s_2 \, \Omega^{\otimes 2}
- = \frac{1}{t_{-2}} \, \Omega_1^{\otimes 2},
-\end{equation}
- thus $s_2 \, \Omega^{\otimes 2}$ is not globally holomorphic.
-
-\subsection{for computation}
-
-\begin{verbatim}
- g2 : p0 *x^5 + p4 *x^4+ p8 *x^3 + p12 *x^2 + p16 *x + p20;
- g3 : q2 *x^7 + q6  *x^6 + q10 *x^5 + q14 *x^4
-  + q18 *x^3 + q22 *x^2 + q26 *x + q30;
-\end{verbatim}
-\begin{verbatim}
-g2 : mm2 *x^5 + m4 *x^4+ m10 *x^3 + m16 *x^2 + m22 *x + m28;
-g3 : n0 *x^7 + n6  *x^6 + n12 *x^5 + n18 *x^4
-  + n24 *x^3 + n30 *x^2 + n36 *x + n42;
-\end{verbatim}
-
-\section{Coordinates for weighted blow-ups}
-
-\subsection{$E_{13} \longrightarrow E_{12}$ and $(t_k) \leftrightarrow (s_k)$}
-
-Consider the following family
-\begin{align}
-&z^2+y^3 + \Big(\frac{t_{-2} }{w^2} x^5 + t_4 w^4 x^4 + t_{10} w^{10} x^3 + t_{16} w^{16} x^2 L t_{22} w^{22} x +t_{28} w^{28}  \Big)y \notag\\
-&\quad\quad +(x^7 + t_{12 } w^{12} x^5 + t_{18} w^{18} x^4 + t_{24} w^{24} x^3 + t_{30} w^{30} x^2 + t_{36} w^{36} x + t_{42} w^{42})=0
-\end{align}
-When $t_{-2}=0$ we get $E_{12}$-family.
-By the coordinate change
-\begin{equation}
-x=\frac{w^2 x_{01}}{t_{-2} },\quad \quad y=\frac{w^4 y_1}{t_{-2}^2},\quad \quad z=\frac{w^6 z_1}{t_{-2}^3}
-\end{equation}
- and
-\begin{equation}
-x_{01}=x_1-\frac{1}{5}  t_4 w^4
-\end{equation}
- we get $E_{13}$-family.
-\begin{align}
-& s_8=\frac{1}{5} (-2 t_4^2 + 5 t_{10} t_{-2}),\\
-& s_{12}=\frac{1}{25}(4 t_4^3 - 15  t_4 t_{10} t_{-2} + 25 t_{16} t_{-2}^2),\\
-& s_{16} =\frac{1}{125} (-3 t_4^4 + 15  t_4^2 t_{10} t_{-2} - 50 t_4 t_{16}  t_{-2}^2 + 125 t_{22} t_{-2}^3),\\
-& s_{20}=\frac{4 t_4^5 - 25  t_4^3 t_{10} t_{-2} + 125  t_4^2 t_{16} t_{-2}^2 - 625  t_4 t_{22} t_{-2}^3 + 3125 t_{28} t_{-2}^4}{3125},\\
-& s_{2}=\frac{1}{s_{-2}},\\
-& s_{6}=\frac{-7 t_4}{5 t_{-2}},\\
-& s_{10}=\frac{21 t_4^2 + 25 t_{12} t_{-2}^2}{25 t_{-2}},\\
-& s_{14} =\frac{-(7 t_4^3 + 25  t_4 t_{12} t_{-2}^2 - 25 t_{18} t_{-2}^3)}{25 t_{-2}},\\
-& s_{18} =\frac{7 t_4^4 + 50  t_4^2 t_{12} t_{-2}^2 - 100  t_4 t_{18} t_{-2}^3 +  125 t_{24} t_{-2}^4}{125 t_{-2}},\\
-& s_{22} =\frac{-(21 t_4^5 + 250  t_4^3 t_{12} t_{-2}^2 - 750  t4^2 t_{18} t_{-2}^3 +   1875  t_4 t_{24} t_{-2}^4 - 3125 t_{30} t_{-2}^5}{3125 t_{-2}},\\
-& s_{26} =\frac{1}{15625 t_{-2}} (7 t_4^6 + 125  t_4^4 t_{12} t_{-2}^2 - 500  t_4^3 t_{18} t_{-2}^3 +  1875  t_4^2 t_{24} t_{-2}^4 \\
-  & \qquad - 6250  t_4 t_{30} t_{-2}^5 + 15625 t_{36} t_{-2}^6), \notag \\
-& s_{30} =\frac{-1}{78125 t_{-2}} (t_4^7 + 25  t_4^5 t_{12} t_{-2}^2 - 125  t_4^4 t_{18} t_{-2}^3 + 625  t_4^3 t_{24} t_{-2}^4 -   3125  t_4^2 t_{30} t_{-2}^5\\
-  & \qquad + 15625  t_4 t_{36} t_{-2}^6 - 78125 t_{42} t_{-2}^7). \notag
-\end{align}
-Solving for $t_k$, we obtain
-\begin{align}
-&t_{-2} = \frac{1}{s_2},\\
-& t_4 =\frac{ -5 s_6}{7 s_2},\\
-& t_{10} =\frac {10 s_6^2 + 49 s_2^2 s_8}{ 49 s_2},\\
-& t_{16} =\frac {343  s_2^3 s_{12} - 10 s_6^3 - 147 s_2^2 s_6 s_8}{343 s_2},\\
-& t_{22} =\frac{2401 s_2^4 s_{16} - 686  s_2^3 s_6 s_{12} + 5 s_6^4 + 147 s_2^2 s_6^2 s_8}{2401 s_2}, \\
- &t_{28} = \frac{16807 s_2^5 s_{20} - 2401  s2^4 s6 s_{16} + 343  s_2^3 s_6^2 s_{12} - s_6^5 -   49 s_2^2 s_6^3 s_8}{16807 s_2},\\
- & t_{12} = \frac{1}{7 (7  s_2 s_{10} - 3 s_6^2)},\\
-  & t_{18} = \frac{1}{49} (49  s_2^2 s_{14} - 35  s_2 s_6 s_{10} + 10 s_6^3), \\
- &t_{24} =\frac{1}{343} (343  s_2^3 s_{18} - 196  s_2^2 s_6 s_{14} + 70  s_2 s_6^2 s_{10} -   15 s_6^4),\\
-   &  t_{30} =\frac{1}{2401} ( 2401 s_2^4 s_{22} - 1029  s_2^3 s_6 s_{18} + 294  s_2^2 s_6^2 s_{14} -   70  s_2 s_6^3 s_{10} + 12 s_6^5),\\
- & t_{36} =\frac{1}{16807} (16807 s_2^5 s_{26} - 4802 s_2^4  s_6 s_{22} + 1029  s_2^3 s_6^2 s_{18} -   196  s_2^2 s_6^3 s_{14} \\
- & \qquad + 35  s_2 s_6^4 s_{10} - 5 s_6^6), \notag \\
-  & t_{42} = \frac{ 1}{823543} (823543 s_2^6 s_{30} - 117649 s_2^5  s_6 s_{26} +   16807 s_2^4  s_6^2 s_{22}\\
-  & \qquad - 2401  s_2^3 s_6^3 s_{18} + 343 s_2^2 s_6^4 s_{14 } -   49  s_2 s_6^5 s_{10} + 6 s_6^7). \notag
-\end{align}
-
-\subsection{$E_{14} \rightarrow E_{13}$ and $(s_k) \leftrightarrow (r_k)$}
-
-Consider the following family
-\begin{align}
-&z^2+y^3+(x^5 + s_8 w^8 x^3 + s_{12} w^{12} x^2 + s_{16} w^{16} x + s_{20} w^{20} )y \\
-& \quad  +\Big(\frac{s_{-1}^2}{w^2} x^8 + s_2 w^2 x^7 + s_6 w^6 x^6 +s_{10} w^{10} x^5 + s_{14} w^{14} x^4 + s_{18}w^{18} x^3 + s_{22} w^{22} x^2 \notag \\
- & \quad + s_{26} w^{26} x + s_{30}w^{30} \Big)=0 \notag
-\end{align}
-When $s_{-1}=0$ we have $E_{13}$-family.
-By the following coordinate change
-\begin{equation}
-x=\frac{w x_{01}}{s_{-1} },\quad \quad y=\frac{w^2 y_1}{s_{-1}^2},\quad \quad z=\frac{w^3 z_1}{s_{-1}^3}
-\end{equation}
-and
-\begin{equation}
-x_{01}=x-\frac{1}{8} \frac{s_2 w^3}{s_{-1}}
-\end{equation}
- we obtain $E_{12}$-family.
-\begin{align}
-& r_1=\frac{1}{s_{-1}},\\
-& r_4=\frac{-5s_2}{8s_{-1}^2},\\
-& r_7=\frac{5 s_2^2 + 32 s_8 s_{-1}^4}{32 s_{-1}^3},\\
-& r_{10}=\frac{-(5 s_2^3 + 96 s_2 s_8 s_{-1}^4 - 256 s_{12} s_{-1}^6)}{256 s_{-1}^4},\\
-& r_{13}=\frac{5 s_2^4 + 192 s_2^2 s_8 s_{-1}^4 - 1024 s_2 s_{12}  s_{-1}^6 +  4096 s_{16} s_{-1}^8}{4096 s_{-1}^5},\\
-&r_{16}=\frac{(-s_2^5 - 64 s_2^3 s_8 s_{-1}^4 + 512  s_2^2 s_{12} s_{-1}^6 - 4096 s_2 s_{16}  s_{-1}^8 + 
-  32768 s_{20} s_{-1}^{10} )}{32768 s_{-1}^6},\\
-& r_6=\frac{-7 s_2^2 + 16 s_6 s_{-1}^2}{16 s_{-1}^2},\\
-& r_9 =\frac{7 s_2^3 - 24 s_2 s_6 s_{-1}^2 + 32 s_{10} s_{-1}^4}{32 s_{-1}^3},\\
-& r_{12} =\frac {-(105 s_2^4 - 480 s_2^2 s_6 s_{-1}^2 + 1280 s_2 s10  s_{-1}^4 -  2048 s_{14} s_{-1}^6)}{2048 s_{-1}^4},\\
-& r_{15} =\frac{7 s_2^5 - 40 s_2^3 s_6 s_{-1}^2 + 160  s_2^2 s_{10} s_{-1}^4 - 512  s_2 s_{14} s_{-1}^6 +  1024 s_{18} s_{-1}^8}{1024 s_{-1}^5},\\ 
-& r_{18} =\frac{1}{65536 s_{-1}^6}
- (-35 s_2^6 + 240 s_2^4 s_6 s_{-1}^2 - 1280  s_2^3 s_{10} s_{-1}^4 +  6144  s_2^2 s_{14} s_{-1}^6 \\
- & \qquad - 24576  s_2 s_{18} s_{-1}^8 + 65536 s_{22} s_{-1}^{10}), \notag \\
-& r_{21} =\frac{1}{131072 s_{-1}^7}
- (3 s_2^7 - 24 s_2^5 s_6 s_{-1}^2 + 160  s_2^4 s_{10} s_{-1}^4 -   1024  s_2^3 s_{14} s_{-1}^6 + 6144  s_2^2 s_{18} s_{-1}^8 \\
- & \qquad - 32768 s_2 s_{22} s_{-1}^{10} +   131072 s_{26} s_{-1}^{12}), \notag \\
-& r_{24}=\frac{-1}{16777216 s_{-1}^8}(7 s_2^8 - 64 s_2^6 s_6 s_{-1}^2 + 512  s_2^5 s_{10} s_{-1}^4 -  4096  s_2^4 s_{14} s_{-1}^6 \\
- & \qquad + 32768 s_2^3 s_{18}  s_{-1}^8 
-  - 262144 s_2^2 s_{22} s_{-1}^{10} + 2097152 s_2 s_{26} s_{-1}^{12} - 16777216 s_{30} s_{-1}^{14}). \notag
-\end{align}
-Solving for $s_k$
-\begin{align}
-& s_{-1} = \frac{1}{r_1}, \\
-& s_2 = -\frac{8 r_4}{5 r_1^2},\\
-& s_8 = \frac{1}{5} (-2 r_4^2 + 5 r_1 r_7),\\
-& s_{12} =\frac{1}{25} 
-  (25 r_1^2 r_{10} + 4 r_4^3 - 15 r_1 r_4 r_7),\\
-& s_{16} =\frac{1}{125} (125 r_1^3 r_{13} - 50 r_1^2  r_4 r_{10} - 3 r_4^4 +     15 r_1 r_4^2 r_7),\\
-& s_{20} = \frac{1}{3125} (3125 r_1^4 r_{16} - 625 r_1^3  r_4 r_{13} + 125 r_1^2  r_4^2 r_{10} + 4 r_4^5 - 25 r_1 r_4^3 r_7),\\
-& s_6 = \frac{1}{25 r_1^2}  (28 r_4^2 + 25 r_1^2 r_6),\\
-& s_{10} = \frac{1}{125 r_1^2}(-56 r_4^3 - 150 r_1^2 r_4 r_6 + 125 r_1^3 r_9),\\
-&  s_{14} =\frac{1}{r_1^2} ( 125 r_1^4 r_{12} + 14 r_4^4 + 75 r_1^2 r_4^2 r_6 - 125 r_1^3 r_4 r_9), \\
-& s_{18} =\frac{1}{3125 r_1^2} ( 3125 r_1^5 r_{15} - 2500 r_1^4 r_4 r_{12}  - 56 r_4^5 - 500 r_1^2 r_4^3 r_6 +   1250 r_1^3 r_4^2 r_9),\\
- & s_{22} =\frac{1}{15625 r_1^2} ( 15625 r_1^6 r_{18} - 9375 r_1^5 r_{15} r_4 + 3750 r_1^4 r_4^2 r_{12}  + 28 r_4^6\\
-  & +  \qquad 375 r_1^2 r_4^4 r_6 - 1250 r_1^3 r_4^3 r_9), \notag \\
-  &s_{26} =\frac{1}{78125 r_1^2} ( 78125 r_1^7 r_{21} - 31250 r_1^6  r_4 r_{18} + 9375 r_1^5  r_4^2 r_{15} -   2500 r_1^4 r_4^3 r_{12}  - 8 r_4^7\\
-  & \qquad - 150 r_1^2 r_4^5 r_6 + 625 r_1^3 r_4^4 r_9), \notag \\
- &s_{30} =\frac{1}{390625 r_1^2}( 390625 r_1^8 r_{24} - 78125 r_1^7  r_4 r_{21} + 15625 r_1^6  r_4^2 r_{18} -   3125 r_1^5  r_4^3 r_{15}\\
-  & \qquad + 625 r_1^4  r_4^4 r_{12} + r_4^8 + 25 r_1^2 r_4^6 r_6
- -   125 r_1^3 r_4^5 r_9). \notag
-\end{align}
-
 \bibliographystyle{amsalpha}
 \bibliography{bibs}
 
 \end{document}
-
-\noindent
-Kazushi Ueda
-
-Graduate School of Mathematical Sciences,
-The University of Tokyo,
-3-8-1 Komaba,
-Meguro-ku,
-Tokyo,
-153-8914,
-Japan.
-
-{\em e-mail address}\ : \  kazushi@ms.u-tokyo.ac.jp
-\ \vspace{0mm} \\
