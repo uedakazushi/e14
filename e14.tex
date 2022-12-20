@@ -42,33 +42,15 @@ to a weighted projective space.
 
 \section{Introduction}
 
-\begin{figure}
-  \begin{tikzpicture}[baseline=3cm]
-    \foreach \x in {0,...,4}
-    \draw[xshift=\x cm,thick] (\x cm,0) circle (.1cm);
-    \foreach \x in {0.05,...,3.05}
-    \draw[xshift=\x cm,thick] (\x cm,0) -- +(1.8 cm,0);
-    \foreach \y in {1,...,3}
-    \draw[yshift=\y cm,thick] (4, \y cm) circle (.1cm);
-    \foreach \y in {0.05,...,2.05}
-    \draw[yshift=\y cm,thick] (4, \y cm) -- +(0, 1.8 cm);
-  \end{tikzpicture}
-\caption{The Coxeter--Dynkin diagram of the lattice $\bfT_{3,3,4} = \bfU \bot \bfE_6$}
-\label{fg:T_334}
-\end{figure}
 
-Let
+Fix a primitive embedding of
 $
-P = \bfT_{3,3,4} = \bfU \bot \bfE_6
+P \coloneqq \bfU \bot \bfE_6
 $
-be the lattice
-determined by the Coxeter--Dynkin diagram
-shown in \pref{fg:T_334}.
-Fix a primitive embedding of $\bfT_{3,3,4}$
 into the K3 lattice
 $
 \bfII_{3,19}
-= \bfU \bot \bfU \bot \bfU \bot \bfE_8 \bot \bfE_8,
+\cong \bfU \bot \bfU \bot \bfU \bot \bfE_8 \bot \bfE_8,
 $
 which is unique up to the action of $\rO(\bfII_{3,19})$.
 We regard
@@ -82,7 +64,7 @@ g|_P = \id_P
 as a subgroup of $\rO(Q)$,
 where
 $
-Q = \bfU \bot \bfU \bot \bfE_8 \bot \bfA_2
+Q \cong \bfU \bot \bfU \bot \bfE_8 \bot \bfA_2
 $
 is the orthogonal lattice.
 Let
@@ -193,16 +175,16 @@ of the Borcherds $\Phi$ function.
 \end{enumerate}
 \end{theorem}
 
-\section{Moduli space of $\bfT_{3,3,4}$-polarized K3 surfaces}
+\section{Moduli of $P$-polarized K3 surfaces}
 
-The modular variety $X$ is identified
+The modular variety $\cM$ is identified
 with the Satake--Baily--Borel compactification
-of the moduli space of $\bfT_{3,3,4}$-polarized K3 surfaces
+of the moduli space of $P$-polarized K3 surfaces
 by the global Torelli theorem
 and the surjectivity of the period map.
 Giving a K3 surface
 polarizable
-by $\bfT_{3,3,4}$
+by $P$
 is equivalent to
 giving an elliptic K3 surface
 with a section and
@@ -289,7 +271,7 @@ One can take a model
 \lc
 [x:y:z:w] \in \bP(3,8,12,1)
 \relmid
-z^2 = y^3 + f_{12}(x,w;u) y + f_{24}(x,w;u)
+z^2 = y^3 + f_{16}(x,w;u) y + f_{24}(x,w;u)
 \rc
 \end{align}
 of $Y_u$ where
@@ -302,7 +284,7 @@ is the weighted projective space
 regarded as a smooth stack
 and
 \begin{align}
- f_{12}(x,w;u) &=
+ f_{16}(x,w;u) &=
   u_{5,3} x^5 w
   + u_{4,4} x^4 w^4
   + u_{3,5} x^3 w^7
@@ -344,11 +326,33 @@ which leads to $A_2$-singularities
 on the coarse moduli scheme.
 By adding $u_{4,2} \coloneqq \sqrt{u_{8,4}}$,
 one can order these $A_2$-singularities,
-and hence equip $Y_u$ with a $\bfT_{3,3,4}$-polarization.
+and hence equip $Y_u$ with a $\bfT_{3,3,4}$-polarization,
+where
+$
+\bfT_{3,3,4} \cong P
+$
+is the lattice
+determined by the Coxeter--Dynkin diagram
+shown in \pref{fg:T_334}.
+
+\begin{figure}
+  \begin{tikzpicture}[baseline=3cm]
+    \foreach \x in {0,...,4}
+    \draw[xshift=\x cm,thick] (\x cm,0) circle (.1cm);
+    \foreach \x in {0.05,...,3.05}
+    \draw[xshift=\x cm,thick] (\x cm,0) -- +(1.8 cm,0);
+    \foreach \y in {1,...,3}
+    \draw[yshift=\y cm,thick] (4, \y cm) circle (.1cm);
+    \foreach \y in {0.05,...,2.05}
+    \draw[yshift=\y cm,thick] (4, \y cm) -- +(0, 1.8 cm);
+  \end{tikzpicture}
+\caption{The Coxeter--Dynkin diagram of the lattice $\bfT_{3,3,4} = \bfU \bot \bfE_6$}
+\label{fg:T_334}
+\end{figure}
 
 If $u_{8,4} =0$,
-then $Y_u$ is not only $\bfT_{3,3,4}=\bfU \bot \bfE_6$-polarizable
-but also $\bfT_{2,4,5} = \bfU \bot \bfE_7$-polarizable.
+then $Y_u$ is not only $\bfT_{3,3,4} \cong \bfU \bot \bfE_6$-polarizable
+but also $\bfT_{2,4,5} \cong \bfU \bot \bfE_7$-polarizable.
 This is consistent with the fact that
 the Coxeter--Dynkin diagram $\bfT_{3,3,4}$ has an automorphism of order 2,
 whereas $\bfT_{2,4,5}$ does not have an automorphism.
@@ -670,8 +674,8 @@ t_{18} &= s_{-1}^4 s_{22}', \\
 t_{21} &= s_{-1}^5 s_{26}', \\
 t_{24} &= s_{-1}^6 s_{30}',
 \end{align}
-where $s_i'$ is defined $u'$.
-One can get rid of a large power of $2$ is denominators
+where $s_i'$ is defined in terms of $u'$.
+One can get rid of a large power of $2$ in denominators
 by replacing $\frac{1}{8} u_{7,5}$ with $u_{7,5}$.
 In other words,
 $t_i$ can be computed by setting
@@ -719,11 +723,6 @@ $
 $
 extends to a regular morphism
 by multiplying $t_i$ by $s_{-1}^i t_i$.
-Here
-\begin{align}
-\bsw_{E_{14}} &\coloneqq (1, 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 21, 24),\\
-\bsw_{E_{13}} &\coloneqq (2,6,8,10,12,14,16,18,20,22,26,30).
-\end{align}
 It contracts the zero-section
 (i.e., the divisor defined by $s_{-1} = 0$,
 which is the $\bfU \bot \bfE_7$-polarizable locus)
@@ -757,49 +756,53 @@ $
 
 \section{Discriminant}
 
+Let
+$
+\bM \coloneqq \ld \cD / \Gamma \rd
+$
+be the orbifold quotient.
 One has
 \begin{align}
  \omega_\bM \cong \cO_\bM(12) \otimes \det,
 \end{align}
 since $\cD$ is an open subset of
-a quadric in $\bP^{13}$.
+a quadric in $\bfP^{13}$.
 One has
 \begin{align}
- \bsw
-  &= (1,4,6,7,9,10,12,13,15,16,18,21,24), \\
- |{\bsw}|
-  &= (1+4+7+10+13+16) + (6+9+12+15+18+21+24) \\
-  &= 17 \times 3 + 30 \times 7 / 2 \\
-  &= 51 + 105 \\
-  &= 156.
-\end{align}
-To have
-\begin{align}
- -156+d/2 = 12,
-\end{align}
-one needs
-\begin{align}
- d = 2 \times 168 = 336.
+\left|\bsw_{\bfE_{14}}\right|
+\coloneqq \sum_{i} w_i
+= 156.
 \end{align}
 
-$(4 g_2^3 + 27 g_3^2) / w^{48}$
+$(4 f_{16}^3 + 27 f_{24}^2) / w^{48}$
 is a polynomial of degree 16 in $x/w^3$.
-Let $k(t)$ be the discriminant of this polynomial in one variable,
+Let $d(u)$ be the discriminant of this polynomial in one variable,
 which is a homogeneous polynomial of degree
-\begin{align}
- \deg D = 16 \cdot 15 \cdot 3 = 720.
-\end{align}
-The resultant of $g_2$ and $g_3$ is homogeneous
+$
+16 \cdot 15 \cdot 3 = 720.
+$
+The resultant $r(u)$ of $f_{16}$ and $f_{24}$ is homogeneous
 of degree
-\begin{align}
- \deg D_2 = 16 \times 8 = 128,
-\end{align}
+$
+16 \times 8 = 128.
+$
+The polynomial $d(u)$ is divisible by $r(u)^3$
+(see \cite[Lemma 6.1]{MR4356167}),
 and one has
 \begin{align}
- \deg D - 3 \deg D_2
-  = 720 - 3 \times 128
-  = 336.
+\deg \Delta
+= \deg d - 3 \deg r
+= 336
 \end{align}
+where
+\begin{align}
+\Delta \coloneqq \frac{d(u)}{r(u)^3}.
+\end{align}
+One has
+\begin{align}
+ -156+\deg \Delta/2 = 12,
+\end{align}
+so that $\Delta$ defines the whole of the ramification divisor.
 
 There is a primitive embedding of $\bfU \bot \bfU \bot \bfE_8 \bot \bfA_2$
 into $\bfI \! \bfI_{2,26}$
