@@ -17,16 +17,35 @@
 
 \title[]{On the ring of modular forms
 for the lattice $\bfU \bot \bfU \bot \bfE_8 \bot \bfA_2$}
-%\author[K.~Ueda]{Kazushi Ueda}
-%\address{
-%Graduate School of Mathematical Sciences,
-%The University of Tokyo,
-%3-8-1 Komaba,
-%Meguro-ku,
-%Tokyo,
-%153-8914,
-%Japan.}
-%\email{kazushi@ms.u-tokyo.ac.jp}
+\author[K.~Hashimoto]{Kenji Hashimoto}
+\address{
+Graduate School of Mathematical Sciences,
+The University of Tokyo,
+3-8-1 Komaba,
+Meguro-ku,
+Tokyo,
+153-8914,
+Japan.}
+\email{kenji.hashimoto.math@gmail.com}
+\author[A.~Nagano]{Atsuhira Nagano}
+\address{
+Faculty of Mathematics and Physics,
+Institute of Science and Engineering,
+Kanazawa University,
+Kakuma, Kanazawa, Ishikawa,
+920-1192,
+Japan}
+\email{atsuhira.nagano@gmail.com}
+\author[K.~Ueda]{Kazushi Ueda}
+\address{
+Graduate School of Mathematical Sciences,
+The University of Tokyo,
+3-8-1 Komaba,
+Meguro-ku,
+Tokyo,
+153-8914,
+Japan.}
+\email{kazushi@ms.u-tokyo.ac.jp}
 \date{}
 \pagestyle{plain}
 
@@ -42,6 +61,181 @@ to a weighted projective space.
 
 \section{Introduction}
 
+Let
+$
+Q \coloneqq \bfU \bot \bfU \bot \bfE_8 \bot \bfA_2
+$
+be an even lattice of signature $(2,12)$.
+The \emph{stable orthogonal group}
+$
+\rOt(Q)
+$
+is defined as
+the kernel of the natural projection
+from the orthogonal group
+$
+\rO(Q)
+$
+to the orthogonal group
+$
+\rO(Q^\dual/Q)
+\cong
+\bZ/2\bZ
+$
+of the discriminant group
+$
+Q^\dual/Q
+\cong
+\bZ/3\bZ
+$
+equipped with the discriminant form
+$
+q \colon Q^\dual/Q \ni x \mapsto [(x,x)] \in \bQ/2\bZ.
+$
+The determinant $\det \colon \rOt(Q) \to \{ \pm 1 \}$
+is the unique non-trivial character of $\rOt(Q)$
+by \cite[Corollary 1.8]{MR2529099},
+whose kernel
+will be denoted by $\SOt(Q)$.
+
+Let
+$
+\cDt(Q)
+$
+be a connected component of
+$
+\lc
+\Omega \in Q \otimes \bC
+\relmid
+(\Omega, \Omega) = 0, \ 
+(\Omega, \Omegabar) > 0
+\rc
+$
+and $\cD(Q)$ be its image in $\bfP(Q \otimes \bC)$.
+Given a subgroup $\Gamma$ of $\rO(Q)$,
+a \emph{modular form} of weight $k \in \bZ$
+is a holomorphic function
+$
+ f \colon \cDt(Q) \to \bC
+$
+satisfying
+\begin{enumerate}[(i)]
+ \item
+$f(\alpha z) = \alpha^{-k} f(z)$
+for any $\alpha \in \bCx$, and
+ \item
+$f(\gamma z) = f(z)$
+for any
+$
+\gamma \in \Gamma
+$.
+\end{enumerate}
+The spaces
+$A_k(\Gamma)$
+of modular forms of
+constitute the graded ring
+$
+A(\Gamma)
+\coloneqq
+\bigoplus_{k=0}^\infty
+A_k(\Gamma).
+$
+The \emph{modular variety}
+$
+\cM(\Gamma)
+\coloneqq
+\Proj A(\Gamma)
+$
+is the Baily--Borel--Satake compactification
+of the quotient $\cD(Q) / \Gamma$.
+
+For a pair $\Gamma \subset \Gamma'$ of subgroups of $\rO(Q)$,
+a modular form of $\Gamma'$ is also a modular form of $\Gamma$,
+so that one has a morphism
+$
+A(\Gamma') \to A(\Gamma)
+$
+of graded rings,
+which induces a morphism
+$
+\cM(\Gamma) \to \cM(\Gamma')
+$
+of projective varieties.
+
+Fix a primitive embedding of
+$
+R \coloneqq \bfU \bot \bfU \bot \bfE_8 \bot \bfA_1
+$
+into $Q$,
+which is unique up to an action of $\rO(Q)$.
+A modular form of $\rO(Q)$ restricts to a modular form of $\rO(R)$,
+and
+the inclusion
+$
+\cD(R) / \rO(R) \to \cD(Q) / \rO(Q)
+$
+extends to an embedding of
+$
+\cM(\rO(R))
+$
+as a divisor in
+$
+\cM(\rO(Q)).
+$
+
+The main result of this paper is the following:
+
+\begin{theorem} \label{th:main}
+\begin{enumerate}
+\item
+The morphism
+$
+\cM \lb \rOt(Q) \rb \to \cM \lb \rO(Q) \rb
+$
+is a double cover
+branched along $\cM(\rO(R))$.
+\item
+There exists a morphism from
+$
+\cM \lb \rOt(Q) \rb
+$
+to the weighted projective space
+$
+\bfP(\bsw_{E_{14}})
+$
+of weight
+\begin{align}
+\bsw_{E_{14}} &\coloneqq (1, 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 21, 24),
+\end{align}
+which contracts the divisor
+$
+\cM \lb \rOt(R) \rb
+$
+to the point
+$
+[1:0:\cdots:0].
+$
+\item
+The morphism
+$
+\cM \lb \SOt(Q) \rb \to \cM \lb \rOt(Q) \rb
+$
+is a double cover
+branched along a divisor
+defined by a modular form of weight $168$,
+which is obtained as the quasi-pull-back
+of the Borcherds $\Phi$ function.
+\end{enumerate}
+\end{theorem}
+
+We also give a description of
+$
+A \lb \rOt(Q) \rb
+$
+as an intersection of two polynomial rings
+in the proof of \pref{th:main}.
+
+\section{Moduli of $P$-polarized K3 surfaces}
 
 Fix a primitive embedding of
 $
@@ -53,135 +247,10 @@ $
 \cong \bfU \bot \bfU \bot \bfU \bot \bfE_8 \bot \bfE_8,
 $
 which is unique up to the action of $\rO(\bfII_{3,19})$.
-We regard
-\begin{align}
-\Gamma
-=
-\lc g \in \rO(\bfII_{3,19}) \relmid
-g|_P = \id_P
-\rc
-\end{align}
-as a subgroup of $\rO(Q)$,
-where
-$
-Q \cong \bfU \bot \bfU \bot \bfE_8 \bot \bfA_2
-$
-is the orthogonal lattice.
-Let
-$
-\cDt
-$
-be a connected component of
-$
-\lc
-\Omega \in Q \otimes \bC
-\relmid
-(\Omega, \Omega) = 0, \ 
-(\Omega, \Omegabar) > 0
-\rc
-$
-and $\cD$ be its image in $\bfP(Q \otimes \bC)$.
-A \emph{modular form} of weight $k \in \bZ$
-and character
-$
-\chi \in \Char(\Gamma) \coloneqq \Hom(\Gamma, \bCx)
-$
-is a holomorphic function
-$
- f \colon \cDt \to \bC
-$
-satisfying
-\begin{enumerate}[(i)]
- \item
-$f(\alpha z) = \alpha^{-k} f(z)$
-for any $\alpha \in \bCx$, and
- \item
-$f(\gamma z) = \chi(\gamma) f(z)$
-for any $\gamma \in \Gamma$.
-\end{enumerate}
-%\begin{align} \label{eq:mod1}
-% f(\lambda z) = \lambda^{-k} f(z)
-%\end{align}
-%for any $\lambda \in \bCx$ and
-%\begin{align} \label{eq:mod2}
-% f(\gamma z) = \chi(\gamma) f(z)
-%\end{align}
-%for any $\gamma \in \Gamma$.
-The vector spaces
-$A_k(\Gamma, \chi)$
-of such modular forms
-constitute the ring
-\begin{align}
- \At(\Gamma)
-  \coloneqq \bigoplus_{k=0}^\infty \bigoplus_{\chi \in \Char(\Gamma)}
-      A_k(\Gamma, \chi)
-\end{align}
-of modular forms with characters.
-Note that $\Char(\Gamma) \cong \mathbb{Z}/2\mathbb{Z}$
-(cf.~e.g.~\cite[Corollary 1.8]{MR2529099}).
-The inclusion
-\begin{align}
-A(\Gamma)
-\coloneqq \bigoplus_{k=0}^\infty
-A_k(\Gamma, \bsone)
-\to \At(\Gamma)
-\end{align}
-of the ring of modular forms with the trivial character
-induces a morphism
-$
-\pi
-\colon
-\cN \coloneqq \Proj \At(\Gamma)
-\to
-\cM \coloneqq \Proj A(\Gamma)
-$
-of the corresponding projective varieties.
-
-The main result of this paper is the following:
-
-\begin{theorem}
-\begin{enumerate}
-\item
-There is a divisorial contraction
-$
-\varphi \colon \cM \to \bfP(\bsw_{E_{14}})
-$
-to the weighted projective space
-of weight
-\begin{align}
-\bsw_{E_{14}} &\coloneqq (1, 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 21, 24),
-\end{align}
-which contracts a divisor
-isomorphic to the weighted projective space
-$\bfP(\bsw_{E_{13}})$
-of weight
-\begin{align}
-\bsw_{E_{13}} &\coloneqq (2,6,8,10,12,14,16,18,20,22,26,30)
-\end{align}
-to the point
-$
-[1:0:\cdots:0].
-$
-\item
-The morphism
-$
-\pi \colon \cN \to \cM
-$
-is a double cover
-branched along a divisor
-defined by a modular form of weight $168$,
-which is obtained as the quasi-pull-back
-of the Borcherds $\Phi$ function.
-\end{enumerate}
-\end{theorem}
-
-\section{Moduli of $P$-polarized K3 surfaces}
-
-The modular variety $\cM$ is identified
-with the Satake--Baily--Borel compactification
-of the moduli space of $P$-polarized K3 surfaces
-by the global Torelli theorem
-and the surjectivity of the period map.
+As explained in \cite[Section 3]{MR1420220},
+the period map embeds
+the moduli space of ample $P$-polarized K3 surfaces
+into $\cM(\rOt(L))$.
 Giving a K3 surface
 polarizable
 by $P$
@@ -196,7 +265,7 @@ or $\mathrm{I\!I\!I}^*$),
 which we may assume to lie above $\infty$
 on the base $\bfP^1$.
 An elliptic K3 surface with a section
-admits a Weierstrass model of the form
+admits a Weierstrass model
 \begin{align} \label{eq:weierstrass1}
 Y_u
 \coloneqq
@@ -206,7 +275,6 @@ Y_u
 z^2 = y^3 + g_8(x,w;u) y + g_{12}(x,w;u)
 \rc
 \end{align}
-in $\bfP(1,4,6,1)$
 where
 \begin{align}
  g_8(x,w;u)
@@ -318,7 +386,7 @@ which leads to an $A_3$-singularity
 on the coarse moduli scheme,
 and a pair
 $
-[x:y:z] = [1:0:\pm \sqrt{u_{8,4}}].
+[x:y:z] = [1:0:\pm \sqrt{u_{8,4}}]
 $
 of stacky points
 with $\bmu_3$-stabilizers,
@@ -353,13 +421,12 @@ shown in \pref{fg:T_334}.
 If $u_{8,4} =0$,
 then $Y_u$ is not only $\bfT_{3,3,4} \cong \bfU \bot \bfE_6$-polarizable
 but also $\bfT_{2,4,5} \cong \bfU \bot \bfE_7$-polarizable.
-This is consistent with the fact that
-the Coxeter--Dynkin diagram $\bfT_{3,3,4}$ has an automorphism of order 2,
-whereas $\bfT_{2,4,5}$ does not have an automorphism.
 The moduli space of $\bfU \bot \bfE_6$-polarized K3 surfaces
 is a double cover of the subspace of the moduli space of $U$-polarized K3 surfaces
 consisting of $\bfU \bot \bfE_6$-polarizable K3 surfaces,
 branched along the moduli space of $\bfU \bot \bfE_7$-polarizable K3 surfaces.
+The deck transformation group of the double cover
+comes from the automorphism of the Coxeter--Dynkin diagram of $\bfT_{3,3,4}$.
 
 Let
 \begin{align}
