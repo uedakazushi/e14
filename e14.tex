@@ -100,7 +100,7 @@ will be denoted by $\SOt(Q)$.
 
 Let
 $
-\cDt(Q)
+\cDt
 $
 be a connected component of
 $
@@ -111,12 +111,12 @@ $
 (\Omega, \Omegabar) > 0
 \rc
 $
-and $\cD(Q)$ be its image in $\bfP(Q \otimes \bC)$.
+and $\cD$ be its image in $\bfP(Q \otimes \bC)$.
 Given a subgroup $\Gamma$ of $\rO(Q)$,
 a \emph{modular form} of weight $k \in \bZ$
 is a holomorphic function
 $
- f \colon \cDt(Q) \to \bC
+ f \colon \cDt \to \bC
 $
 satisfying
 \begin{enumerate}[(i)]
@@ -147,7 +147,7 @@ $
 \Proj A(\Gamma)
 $
 is the Baily--Borel--Satake compactification
-of the quotient $\cD(Q) / \Gamma$.
+of the quotient $\cD / \Gamma$.
 
 For a pair $\Gamma \subset \Gamma'$ of subgroups of $\rO(Q)$,
 a modular form of $\Gamma'$ is also a modular form of $\Gamma$,
@@ -179,8 +179,8 @@ $
 and
 the inclusion
 $
-\cD(R) / (\Gamma \cap \rO(R))
-\to \cD(Q) / \Gamma
+(\cD \cap \bfP(R \otimes \bC)) / (\Gamma \cap \rO(R))
+\to \cD / \Gamma
 $
 extends to an embedding of
 $
@@ -255,10 +255,98 @@ $
 \cong \bfU \bot \bfU \bot \bfU \bot \bfE_8 \bot \bfE_8,
 $
 which is unique up to the action of $\rO(\bfII_{3,19})$.
-As explained in \cite[Section 3]{MR1420220},
-the period map embeds
-the moduli space of ample $P$-polarized K3 surfaces
-into $\cM(\rOt(L))$.
+The orthogonal lattice of $P$ in $\bfI_{3,19}$ is isometric
+to $Q$.
+We can choose a subset $\Delta(P)^+$ of
+$
+ \Delta(P) \coloneqq \lc \delta \in P \relmid (\delta, \delta) = -2 \rc
+$
+satisfying
+\begin{enumerate}
+ \item
+$\Delta(P) = \Delta(P)^+ \coprod (- \Delta(P)^+)$ and
+ \item
+if $\delta_1,\delta_2 \in \Delta(P)^+$ and $\delta_1+\delta_2 \in \Delta(P)$,
+ then $\delta_1+\delta_2 \in \Delta(P)^+$.
+%$\Delta(P)^+$ is closed under addition (but not subtraction).
+\end{enumerate}
+The choice of $\Delta(P)^+$ is unique
+up to the action of $O(P)$.
+Define
+\begin{align}
+ C(P) &\coloneqq \lc h \in P \relmid
+  (h, \delta) \ge 0 \text{ for any } \delta \in \Delta(P)^+ \rc, \\
+ C(P)^\circ &\coloneqq \lc h \in P \relmid
+  (h, \delta) > 0 \text{ for any } \delta \in \Delta(P)^+ \rc.
+\end{align}
+
+For a projective variety $Y$, we set
+\begin{align}
+ \Pic(Y)^{+} &\coloneqq C(Y) \cap H^2(Y; \bZ), \\
+ \Pic(Y)^{++} &\coloneqq C(Y)^\circ \cap H^2(Y; \bZ),
+\end{align}
+where $C(Y)^\circ \subset H^{1,1}(Y) \cap H^2(Y; \bR)$
+is the K\"{a}hler cone of $Y$
+and $C(Y)$ is its closure.
+
+\begin{definition}[{Nikulin \cite{MR544937}}]
+%Let $P$ be an even non-degenerate lattice
+%of signature $(1, t)$
+%where $0 \le t \le 19$.
+A {\em $P$-polarized K3 surface} is a pair $(Y, j)$
+where $Y$ is a K3 surface and
+$
+ j \colon P \hookrightarrow \Pic(Y)
+$
+is a primitive lattice embedding.
+An {\em isomorphism} of $P$-polarized K3 surfaces
+$(Y, j)$ and $(Y', j')$ is an isomorphism
+$f : Y \to Y'$ of K3 surfaces
+such that $j = f^* \circ j'$.
+%making the diagram
+%\begin{align}
+%\begin{psmatrix}[colsep=2cm]
+%  & P & \\
+% \Pic Y' & & \Pic Y
+%\end{psmatrix}
+%\psset{hookwidth=3mm,nodesep=2mm,shortput=nab,arrows=->}
+%\ncline[arrows=H->,hookwidth=3mm]{1,2}{2,1}_{j'}
+%\ncline[arrows=H->,hookwidth=-3mm]{1,2}{2,3}^{j}
+%\ncline{2,1}{2,3}^{f^*}
+% \label{eq:diagram1}
+%\end{align}
+%commute.
+A $P$-polarized K3 surface is
+\emph{pseudo-ample} if
+$
+ j(C(P)^\circ) \cap \Pic(Y)^+ \ne \emptyset,
+$
+and
+\emph{ample} if
+$
+ j(C(P)^\circ) \cap \Pic(Y)^{++} \ne \emptyset.
+$
+\end{definition}
+
+The global Torelli theorem \cite{MR0284440, MR0447635}
+and the surjectivity of the period map \cite{MR592693}
+show that the coarse moduli space of
+pseudo-ample $P$-polarized K3 surfaces
+is isomorphic to $\cD / \rOt(Q)$.
+The coarse moduli space of ample $P$-polarized K3 surfaces
+is the subspace
+$
+ \left. \lb \cD \setminus H_\cD \rb \right/ \rOt(Q)
+$
+of $M$, where
+$
+ H_\cD \coloneqq \bigcup_{\delta \in \Delta(Q)} \delta^\bot
+$
+is the union of hyperplanes
+$
+ \delta^\bot \coloneqq \{ [\Omega] \in \cD \mid (\Omega, \delta) = 0 \}.
+$
+
 Giving a K3 surface
 polarizable
 by $P$
@@ -275,7 +363,7 @@ on the base $\bfP^1$.
 An elliptic K3 surface with a section
 admits a Weierstrass model
 \begin{align} \label{eq:weierstrass1}
-Y_u
+\Ybar_u
 \coloneqq
 \lc
 [x:y:z:w] \in \bfP(1,4,6,1)
@@ -340,25 +428,38 @@ This is the case for $a = \infty$
 if and only if
 $u_{5,3}=u_{8,4}=u_{7,5}=0$.
 
-One can take a model
+Let
 \begin{align}
-\bY_u
+\Ubar \subset
+\Spec \bC[
+u_{5,3},u_{4,4},u_{3,5},u_{2,6},u_{1,7},u_{0,8},
+u_{8,4},u_{7,5},u_{6,6},u_{5,7},u_{4,8},u_{3,9},u_{2,10},u_{1,11},u_{0,12}
+]
+\end{align}
+be the subspace
+of the $15$-dimensional affine space
+defined by the non-existence of
+singularities worse than rational double points.
+The adjunction formula
+% and the non-existence of singularities worse than rational double points
+implies that
+the minimal model $Y_u$
+of $\Ybar_u$
+for any $u \in \Ubar$
+is a K3 surface.
+
+If $u_{8,4} \ne 0$,
+then one can take a model
+\begin{align}
+\Ybar'_u
 \coloneqq
 \lc
-[x:y:z:w] \in \bP(3,8,12,1)
+[x:y:z:w] \in \bfP(3,8,12,1)
 \relmid
 z^2 = y^3 + f_{16}(x,w;u) y + f_{24}(x,w;u)
 \rc
 \end{align}
 of $Y_u$ where
-$
-\bP(3,8,12,1)
-=
-\ld \lb \bA^4 \setminus \bszero \rb / \Gm \rd
-$
-is the weighted projective space
-regarded as a smooth stack
-and
 \begin{align}
  f_{16}(x,w;u) &=
   u_{5,3} x^5 w
@@ -379,27 +480,44 @@ and
 \end{align}
 The divisor
 \begin{align}
-\lb
-[x:y:z] \in \bP(3,8,12)
+\Ybar'_u \cap \{ w = 0 \}
+\cong
+\lc
+[x:y:z] \in \bfP(3,8,12)
 \relmid
 z^2 = y^3 + u_{8,4} x^8
 \rc
 \end{align}
-at infinity has a stacky point
+of $\Ybar'_u$
+at infinity is a smooth rational curve,
+and $\Ybar'_u$ has
+an $A_3$-singularity at the point
 $
-[x:y:z] = [0:-1:1]
+[x:y:z:w] = [0:-1:1:0]
 $
-with a $\bmu_4$-stabilizer,
-which leads to an $A_3$-singularity
-on the coarse moduli scheme,
-and a pair
+and an $A_2$-singularity at
+each of
+the pair
 $
-[x:y:z] = [1:0:\pm \sqrt{u_{8,4}}]
+[x:y:z:w] = \ld 1:0:\pm \sqrt{u_{8,4}}:0 \rd
 $
-of stacky points
-with $\bmu_3$-stabilizers,
-which leads to $A_2$-singularities
-on the coarse moduli scheme.
+of points
+on this divisor.
+It follows that the minimal resolution $Y_u$ of $\Ybar'_u$
+has a configuration of $(-2)$-curves,
+whose dual intersection graph is given by
+the Coxeter--Dynkin diagram
+$T_{3,3,4}$
+shown in \pref{fg:T_334};
+the trivalent node at the center corresponds
+to (the strict transform of) the divisor at infinity,
+and legs correspond to the dual intersection graphs
+of the minimal resolutions of rational double points
+of types $A_2$ and $A_3$.
+It follows that $Y_u$ is polarizable by the lattice
+$\bfT_{3,3,4} \cong P$.
+
+
 By adding $u_{4,2} \coloneqq \sqrt{u_{8,4}}$,
 one can order these $A_2$-singularities,
 and hence equip $Y_u$ with a $\bfT_{3,3,4}$-polarization,
@@ -408,7 +526,7 @@ $
 \bfT_{3,3,4} \cong P
 $
 is the lattice
-determined by the Coxeter--Dynkin diagram
+determined by 
 shown in \pref{fg:T_334}.
 
 \begin{figure}
@@ -422,18 +540,78 @@ shown in \pref{fg:T_334}.
     \foreach \y in {0.05,...,2.05}
     \draw[yshift=\y cm,thick] (4, \y cm) -- +(0, 1.8 cm);
   \end{tikzpicture}
-\caption{The Coxeter--Dynkin diagram of the lattice $\bfT_{3,3,4} = \bfU \bot \bfE_6$}
+\caption{The Coxeter--Dynkin diagram of the lattice $\bfT_{3,3,4} \cong \bfU \bot \bfE_6$}
 \label{fg:T_334}
 \end{figure}
 
-If $u_{8,4} =0$,
-then $Y_u$ is not only $\bfT_{3,3,4} \cong \bfU \bot \bfE_6$-polarizable
+If $u_{8,4} = 0$ and $u_{5,3} \ne 0$,
+then one can take a model
+\begin{align}
+\Ybar''_u
+\coloneqq
+\lc
+[x:y:z:w] \in \bfP(4,10,15,1)
+\relmid
+z^2 = y^3 + f_{16}(x,w;u) y + f_{24}(x,w;u)
+\rc
+\end{align}
+of $Y_u$ where
+\begin{align}
+ f_{16}(x,w;u) &=
+  u_{5,3} x^5 w
+  + u_{4,4} x^4 w^4
+  + u_{3,5} x^3 w^7
+  + u_{2,6} x^2 w^{10}
+  + u_{1,7} x w^{13}
+  + u_{0,8} w^{16} ,\\
+ f_{24}(x,w;u) &=
+  u_{8,4} x^8
+  + u_{6,6} x^6 w^6
+  + u_{5,7} x^5 w^9
+  + u_{4,8} x^4 w^{12}
+  + u_{3,9} x^3 w^{15} \\
+  &\qquad + u_{2,10} x^2 w^{18}
+  + u_{1,11} x w^{21}
+  + u_{0,12} w^{24}. \nonumber
+\end{align}
+The divisor
+\begin{align}
+\Ybar'_u \cap \{ w = 0 \}
+\cong
+\lc
+[x:y:z] \in \bfP(3,8,12)
+\relmid
+z^2 = y^3 + u_{8,4} x^8
+\rc
+\end{align}
+of $\Ybar'_u$
+at infinity is a smooth rational curve,
+and $\Ybar'_u$ has
+an $A_3$-singularity at the point
+$
+[x:y:z:w] = [0:-1:1:0]
+$
+and an $A_2$-singularity at
+each of
+the pair
+$
+[x:y:z:w] = \ld 1:0:\pm \sqrt{u_{8,4}}:0 \rd
+$
+of points
+on this divisor.
+then one has either $u_{7,5} \ne 0$ or $u_{5,3} = 0$;
+the hypersurface $\Ybar_u$ has a singularity worse than a rational double point otherwise.
+If $u_{8,4} = 0$ and 
+
+
+then $Y_u$ is not only $\bfT_{3,3,4} \cong P$-polarizable
 but also $\bfT_{2,4,5} \cong \bfU \bot \bfE_7$-polarizable.
-The moduli space of $\bfU \bot \bfE_6$-polarized K3 surfaces
+The moduli space of $P$-polarized K3 surfaces
 is a double cover of the subspace of the moduli space of $U$-polarized K3 surfaces
-consisting of $\bfU \bot \bfE_6$-polarizable K3 surfaces,
+consisting of $P$-polarizable K3 surfaces,
 branched along the moduli space of $\bfU \bot \bfE_7$-polarizable K3 surfaces.
-The deck transformation group of the double cover
+The deck transformation of the double cover
+sending $u_{4,2}$ to $-u_{4,2}$
 comes from the automorphism of the Coxeter--Dynkin diagram of $\bfT_{3,3,4}$.
 
 Let
@@ -473,6 +651,9 @@ acts on $U$ by
 g_i(x,w;h \cdot u) \coloneqq g_i(h^{-1} \cdot (x, w); u), \qquad
 i = 8, 12.
 \end{align}
+The quotient stack
+$[U/G]$ gives
+the moduli stack of $P$-polarized K3 surfaces.
 
 Let $\Delta \subset U$ be the discriminant
 (i.e., the set of $u \in U$
@@ -520,7 +701,7 @@ H \coloneqq G/N \cong (\bCx)^2
 $
 on $V_1$ is diagonal;
 \begin{align}
-(u_{i,j})_{i,j} \mapsto (a^i c^j u_{i,j})_{i,j}.
+(u_{i,j})_{i,j} \mapsto (a^{-i} c^{-j} u_{i,j})_{i,j}.
 \end{align}
 Set
 \begin{align}
@@ -559,19 +740,31 @@ Note that
 \chi|_K \colon \alpha \mapsto \alpha^2,
 \end{align}
 so that the space of modular forms of weight $k$
-is the degree $\frac{1}{2} k$-part of $\bC[W_1]$.
+is the degree $\frac{1}{2} k$-part of $\bC[W_1]$
+with respect to the $K_1$-action.
 One has
 \begin{align}
 \frac{1}{2} \deg u_{i,8-i}
 &= \frac{1}{2} \lb - 3 i + 5 (8-i) \rb \\
 &= 20 - 4 i \\
-&= 8, 12, 16, 20,\\
-i &= 3,2,1,0, \\
+&= 8, 12, 16, 20,
+\end{align}
+for
+$
+i = 3,2,1,0,
+$
+\begin{align}
 \frac{1}{2} \deg u_{i,12-i}
 &= \frac{1}{2} \lb - 3 i + 5 (12-i) \rb \\
 &= 30 - 4 i \\
-&= 2, 6, 10, 14, 18, 22, 26, 30, \\
-i &= 7,6,5,4,3,2,1,0, \\
+&= 2, 6, 10, 14, 18, 22, 26, 30,
+\end{align}
+for
+$
+i = 7,6,5,4,3,2,1,0,
+$
+and
+\begin{align}
 \frac{1}{2} \deg u_{4,2}
 &= \frac{1}{4} \deg u_{8,4}
 = -1.
