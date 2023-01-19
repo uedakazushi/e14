@@ -239,9 +239,9 @@ $
 is a double cover
 branched along a divisor
 $\cHbar$
-defined by an automorphic form of weight $168$,
+defined by an automorphic form $\Phi_{168}$ of weight $168$,
 which is obtained as the quasi-pull-back
-of the Borcherds $\Phi$ function.
+of the Borcherds $\Phi$-function.
 \end{theorem}
 
 Our proof of \pref{th:contraction}
@@ -470,6 +470,64 @@ The involution $r_6$ induces the deck transformation of the covering,
 and the fixed point $\cH_6$ of $r_6$
 is identified with $\cM(\rO(R))$.
 \end{proof}
+
+\section{Quasi pull-back of Borcherds $\Phi$-function}
+
+Fix a primitive embedding of $Q$
+into $\bfI \! \bfI_{2,26}$,
+which is unique up to the action of $\rO(\bfI\!\bfI_{2,26})$
+and the orthogonal lattice is isometric to $\bfE_8 \bot \bfE_6$.
+% One has
+% \begin{align}
+% |\Delta(\bfE_8 \bot \bfE_6)|
+% =
+% |\Delta(\bfE_8)| + |\Delta(\bfE_6)|
+% =240+72 = 312.
+% \end{align}
+The Borcherds $\Phi$-function
+is an automorphic form of weight 12
+on $\cD(\bfI\!\bfI_{2,26})$,
+whose \emph{quasi pull-back} is defined by
+\begin{align}
+\Phi_{168}
+\coloneqq
+\left. \frac{\Phi}{\prod_{\delta \in \Delta_+(\bfE_8 \bot \bfE_6)} \delta} \right|_{\cD(Q)}.
+\end{align}
+
+\begin{theorem} \label{th:quasi pull-back}
+The function $\Phi_{168}$
+is a modular form of $\SOt(Q)$
+of weight
+\begin{align}
+ 12 + |\Delta_+(\bfE \bot \bfE_6)| = 168
+\end{align}
+whose divisor is given by
+\begin{align}
+(\Phi_{168}) = \sum_{\delta \in \Delta_+(Q)} \delta^\bot.
+\end{align}
+\end{theorem}
+
+\begin{proof}
+This is \cite[Theorem 8.2]{MR3184170},
+which is based on
+\cite{MR1323986,MR1620702}.
+See also \cite[Theorem 5.2 and Corollary 5.3]{MR3911795}
+for a similar result for an automorphic form for $\SOt(\bfI\!\bfI_{2,10})$.
+\end{proof}
+
+\begin{lemma} \label{lm:discriminant}
+The branch locus of the double cover
+$
+\cMbar \lb \SOt(Q) \rb \to \cMbar \lb \rOt(Q) \rb
+$
+is the divisor
+$
+\sum_{\delta \in \Delta_+(Q)} \delta^\bot.
+$
+\end{lemma}
+
+\pref{th:discriminant} is an immediate consequence of
+\pref{th:quasi pull-back} and \pref{lm:discriminant}.
 
 \section{Weierstrass models}
 
@@ -1183,27 +1241,20 @@ $
 \Pit \colon \Ut \to \cDt/\rOt(Q)
 $
 is equivariant with respect to the character
-\begin{align}
-\chi \colon G \to \bCx, \qquad (a,b,c) \mapsto ac
-\end{align}
-coming from the numerator:
-\begin{align}
-\Pit(h \cdot u) = \chi(h) \Pit(u).
-\end{align}
+$\chi \colon G \to \bCx$,
+$(a,b,c) \mapsto ac$.
 \end{lemma}
 
 \begin{proof}
-This is an immediate consequence
-of
+One has
 \begin{align}
 \Pit(h \cdot u)
 &= \int \Res \frac{w dx \wedge dy \wedge dz}{z^2 - y^3 - g_8(x,w;h \cdot u) y - g_{12}(x,w;h \cdot u)} \\
 &= \int \Res \frac{w dx \wedge dy \wedge dz}{z^2 - y^3 - g_8(h^{-1}(x,w);u) y - g_{12}(h^{-1}(x,w);u)} \\
-&= \int \Res \frac{a c (a^{-1} w) d(a^{-1} x) \wedge dy \wedge dz}{z^2 - y^3 - g_8(a^{-1} x, c^{-1} w;u) y - g_{12}(a^{-1} x, c^{-1}w;u)} \\
-&= a c \int \Res \frac{a c w d x \wedge dy \wedge dz}{z^2 - y^3 - g_8(x, w;u) y - g_{12}(x, w;u)} \\
-&= \chi(h) \Pit(u),
+&= \int \Res \frac{a c (c^{-1} w) d(a^{-1} x) \wedge dy \wedge dz}{z^2 - y^3 - g_8(a^{-1} x, c^{-1} w;u) y - g_{12}(a^{-1} x, c^{-1}w;u)} \\
+&= a c \int \Res \frac{w d x \wedge dy \wedge dz}{z^2 - y^3 - g_8(x, w;u) y - g_{12}(x, w;u)} \\
+&= \chi(h) \Pit(u).
 \end{align}
-which is an integration by substitution.
 \end{proof}
 
 Now we prove \pref{pr:5,3}.
@@ -1440,12 +1491,7 @@ $
 \bss = (s_i)_{i \in \bsw_{E_{13}}}.
 $
 
-\section{Discriminant}
-
-In this section,
-we prove \pref{th:discriminant}
-following
-\cite[Sections 5 and 6]{MR4356167} closely.
+\begin{remark}
 The canonical bundle of the orbifold quotient
 $
 \bM \coloneqq [ \cD / \rOt(Q) ]
@@ -1461,7 +1507,6 @@ One has
 \coloneqq \sum_{i} w_i
 = 156.
 \end{align}
-
 Note that
 $
 (4 f_{16}^3 + 27 f_{24}^2) / w^{48}
@@ -1489,28 +1534,13 @@ where
 \begin{align}
 \Delta \coloneqq \frac{d(u)}{r(u)^3}.
 \end{align}
-One has
+This is consistent with the fact that
+
 \begin{align}
  -156+\deg \Delta/2 = 12,
 \end{align}
 so that $\Delta$ defines the whole of the ramification divisor.
-
-There is a primitive embedding of $\bfU \bot \bfU \bot \bfE_8 \bot \bfA_2$
-into $\bfI \! \bfI_{2,26}$
-with orthogonal complement $\bfE_8 \bot \bfE_6$.
-The number of roots of $\bfE_8 \bot \bfE_6$ is
-$240+72 = 312$.
-The weight of the quasi pull-back
-of the Borcherds $\Phi$ of weight 12
-on the symmetric domain of type IV for $\bfI \! \bfI_{2,26}$
-is given by
-\begin{align}
- 12 + \frac{312}{2} = 12 + 156 = 168,
-\end{align}
-which satisfies
-\begin{align}
- 336 = 168 \times 2.
-\end{align}
+\end{remark}
 
 \bibliographystyle{amsalpha}
 \bibliography{bibs}
