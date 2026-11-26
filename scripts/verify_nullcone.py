@@ -3,8 +3,10 @@
 
 Requires Python 3 and SymPy. No input files or random choices.
 It constructs all octic diagonal kernels in coefficient degrees 2,...,7,
-selects eight equations, certifies both chart radicals, and verifies the mixed transvectant normal
-forms used in the proof. This is finite exact algebra, not a formal proof.
+selects eight equations, certifies both chart radicals, and verifies the mixed
+transvectant normal forms, the eight-element regular sequence, and the sharp
+minimum weight of a ninth element. This is finite exact algebra, not a formal
+proof of the geometric descent or associated-prime arguments.
 """
 
 from functools import lru_cache
@@ -154,8 +156,8 @@ def verify_regular_five(a, b, q2, q3, g12, j10, u, v):
             'linear_nullcone_subspace_dimension':10}
 
 
-def verify_regular_eight(a, b, u, v, kernels):
-    """Exact source checks for the eight-element regular-sequence proof.
+def verify_regular_eight_and_ninth(a, b, u, v, kernels, quintic):
+    """Exact source checks for the eight forms and a sharp ninth weight.
 
     Uses this module's sp and transvectant globals.  The geometric CM,
     associated-prime, and nullcone-descent arguments are in the manuscript.
@@ -179,15 +181,19 @@ def verify_regular_eight(a, b, u, v, kernels):
     j16 = source_transvectant(f,5,g**2,16,5)
     j18 = source_transvectant(f**3,15,g,8,5)
     t22 = source_transvectant(f,5,g*h,20,5)
+    j30 = source_transvectant(f**6,30,g,8,8)
     g12, k31 = kernels[0], kernels[2]
     l18 = k31+j18
+    k54 = kernels[11]
+    l30 = k54+j30
     for source,left,right,r in ((j16,full_f,full_g**2,5),
                                 (j18,full_f**3,full_g,5),
                                 (t22,full_f,full_g*full_h,5)):
         direct = transvectant(left,right,r,u,v).subs({u:1,v:0})
         assert sp.expand(direct-source) == 0
 
-    for p,weight in ((j16,16),(j18,18),(k31,18),(l18,18),(t22,22)):
+    for p,weight in ((j16,16),(j18,18),(k31,18),(l18,18),(t22,22),
+                     (j30,30),(k54,30),(l30,30)):
         derivative = sum((i+1)*a[i+1]*sp.diff(p,a[i]) for i in range(5))
         derivative += sum((i+1)*b[i+1]*sp.diff(p,b[i]) for i in range(8))
         assert sp.expand(derivative) == 0
@@ -252,11 +258,93 @@ def verify_regular_eight(a, b, u, v, kernels):
     equal(iip_l.subs(b[2],iip_b2),0)
     equal(t22.subs(rank_zero).subs(iip,simultaneous=True).subs(b[2],iip_b2),
           234420480*a[1]*(32*b[5]*b[8]**2-24*b[6]*b[7]*b[8]+7*b[7]**3))
+
+    # Ninth form: add T22=0 to the four preceding reduced-support charts.
+    # I- splits at a1*b7=0; II+ splits at a1*P=0.  Together with I+
+    # and II-, these are the six seven-dimensional source strata.
+    constant = sp.factorial(30)*sp.factorial(8)/sp.factorial(22)
+    assert constant == 9515114219520000
+    im_ninth = sp.cancel(l30.subs(depressed,simultaneous=True)
+                         .subs(im).subs(im_solution))
+    equal(im_ninth.subs(a[1],0),
+          constant*a[5]**6*b[0]-sp.Rational(7,128)*b[2]*b[7]**4)
+    equal(im_ninth.subs(b[7],0),constant*a[5]**6*b[0])
+    ip_b1 = -ip_t.subs(b[1],0)/(67737600*a[5]*b[8]**2)
+    equal(ip_t.subs(b[1],ip_b1),0)
+    ip_ninth = sp.cancel(l30.subs(depressed,simultaneous=True)
+                         .subs(ip,simultaneous=True)
+                         .subs(b[2],ip_b2).subs(b[1],ip_b1))
+    equal(sp.diff(ip_ninth,b[0]),constant*a[5]**6)
+    iim_ninth = sp.cancel(l30.subs(rank_zero).subs(iim,simultaneous=True)
+                          .subs(iim_solution).subs(a[1],0))
+    equal(iim_ninth,-(2401*b[2]*b[7]**4-1029*b[3]*b[6]*b[7]**3
+                      +12*b[6]**5)/43904)
+    iip_ninth = sp.cancel(l30.subs(rank_zero).subs(iip,simultaneous=True)
+                          .subs(b[2],iip_b2))
+    p_split = 32*b[5]*b[8]**2-24*b[6]*b[7]*b[8]+7*b[7]**3
+    equal(sp.diff(iip_ninth.subs(a[1],0),b[1]),b[8]*p_split/32)
+    iip_b5 = (24*b[6]*b[7]*b[8]-7*b[7]**3)/(32*b[8]**2)
+    equal(p_split.subs(b[5],iip_b5),0)
+    equal(iip_ninth.subs(b[5],iip_b5),
+          -9*(16*b[6]*b[8]-7*b[7]**2)**5/(1258815488*b[8]**5))
+
+    # Source strata alone do not prove zero-divisors in A/I.  Certify
+    # five independent invariant restrictions on each obstructing stratum;
+    # their images are therefore components of the five-dimensional A/I.
+    # C0: depressed f=a5*x^5+a1*x+a0, deg(g)<=2.
+    c0 = {a[4]:0,a[3]:0,a[2]:0,**{b[i]:0 for i in range(3,9)}}
+    equal(quintic[2].subs(c0),a[5]**3*a[1])
+    equal(quintic[3].subs(c0),a[5]**4*a[0])
+    for n in (4,5,6):
+        mixed = j30 if n == 6 else source_transvectant(f**n,5*n,g,8,n+2)
+        coefficient = sp.factorial(5*n)*sp.factorial(n+2)/sp.factorial(4*n-2)
+        equal(mixed.subs(c0),coefficient*a[5]**n*b[6-n])
+
+    # C1: f=0, g12=k31=0, b8!=0.  On this five-parameter family,
+    # K_(5,1),K_(5,4),K_(6,9),K_(7,11),K_(7,12) are independent.
+    c1 = {b[8]:1,b[7]:0,b[4]:-sp.Rational(15,56)*b[6]**2,
+          b[2]:-sp.Rational(5,112)*b[5]**2-sp.Rational(15,784)*b[6]**3}
+    equal(g12.subs(c1,simultaneous=True),0)
+    equal(k31.subs(c1,simultaneous=True),0)
+    c1_forms = [sp.expand(kernels[i].subs(c1,simultaneous=True))
+                for i in (8,11,22,35,36)]
+    c1_variables = [b[0],b[1],b[3],b[5],b[6]]
+    c1_point = dict(zip(c1_variables,[1,2,3,4,5]))
+    c1_determinant = sp.Matrix([
+        [sp.diff(form,z).subs(c1_point) for z in c1_variables]
+        for form in c1_forms]).det()
+    assert c1_determinant == sp.Rational(90183044708727325,72313663744)
+
+    # At f=0 every surviving monomial has weight divisible by 6.
+    # On C0, eliminating the exponent r of a5 from ell=0 gives
+    # k=16*s+20*t+30*u+26*v+22*w.  None of 6,12,18,24 occurs.
+    # The range bounds exhaust all nonnegative exponents with k<=24.
+    obstruction_weights = [6,12,18,24]
+    semigroup_weights = [16,20,30,26,22]
+    reachable = {0}
+    for weight in semigroup_weights:
+        reachable = {old+e*weight for old in reachable
+                     for e in range(25//weight+1) if old+e*weight <= 24}
+    assert set(obstruction_weights).isdisjoint(reachable)
+
     return {'eight_regular_sequence_source_D_and_gradings':'PASS',
             'eight_regular_sequence_direct_transvectants':'PASS',
             'sixth_source_normal_forms':'PASS',
             'seventh_four_linear_eliminations':'PASS',
-            'eighth_four_component_nonvanishings':'PASS'}
+            'eighth_four_component_nonvanishings':'PASS',
+            'ninth_fixed_form':'(f^6,g)_8 + K_(5,4)',
+            'ninth_regular_form_weight':30,
+            'ninth_source_D_and_gradings':'PASS',
+            'ninth_six_component_nonvanishings':'PASS',
+            'ninth_C0_five_independent_restrictions':'PASS',
+            'ninth_C1_jacobian_forms':[(5,1),(5,4),(6,9),(7,11),(7,12)],
+            'ninth_C1_jacobian_variables':[str(z) for z in c1_variables],
+            'ninth_C1_jacobian_point':[1,2,3,4,5],
+            'ninth_C1_jacobian_determinant':str(c1_determinant),
+            'ninth_C0_semigroup_weights':semigroup_weights,
+            'ninth_C0_missing_weights':obstruction_weights,
+            'ninth_minimum_homogeneous_weight':30,
+            'ninth_minimality_scope':'all A_k with 0<k<30; geometric proof in manuscript'}
 
 
 def main():
@@ -405,7 +493,7 @@ def main():
     sorted_weights = sorted(weights)
     regular_five = verify_regular_five(
         a, b, quintic[0], quintic[1], kernels[0], f10_source, u, v)
-    regular_eight = verify_regular_eight(a, b, u, v, kernels)
+    regular_extensions = verify_regular_eight_and_ninth(a, b, u, v, kernels, quintic)
     regular_weights = [8, 10, 12, 12, 14, 16, 18, 22]
     # The manuscript proves regularity off the nullcone and then descends to A.
     # Quotienting the polynomial resolution preserves all minimal shifts.
@@ -421,6 +509,20 @@ def main():
     assert codimension == 10 and last_shift_bound == 362
     assert sigma_c == 226 and sigma_c_minus_one == 196
     assert min(weights) == 8 and module_bound == 136 and linear_relation_bound == 166
+    # The sharp ninth form has weight 30.  Removing it changes the quotient
+    # dimension and a-invariant, but not either bound from the weighted lemma.
+    ninth_remaining_weights = remaining_weights.copy()
+    ninth_remaining_weights.remove(regular_extensions['ninth_regular_form_weight'])
+    ninth_a_invariant = -156+sum(regular_weights)+30
+    ninth_sigma_c = sum(ninth_remaining_weights[:codimension])
+    ninth_sigma_c_minus_one = sum(ninth_remaining_weights[:codimension-1])
+    ninth_last_shift = sum(ninth_remaining_weights)+ninth_a_invariant
+    ninth_module_bound = ninth_last_shift-ninth_sigma_c
+    ninth_linear_relation_bound = ninth_last_shift-ninth_sigma_c_minus_one
+    assert len(ninth_remaining_weights) == 14 and sum(ninth_remaining_weights) == 376
+    assert ninth_a_invariant == -14 and ninth_last_shift == last_shift_bound
+    assert (ninth_sigma_c,ninth_sigma_c_minus_one) == (sigma_c,sigma_c_minus_one)
+    assert (ninth_module_bound,ninth_linear_relation_bound) == (136,166)
     print(json.dumps({
         'status': 'PASS', 'coefficient_field': 'QQ',
         'octic_kernel_dimensions_d2_to_d7': dimensions,
@@ -443,7 +545,7 @@ def main():
         'resolution_last_shift_bound': last_shift_bound,
         'nullcone_sorted_weights': sorted_weights,
         **regular_five,
-        **regular_eight,
+        **regular_extensions,
         'initial_regular_sequence_weights': regular_five['regular_sequence_weights'],
         'regular_sequence_weights': regular_weights,
         'quotient_polynomial_weights': remaining_weights,
@@ -454,6 +556,16 @@ def main():
         'even_ring_generation_bound': module_bound,
         'even_ring_module_relation_bound': linear_relation_bound,
         'even_ring_algebra_relation_bound': 2*module_bound,
+        'ninth_regular_sequence_weights': regular_weights+[30],
+        'ninth_quotient_polynomial_weights': ninth_remaining_weights,
+        'ninth_quotient_polynomial_weight_sum': sum(ninth_remaining_weights),
+        'ninth_quotient_a_invariant': ninth_a_invariant,
+        'ninth_koszul_sigma_c': ninth_sigma_c,
+        'ninth_koszul_sigma_c_minus_one': ninth_sigma_c_minus_one,
+        'ninth_even_ring_generation_bound': ninth_module_bound,
+        'ninth_even_ring_module_relation_bound': ninth_linear_relation_bound,
+        'ninth_even_ring_algebra_relation_bound': 2*ninth_module_bound,
+        'ninth_bound_improvement': False,
     }, indent=2))
 
 

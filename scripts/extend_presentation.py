@@ -7,6 +7,9 @@ All polynomial arithmetic and ranks are over QQ.  T-chart spanning is
 compared with the full Hilbert formula, and relation kernels are computed
 in quintic-degree blocks.  The output remains a bounded certificate; it
 does not prove generation or relations beyond the specified weight.
+With --first-syzygies, both the full kernels Z_k and the indecomposable
+quotients (Z/P_+ Z)_k are computed.  Their bases and verification scopes
+are reported separately; a saved input syzygy basis is not silently reused.
 """
 
 import argparse
@@ -16,31 +19,64 @@ from collections import defaultdict
 from functools import lru_cache
 from math import gcd, lcm
 from pathlib import Path
+from time import monotonic
 
-from sympy import Matrix
+from sympy import QQ
 from sympy.polys.matrices import DomainMatrix
 
 from compute_boundary_module import W, ZERO, as_t, derivative, hilbert, mul
+from compute_even_module import KernelCoordinates
 
 
 def normalize(vector):
-    denominator = lcm(*(int(x.q) for x in vector))
-    result = [int(x*denominator) for x in vector]
-    divisor = gcd(*result)
+    """Primitive integral normalization of a sparse rational vector."""
+    denominator = lcm(*(int(x.denominator) for x in vector.values()))
+    result = {j: int(x*denominator) for j, x in vector.items() if x}
+    divisor = gcd(*result.values())
     assert divisor
-    result = [x//divisor for x in result]
-    if next(x for x in result if x) < 0:
-        result = [-x for x in result]
-    return result
+    sign = 1 if result[min(result)] > 0 else -1
+    return {j: sign*x//divisor for j, x in result.items()}
 
 
 def exact_rref(columns, monomials=None):
     if monomials is None:
         monomials = sorted(set(m for column in columns for m in column))
-    matrix = Matrix(len(monomials), len(columns),
-                    lambda i, j: columns[j].get(monomials[i], 0))
-    reduced, pivots = DomainMatrix.from_Matrix(matrix).to_field().rref(method='GJ')
-    return reduced.to_Matrix(), tuple(pivots)
+    positions = {mon: i for i, mon in enumerate(monomials)}
+    entries = defaultdict(dict)
+    for j, column in enumerate(columns):
+        for mon, coefficient in column.items():
+            if coefficient and mon in positions:
+                entries[positions[mon]][j] = QQ.convert(coefficient)
+    matrix = DomainMatrix(dict(entries), (len(monomials), len(columns)), QQ)
+    reduced, pivots = matrix.rref(method='GJ')
+    return reduced.to_dod(), tuple(pivots)
+
+
+def nullspace_vectors(reduced, pivots, column_count):
+    """Return (free column, primitive vector) from a QQ RREF."""
+    free = sorted(set(range(column_count))-set(pivots))
+    vectors = {j: {j: QQ.one} for j in free}
+    for row, pivot in enumerate(pivots):
+        for j, coefficient in reduced.get(row, {}).items():
+            if j in vectors and coefficient:
+                vectors[j][pivot] = -coefficient
+    return [(j, normalize(vectors[j])) for j in free]
+
+
+def generator_table(generators):
+    """Bind generator names to their exact source coefficients, not metadata."""
+    table = []
+    for generator in generators:
+        terms = defaultdict(int)
+        for coefficient, exponent in generator['terms']:
+            terms[tuple(exponent)] += coefficient
+        table.append([generator['name'], generator['weight'],
+                      [[list(m), c] for m, c in sorted(terms.items()) if c]])
+    return table
+
+
+def table_digest(table):
+    return hashlib.sha256(json.dumps(table, separators=(',', ':')).encode()).hexdigest()
 
 
 def calculate(source_path, extension_path, maximum, first_syzygies=False):
@@ -52,6 +88,10 @@ def calculate(source_path, extension_path, maximum, first_syzygies=False):
     assert extension.get('input_maximum_weight', available) <= available
     if 'generators' in extension:
         extra = extension['generators']
+        inherited = [g for g in extra if g['weight'] <= available]
+        if inherited:
+            assert sorted(generator_table(inherited)) == sorted(generator_table(data['generators'])), \
+                'extension generator names or source coefficients differ from the input basis'
     else:
         extra = extension['additional_odd_generators'] + extension['additional_even_generators']
     extra = sorted((g for g in extra if available < g['weight'] <= maximum),
@@ -147,26 +187,21 @@ def calculate(source_path, extension_path, maximum, first_syzygies=False):
 
     rows = []
     for weight in range(available+1, maximum+1):
+        started = monotonic()
         monomials = generator_monomials(weight)
         blocks = defaultdict(list)
         for monomial in monomials:
             blocks[degree(monomial)].append(monomial)
+        # Membership was checked above.  The free-coefficient lemma gives
+        # faithful coordinates on each D-kernel, with no modular estimates.
+        coordinates = KernelCoordinates(weight)
         new_relations, rank = [], 0
         for quintic_degree, block in sorted(blocks.items()):
             columns = [evaluate(mon) for mon in block]
-            reduced, pivots = exact_rref(columns)
+            reduced, pivots = exact_rref(columns, coordinates.blocks[quintic_degree]['rows'])
             rank += len(pivots)
-            pivot_set = set(pivots)
-            for free in range(len(block)):
-                if free in pivot_set:
-                    continue
-                vector = [0]*len(block)
-                vector[free] = 1
-                for row, pivot in enumerate(pivots):
-                    vector[pivot] = -reduced[row, free]
-                # sympify the entries through Matrix, including the free integer.
-                vector = normalize(Matrix(vector))
-                relation = {mon: coefficient for mon, coefficient in zip(block, vector) if coefficient}
+            for _, vector in nullspace_vectors(reduced, pivots, len(block)):
+                relation = {block[j]: coefficient for j, coefficient in vector.items()}
                 value = defaultdict(int)
                 for mon, coefficient in relation.items():
                     for exponent, a in evaluate(mon).items():
@@ -204,7 +239,8 @@ def calculate(source_path, extension_path, maximum, first_syzygies=False):
                'relations': len(new_relations), 'minimal_relations': len(selected)}
         data['dimensions'].append(row)
         details = dict(row, polynomial_ring_dimension=len(monomials),
-                       lower_relation_rank=lower_rank, lower_relation_columns=len(lower))
+                       lower_relation_rank=lower_rank, lower_relation_columns=len(lower),
+                       seconds=round(monotonic()-started, 3))
         rows.append(details)
         print(details, flush=True)
     data['generators'] = generators
@@ -214,13 +250,16 @@ def calculate(source_path, extension_path, maximum, first_syzygies=False):
         'extension_sha256': hashlib.sha256(extension_path.read_bytes()).hexdigest(),
         'source_relation_weights_reverified': required,
         'source_membership_verified': True, 'T_spanning_hilbert_verified': True,
+        'relation_kernel_coordinates': 'faithful source-D free coefficients in the T chart',
         'full_relation_kernels_verified': True, 'minimal_relation_quotients_verified': True,
         'rows': rows}
     if first_syzygies:
         minimal = [relation_polynomial(r) for r in data['minimal_relations']]
         relation_weights = [r['weight'] for r in data['minimal_relations']]
-        syzygy_rows, syzygy_basis = [], []
+        syzygy_rows, syzygy_basis, minimal_basis_indices = [], [], []
+        full_by_weight = defaultdict(list)
         for weight in range(1, maximum+1):
+            started = monotonic()
             columns, labels = [], []
             for index, (relation, rw) in enumerate(zip(minimal, relation_weights)):
                 # Constant coefficients cannot occur: the chosen relations
@@ -232,32 +271,80 @@ def calculate(source_path, extension_path, maximum, first_syzygies=False):
                     columns.append({tuple(sorted(mon+monomial)): c
                                     for mon, c in relation.items()})
             reduced, pivots = exact_rref(columns)
-            free_columns = sorted(set(range(len(columns)))-set(pivots))
-            for free in free_columns:
-                vector = [0]*len(columns)
-                vector[free] = 1
-                for row, pivot in enumerate(pivots):
-                    vector[pivot] = -reduced[row, free]
-                vector = normalize(Matrix(vector))
+            kernel = nullspace_vectors(reduced, pivots, len(columns))
+            first_basis_index = len(syzygy_basis)
+            for _, vector in kernel:
                 value = defaultdict(int)
-                for coefficient, column in zip(vector, columns):
-                    if coefficient:
-                        for monomial, a in column.items():
-                            value[monomial] += coefficient*a
+                for j, coefficient in vector.items():
+                    for monomial, a in columns[j].items():
+                        value[monomial] += coefficient*a
                 assert not any(value.values()), ('first syzygy identity', weight)
+                full_by_weight[weight].append({labels[j]: c for j, c in vector.items()})
                 syzygy_basis.append({
                     'weight': weight,
                     'terms': [(coefficient, labels[j][0],
                                [generators[a]['name'] for a in labels[j][1]])
-                              for j, coefficient in enumerate(vector) if coefficient]})
+                              for j, coefficient in sorted(vector.items())]})
+
+            # P_+ Z is spanned by generator variables times the lower full Z,
+            # including its decomposable elements.  This does not identify
+            # the full kernel dimension with the number of minimal syzygies.
+            positions = {label: j for j, label in enumerate(labels)}
+            lower_coordinates = []
+            for j, generator_weight in enumerate(weights):
+                for syzygy in full_by_weight[weight-generator_weight]:
+                    multiplied = {}
+                    for (relation_index, monomial), coefficient in syzygy.items():
+                        label = (relation_index, tuple(sorted(monomial+(j,))))
+                        assert label in positions, ('syzygy multiplier basis', weight, label)
+                        multiplied[positions[label]] = coefficient
+                    # Each RREF kernel vector has exactly one nonzero free
+                    # coordinate.  Account for its primitive normalization.
+                    coordinates = {i: QQ.convert(multiplied[free])/QQ.convert(vector[free])
+                                   for i, (free, vector) in enumerate(kernel)
+                                   if multiplied.get(free)}
+                    reconstructed = defaultdict(lambda: QQ.zero)
+                    for i, coefficient in coordinates.items():
+                        for col, a in kernel[i][1].items():
+                            reconstructed[col] += coefficient*a
+                    assert {col: c for col, c in reconstructed.items() if c} == multiplied, \
+                        ('lower syzygy outside current kernel', weight)
+                    lower_coordinates.append(coordinates)
+            units = [{i: 1} for i in range(len(kernel))]
+            _, quotient_pivots = exact_rref(lower_coordinates+units, range(len(kernel)))
+            assert len(quotient_pivots) == len(kernel)
+            lower_rank = sum(j < len(lower_coordinates) for j in quotient_pivots)
+            selected = [j-len(lower_coordinates) for j in quotient_pivots
+                        if j >= len(lower_coordinates)]
+            assert len(selected) == len(kernel)-lower_rank
+            minimal_basis_indices.extend(first_basis_index+j for j in selected)
             syzygy_rows.append({'weight': weight, 'coefficient_columns': len(columns),
-                               'rank': len(pivots), 'dimension': len(free_columns)})
-            if free_columns:
+                               'rank': len(pivots), 'dimension': len(kernel),
+                               'lower_columns': len(lower_coordinates), 'lower_rank': lower_rank,
+                               'minimal_dimension': len(selected),
+                               'seconds': round(monotonic()-started, 3)})
+            if kernel:
                 print({'phase': 'first_syzygies', **syzygy_rows[-1]}, flush=True)
+        relation_table = [[weight, [[c, [generators[j]['name'] for j in mon]]
+                                   for mon, c in sorted(relation.items())]]
+                          for weight, relation in zip(relation_weights, minimal)]
         data['first_syzygy_spaces'] = {
             'field': 'QQ', 'weight_bound': maximum,
             'relation_indexing': 'zero-based index in minimal_relations',
             'rows': syzygy_rows, 'basis': syzygy_basis,
+            'minimal_basis_indices': minimal_basis_indices,
+            'minimal_basis_representation': 'zero-based indices into basis; exact representatives are stored there',
+            'total_dimension': len(syzygy_basis),
+            'total_minimal_generators': len(minimal_basis_indices),
+            'basis_binding': {'generator_table_sha256': table_digest(generator_table(generators)),
+                              'minimal_relation_table_sha256': table_digest(relation_table),
+                              'format': 'ordered names and weights with sorted exact coefficient tables'},
+            'verification': {'input_syzygy_basis_reused': False,
+                             'kernel_weights_recomputed': list(range(1, maximum+1)),
+                             'identities_verified': True,
+                             'lower_part': 'individual generator variables times lower full syzygy spaces',
+                             'lower_kernel_coordinates_verified': True,
+                             'minimal_quotients_verified': True},
             'first_nonzero_weight': next((r['weight'] for r in syzygy_rows if r['dimension']), None)}
     return data
 
@@ -269,7 +356,7 @@ if __name__ == '__main__':
     parser.add_argument('--max-weight', type=int, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--first-syzygies', action='store_true',
-                        help='Also compute all homogeneous first-syzygy spaces through the bound.')
+                        help='Compute full first-syzygy spaces and minimal quotients Z/(P_+ Z), with representatives.')
     args = parser.parse_args()
     result = calculate(args.invariants, args.generator_extension, args.max_weight,
                        args.first_syzygies)

@@ -2,7 +2,7 @@
 
 Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 
-2026-11-27 / v1.6。研究草稿・計算資産。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
+2026-11-27 / v1.7。研究草稿・計算資産。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
 
 **最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読む。**
 対象は `P=U⊕E6(-1)` 偏極K3曲面と、直交補格子 `Q=2U⊕E8(-1)⊕A2(-1)` の保型形式環。
@@ -20,16 +20,16 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 | 指標 | GHSの可換化定理の仮定を確認し、stable群の指標は自明指標とdetの二つ、stable特殊直交群の非自明な指標は存在しない。 |
 | Borcherds積 | `Θ_(E8⊕E6)/Δ` を入力とする重さ168の形式 `Φ168` を明示。領域上の零因子は `H2+27H6`。`H6` はnorm −6、divisibility 3の鏡に限る。 |
 | 障害 | A2 thetaのSerre微分から `b=27a` を証明。二種類の鏡に零・極が支持される積は `Φ168` の冪に限られる。Bruinierの逆定理による有限位数指標の形式への拡張も記載。純 `H2`、純 `H6`、被約 `H2+H6` の正倍を零因子とする形式は存在しない。 |
-| det部分 | `M_*(Γ,det)=Φ168·N`、`N=T∩z^-27 S`。全Hilbert級数と有限生成性を得る。`A(Γ₀)=R⊕Φ168N` は二次拡大の正規化であり、det部分には最低493個のR加群生成元が必要。二次元の退化面から405元を明示し、重さ249のdet形式が非分解。 |
+| det部分 | `M_*(Γ,det)=Φ168·N`、`N=T∩z^-27 S`。全Hilbert級数と有限生成性を得る。`A(Γ₀)=R⊕Φ168N` は二次拡大の正規化であり、det部分には最低603個のR加群生成元が必要。二次元の退化面から405元を明示し、重さ249のdet形式が非分解。 |
 | 周期比較と係数環 `R` | 適合small cone、相対Weierstrass回復、H2/H6でのHodge同次函数の比較とHartogs延長により `R≅A(Γ)` を証明。Rは有限生成正規環で、二つの局所多項式環の交差とreductive不変式による表示を持つ。 |
-| 全Hilbert級数・深さ | 三つの外側留数から全次数の有理式を決定。Krull次元13、`H²_(R_+)(R)=C(-3)`、頂点での深さは正確に2。偶数部分AはCohen–Macaulayだが非Gorensteinで、a不変量は−156、typeは少なくとも236。 |
+| 全Hilbert級数・深さ | 三つの外側留数から全次数の有理式を決定。Krull次元13、`H²_(R_+)(R)=C(-3)`、頂点での深さは正確に2。偶数部分AはCohen–Macaulayだが非Gorensteinで、a不変量は−156、typeは少なくとも294。 |
 | 標準加群・因子類群 | `ω_R=N(-156)`、`ω_A=N_even(-156)` を加群として証明。`Cl(R)=Cl(A)=Z`、標準類は生成元の−27倍・−26倍。両環は頂点で非Q-Gorenstein。 |
 | 全指標環の標準加群 | `𝒜=A(Γ₀)` は `ω_𝒜≅𝒜(12)` を満たすquasi-Gorenstein環で、頂点の深さは2。Cohen–MacaulayでもGorensteinでもない。 |
 | 独立な体積比較 | Hirzebruch–Mumford体積は `691/10329880264704000`。保型形式の次元漸近と係数環の主要項が一致する。主要項の一致だけでは環の同定を結論しない。 |
 | 有限生成の有効上界 | 五次・八次共変式とGordanの定理から、重さ27750以下の明示有限生成族を指定し、全生成性を証明。Dubéの定理による全関係の停止上界も与えた。この族は巨大で冗長であり、最小生成系の展開・全関係式は未決定。 |
-| 偶数部分の有限表示の範囲 | 零錐を切る23不変式を完全指定し、うち8式の正則性を零錐外の階数層とReynolds降下から証明。最小分解の双対性によりAの生成重さ136・全関係重さ272で足りる。全範囲の列挙は未実行。 |
-| 有限範囲の計算 | 重さ50までに231個の非分解生成元・5070個の最小関係を確定。全関係空間の基底は合計8651本。源係数とT-chartのQQ計算を照合。first syzygyは43〜50で1,2,8,20,37,73,126,211本、全て最小。 |
-| 明示生成元と偶数加群 | 重さ45に3元、46に1元を短いtransvectantで明示し、47〜50には新生成元がない。Aの重さ50までの非分解元は151個、23式上の加群非分解商は190次元。これらは全生成元数の下界である。 |
+| 偶数部分の有限表示の範囲 | 零錐を切る23不変式を完全指定し、8式の正則性を零錐外の階数層とReynolds降下から証明し、九元目を重さ30で構成。この八元を固定した九元目の最小重さは30。最小分解の双対性によりAの生成重さ136・全関係重さ272で足りる。全範囲の列挙は未実行。 |
+| 有限範囲の計算 | 重さ52までに232個の非分解生成元・6618個の最小関係を確定。全関係空間の基底は合計13440本。first syzygyは43〜52で全核1342次元、正次数倍を除いた最小生成元1339個。源係数とT-chartのQQ計算を照合。 |
+| 明示生成元と偶数加群 | Rの重さ51に1元、Aの重さ52に1元を短いtransvectantで明示。Rの重さ52には新元なし。Aの重さ52までの非分解元は152個、23式上の加群非分解商は200次元。これらは全生成元数の下界である。 |
 | 小行列式部分環 | 八元部分環を2×5行列の10小行列式で完全表示。別の十元部分環は5本のPlücker関係で完全表示され、次元7。両部分環のHilbert級数を決定し、十元と5関係は全Rの最小系の一部に選べる。 |
 | det部分の停止範囲 | 全NのR加群生成族を因子数739以下・重さ27550以下で具体的に指定。全指標環の生成上界も27750。N_evenのA加群表示は生成136・関係272、det-evenは304・440、偶数全指標環の代数表示は304・608で足りる。全表示の展開は未実行。 |
 | 保型形式の具体例 | 重さ8、10、13の係数式は、同じ重さの非零正則Gritsenko liftと非零定数倍で一致する。比例定数は未計算。低重さ9元の式と重さ28の関係を明示。 |
@@ -47,9 +47,9 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 全環はCohen–Macaulayでないので、全環に自由加群分解を仮定せず、
 Cohen–Macaulayな偶数部分と奇数部分の有限加群を分けて計算する。
 偶数部分では23個の零錐方程式を使い、生成136・関係272という証明付きの範囲内で探索する。
-重さ50までの231元を確定し、重さ41〜46の追加元を八次核とtransvectantで指定した。
-次は重さ51・52の核・積・最小関係を計算し、二つの小行列式部分環と23式上の有限加群を使って全表示を整理する。
-51から既知first syzygyの正次数倍が現れるので、その最小性は核全体ではなく非分解商で判定する。
+重さ52までの232元を確定し、重さ41〜46・51の追加元を八次核とtransvectantで指定した。
+次は重さ53・54の核・積・最小関係を計算し、二つの小行列式部分環と23式上の有限加群を使って全表示を整理する。
+first syzygyは非分解商で最小性を判定する。固定した八元正則列の九元目の最小重さは30であり、その追加だけでは停止上界は改善しない。
 候補生成元が実際に張る部分環のHilbert級数を、決定済みの全有理式と比較する。
 det部分の有限加群表示と、lift・判別式の比例定数の決定も残る。
 
@@ -80,14 +80,14 @@ python scripts/verify_volume.py
 python scripts/verify_h6_local.py
 python scripts/compute_invariants.py --max-weight 40 --output /tmp/e14-invariants.json
 python scripts/verify_boundary_fiber.py
-python scripts/compute_boundary_module.py --invariants /tmp/e14-invariants.json --max-weight 27
+python scripts/compute_boundary_module.py --invariants /tmp/e14-invariants.json --max-weight 40
 python scripts/verify_bounded_presentation.py --invariants /tmp/e14-invariants.json
 python scripts/verify_canonical.py
 python scripts/verify_nullcone.py
 python scripts/verify_scroll.py
 python scripts/verify_plucker.py --invariants /tmp/e14-invariants.json
-python scripts/compute_even_module.py --invariants /tmp/e14-invariants.json --max-weight 50 --extend-even-kernels --extend-odd-kernels --algebra-indecomposables --generators-output /tmp/e14-generators.json --coordinate-output /tmp/e14-kernel-coordinates.json --output /tmp/e14-even-module.json
-python scripts/extend_presentation.py --invariants /tmp/e14-invariants.json --generator-extension /tmp/e14-even-module.json --max-weight 50 --first-syzygies --output /tmp/e14-presentation.json
+python scripts/compute_even_module.py --invariants /tmp/e14-invariants.json --max-weight 52 --extend-even-kernels --extend-odd-kernels --algebra-indecomposables --generators-output /tmp/e14-generators.json --coordinate-output /tmp/e14-kernel-coordinates.json --output /tmp/e14-even-module.json
+python scripts/extend_presentation.py --invariants /tmp/e14-invariants.json --generator-extension /tmp/e14-even-module.json --max-weight 52 --first-syzygies --output /tmp/e14-presentation.json
 ```
 
 最初の二つと `verify_hilbert.py` は標準ライブラリのみ。他の検算と核計算はSymPyが必要。
@@ -98,7 +98,7 @@ python scripts/extend_presentation.py --invariants /tmp/e14-invariants.json --ge
 `verify_bounded_presentation.py` はT-chart上で全積の階数、全関係の恒等式・全核性、最小関係の補空間性を検証する。
 `compute_even_module.py` は入力のD不変性と次数を再検査し、本文の核の自由座標でHilbert次元との一致を確認する。
 不足する偶数重さでは五次係数次数ごとにD核を補い、追加元の全係数、Aの代数非分解元と23式上の加群代表をJSONに出力する。
-両拡張オプションでRの生成元を延長できる。重さ0〜50を再開なしで通し計算し、全偶数重さのAと加群商も再検算した。関係とfirst syzygyは extend_presentation.py で別に計算する。
+両拡張オプションでRの生成元を延長できる。重さ0〜52のRと全偶数重さのA・加群商を再開なしで通し計算し、全232生成元の係数と全行の一致を確認した。関係とfirst syzygyは extend_presentation.py で別に計算し、後者は全核と正次数倍を除いた最小基底を区別して出力する。
 再開には全生成元JSONを `--invariants`、同じ基底の加群JSONを `--resume-module` に渡す。全生成元の名前・重さ・正規化した係数表のdigestが一致しなければ拒否する。digestのない旧出力は再開に使わず再計算する。
 
 組版には LuaLaTeX、LuaTeX-ja（`ltjsarticle`）と日本語フォント（原ノ味）、latexmk、BibTeX、標準AMSパッケージが必要。
@@ -113,17 +113,16 @@ GitHub認証を伴う保存は接続済みコネクタからも行える。CLI�
 
 ## 検証状態
 
-2026-11-27に核・積・最小関係の有理数線形代数を重さ50まで確認し、独立な座標系の計算と照合した。
+2026-11-27に核・積・最小関係の有理数線形代数を重さ52まで確認し、独立な座標系の計算と照合した。
 chartの全13係数と逆変換、判別式の変換次数、E8根の射影・Borcherds入力・障害係数、small-cone反例については、既存の検証済み計算と再現コードを保持する。
 証明の重点点検は鏡の軌道、指標の可換化定理とBorcherds逆定理の仮定、det環の正規化、幾何模型の基本性質に対して行った。
 全Hilbert有理式と境界加群の留数・有理式恒等式、独立文字計算との一致、体積の局所型・Bernoulli数、H6局所Jacobian代数とE7/E6根データを厳密検算した。
-二次元の退化面の像・405個の単項式liftを記号計算し、Nの重さ27までの非分解商を有理数上で計算した。入力生成元はDによる消滅・次数・Hilbert次元との階数一致で再検証する。
+二次元の退化面の像・405個の単項式liftを記号計算し、Nの重さ40までの非分解商を有理数上で計算した。重さ28以降は第二次数27のD核を直接構成し、全基底のDによる消滅・両次数・Hilbert次元と、積の所属を再検証した。
 周期比較の相対構成・標識・Hodge符号・余次元二集合を論理点検した。
 標準加群・類群・深さ・det被覆の双対性と、有効生成上界の証明は独立担当でも点検した。
 Luna、Stacks、CayleyのTable87、OliveのTheorem5.7とTable10を一次資料で確認し、重みの有限検算を実行した。
-零錐を切る23式と8式の正則列、最小分解による136/272の上界を独立に点検し、層ごとの式・核・積・Gröbner基底を有理数上で再検算した。
-重さ45〜50の追加核・積・最小関係を独立な源係数とT-chartで照合し、明示transvectantもQQで確認した。核の自由座標補題を本文に証明し、実装の小範囲同値性と実入力の全基底一致も別に点検した。十元のPlücker部分環、5関係の全Rでの最小性も厳密検算した。
+零錐を切る23式、九元正則列と九元目の最小重さ30の証明、最小分解による136/272の上界を独立に点検した。層ごとの式・核・積・Gröbner基底、商の二つの成分を検出する制限式とJacobianを有理数上で再検算した。
+重さ51・52の核・積・最小関係と明示transvectantをQQで確認した。first syzygyの全核を52まで計算し、旧478本の係数との一致と、最小商1339個の代表を照合した。核の自由座標補題を本文に証明し、実装の小範囲同値性と実入力の全基底一致も別に点検した。十元のPlücker部分環、5関係の全Rでの最小性も厳密検算した。
 外部解析・不変式理論の定理を計算や形式証明器で証明したとは扱わない。
-現行稿v0.8をLuaLaTeX/latexmkで73頁に組版し、最終版の全73頁を画像表示して確認した。
-176個のラベルと25件の文献の参照を照合し、未定義参照・引用、ラベル重複、Overfull/Underfullの診断はない。PDFとSyncTeXの出力先はbuild/である。
+現行稿v0.9をLuaLaTeX/latexmkで77頁に組版し、177ラベル・25文献の参照を照合した。未定義参照・引用、ラベル重複、Overfull/Underfullの診断はない。全頁の画像確認は未完了。PDFとSyncTeXの出力先はbuild/である。
 形式証明器およびVS Code UIからの操作は未実施。TeX環境と残る非致命的な診断は研究ノートに記す。

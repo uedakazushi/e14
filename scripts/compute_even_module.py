@@ -436,6 +436,65 @@ def weight45_46_covariants():
     return result
 
 
+def weight51_covariant():
+    """Source of c*(g**2,(g,g)_2**3)_11, including its full D check."""
+    b = sp.symbols('b0:9')
+    c, x, y = sp.symbols('c x y')
+    g = list(reversed(b))
+    binary_g = sum(g[i]*x**(8-i)*y**i for i in range(9))
+    h = sp.Poly(transvectant(binary_g, binary_g, 2, x, y), x, y)
+    hcoeff = [h.coeff_monomial(x**(12-i)*y**i) for i in range(13)]
+    expression = c*source_transvectant(binary_power(g, 2, 11), 16,
+                                      binary_power(hcoeff, 3, 11), 36, 11)
+    polynomial = sp.Poly(expression.subs(b[8], c**2), *b[:8], c, domain=sp.QQ)
+    assert all(coefficient.q == 1 for coefficient in polynomial.coeffs())
+    terms = [(int(coefficient), [0]*6+list(mon))
+             for mon, coefficient in polynomial.terms()]
+    dp = {}
+    for coefficient, mon in terms:
+        assert sum(e*w for e, w in zip(mon, SOURCE_WEIGHTS)) == 51
+        assert sum(e*w for e, w in zip(mon, SOURCE_ELL)) == 0
+        for m, scalar in derivative(mon).items():
+            dp[m] = dp.get(m, 0)+coefficient*scalar
+    assert terms and not any(dp.values())
+    t_polynomial = as_t(terms)
+    assert t_polynomial and all(sum(e*w for e, w in zip(mon, W)) == 51
+                                for mon in t_polynomial)
+    return 'c*(g^2,h^3)_11', t_polynomial, terms
+
+
+def weight52_even_covariant():
+    """The product c^2*src(g,h)_5*src(f,h*t)_4, h=(g,g)_2,t=(g,g)_4."""
+    a, b = sp.symbols('a0:6'), sp.symbols('b0:9')
+    c, x, y = sp.symbols('c x y')
+    f, g = list(reversed(a)), list(reversed(b))
+    binary_g = sum(g[i]*x**(8-i)*y**i for i in range(9))
+    quadratic_coefficients = []
+    for order in (2, 4):
+        p = sp.Poly(transvectant(binary_g, binary_g, order, x, y), x, y)
+        degree = 16-2*order
+        quadratic_coefficients.append([p.coeff_monomial(x**(degree-i)*y**i)
+                                       for i in range(degree+1)])
+    h, t = quadratic_coefficients
+    left = source_transvectant(g, 8, h, 12, 5)
+    right = source_transvectant(f, 5, binary_product(h, t, 4), 20, 4)
+    polynomial = sp.Poly((c**2*left*right).subs(b[8], c**2),
+                         *a, *b[:8], c, domain=sp.QQ)
+    assert all(coefficient.q == 1 for coefficient in polynomial.coeffs())
+    terms = [(int(coefficient), list(mon)) for mon, coefficient in polynomial.terms()]
+    dp = {}
+    for coefficient, mon in terms:
+        assert sum(e*w for e, w in zip(mon, SOURCE_WEIGHTS)) == 52
+        assert sum(e*w for e, w in zip(mon, SOURCE_ELL)) == 0
+        for m, scalar in derivative(mon).items():
+            dp[m] = dp.get(m, 0)+coefficient*scalar
+    assert terms and not any(dp.values())
+    t_polynomial = as_t(terms)
+    assert t_polynomial and all(sum(e*w for e, w in zip(mon, W)) == 52
+                                for mon in t_polynomial)
+    return 'c^2*src(g,h)_5*src(f,h*t)_4', t_polynomial, terms
+
+
 def nullcone_equations():
     """The 23 current nullcone equations, with the paper's kernel labels."""
     a, b = sp.symbols('a0:6'), sp.symbols('b0:9')
@@ -710,6 +769,8 @@ def calculate_incremental(input_path, previous_path, bound, extend_kernels,
             compact_forms[weight] = [(name, p, None) for name, p in forms]
     if any(weight in coordinates for weight in (45, 46)):
         compact_forms.update(weight45_46_covariants())
+    if 51 in coordinates:
+        compact_forms[51] = [weight51_covariant()]
     for weight, forms in compact_forms.items():
         if weight not in coordinates:
             continue
@@ -737,7 +798,7 @@ def calculate_incremental(input_path, previous_path, bound, extend_kernels,
 
     equations = nullcone_equations()
     equation_labels = [{'name': f['name'], 'weight': f['weight']} for f in equations]
-    rows, algebra_rows = [], []
+    rows, algebra_rows, explicit52_check = [], [], {}
     if resumed:
         assert previous['nullcone_module']['equations'] == equation_labels
         rows = list(previous['nullcone_module']['rows'])
@@ -785,6 +846,22 @@ def calculate_incremental(input_path, previous_path, bound, extend_kernels,
                 assert len(representatives) == 5
                 assert len(coordinate.pivots(decomposables+list(explicit42.values()))) == dimensions[42]
                 compact_checks[42]['A_indecomposable_basis'] = list(explicit42)
+            if weight == 52:
+                name, polynomial, terms = weight52_even_covariant()
+                degree = coordinate.degree(polynomial)
+                relevant = [decomposables[j] for j in chosen if j < len(decomposables)
+                            and coordinate.degree(decomposables[j]) == degree]
+                compact_rank = len(coordinate.pivots(relevant+[polynomial]))
+                assert len(representatives) == 1
+                assert compact_rank == len(relevant)+1 == len(coordinate.blocks[degree]['free'])
+                explicit52_check = {
+                    'dimension_A': dimensions[weight],
+                    'rank_A_decomposables': dimensions[weight]-1,
+                    'quintic_degree': degree, 'affected_old_rank': len(relevant),
+                    'affected_new_rank': compact_rank,
+                    'verification': 'source D and both gradings, then A quotient rank',
+                    'name': name, 'source_terms': terms, 'T_term_count': len(polynomial),
+                }
             print({'phase': 'A_indecomposables', **{k: v for k, v in row.items()
                                                    if k != 'representatives'},
                    'seconds': round(monotonic()-stage_start, 3)}, flush=True)
@@ -805,6 +882,8 @@ def calculate_incremental(input_path, previous_path, bound, extend_kernels,
         'weight42_explicit_covariants': compact_checks.get(42, {}),
         'weight43_44_explicit_covariants': {k: v for k, v in compact_checks.items() if k in (43, 44)},
         'weight45_46_explicit_covariants': {k: v for k, v in compact_checks.items() if k in (45, 46)},
+        'weight51_explicit_covariant': compact_checks.get(51, {}),
+        'weight52_explicit_even_covariant': explicit52_check,
         'kernel_coordinate_certificates': [c.certificate() for c in coordinates.values()],
         'algebra_indecomposable_rows': algebra_rows,
         'nullcone_module': {'equations': equation_labels, 'rows': rows,
