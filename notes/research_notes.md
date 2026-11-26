@@ -8,6 +8,7 @@
 | 主張 | 状態・依存 | 主原稿の参照 |
 | --- | --- | --- |
 | stable/fullの射影商一致と偶数部分 | 格子による証明。今回点検済み | `bor:projective-groups`, `grp:even-part` |
+| 指標は自明とdetの二つ | GHS2009の条件をrank₂=14、rank₃=13で確認。Γ₀は完全群 | `bor:characters` |
 | H2/H6各一鏡軌道、det被覆の分岐 | Eichler criterionと反射の直接計算。H6はdivisibility 3に限定 | `bor:mirror-orbits` とBorcherds節前半 |
 | Φ168とH2+27H6 | Borcherds1998、Ma2019を入力。E8根の射影・主部を厳密検算 | Borcherds節 |
 | 二種類の鏡の重複度比1:27 | 明示的重さ7 cusp obstruction。一般の有限位数指標への拡張はBruinier2014 | `bor:no-pure` |
@@ -104,7 +105,7 @@ t-chartの正重みの和156と係数判別式の重さ336は `−156+336/2=12` 
 | Dolgachev1996、Alexeev–Engel2025v4 | 前者の格子偏極定義は修正後の定義と併読。後者Definition4.2/4.9、Theorem4.7、Proposition4.17、Theorem5.5/Corollary5.10。 |
 | Schütt–Shioda2010 | 楕円曲面のWeierstrass模型、Kodairaファイバー、最小性。 |
 | Hashimoto–Ueda2022 | U⊕E8の場合の環、近接する係数模型。DOI10.1090/proc/15667。 |
-| Gritsenko–Hulek–Sankaran2009 | Proposition3.3(i)のEichler criterion。2Uを含むこと、normと判別類を固定することが必要。 |
+| Gritsenko–Hulek–Sankaran2009 | Proposition3.3(i)のEichler criterion。2Uを含むこと、normと判別類を固定することが必要。指標にはTheorem1.7/Corollary1.8を用い、rank₂=14、rank₃=13とKneser条件を確認。 |
 | Borcherds1998 | Theorem13.3。入力の重さ、指標、divisor、無限積。 |
 | Ma2019 | Theorem1.1、Example3.13。unimodular周囲格子でtheta contractionがΘ_Kとの積になる。 |
 | Bruinier2014 | Theorem1.2、Theorem4.2(ii)。2Uを含む本格子でspecial divisorを持つ形式の逆定理とintegral principal part。 |
@@ -124,7 +125,10 @@ t-chartの正重みの和156と係数判別式の重さ336は `−156+336/2=12` 
 - `scripts/verify_borcherds.py`：E8の240根と射影数72、6、6×27、A2 theta/Serre微分の初期係数、積のWeyl指数31/30を厳密計算。
 - `scripts/verify_small_cone.py`：以下のGram行列・内積・正錐内部点を有理数で確認。
 - 数学的証明は主原稿と下節に記載。有限計算は全周期比較や全有限表示を証明していない。
-- LuaLaTeXの依存を確認中。主原稿の組版成功・PDFの目視確認は実行結果を確認してから記載する。VS Code UI操作は未実施。
+- Python 3.12.14、SymPy 1.14.0で上記計算を実行した。使用バージョンは `requirements.txt` とREADMEに記載。
+- LuaLaTeX＋latexmk＋BibTeXによる主原稿の組版に成功し、20頁のPDFを全頁画像で確認した。参照・引用の未解決、欠字、overfull/underfull boxはなく、PDFとSyncTeXが `build/` に生成されることを確認した。VS Code設定は整合を確認したが、UIからのビルド・前方逆方検索は未実施。
+- 実行環境では不足していたTeX依存とフォントを作業環境内に補い、LuaHBTeX 1.18.0、LaTeX 2026-11-01、L3 2026-11-16を使用した。通常の完全なTeX Live環境ではREADMEの `latexmk` を用いる。環境固有のパッケージ・フォント・キャッシュはrepoへ収録しない。
+- 非致命的な診断として、namerefの `\label` 再定義警告とLuaTeX-jaの `lltjp-array: patch FAILED (\@tabular 2)` が残る。表と相互参照の実際の表示は確認したが、異なるTeXバージョンでの互換性までは検証していない。
 
 ## 6. 周期比較を妨げる具体的な壁
 
@@ -176,7 +180,7 @@ $$ \beta_Q=(2u_1+u_2)/3,\qquad\beta_Q^2=-2/3.$$
 
 $P\perp Q\subset\Lambda_{K3}$ の判別形式のgluingに適合するよう、必要なら $\beta_Q$ の符号を選ぶ。このとき $\beta=\beta_P+\beta_Q$ は $\Lambda_{K3}$ の整ベクトルで $\beta^2=-2$ である。$P$ と $\beta$ の張る格子は双曲的であり、$\beta_Q^\perp\subset\mathcal D_Q$ は非空である。$3\beta_Q$ の平方長は $-6$、divisibilityは3なので、この超平面は $H_6$ に属する。
 
-$h_+$ を同じsmall cone内の十分一般の実ベクトルへ摂動し、Alexeev–Engel, Theorem 4.7で $\beta_Q^\perp$ の一般点を実現する。得られた標識では $h_+$ はnefである。Riemann–Rochにより $\beta$ と $-\beta$ のいずれかが有効であり、$(h_+,\beta)>0$ とnef性から $\beta$ が有効である。ところが $(f,\beta)=-1$ なので、$f$ はnefではない。したがって問題は抽象的な定義の差だけでなく、この研究の $H_6$ 上で生じる。
+$h_+$ の十分近傍で、Weyl chamber内部かつ $(\beta_P,h)>0$ を保つ十分一般の実ベクトル $h$ を選ぶ。その $h$ が属するsmall coneにAlexeev–Engel, Theorem 4.7を適用し、$\beta_Q^\perp$ の一般点を実現する。得られた標識では $h$ はnefである。Riemann–Rochにより $\beta$ と $-\beta$ のいずれかが有効であり、$(h,\beta)>0$ とnef性から $\beta$ が有効である。ところが $(f,\beta)=-1$ なので、$f$ はnefではない。したがって問題は抽象的な定義の差だけでなく、この研究の $H_6$ 上で生じる。
 
 出典：Alexeev–Engel, *On lattice-polarized K3 surfaces*, arXiv:2505.22557v4, Definition 4.9、Proposition 4.17、Theorem 4.7。一次資料：https://arxiv.org/html/2505.22557v4 。本例の新規性は未確認。
 

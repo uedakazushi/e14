@@ -15,6 +15,7 @@
 | 対象 | 結論と確実性 |
 | --- | --- |
 | 群と次数 | `O⁺(Q)=Õ⁺(Q)×{±1}`。stable/fullの粗周期商は同じで、full自明指標環はstable環の偶数部分。格子による証明を記載・点検済み。 |
+| 指標 | GHSの可換化定理の仮定を確認し、stable群の指標は自明指標とdetの二つ、stable特殊直交群の非自明な指標は存在しない。 |
 | Borcherds積 | `Θ_(E8⊕E6)/Δ` を入力とする重さ168の形式 `Φ168` を明示。領域上の零因子は `H2+27H6`。`H6` はnorm −6、divisibility 3の鏡に限る。 |
 | 障害 | A2 thetaのSerre微分から `b=27a` を証明。二種類の鏡に零・極が支持される積は `Φ168` の冪に限られる。Bruinierの逆定理による有限位数指標の形式への拡張も記載。純 `H2`、純 `H6`、被約 `H2+H6` の正倍を零因子とする形式は存在しない。 |
 | det部分 | `A(SÕ⁺(Q))` は `A(Õ⁺(Q))[T]/(T²−Φ168²)` の正規化、`deg T=168`。単純な一生成元拡大が既に正規とは主張しない。 |
@@ -65,7 +66,7 @@ python scripts/compute_invariants.py --max-weight 32
 任意の出力先は `--summary /tmp/e14-summary.md`、全係数を含むJSONは `--output /tmp/e14-invariants.json` で指定できる。
 通常は生成コードだけを保存する。有限範囲の成功から全次数の完全性は従わない。
 
-組版には LuaLaTeX、LuaTeX-ja（`ltjsarticle`）、latexmk、BibTeX、標準AMSパッケージが必要。
+組版には LuaLaTeX、LuaTeX-ja（`ltjsarticle`）と日本語フォント（原ノ味）、latexmk、BibTeX、標準AMSパッケージが必要。
 
 ```bash
 latexmk
@@ -79,5 +80,6 @@ GitHub認証を伴う保存は接続済みコネクタからも行える。CLI�
 
 2026-11-26に、重さ32までの有理数線形代数、chartの全13係数と逆変換、
 判別式の変換次数、E8根の射影・Borcherds入力・障害係数、small-cone反例を再実行した。
-証明の重点点検は鏡の軌道、Borcherds逆定理の仮定、det環の正規化、幾何模型の基本性質に対して行った。
-形式証明器は使用していない。組版環境の確認状態は研究ノートに記す。
+証明の重点点検は鏡の軌道、指標の可換化定理とBorcherds逆定理の仮定、det環の正規化、幾何模型の基本性質に対して行った。
+LuaLaTeX・latexmk・BibTeXで20頁のPDFとSyncTeXを生成し、全頁の表示と参照・引用の解決を確認した。
+形式証明器およびVS Code UIからの操作は未実施。TeX環境と残る非致命的な診断は研究ノートに記す。
