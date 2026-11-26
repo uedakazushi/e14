@@ -879,7 +879,7 @@ $25$ 以下、$r=0$ の基礎共変式でも $m\leq18$ である。
 $A_i+B_i\geq1$、$m_i\leq25$ であるから $\ell_i\leq11$。
 一方、$3A_i+4B_i\leq\tfrac34k_i\leq1458$ より $\ell_i\geq-729$。
 変数 $c$ を $(k,\ell)=(3,1)$ で加える。
-有限生成トーラス加群 $\mathbb C[X_i,c]\twoheadrightarrow C[c]$ の
+有限生成トーラス代数 $\mathbb C[X_i,c]\twoheadrightarrow C[c]$ の
 不変部分を取り、さらに $c^2=b_8$ を課すと $R$ への全射を得る。
 トーラス不変式関手は完全であるので、
 補題\ref{inv:torus-length}から長さ $740=729+11$ 以下の零重さ単項式の
@@ -947,6 +947,320 @@ transvectant は
 これをそのまま展開することを実用的な計算計画とはしない。
 実際の最小生成系と関係イデアルを決めるには、
 低次数からの核・積の計算と Hilbert 級数による完備性の確認を併用する。
+
+\begin{corollary}[全関係の有効な停止上界]
+\label{inv:relations-effective-bound}
+定理\ref{inv:effective-bound}の有限生成族から零と定数を除き、$F_1,\ldots,F_m$ とする。
+$P=\mathbb C[X_1,\ldots,X_m]$ に $\deg X_i=\deg_kF_i$ を与え、
+$I=\ker(P\to R)$ と置く。
+\[
+ D_m=2(42790500)^{\,2^{m+14}}
+\]
+とすれば、$I$ は重さ $27750D_m$ 以下の斉次関係式で生成される。
+従って各重さ $h\leq27750D_m$ における
+$P_h\to B_h$ の核の基底を合わせれば全関係の有限生成系になる。
+\end{corollary}
+\begin{proof}
+$B$ の15変数を $z_1,\ldots,z_{15}$ と書く。
+各変数の $k$-重さは少なくとも $3$ なので、$F_i\in B$ の通常の全次数は
+$27750/3=9250$ 以下である。
+多項式環 $\mathbb C[z_1,\ldots,z_{15},X_1,\ldots,X_m]$ の
+グラフのイデアル
+\[
+ J=(X_i-F_i(z):1\leq i\leq m)
+\]
+は通常の全次数 $9250$ 以下の多項式で生成され、
+$J\cap P=I$ である。
+Dub\'e の一般の非斉次イデアルに対する上界
+\cite[Corollary~8.3, p.~773]{Dube1990} は、$n$ 変数、生成元全次数 $d$ 以下なら
+任意の単項式順序について全次数
+\[
+ 2\left(\frac{d^2}{2}+d\right)^{2^{n-1}}
+\]
+以下の Gr\"obner 基底が存在すると述べる。
+$n=m+15$、$d=9250$ を代入すると $D_m$ を得る。
+$z$ を消去する順序を選び、消去定理を適用すると、$I$ は通常の全次数
+$D_m$ 以下の多項式で生成される。
+その各重さ斉次成分も $I$ に属し、全ての成分を取れば依然として
+$I$ を生成する。各単項式の重さは通常の全次数の $27750$ 倍以下なので、
+これらの成分の重さは $27750D_m$ 以下である。
+\end{proof}
+
+この系は前定理と合わせて、全生成元と全関係式の計算に明示的な停止上界を
+与える。しかし生成族の展開、不要な元の除去、関係式の実際の計算は未実行である。
+特にこの巨大な上界を、実用的な有限表示または最小表示の完成と解釈しない。
+
+\subsection{Nullcone と偶数部分環の生成上界}
+\label{inv:nullcone-bound-section}
+$A=R^{\mathrm{ev}}=\mathcal S^{\mathrm{SL}_2\times\mathbb G_m}$ と書く。
+この節では $\mathcal S$ の17変数の通常の次数と、保型重さ $k$ を区別する。
+
+\begin{proposition}[Nullcone の根の重複による記述]
+\label{inv:nullcone-roots}
+$w=(u,v)$ とし、零の二元式の任意の点での消滅次数を $+\infty$ と約束する。
+$\operatorname{Spec}\mathcal S$ の nullcone は次の三集合の和集合である：
+\[
+ \{w=0\},\quad
+ \{w\ne0:\operatorname{ord}_{[w]}\mathfrak f\geq2,
+                 \operatorname{ord}_{[w]}\mathfrak g\geq3\},\quad
+ \{w\ne0:\exists q\in\mathbb P^1,
+          \operatorname{ord}_q\mathfrak f\geq5,
+          \operatorname{ord}_q\mathfrak g\geq7\}.
+\]
+\end{proposition}
+\begin{proof}
+Hilbert--Mumford の判定を用いる。一径数部分群を共役して、係数と補助変数の重さを
+\[
+ (2i-5)s-3r,\quad(2j-8)s-4r,\quad r-s,\quad r+s
+\]
+と書き、座標を交換して $s\geq0$ としてよい。
+非零座標は全て正の重さを持つ必要がある。
+$w=0$ は $(s,r)=(0,-1)$ で不安定である。
+$w\ne0,s>0$ なら $r>-s$ である。
+$r\leq s$ の場合は $u=0$ で、現れる係数には $i\geq2,j\geq3$ が必要なので、
+$[w]=[0:1]$ における重複度がそれぞれ $2,3$ 以上になる。
+$r>s$ の場合は $i\geq5,j\geq7$ が必要で、共通根 $[0:1]$ の重複度が
+それぞれ $5,7$ 以上になる。$s=0,w\ne0$ は $\mathfrak f=\mathfrak g=0$ の場合だけで、
+やはり記載した集合に入る。
+逆に重複度 $2,3$ の場合は $(s,r)=(4,-3)$、
+重複度 $5,7$ の場合は $(s,r)=(4,5)$ が不安定化する。
+\end{proof}
+
+\paragraph{33個の方程式の完全な指定。}
+源係数表示 $w=(1,0)$ を用いる。以下の式は全て $D$-不変かつ $\ell=0$ であり、
+Roberts の逆写像で $A$ の元とみなす。
+まず $p=a_4/(5a_5)$ と置き、
+\[
+ Q_r=a_5^{r-1}[x^{5-r}]f(x-p)\quad(2\leq r\leq5)
+\]
+という4式を取る。これらは分母が消える多項式で、重さは $8,12,16,20$ である。
+
+次に八次式だけに依存する18式を、次の有界な有理線形代数で一意に指定する。
+$2\leq d\leq7$ ごとに
+\[
+ M_{d,s}=\{(e_0,\ldots,e_8)\in\mathbb Z_{\geq0}^9:
+            \sum e_i=d,\ \sum i e_i=s\}
+\]
+を指数の辞書式昇順に並べ、
+$D:\mathbb Q M_{d,6d}\to\mathbb Q M_{d,6d+1}$ の行列の既約階段形を取る。
+自由列を昇順に一つずつ $1$、他の自由列を $0$ として得る標準核基底を
+$K_{d,0},K_{d,1},\ldots$ とする。添字は $0$ から始まる。
+次の添字のものだけを選ぶ：
+\[
+\begin{array}{c|c|c|c}
+ d&\dim\ker D&\text{選ぶ添字}&\text{個数}\\\hline
+ 2&1&0&1\\
+ 3&2&0,1&2\\
+ 4&4&1,2,3&3\\
+ 5&6&1,2,4,5&4\\
+ 6&11&3,7,8,9&4\\
+ 7&16&2,10,11,12&4
+\end{array}
+\]
+付属コードはこの選択が各次数で既選択式の積に対する補空間になることも
+有理数上で確認する。従ってこれら18式の零点は、$d=2,\ldots,7$ の
+全40核基底の零点と同じである。保型重さの総和は $552$ である。
+
+最後に $H=(\mathfrak g,\mathfrak g)_2$ と置き、次の11個の transvectant の源係数を取る：
+\[
+\begin{gathered}
+ (\mathfrak f^n,\mathfrak g)_{n+2}\quad(1\leq n\leq6),\\
+ (\mathfrak f,\mathfrak g^2)_5,\quad
+ (\mathfrak f^2,\mathfrak g^3)_8,\\
+ (\mathfrak f,H^2)_5,\quad
+ (\mathfrak f,\mathfrak gH)_5,\quad
+ (\mathfrak f,H)_3.
+\end{gathered}
+\]
+最初の6式の重さは $10,14,18,22,26,30$、残りの5式は
+$16,26,28,22,16$ であり、総和は $228$ である。
+全33式の重さは最大 $42$、総和 $56+552+228=836$ である。
+標準全次数は最大 $35$ であるが、以下の系では保型重さを使う。
+
+\begin{lemma}[方程式の零点]
+\label{inv:nullcone-equations}
+上の33不変式の共通零点は命題\ref{inv:nullcone-roots}の nullcone に一致する。
+\end{lemma}
+\begin{proof}
+nullcone 上で不変式が零になる方向は明らかである。
+$w=0$ は全ての式を零にするので、逆方向では $w=(1,0)$ としてよい。
+
+まず八次式18式の零点を調べる。$b_8\ne0$ では八次式のスカラー倍と平行移動で
+$b_8=1,b_7=0$ とできる。有理数上の Gr\"obner 基底計算により、
+その chart のイデアルは特に次の8式を含む（非零定数倍を許す）：
+\[
+\begin{gathered}
+87808b_0+b_6^4,\quad52706752b_1^2+9b_6^7,\quad
+b_6^3(5488b_1-3b_5b_6^2),\\
+784b_2-5b_6^3,\quad343b_3^2+b_6^5,\quad
+b_6^3(14b_3+b_5b_6),\\
+56b_4+15b_6^2,\quad7b_5^2+4b_6^3.
+\end{gathered}
+\]
+$b_6=0$ なら全て $b_0=\cdots=b_6=0$ となる。
+$b_6\ne0$ なら $q=-b_5/(4b_6)$ と置くと、これらの式から
+\[
+ (b_0,b_1,b_2,b_3,b_4,b_5,b_6)
+ =(-7q^8,48q^7,-140q^6,224q^5,-210q^4,112q^3,-28q^2)
+\]
+を得る。これは $g(x)=(x-q)^7(x+7q)$ である。
+$b_8=0,b_7\ne0$ では $b_7=1,b_6=0$ と正規化でき、その chart の
+Gr\"obner 基底は $b_0,\ldots,b_5$ である。
+$b_8=b_7=0$ では二次核の式
+$56b_4b_8-35b_5b_7+15b_6^2$ が $b_6=0$ を強制する。
+従って八次式は $\deg g\leq5$ か、有限点で7重根を持つ。
+以上二つの Gr\"obner 基底と核の積空間の階数は付属コードで完全に再計算する。
+
+$Q_2=a_5a_3-\frac25a_4^2$ に注意する。
+$a_5\ne0$ なら $Q_2=\cdots=Q_5=0$ より平行移動後に $f=\alpha x^5$ となる。
+この chart で $(\mathfrak f^n,\mathfrak g)_{n+2}$ の源係数は
+非零定数倍の $\alpha^n b_{6-n}$ なので、$b_0=\cdots=b_5=0$ が従う。
+八次式の二次核はさらに $b_6=0$ を強制する。
+従って共通根の重複度が $5,7$ 以上となる。
+
+$a_5=0$ なら $Q_2=0$ より $a_4=0$、従って $\deg f\leq3$ である。
+$\deg g\leq5$ ならば $[1:0]$ が重複度 $2,3$ の共通根となる。
+残る場合は八次式の7重根を平行移動で $0$ に移し、
+\[
+ f(x)=a_3x^3+a_2x^2+a_1x+a_0,\qquad g(x)=Bx^8+Cx^7
+\]
+と書ける。$C=0$ なら $B\ne0$ で、
+$(\mathfrak f,\mathfrak g^2)_5$、$(\mathfrak f^2,\mathfrak g^3)_8$、
+$(\mathfrak f,\mathfrak g)_3$、$(\mathfrak f^2,\mathfrak g)_4$ の源係数は順に
+\[
+ a_0B^2,\quad(a_1^2+2a_0a_2)B^3,\quad a_2B,\quad a_3^2B
+\]
+の非零定数倍である。従って $f=0$ となる。
+$C\ne0$ の場合は $H=-98C^2u^{12}$ であり、
+$(\mathfrak f,H^2)_5$ は $a_0C^4$ の非零定数倍、
+$(\mathfrak f,\mathfrak gH)_5$ は $a_0=0$ のもとで $a_1C^3$ の非零定数倍、
+$(\mathfrak f,H)_3$ は $a_2C^2$ の非零定数倍、
+$(\mathfrak f,\mathfrak g)_3$ は $a_2=0$ のもとで $a_3C$ の非零定数倍である。
+やはり $f=0$ となる。これらの定数が零でないことは transvectant の定義から直接分かり、
+付属コードでも記号計算で確認する。全ての場合に命題の三集合のいずれかに入った。
+\end{proof}
+
+\begin{lemma}[重み付き最小分解の次数上界]
+\label{inv:weighted-cm-shifts}
+$\mathcal P=\mathbb C[Y_1,\ldots,Y_r]$、$\deg Y_i=d_i>0$ とし、
+$\delta=\min_i d_i$、$D=\sum_i d_i$ と置く。
+$A_0=\mathbb C$ を満たす正次数付き Cohen--Macaulay 環 $A$ が
+$\mathcal P$ 上有限で、$\dim A=s$ とする。
+$c=r-s$ とし、$A$ の最小斉次 $\mathcal P$-自由分解を
+\[
+ 0\longrightarrow F_c\longrightarrow\cdots\longrightarrow F_0
+ \longrightarrow A\longrightarrow0,\qquad
+ F_i=\bigoplus_j\mathcal P(-b_{ij})
+\]
+と書く。このとき、現れる全てのシフトは
+\[
+ b_{ij}\leq D+a(A)-\delta(c-i)
+ \qquad(0\leq i\leq c)
+\]
+を満たす。
+\end{lemma}
+\begin{proof}
+$\sqrt{\mathcal P_+A}=A_+$ なので、$A$ の $\mathcal P$-加群としての深さは $s$ である。
+Auslander--Buchsbaum の公式により分解の長さは $c=r-s$ となる。
+また $\omega_{\mathcal P}=\mathcal P(-D)$ であり、有限射の双対性と
+Cohen--Macaulay 性から
+\[
+ \operatorname{Ext}_{\mathcal P}^i(A,\mathcal P(-D))=
+ \begin{cases}\omega_A&i=c,\\0&i\ne c\end{cases}
+\]
+を得る。これらの標準結果には
+\cite[Tags 090V, 0AX0, 0B5A, 0AWS]{StacksProject}を用いる。
+従って $F_i^*=\operatorname{Hom}_{\mathcal P}(F_i,\mathcal P(-D))$ と置けば
+\[
+ 0\longrightarrow F_0^*\longrightarrow\cdots\longrightarrow F_c^*
+ \longrightarrow\omega_A\longrightarrow0
+\]
+も最小斉次自由分解である。
+$F_c^*$ の基底次数は $D-b_{cj}$ であるから、
+$\operatorname{indeg}\omega_A=-a(A)$ により
+$b_{cj}\leq D+a(A)$ となる。
+
+$i<c$ とし、$F_i^*$ の斉次基底元 $e$ を一つ取る。
+次の微分で $e$ が零に写るなら、完全性により $e$ は前の微分の像に属する。
+しかし最小性によりその像は $\mathcal P_+F_i^*$ に含まれ、
+基底元 $e$ がそこに入ることはない。$i=0$ では左端の単射性を使う。
+従って $e$ の像には非零係数を持つ $F_{i+1}^*$ の基底元が存在する。
+その係数の次数は $b_{i+1,j'}-b_{ij}$ であり、
+最小性と $\deg Y_i\geq\delta$ により $\delta$ 以上である。
+これを $F_c^*$ まで繰り返すと
+\[
+ b_{ij}+\delta(c-i)\leq b_{cj'}\leq D+a(A)
+\]
+となる。
+\end{proof}
+
+\begin{corollary}[偶数部分環の生成元と関係式の停止上界]
+\label{inv:even-generation-bound}
+偶数部分環 $A$ は保型重さ $520$ 以下の斉次元で生成され、
+このような生成系に関する全関係イデアルは重さ $1040$ 以下で生成される。
+特に $0<k\leq520$ の各 $A_k$ の基底を全て集めた生成系にも、
+関係式の同じ上界 $1040$ を適用できる。
+\end{corollary}
+\begin{proof}
+補題\ref{inv:nullcone-equations}の33式を $f_1,\ldots,f_{33}$ とする。
+これらが nullcone を切るので、商写像の全射性と零点定理により
+$\sqrt{(f_1,\ldots,f_{33})A}=A_+$ である。
+この有限性は\cite[Proposition 3.1]{Derksen2001}の具体的な適用でもある。
+従って $\mathcal P=\mathbb C[Y_1,\ldots,Y_{33}]$、$Y_i\mapsto f_i$ とすれば、
+$A$ は $\mathcal P$ 上有限である。
+既証の $\dim A=13$、$a(A)=-156$ と、
+33式の重さの最小値 $8$、総和 $836$ を使う。
+前補題では $c=20$、$D+a(A)=680$ であり、
+\[
+ \max_j b_{0j}\leq680-8\cdot20=520,\qquad
+ \max_j b_{1j}\leq680-8\cdot19=528.
+\]
+従って $A$ の最小斉次 $\mathcal P$-加群生成系は重さ $520$ 以下で選べ、
+その線形関係は重さ $528$ 以下で生成される。
+$A_0=\mathbb C$ なので、その生成系を $h_0=1,h_1,\ldots,h_t$ と選べる。
+$f_i$ の重さは最大 $42$ だから、これらと $h_j$ は重さ $520$ 以下で
+$A$ を環として生成する。
+
+環の関係式を得るには
+$Q=\mathcal P[Z_1,\ldots,Z_t]\to A$、$Z_j\mapsto h_j$ と置く。
+単位 $h_0=1$ に対する変数は加えず、以下では $Z_0=1$ と解釈する。
+$F_1\to F_0$ の各斉次列を
+\[
+ \sum_{j=0}^{t}q_j(Y)Z_j=0
+\]
+という重さ $528$ 以下の関係とする。
+さらに各 $1\leq i,j\leq t$ について、加群生成性により斉次な係数で
+\[
+ h_i h_j=\sum_{\nu=0}^{t}b_{ij\nu}(f)h_\nu
+\]
+と展開し、対応する関係
+\[
+ Z_iZ_j-\sum_{\nu=0}^{t}b_{ij\nu}(Y)Z_\nu=0
+\]
+を加える。これらの重さは $\deg h_i+\deg h_j\leq1040$ である。
+後者の関係を繰り返し使うと、任意の $Q$ の元は $Z$ に関して一次以下に還元できる。
+その還元結果が $A$ で零なら、前者の加群の線形関係で生成される。
+従って記載した関係が $\ker(Q\to A)$ 全体を生成する。
+
+最後に、$0<k\leq520$ の各 $A_k$ の基底を集めた生成族を $\mathcal H$ とする。
+その各元は $f_i,h_j$ の重さを保つ多項式として表せるので、
+$Q$ に $\mathcal H$ の変数と重さ $520$ 以下の定義関係を加えてよい。
+逆に各 $f_i,h_j$ ($j>0$) は $\mathcal H$ の同じ重さの元の線形結合である。
+この逆方向の定義関係も加え、線形置換で元の変数を消去しても、
+関係の重さは増加しない。
+ゆえに $\mathcal H$ に関する全関係も重さ $1040$ 以下で生成される。
+より一般に、正の重さ $520$ 以下の任意の斉次環生成系への変更も、
+両生成系間の重さを保つ多項式置換により同様である。
+\end{proof}
+
+この上界は nullcone の有限な有理数計算と、最小自由分解の双対性を使う。
+重さ $520$ までの生成元や重さ $1040$ までの関係式を実際に列挙したという意味ではない。
+また、全環 $R$ の奇数部分には Cohen--Macaulay 性がないので、
+この上界をそのまま $R$ に適用することはできない。
+
+計算の正本は\texttt{scripts/verify\_nullcone.py}であり、
+八次式の核・積空間、二つのchartのGr\"obner基底、mixed transvectantの定数を
+有理数上で再計算する。
 
 \subsection{有限次数の生成元と関係式の完全性}\label{inv:finite-weight-calc}
 実装では，$B_{k,0}$ と $B_{k,1}$ の全単項式を列挙し，$D$ の整数行列の核を
