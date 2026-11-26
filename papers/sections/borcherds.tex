@@ -1,0 +1,558 @@
+% !TeX root = ../e14.tex
+% 2026-11-26 / current mathematical content
+\section{二つの鏡映因子と Borcherds 積}\label{bor:section}
+
+本節では
+\[
+ P=U\oplus E_6(-1),\qquad
+ Q=2U\oplus E_8(-1)\oplus A_2(-1)
+\]
+とし、$E_8,E_6,A_2$ 自体は正定値の根格子とする。
+$\mathcal D$ を $Q$ の一方の type IV 領域、
+$\mathcal D^\bullet$ をその非零 affine cone とする。
+領域の連結成分を保つ群を用いて
+\[
+ \Gamma=\widetilde{\mathrm O}^{+}(Q),\qquad
+ \Gamma_0=\widetilde{\mathrm{SO}}^{+}(Q),\qquad
+ \Gamma'=\mathrm O^{+}(Q)
+\]
+と書く。判別形式には
+$q_Q(x)=(x,x)/2\bmod\mathbb Z$ という規約を用いる。
+このとき
+\[
+ A_Q=Q^\vee/Q\simeq\mathbb Z/3\mathbb Z,\qquad
+ q_Q(1)=-\frac13\bmod\mathbb Z.
+\]
+以下で因子の重複を述べる場合、特に断らなければ
+$\mathcal D$ 上で同一の鏡を一度だけ数える。
+
+\subsection{群と反射の区別}\label{bor:groups}
+
+\begin{proposition}\label{bor:projective-groups}
+$\Gamma'=\Gamma\times\{1,-1\}$ であり、
+$\mathcal D/\Gamma\longrightarrow\mathcal D/\Gamma'$ は粗空間の同型である。
+したがって対応する Baily--Borel compactification も同型である。
+ただし自明指標の保型形式環には
+\[
+ A(\Gamma')=\bigoplus_{k\geq0}A_{2k}(\Gamma)
+\]
+という差がある。右辺では元の重みを保っている。
+\end{proposition}
+
+\begin{proof}
+$\mathrm O(A_Q)\simeq\{1,-1\}$ であり、
+$-\mathrm{id}_Q$ は判別群上で非自明に作用する。
+したがってこの中心元が $\Gamma'/\Gamma$ の生成元を与える。
+$-\mathrm{id}_Q$ は正の二平面の向きを保ち、$\mathcal D$ 上では恒等写像である。
+一方、重み $k$ の関数について
+$f(-Z)=(-1)^k f(Z)$ であるから、
+$\Gamma'$ に関する自明指標は偶数重みの部分と一致する。
+最後に環とその偶数 Veronese 部分環の $\operatorname{Proj}$ は同型である。
+\end{proof}
+
+\begin{proposition}\label{bor:characters}
+$\Gamma^{\mathrm{ab}}\simeq\mathbb Z/2\mathbb Z$、
+$\Gamma_0^{\mathrm{ab}}=1$ である。
+従って $\Gamma$ の複素乗法群への指標は自明指標と $\det$ だけであり、
+$\Gamma_0$ は非自明な指標を持たない。
+\end{proposition}
+
+\begin{proof}
+\cite[Theorem~1.7, Corollary~1.8]{GHS2009} の条件を確認する。
+$\operatorname{rank}_p(Q)$ は、行列式が $p$ と素な部分格子の最大階数とする。
+$Q$ は偶格子で $2U$ を直和因子に持ち、$\det Q=3$ は奇数なので
+$\operatorname{rank}_2(Q)=14\geq6$ である。
+一方、$2U\oplus E_8(-1)$ は階数12のunimodularな直和因子であり、
+これに $A_2(-1)$ の一つの単純根が張る階数1の格子を加えると、
+行列式の絶対値が2の階数13の部分格子を得る。
+階数14の部分格子の行列式は $3[Q:M]^2$ で必ず3で割れるので、
+$\operatorname{rank}_3(Q)=13\geq5$ である。
+また実Witt指数は2で、$U$ 内の $e-f$ は平方 $-2$ を持つため、
+同論文でいうKneser条件も満たす。
+従って引用した定理が二つの可換化を与える。
+$(-2)$-反射は $\Gamma$ に属し行列式 $-1$ を持つので、
+唯一の非自明な指標は $\det$ と同定される。
+\end{proof}
+
+$\operatorname{div}_Q(v)$ を $(v,Q)$ が生成するイデアルの正の生成元とし、
+\[
+ \begin{split}
+ H_2&=\sum_{\substack{v\in Q/\{\pm1\}\\v^2=-2}}v^\perp,\\
+ H_6&=\sum_{\substack{v\in Q/\{\pm1\}\\
+                 v^2=-6,\ \operatorname{div}_Q(v)=3}}v^\perp
+ \end{split}
+ \tag{\ref{bor:section}.1}\label{bor:mirrors}
+\]
+と定める。$H_6$ に全ての $(-6)$-ベクトルを入れてはいけない。
+
+\begin{lemma}\label{bor:reflective-vectors}
+$Q$ の primitive 負ベクトル $v$ の反射
+\[
+ s_v(x)=x-\frac{2(x,v)}{(v,v)}v
+\]
+が整格子 $Q$ を保つための条件は、
+$v^2=-2$、または $v^2=-6$ かつ $\operatorname{div}_Q(v)=3$ である。
+前者の $s_v$ は $\Gamma$ に属し、後者の $s_v$ は $\Gamma$ に属さず
+$-s_v\in\Gamma$ である。
+両者の $\Gamma$ 内の代表元は行列式 $-1$ を持つ。
+\end{lemma}
+
+\begin{proof}
+$v^2=-2d$ とする。
+$v$ が primitive であることから、反射の整性は
+$d\mid\operatorname{div}_Q(v)$ と同値である。
+また primitive ベクトルの divisibility は $|A_Q|=3$ を割る。
+したがって $d=1$ または $d=3$ に限られる。
+$d=1$ のとき divisibility が $3$ なら
+$v/3\in Q^\vee$ の平方の半分が $-1/9$ となり、判別形式に矛盾する。
+ゆえにこの場合は divisibility $1$ である。
+
+$(-2)$-反射は判別群に自明に作用する。
+$(-6)$, divisibility $3$ の場合は $v/3$ が判別群を生成し、
+$s_v(v/3)=-v/3$ となる。
+従って $s_v$ は判別群上で $-1$、$-s_v$ は自明に作用する。
+$Q$ の階数は $14$ なので
+$\det(-s_v)=\det(s_v)=-1$ である。
+負ベクトルの反射と $-\mathrm{id}_Q$ はいずれも
+$\mathcal D$ の連結成分を保つ。
+\end{proof}
+
+\begin{remark}\label{bor:minus-six-warning}
+$U=\mathbb Ze\oplus\mathbb Zf$、$(e,f)=1$ の中の
+$e-3f$ は平方 $-6$、divisibility $1$ であり、反射は整ではない。
+これに対し $A_2(-1)$ の単純根 $\alpha,\beta$ に対し
+$\alpha-\beta$ は平方 $-6$、divisibility $3$ である。
+さらに後者の $v$ と $-v$ は
+$v/3\bmod Q$ が異なるため $\Gamma$ の同じベクトル軌道には属さない。
+鏡 $v^\perp=(-v)^\perp$ の軌道と、符号を区別したベクトルの軌道は別である。
+$P$ とこの $v$ が生成する直交和の判別式は $18$ であり、
+$U\oplus E_7(-1)$ と同一なのは K3 格子内の指数 $3$ の
+\emph{primitive closure} である。
+\end{remark}
+
+\begin{lemma}\label{bor:mirror-orbits}
+$H_2$ と $H_6$ の鏡は、それぞれ $\Gamma$ の一つの軌道をなす。
+従ってそれぞれの像は周期商上の既約因子である。
+\end{lemma}
+
+\begin{proof}
+$Q$ は二つの直交する双曲平面を含む。
+Eichler criterion \cite[Proposition~3.3(i)]{GHS2009} により、
+primitive ベクトルの平方と
+$v/\operatorname{div}_Q(v)\bmod Q$ が一致すれば、
+$\widetilde{\mathrm{SO}}^{+}(Q)\subset\Gamma$ の元で互いに移る。
+$(-2)$-ベクトルは divisibility $1$、判別群の類 $0$ を持つので一軌道である。
+$(-6)$, divisibility $3$ のベクトルには二つの非零判別群成分があるが、
+各鏡の法線の符号を選んで $v/3\bmod Q$ を同じ成分に揃えられる。
+従って符号を忘れた鏡は一軌道である。
+\end{proof}
+
+\begin{proposition}\label{bor:branch}
+射
+\[
+ \mathcal D/\Gamma_0\longrightarrow\mathcal D/\Gamma
+\]
+の divisorial branch locus は $H_2\cup H_6$ の像である。
+これは両成分を被約で数えた支持の主張であり、
+後に現れる保型形式の零因子の重複の主張ではない。
+\end{proposition}
+
+\begin{proof}
+$\Gamma_0$ は $\Gamma$ の行列式の核であり、指数は $2$ である。
+直交領域の有限 stabilizer が余次元一の固定集合を持つ場合、
+その射影的作用は負ベクトルの反射による。
+実際、固定される開部分の張る複素超平面上の固有値は
+実性と直交性から $\pm1$ であり、作用は符号を除いて反射となる。
+Lemma~\ref{bor:reflective-vectors} によって候補は上の二種類に限られる。
+$H_2$ では $s_v$、$H_6$ では $-s_v$ が
+$\Gamma$ 内の行列式 $-1$ の代表元を与える。
+従っていずれの一般点でも被覆は分岐し、それ以外の因子では分岐しない。
+\end{proof}
+
+\subsection{明示的入力と零因子}\label{bor:input-subsection}
+
+標準的な $A_2\hookrightarrow E_8$ と恒等的な $E_8$ 成分を用い、
+\[
+ Q\hookrightarrow \mathrm{II}_{2,26}=2U\oplus3E_8(-1)
+\]
+を固定する。この埋め込みの直交補格子は $K(-1)$、
+$K=E_8\oplus E_6$ である。全ての primitive 埋め込みの一意性は必要としない。
+gluing が与える $A_Q\simeq A_K$ のもとで
+\[
+ \Theta_K(\tau)
+ =\sum_{\gamma\in A_K}
+   \left(\sum_{x\in K+\gamma}q^{(x,x)/2}\right)\mathbf e_\gamma,\qquad
+ q=e^{2\pi i\tau}
+\]
+は $\rho_Q$ 型の重み $7$ のベクトル値保型形式である。
+ここでは $K+\gamma$ は双対格子の剰余類を意味する。
+
+\begin{theorem}\label{bor:explicit-product}
+次の弱正則ベクトル値保型形式を考える：
+\[
+ f_Q=\frac{\Theta_{E_8\oplus E_6}}{\Delta}
+    =\frac{E_4\Theta_{E_6}}{\Delta}
+    \in M_{-5}^{!}(\rho_Q),\qquad
+ \Delta=q\prod_{n\geq1}(1-q^n)^{24}.
+ \label{bor:input}
+\]
+その principal part と定数項は
+\[
+ f_Q=
+ (q^{-1}+336+O(q))\mathbf e_0
+ +\bigl(27q^{-1/3}+O(q^{2/3})\bigr)
+       (\mathbf e_1+\mathbf e_{-1}).
+ \label{bor:principal}
+\]
+Borcherds lift
+$\Phi_{168}=\Psi_Q(f_Q)$ は非零定数倍を除いて
+$\Phi_{12}$ の上記埋め込みに関する準引き戻しであり、
+$\Gamma$ に関する重み $168$、指標 $\det$ の正則保型形式である。
+その零因子は正確に
+\[
+ \operatorname{div}_{\mathcal D}(\Phi_{168})=H_2+27H_6.
+ \label{bor:divisor}
+\]
+\end{theorem}
+
+\begin{proof}
+$\Theta_{E_8}=E_4=1+240q+O(q^2)$、
+$\Theta_{E_6,0}=1+72q+O(q^2)$、
+$\Delta^{-1}=q^{-1}+24+O(q)$ であるから、
+零剰余類の定数項は $240+72+24=336$ となる。
+$E_6^\vee/E_6$ の二つの非零剰余類の最小平方は $4/3$ であり、
+各剰余類にこの平方のベクトルが $27$ 本ある。
+この数え上げは次のように直接確認できる。
+
+$E_8$ の $240$ 本の根を $\mathbb R^8$ で
+\[
+ \{\pm e_i\pm e_j:i<j\}
+ \ \cup\
+ \left\{\frac12(\epsilon_1,\ldots,\epsilon_8):
+ \epsilon_i\in\{\pm1\},\ 
+ \#\{i:\epsilon_i=-1\}\text{ が偶数}\right\}
+\]
+と実現する。
+最初の三座標の和が零の平面を $A_2$ とする。
+射影が零である根は $72$ 本で、これが $E_6$ の根である。
+平方 $2$ の射影は $A_2$ の $6$ 本の根で、それぞれの原像は一つである。
+残る $162$ 本は平方 $2/3$ の $6$ 個の最短 weight に射影され、
+各射影の原像数は $27$ である。
+例えば射影 $(2/3,-1/3,-1/3)$ の原像は、
+整数座標の根から $10$ 本、半整数座標の根から $16$ 本、
+根 $-e_2-e_3$ から $1$ 本、合計 $27$ 本である。
+対応する直交成分の平方は $2-2/3=4/3$ である。
+$E_6$ の非零剰余類の平方は $4/3\bmod2\mathbb Z$ なので、
+これより小さい正の平方はなく、以上で principal part が求まる。
+
+Borcherds の積の定理 \cite[Theorem~13.3]{Borcherds1998} は、
+重みを零剰余類の定数項の半分、
+各鏡上の位数を対応する負指数係数から与える。
+$q^{-1}\mathbf e_0$ は $H_2$ を重複 $1$ で、
+$q^{-1/3}(\mathbf e_1+\mathbf e_{-1})$ は $H_6$ を重複 $1$ で与える。
+後者では $x\in Q^\vee$、$x^2=-2/3$ に対して
+$v=3x$ が primitive、$v^2=-6$、divisibility $3$ であり、
+逆も成り立つ。
+符号を異にする $x$ を一つの鏡として数えるので、
+係数 $27$ をさらに二倍してはいけない。
+負指数係数は以上のみで非負であるから、積は正則である。
+
+Ma の準引き戻し公式 \cite[Theorem~1.1, Example~3.13]{Ma2019} によって、
+unimodular な周囲格子の入力 $1/\Delta$ は
+$\Theta_K/\Delta$ に移る。
+準引き戻しの重みは
+\[
+ 12+\frac{\#R(E_8)+\#R(E_6)}2
+ =12+\frac{240+72}2=168.
+\]
+$\Gamma$ の元は補格子 $K(-1)$ 上で恒等的に延長できるので、
+$\Phi_{12}$ の行列式指標は準引き戻し後も $\det$ である。
+この一般的な準引き戻しと指標の主張は
+\cite[Theorem~5.1]{Wang2024} でも確認できる。
+\end{proof}
+
+\begin{remark}\label{bor:novelty}
+積の構成は Borcherds--Ma の既知の理論の具体的適用である。
+本節の数 $27$、以下の obstruction とこの格子への帰結は
+ここで明示的に導出するが、これらの具体式の新規性は未確認である。
+既知の非 $2$-reflective 性との関係は
+Corollary~\ref{bor:no-pure} の後で述べる。
+\end{remark}
+
+\subsection{無限積の係数を具体的に与える形}\label{bor:jacobi-product}
+
+$L=E_8\oplus A_2$ とし、上記の $L\hookrightarrow3E_8$ に沿う Jacobi theta
+関数の制限を用いて
+\[
+ \varphi(\tau,z)=
+ \frac{\Theta_{3E_8}(\tau,z)}{\Delta(\tau)}
+ \bigg|_{z\in L\otimes\mathbb C}
+ =\sum_{n\in\mathbb Z,\ \ell\in L^\vee}
+        c(n,\ell)q^n e^{2\pi i(\ell,z)}
+\]
+と定める。
+これは格子指数 $L$、重み $0$ の弱正則 Jacobi 形式であり、
+有限格子和と $\Delta^{-1}$ によって全係数を計算できる。
+$W$ を $A_2^\vee$ の平方 $2/3$ の $6$ 個のベクトルの集合とすると、
+\[
+ \varphi
+ =q^{-1}+336+
+   \sum_{r\in R(E_8)\cup R(A_2)} e^{2\pi i(r,z)}
+   +27\sum_{w\in W}e^{2\pi i(w,z)}+O(q).
+\]
+$q=e^{2\pi i\tau}$、$p=e^{2\pi i\omega}$ とし、
+上の有限 weight 系の chamber を一つ固定する。
+\cite[Theorem~4.6]{Wang2024} の規約で、
+非零定数 $C_0$ を除いて
+\[
+ \Phi_{168}(\tau,z,\omega)
+ =C_0q^{31}e^{2\pi i(B,z)}p^{30}
+ \prod_{\substack{n,m\in\mathbb Z,\ \ell\in L^\vee\\(n,\ell,m)>0}}
+ \left(1-q^ne^{2\pi i(\ell,z)}p^m\right)^{c(nm,\ell)}.
+ \label{bor:infinite-product}
+\]
+ここで $(n,\ell,m)>0$ は
+$m>0$、または $m=0,n>0$、または $m=n=0,\ell<0$ を意味し、
+\[
+ B=\frac12\sum_{\ell>0}c(0,\ell)\ell.
+\]
+二つのスカラー Weyl 座標は直接
+\[
+ \begin{split}
+ \frac1{24}\sum_\ell c(0,\ell)
+ &=\frac{336+240+6+27\cdot6}{24}=31,\\
+ \frac1{2\operatorname{rank}L}\sum_\ell c(0,\ell)(\ell,\ell)
+ &=\frac{2(240+6)+(2/3)\cdot27\cdot6}{20}=30
+ \end{split}
+\]
+と求まる。積は標準の cusp 近傍と chamber で収束し、
+保型形式として全領域へ延長される。
+したがって Theorem~\ref{bor:explicit-product} は、
+単に抽象的な積の存在を述べるものではなく、積の全指数を指定している。
+
+\subsection{二つの因子の重複を拘束する明示的 obstruction}
+\label{bor:obstruction-subsection}
+
+正定値 $A_2$ の theta ベクトルを $\Theta$ とする。
+その Weil 表現は $\rho_Q^\vee$ であり、
+\[
+ \Theta_0=1+6q+O(q^2),\qquad
+ \Theta_1=\Theta_{-1}=3q^{1/3}+O(q^{4/3}).
+\]
+Serre 微分
+$D_k=q\,d/dq-(k/12)E_2$ を用いて
+\[
+ G=E_6\Theta+12E_4D_1\Theta
+ \label{bor:cusp-obstruction}
+\]
+と置く。
+
+\begin{lemma}\label{bor:cusp}
+$G\in S_7(\rho_Q^\vee)$ であり、
+\[
+ G_0=-648q+O(q^2),\qquad
+ G_1=G_{-1}=12q^{1/3}+O(q^{4/3}).
+\]
+\end{lemma}
+
+\begin{proof}
+Serre 微分は表現を保ち、重みを $2$ 上げるから、
+$G$ は重み $7$ の正則ベクトル値保型形式である。
+零成分の定数項は $1+12(-1/12)=0$、
+非零成分には元々定数項がないので cusp form となる。
+$E_2=1-24q+\cdots$、
+$E_4=1+240q+\cdots$、
+$E_6=1-504q+\cdots$ を代入すると
+\[
+ \begin{split}
+ [q]G_0
+ &=6-504+12(15/2-20)=-648,\\
+ [q^{1/3}]G_1
+ &=3+12(1/3-1/12)\cdot3=12.
+ \end{split}
+\]
+\end{proof}
+
+\begin{proposition}\label{bor:ratio-for-input}
+$g\in M_{-5}^{!}(\rho_Q)$ の principal part が
+\[
+ a q^{-1}\mathbf e_0+
+ b q^{-1/3}(\mathbf e_1+\mathbf e_{-1})
+\]
+ならば $b=27a$ であり、$g=a f_Q$ である。
+\end{proposition}
+
+\begin{proof}
+自然な双線形 contraction $\langle g,G\rangle$ は、
+上半平面で正則な重み $2$ のスカラー弱正則保型形式である。
+その定数項は $-648a+24b$ である。
+$\langle g,G\rangle\,d\tau$ を compactified modular curve 上の
+meromorphic differential とみると、極は cusp にしかなく、
+その留数は定数項の非零定数倍である。
+留数定理から定数項は零となり、$b=27a$ を得る。
+$g-a f_Q$ は重み $-5$ の正則ベクトル値保型形式である。
+Weil 表現の核は有限指数なので、各成分は有限指数部分群上の
+負重みの正則保型形式となり、零である。
+この証明では obstruction 空間の次元や、
+principal part の存在定理の十分性は用いていない。
+\end{proof}
+
+なお、重み $-5$ の $g\in M_{-5}^{!}(\rho_Q)$ では、
+中心元の作用 $\rho_Q(-I)\mathbf e_\gamma=-\mathbf e_{-\gamma}$ と
+$(-1)^{-5}=-1$ が相殺するため、
+$g_\gamma=g_{-\gamma}$、従って $c_g(m,\gamma)=c_g(m,-\gamma)$ である。
+以下の鏡の位数公式はこの対称性のもとで符号を一度だけ数える。
+
+\begin{theorem}\label{bor:all-supported-products}
+$g\in M_{-5}^{!}(\rho_Q)$ が整数 principal part を持ち、
+$\Psi_Q(g)$ の零と極が $H_2\cup H_6$ にのみ支持されるとする。
+するとある $a\in\mathbb Z$ に対して
+\[
+ g=a f_Q,\qquad
+ \Psi_Q(g)=C\Phi_{168}^{\,a},\qquad
+ \operatorname{div}_{\mathcal D}\Psi_Q(g)=aH_2+27aH_6
+\]
+である。ここで $C\ne0$ は正規化に依存する定数である。
+\end{theorem}
+
+\begin{proof}
+許される負指数は零剰余類では $-1,-2,\ldots$、
+非零剰余類では $-1/3,-4/3,\ldots$ である。
+$-1$ と $-1/3$ 以外の負係数が存在すると仮定し、
+非零係数を持つ最小の指数 $m$ とその剰余類 $\gamma$ を選ぶ。
+このとき $m<-1$ である。
+
+$Q$ の一つの $U$ を $\mathbb Ze\oplus\mathbb Zf$ と書く。
+$\lambda_0=0$ とし、
+$\lambda_1,\lambda_{-1}\in A_2(-1)^\vee$ は
+平方 $-2/3$ の互いに反対の基本 weight とする。
+整数 $N=m-(\lambda_\gamma,\lambda_\gamma)/2$ を用いて
+\[
+ x=e+Nf+\lambda_\gamma\in Q^\vee
+\]
+とおくと、$x^2=2m$、$x\bmod Q=\gamma$ である。
+$e$ の係数が $1$ なので $x$ は $Q^\vee$ で primitive である。
+$\gamma=0$ のときは $x\in Q$ の divisibility も $1$ である。
+$\gamma\ne0$ のとき、$3x\in Q$ は primitive であり
+divisibility は $3$ である。
+従って $x^\perp$ は $H_2,H_6$ のいずれの鏡でもない。
+これは $Q^\vee$ で primitive な同一直線上のベクトルは
+符号を除いて一致し、$m$ が $-1,-1/3$ ではないことからも分かる。
+
+Borcherds 積のこの鏡における位数は
+\[
+ \sum_{j\geq1} c_g(j^2m,j\gamma)
+\]
+である。$m$ の最小性により $j\geq2$ の項は零であるから、
+位数は $c_g(m,\gamma)\ne0$ となる。
+これは支持の仮定に矛盾する。
+従って principal part は Proposition~\ref{bor:ratio-for-input} の形に限られ、
+同命題と lift の乗法性から結論を得る。
+\end{proof}
+
+\begin{corollary}\label{bor:no-pure}
+$\Gamma$ に関する整数重み・有限位数指標の非零 meromorphic 保型形式 $F$ の
+零と極が $H_2\cup H_6$ にのみ支持されるなら、
+ある $a\in\mathbb Z$ に対して $F=C\Phi_{168}^{\,a}$ である。
+特に次の因子は、任意の正整数倍を取っても、
+その零因子として実現されない：
+\[
+ H_2,\qquad H_6,\qquad H_2+H_6.
+\]
+\end{corollary}
+
+\begin{proof}
+Bruinier の converse theorem \cite[Theorem~1.2]{Bruinier2014} は、
+符号を反転した格子
+$Q(-1)\simeq(E_8\oplus A_2)\oplus U\oplus U$
+に適用できる。正定値部分の階数は $10\geq1$ であり、
+必要な $U\oplus U(N)$ は $N=1$ で実際に直和因子として存在する。
+ここでの $H_2,H_6$ はそれぞれ norm と判別群成分で定まる
+special divisor である。Lemma~\ref{bor:mirror-orbits} により各々は一つの鏡軌道なので、
+$\Gamma$-保型性から $F$ の各軌道上の位数は一定であり、
+支持の仮定はその因子がこれらの special divisor の線形結合であることを意味する。
+指標を消す正冪 $F^N$ を取り、
+この定理と Theorem~\ref{bor:all-supported-products} を適用すると、
+$F^N=C_1\Phi_{168}^{\,Na}$ を得る。
+$a$ は $F$ の一般の $H_2$ 上の整数位数である。
+重みも比較すると $\operatorname{wt}(F)=168a$ であり、
+連結な領域上で $(F/\Phi_{168}^{\,a})^N=C_1$ なので比は定数である。
+最後の三つの場合の重複比はそれぞれ $0,\infty,1$ であり、
+必要な比 $27$ と一致しない。
+\end{proof}
+
+純粋な $H_2$ の非存在は既知の $2$-reflective 格子の分類とも整合する。
+実際、\cite[Theorem~6.2(b)]{Wang2024} は、
+$A_1$ 成分を持たない根格子の直交和が $2$-reflective となるためには
+全ての既約成分の Coxeter 数が一致することを要求する。
+$E_8$ と $A_2$ の Coxeter 数はそれぞれ $30$ と $3$ である。
+したがってこの非存在自体を新規結果とは扱わない。
+本節の明示的 cusp form は、この障害と補償因子の重複 $27$ を
+同時に見える形にする。
+
+\subsection{判別式と環の二次拡大に対して得られること}
+\label{bor:ring-consequence}
+
+\begin{proposition}\label{bor:normalization}
+$A=A(\Gamma)$、$B=A(\Gamma_0)$ とおき、
+$D_{336}=\Phi_{168}^2\in A_{336}$ とする。
+次数 $168$ の変数 $T$ を用いると
+\[
+ B=\overline{\,A[T]/(T^2-D_{336})\,}
+\]
+が成り立つ。右辺は
+$\operatorname{Frac}(A)(\Phi_{168})$ 内での整閉包である。
+この主張は右辺の二次超曲面環自体が正規であるとは述べていない。
+\end{proposition}
+
+\begin{proof}
+通常の保型形式環 $B$ は正規である。
+これは正規な period cone 上で、整関係を満たす有理保型形式に
+余次元一の極がなく、正規性と Koecher の原理で延長すること、
+または Baily--Borel の保型形式環の構成から従う。
+有限群 $\Gamma/\Gamma_0$ は $B$ に作用し、不変部分環は $A$ である。
+従って $B$ は $A$ 上整かつ有限である。
+$\Phi_{168}$ はこの群の非自明な指標で変換するので、
+\[
+ [\operatorname{Frac}B:\operatorname{Frac}A]=2,\qquad
+ \operatorname{Frac}B=\operatorname{Frac}A(\Phi_{168}).
+\]
+$A[\Phi_{168}]\subset B$ は $A$ 上整であり、
+$B$ の正規性と整性の推移性から、
+$B$ は $A[\Phi_{168}]$ の上記体内での整閉包と一致する。
+\end{proof}
+
+\begin{remark}\label{bor:cone-versus-proj}
+Proposition~\ref{bor:branch} は $\mathcal D$ の射影的商の主張である。
+$H_6$ の一般点 $[Z]$ を固定する $-s_v$ は
+$\mathcal D^\bullet$ 上では $Z$ を $-Z$ に移す。
+従って同じ鏡の一般点で、非零 cone 上の商写像と
+射影的商写像の ramification は一致しない。
+$H_2$ では反射が $Z$ 自体を固定する。
+したがって $T^2-D_{336}$ の affine な正規化、
+その $\operatorname{Proj}$ の分岐、
+および $\mathcal D$ 上の
+$\operatorname{div}D_{336}=2H_2+54H_6$
+を同じ divisor multiplicity として扱ってはいけない。
+\end{remark}
+
+\begin{remark}\label{bor:discriminant-status}
+$P$-偏極 K3 の ample locus の補集合である純粋な $H_2$ を
+一つの正則保型形式の零因子とする目標には、
+Corollary~\ref{bor:no-pure} の不可能性がある。
+他方、$H_2+27H_6$ には上の明示的 Borcherds 積が存在する。
+また行列式被覆の被約 branch divisor の支持は $H_2\cup H_6$ であり、
+$\Phi_{168}$ はその支持を持つが両成分を同じ重複で定義しない。
+
+Weierstrass chart 上の代数的判別式と $D_{336}$ の同定には、
+その chart の period map、Hodge 束の重みの規格化、
+$H_6$ を横断する延長と零因子を照合する必要がある。
+chart 変換で $54$ 次の零が確認されることは
+$D_{336}$ との強い整合条件であるが、
+chart 上の恒等式だけを大域的な period 比較の証明の代用とはしない。
+さらに Proposition~\ref{bor:normalization} は
+$A$ の有限個の生成元・全関係式を与えず、
+行列式部分が $\Phi_{168}$ 一つで $A$-加群として生成されるとも述べない。
+保型形式環全体の有限表示と生成元の具体化は別に解決すべき課題である。
+\end{remark}
+

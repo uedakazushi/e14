@@ -1,0 +1,115 @@
+% 日本語LuaLaTeX現行稿。2026-11-26 / v0.2
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=24mm]{geometry}
+\usepackage{booktabs,longtable,array}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{conjecture}[theorem]{予想}
+\newtheorem{example}[theorem]{例}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\divis}{div}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\im}{im}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\D}{\mathcal D}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\GammaS}{\widetilde{\mathrm O}^{+}(Q)}
+\newcommand{\GammaO}{\mathrm O^{+}(Q)}
+\title{$U\perp E_6(-1)$ 偏極K3曲面の保型形式環と判別形式}
+\author{Kenji Hashimoto \and Atsuhira Nagano \and Kazushi Ueda}
+\date{2026年11月26日\quad v0.2（研究草稿）}
+\begin{document}
+\maketitle
+\begin{abstract}
+$Q=2U\perp E_8(-1)\perp A_2(-1)$ に対する保型形式環の有限表示を研究する。
+stable群と全直交群の射影商を区別し、重さ168の準引き戻しを
+ベクトル値形式 $\Theta_{E_8\perp E_6}/\Delta$ のBorcherds積として記述する。
+その零因子は $H_2+27H_6$ であり、重さ7の明示的障害形式によって
+この二種類の鏡だけに支持されるBorcherds積の重複度比を決定する。
+Weierstrass係数からは有限生成な半不変式環、二つの局所表示、低重さの具体的元と関係式を得る。
+係数環と保型形式環の全域での比較および有限表示の完成は残る課題として明示する。
+\end{abstract}
+\tableofcontents
+
+\section{問題と結果の範囲}
+\label{sec:introduction}
+本稿の対象は $P=U\perp E_6(-1)$ 偏極K3曲面の12次元モジュライ空間である。
+ここで $E_6,E_8,A_2$ は正定値根格子とし、負符号を明示する。
+K3格子 $\Lambda=3U\perp2E_8(-1)$ 内の標準的原始埋め込みに対し
+$P^\perp\cong Q=2U\perp E_8(-1)\perp A_2(-1)$ とおく。
+第一の目標は、連結成分を保つstable群 $\Gamma=\widetilde{\mathrm O}^{+}(Q)$ の
+保型形式環 $A(\Gamma)$ を有限個の具体的生成元と全関係式で表示することである。
+第二の目標は、幾何学的判別因子とBorcherds積の対応を、重複度まで含めて決定することである。
+
+\subsection{証明された範囲と残る比較}
+格子・群については、$\mathrm O^{+}(Q)=\Gamma\times\{\pm1\}$、
+$(-6)$-鏡のdivisibility条件、determinant被覆の分岐を直接調べる。
+Borcherdsの一般理論を入力として、$\Phi_{168}$ の零因子を $H_2+27H_6$ と求める。
+さらに $A_2$ theta級数のSerre微分により $b=27a$ という主部の障害を明示する。
+これらは係数環と周期領域の未完成な比較に依存しない。
+
+Weierstrass係数については、局所冪零微分の核の対角部分環 $R$ を代数的に定める。
+その有限生成性、局所slice、低重さの元、関係式は係数環の内部で証明・計算する。
+$R\cong A(\Gamma)$ という主張は、周期写像とHodge lineの全域での比較を要する。
+従って本稿は、有限重さの計算を全保型形式環の有限表示と同一視しない。
+主結果の新規性については、下記の一次資料との比較を進めている段階である。
+
+\subsection{先行研究との関係}
+格子偏極K3曲面と周期空間の基本的な対応にはDolgachev \cite{Dolgachev1996}、
+その定義と周期写像の修正にはAlexeev--Engel \cite{AlexeevEngel2025}、
+楕円曲面のWeierstrass表示にはSch\"utt--Shioda \cite{MR2732092} を用いる。
+Hashimoto--Ueda \cite{MR4356167} の $2U\perp E_8(-1)$ に対する環の決定は
+隣接する $U\perp E_8(-1)$ 偏極の場合に当たり、本稿のrank 14の場合の有限表示を与えるものではない。
+Borcherds \cite{Borcherds1998}、Ma \cite{Ma2019} のliftと準引き戻し、
+Bruinier \cite{Bruinier2014} の逆定理は判別形式の構成と障害の入力である。
+保型形式環の非多項式性はWang \cite{Wang2021} の既知分類の帰結であり、
+本研究の新しい非自由性定理として主張しない。
+比較する群・格子と文献の適用範囲は後節で詳述する。
+
+\input{sections/groups}
+\input{sections/geometry}
+\input{sections/invariants}
+\input{sections/borcherds}
+
+\section{有限表示に向けて}
+\label{sec:remaining}
+現在の構造記述は、係数半不変式環の計算とBorcherds積の因子の決定という二つの部分から成る。
+最終的な有限表示には、次の三点が必要である。
+第一に、周期写像がHodge line付きで全ての余次元1の点において係数商と一致することを証明し、
+正規性によって余次元2以上を補う。
+第二に、同時covariant環から対角条件を満たす有限生成系を取り出し、
+Hilbert級数または有効な生成次数上界で全生成性を証明する。
+第三に、関係イデアルの完全性を示し、determinant部分の正規化も計算する。
+低次の核計算はこの問題の入力であり、停止の根拠にはならない。
+
+判別形式については、$H_2$、$H_6$、被約分岐因子、重複度を持つ $\Phi_{168}$ の零因子を
+区別する必要がある。係数判別式の次数336と境界での消失次数54の一致は、
+$\Phi_{168}^{2}$ との比較に具体的な道を与えるが、周期比較の代用にはならない。
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
+

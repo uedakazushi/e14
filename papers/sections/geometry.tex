@@ -1,0 +1,144 @@
+% !TeX root = ../e14.tex
+\section{Weierstrass模型と幾何学的な局所表示}
+\label{sec:geometry}
+
+\subsection{楕円曲面と偏極}
+$U$ の等方基底を $e,f$、$(e,f)=1$ とし、$f$ をnefなファイバー類、
+$e-f$ を切断類に選ぶ。対応する楕円K3曲面のWeierstrass模型を
+\begin{equation}
+ Z^2=Y^3+g_8(X,W)Y+g_{12}(X,W)
+ \quad\subset\mathbb P(1,4,6,1)
+ \label{geo:weierstrass}
+\end{equation}
+と書く。$E_6$ を含む特別ファイバーを $[X:W]=[1:0]$ に置くと、
+Kodairaの型 $\mathrm{IV}^{*},\mathrm{III}^{*},\mathrm{II}^{*}$ に対応して
+\begin{align}
+ g_8(X,W)&=\sum_{i=0}^{5}a_iX^iW^{8-i},\\
+ g_{12}(X,W)&=b_8X^8W^4+\sum_{j=0}^{7}b_jX^jW^{12-j}.
+ \label{geo:coefficients}
+\end{align}
+以下 $b_8=c^2$ とおく。$c$ は $E_6$ の二本の同型の腕のラベルに関係するが、
+この平方根の追加から粗モジュライの二重被覆を推論してはならない。
+
+\begin{proposition}[模型がK3曲面を与える条件]
+\label{geo:k3}
+\eqref{geo:weierstrass} が最小Weierstrass模型で、特異点が有理二重点だけなら、
+その最小解消はK3曲面である。非最小性の条件は、ある底の点 $p$ で
+$\ord_p(g_8)\geq4$ かつ $\ord_p(g_{12})\geq6$ となることである。
+特別点 $[1:0]$ ではこの条件は $a_5=c=b_7=0$ と同値である。
+\end{proposition}
+\begin{proof}
+Weierstrassの基本線束は $\mathcal L=\mathcal O_{\mathbb P^1}(2)$ であり、
+最小楕円曲面の標準束公式は
+$\omega_Y=\pi^*(\omega_{\mathbb P^1}\otimes\mathcal L)\cong\mathcal O_Y$ を与える。
+また $\pi_*\mathcal O_Y=\mathcal O_{\mathbb P^1}$、
+$R^1\pi_*\mathcal O_Y=\mathcal L^{-1}=\mathcal O(-2)$ より
+$H^1(Y,\mathcal O_Y)=0$。従ってK3である。
+有理二重点の解消はcrepantで、同じ結論を重み付き超曲面の随伴公式からも得る。
+最小性の判定と標準束公式は \cite[Sections 4--6]{MR2732092} を用いる。
+$[1:0]$ での消失次数は \eqref{geo:coefficients} から直ちに分かる。
+\end{proof}
+
+\begin{lemma}[除外集合の余次元]
+\label{geo:bad-locus}
+係数空間 $\Spec\C[a_0,\ldots,a_5,b_0,\ldots,b_7,c]$ において、
+上の非最小集合の余次元は少なくとも3である。
+\end{lemma}
+\begin{proof}
+特別点の条件は独立な三座標 $a_5=c=b_7=0$ である。
+有限点 $x=X/W$ を固定すると、次数5の多項式 $F$ の最初の4個のTaylor係数と、
+次数8の多項式 $G$ の最初の6個のTaylor係数を零にする条件は独立な10条件である。
+$G$ の下位8係数だけでも任意の5-jetを与えるので、最高係数を $c^2$ としたことは
+この独立性を変えない。$x$ を動かすincidenceの次元は高々6、係数空間の次元は15である。
+従って有限点由来の集合は余次元少なくとも9であり、主張を得る。
+\end{proof}
+
+\subsection{特別ファイバーの重み付き模型}
+\label{geo:weighted}
+一般の $c\ne0$ では、同じ函数体を持つ模型を
+\begin{equation}
+ Z^2=Y^3+f_{16}(X,W)Y+f_{24}(X,W)
+ \quad\subset\mathbb P(3,8,12,1)
+ \label{geo:e14model}
+\end{equation}
+で与えられる。ここで
+\begin{equation}
+ f_{16}=\sum_{i=0}^5a_iX^iW^{16-3i},\qquad
+ f_{24}=c^2X^8+\sum_{j=0}^7b_jX^jW^{24-3j}.
+\end{equation}
+$W\ne0$ で $x=X/W^3,y=Y/W^8,z=Z/W^{12}$ とすれば
+$z^2=y^3+F(x)y+G(x)$ となり、\eqref{geo:weierstrass} と同じアフィン曲面を得る。
+無限遠曲線 $W=0$ は有理曲線で、一般点の解析では
+$[0:1:1:0]$ に $A_3$、$[1:0:c:0]$ と $[1:0:-c:0]$ に $A_2$ がある。
+実際、それぞれの残留安定化群は $\mu_4,\mu_3,\mu_3$ で、
+曲面の接空間への作用は型 $\frac1r(1,-1)$ である。
+解消すると中心の有理曲線に長さ3,2,2の $(-2)$-鎖が付く。
+交点行列は $T_{3,3,4}\cong U\perp E_6(-1)$ を与える。
+その行列式の絶対値は3なので、この格子がPicard格子の中で非自明な整overlatticeを持つことはない。
+擬ample性を得るには、無限遠因子そのものの引き戻しが例外鎖と直交する点に注意する。
+無限遠の三特異点だけを解消する部分解消を $r:Y^{\partial}\to\overline Y'$ とし、
+無限遠のampleな有理Cartier因子を $H$ と書く。
+負定値の例外交点行列を用いて、無限遠の例外鎖に支持された有効有理因子 $E$ を
+$-E$ が $r$-ampleとなるように選べる。
+十分小さい有理数 $\varepsilon>0$ に対して
+$r^*H-\varepsilon E$ は $Y^{\partial}$ 上でampleである。
+その最小解消 $Y$ への引き戻し $h$ はnefかつbigで、類は $P\otimes\mathbb Q$ に属する。
+もし $P$ の根が $h$ と直交すれば、K3のRiemann--Rochにより符号を選んで有効にでき、
+その成分は全て無限遠以外の残る有理二重点上の例外曲線でなければならない。
+これらの曲線は上の境界グラフと交わらず $P$ 全体に直交するため、
+$P$ の非退化性と矛盾する。
+従って $h$ は $P$ の根の壁上になく、整数倍を取り対応するchamberを選べば
+擬ampleな $P$-偏極を得る。
+
+$c=0$、$a_5\ne0$ では
+\begin{equation}
+ Z^2=Y^3+h_{20}(X,W)Y+h_{30}(X,W)
+ \quad\subset\mathbb P(4,10,15,1),
+\end{equation}
+\begin{equation}
+ h_{20}=\sum_{i=0}^{5}a_iX^iW^{20-4i},\qquad
+ h_{30}=\sum_{j=0}^{7}b_jX^jW^{30-4j}
+\end{equation}
+を用いる。無限遠では残留群の位数が2,4,5となり、それぞれ
+$A_1,A_3,A_4$ の鎖を生じる。中心を含む交点格子は
+$T_{2,4,5}\cong U\perp E_7(-1)$ である。
+$c=a_5=0$ なら最小性から $b_7\ne0$ で、Kodaira型は $\mathrm{II}^{*}$、
+ファイバーと切断を含む格子は $U\perp E_8(-1)$ となる。
+この最後の模型と隣接する保型形式環については \cite[Proposition 3.4]{MR4356167} も参照できる。
+
+\begin{remark}[ここで必要なmoduliの区別]
+上記の模型の構成、交点格子、函数体の一致は直接の幾何学的計算である。
+任意の擬ample $P$-偏極をこの模型で表示し、その同型を完全に記述するには、
+nefな $U$ の選択、指定した $E_6$ の有効根とファイバー成分の対応、
+special locusでの標識の延長を揃える必要がある。
+これらを確認しないまま係数商が全周期空間と同じであるとは主張しない。
+\end{remark}
+
+\subsection{座標変換とHodge character}
+$[X:W]\mapsto[aX+bW:dW]$ という上三角群を $G$ とする。
+係数への作用は $g_m(X,W)\mapsto g_m(G^{-1}(X,W))$、
+対角元では $a_i\mapsto a^{-i}d^{-(8-i)}a_i$、
+$b_j\mapsto a^{-j}d^{-(12-j)}b_j$、$c\mapsto a^{-4}d^{-2}c$ である。
+アフィン $W=1$ での2形式は
+\begin{equation}
+ \Omega=\frac{dx\wedge dy}{2z}
+ =\Res\frac{dx\wedge dy\wedge dz}{z^2-y^3-F(x)y-G(x)}.
+\end{equation}
+重み付き座標に戻して変数変換すれば、periodのscaling characterは
+$\chi(G)=ad$ である。従って重さ $k$ の係数式は対角bidegree $(k,k)$ を持つ。
+元 $a=d=\sqrt{-1},b=0$ は全ての $a_i,b_j$ を固定し、$c$ と $\Omega$ の符号を反転する。
+重み付き射影空間上ではこの元は $z\mapsto-z$ という楕円反転に等しい。
+従って $c$ の符号を忘れることと、Hodge lineを保った商を取ることを混同してはならない。
+
+\begin{assumption}[周期比較で完成させる事項]
+\label{geo:period-comparison}
+指定した偏極とHodge線束を持つWeierstrass係数商が、
+$\Gamma$ のperiod cone商と余次元1まで一致し、両者の正則切断が
+余次元2以上を越えて延長するものとする。
+特に $H_2$ ではPicard--Lefschetz反射による降下、$H_6$ では
+平方根係数・楕円反転・Hodge characterの同時整合を含める。
+\end{assumption}
+この比較が完成すれば、補題\ref{geo:bad-locus}、正規性、Koecher原理により
+後述の係数半不変式環 $R$ と $A(\Gamma)$ を同定できる。
+現時点ではこの比較を独立の未完成部分として残し、係数計算を条件付きでのみ保型形式へ移す。
+

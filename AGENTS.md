@@ -1,0 +1,37 @@
+# e14 の研究・編集指示
+
+2026-11-26 / v1.0
+
+## 入口と目標
+
+最初に `00_research_plan.md`、`README.md`、必要な `notes/research_notes.md` を読む。
+対象は `P=U⊕E6(-1)` 偏極K3曲面、直交補格子は `Q=2U⊕E8(-1)⊕A2(-1)`。
+主目標は保型形式環の有限生成元・関係式と生成元の具体的構成、discriminant の Borcherds 積表示である。
+主原稿は本文を持つ `papers/e14.tex`。節は `papers/sections/`、文献は `papers/references.bib`。
+
+## 正確性と共同原稿
+
+- 原稿に記載された Kenji Hashimoto、Atsuhira Nagano、Kazushi Ueda の著者表示を保持する。編集・保存から共著者の公表承認を推定しない。
+- 正定値根格子の符号、領域の連結成分を保つ群、stable/full、det character、粗空間とHodge lineを区別する。
+- `H2` はprimitive norm -2、`H6` はprimitive norm -6 かつ divisibility 3 の鏡。全てのnorm -6ベクトルを一括しない。
+- 係数半不変式環の厳密計算と、保型形式環との周期比較を分ける。有限重さの計算から全生成性・全関係式を結論しない。
+- 証明済み、外部定理を入力とする帰結、追加仮定付き、未証明、計算による確認を明示し、新規性の未確認を保持する。
+- 誤りが判明したら依存する本文・要約・方針を同時に直す。有用な障害は研究ノートに残すが、訂正履歴を蓄積しない。
+
+## 現行資料と保存
+
+- 研究方針・研究ノート・公表用原稿を現在の成果へ統合する。旧稿・バックアップ・作業日誌・大量の再生成可能出力を現行一式に追加しない。
+- 有効な証明・計算・入力を失わず、整理前に内容を移して参照を確認する。原稿・計算の正本を二重化しない。
+- 原則日本語LuaLaTeX。`research-hub/papers/paper-template.tex`、同 `papers/README.md` を参考に、`.latexmkrc` と `.vscode/` を整合させる。
+- repo直下で `latexmk`。PDFとSyncTeXは `build/`。PDF・組版中間物・キャッシュをGitで追跡しない。VS Code UIでの確認とレシピ相当CLIの成功を区別する。
+- GitHub の `main` を正本とし、通常コミットで保存する。15〜30分を目安に切りのよいところで保存し、他者の変更を保持する。force push、Git履歴の改変、GitHub Actionsの追加・起動をしない。
+- 保存と通常pushは承認不要。privateの公開範囲を維持する。Libraryへの定常的な二重保存やZIPは不要で、push不能時の緊急保存または明示依頼時だけ利用する。既存Libraryファイルは削除しない。
+- 認証制約によりGitHubコネクタのGit Data APIを用いる場合も、最新headを読み、現在のtreeを基に通常の親付きコミットと非forceのref更新を行う。
+
+## 研究の区切り
+
+1. 本repoの原稿・ノート・方針・READMEと再現手順を現状へ更新し、必要な計算・組版・参照を確認して保存する。
+2. 植田側の研究管理として [research-hub](https://github.com/uedakazushi/research-hub) の最新の指示とREADMEを読み、本研究の概要、主要到達点、確実性、核心、次の一手、依存、正本・再開先、実際の資料確認日を更新する。この個人hub作業を他の共著者の義務にはしない。
+3. 詳細todo・証明・作業履歴をhubに複製しない。実質変化がなければ日付だけを更新しない。他研究と並行変更を保持し、hubのmainへ通常保存する。
+4. 対象repo保存とhub更新の成否を別々に確認する。hub更新に失敗しても研究成果の保存を優先し、未反映項目と理由を報告する。
+

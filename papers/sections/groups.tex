@@ -1,0 +1,142 @@
+% !TeX root = ../e14.tex
+% 2026-11-26 / v0.2
+\section{保型形式環と既知の構造定理}
+\label{grp:section}
+
+\subsection{群、重さ、characterの規約}
+$\D$ を $Q$ のIV型領域の一つの連結成分、
+$\D^{\bullet}\subset Q\otimes\C$ をその非零アフィン錐とする。
+$\Gamma=\widetilde{\mathrm O}^{+}(Q)$ は判別群 $A_Q=Q^\vee/Q$ に自明に作用する部分群である。
+有限位数character $\chi$ と整数 $k\geq0$ に対して、
+$M_k(\Gamma,\chi)$ は正則函数 $F\colon\D^\bullet\to\C$ で
+\begin{equation}
+ F(tZ)=t^{-k}F(Z),\qquad F(\gamma Z)=\chi(\gamma)F(Z)
+ \quad(t\in\C^*,\ \gamma\in\Gamma)
+ \label{grp:automorphic-convention}
+\end{equation}
+を満たすものの空間とする。境界の正則性にはKoecher原理を用いる。
+本稿で決定を目指す環は、まず自明characterの
+\begin{equation}
+ A(\Gamma)=\bigoplus_{k\geq0}M_k(\Gamma,1)
+ \label{grp:ring}
+\end{equation}
+であり、$\det$-characterの部分は別に扱う。
+
+命題\ref{bor:projective-groups}に示す通り、
+$\mathrm O^+(Q)=\Gamma\times\{\pm1\}$ であり、両群の $\D$ 上の作用の像は一致する。
+しかしアフィン錐上では中心 $-1$ の作用を忘れられない。
+判別群への作用で定まるcharacterを
+$\varepsilon\colon\mathrm O^+(Q)\to\{\pm1\}$ とすると
+\begin{equation}
+ M_k(\Gamma,1)=M_k(\mathrm O^+(Q),\varepsilon^k),\qquad
+ A(\mathrm O^+(Q))=\bigoplus_{k\geq0}M_{2k}(\Gamma,1).
+ \label{grp:even-part}
+\end{equation}
+従って同じ粗周期空間からでも、Hodge線束の降下の仕方により奇数重さの扱いが変わる。
+
+\subsection{多項式環ではないことは既知である}
+\begin{proposition}[Wangの分類の帰結]
+\label{grp:not-polynomial}
+$A(\Gamma)$ および $A(\mathrm O^+(Q))$ は多項式環ではない。
+\end{proposition}
+\begin{proof}
+Wang \cite[Theorem 4.3]{Wang2021} は
+$M=U\perp U(m)\perp L(-1)$、
+$\widetilde{\mathrm O}^{+}(M)\subset\Gamma'\subset\mathrm O^{+}(M)$
+に対し、自明characterの保型形式環が自由な多項式環なら
+$\rank L\leq8$ であることを示している。
+ここでは $m=1$、$L=E_8\perp A_2$、$\rank L=10$ なので結論を得る。
+\end{proof}
+
+これは具体的な生成元の数、重さ、関係式を与える定理ではない。
+Wang--Williams \cite[Theorems 1.4, 6.8, 6.13]{WangWilliams2024} は
+いくつかの可約根格子に対して非自由な保型形式環の生成系を構成しているが、
+その構造定理は $E_8$ 成分を除外している。
+従って $E_8\perp A_2$ へ直接適用して有限表示を得ることはできない。
+
+Sakai \cite[Theorems 4.17--4.18]{Sakai2026} は
+$W(E_8)$ 不変弱Jacobi形式環を二元四次式と六次式の同時covariant環と同定し、
+最小生成系を与える。
+本稿の二元五次式・八次式のcovariant環とは対象が異なり、
+その194個の生成元をそのまま本稿の生成元と見なすことはできない。
+一方、同論文のTheorem 4.4で説明されるRoberts同型は一般の次数列に対する定理であり、
+後述の半不変式計算に適用できる。
+
+さらにSakai \cite[Sections 5--7 and Appendix A]{SakaiFTheory2026} は
+$U\perp E_8(-1)$ 偏極K3のWeierstrass係数を、
+$2U\perp E_8(-1)$ のEisenstein級数の多項式として具体的に構成する。
+同論文ではその構成と逆周期写像との一致は予想として区別されている。
+本稿の $U\perp E_6(-1)$ の環の有限表示を与える結果ではないが、
+$U\perp E_8(-1)$ へ特殊化した際のFourier--Jacobi展開と正規化の比較に利用できる。
+
+\subsection{周期比較とは独立に構成できる三つの形式}
+$L=E_8\perp A_2$ とおき、正定値格子のJacobi形式には標準内積を用いる。
+$A_2\otimes\C=\{(z_1,z_2,z_3):z_1+z_2+z_3=0\}$ と書き、
+$\vartheta$ を奇Jacobi theta函数、$\eta$ をDedekindのeta函数とする。
+\begin{equation}
+ \phi_{-3,A_2}(\tau,z)
+ =\frac{\vartheta(\tau,z_1)\vartheta(\tau,z_2)\vartheta(\tau,z_3)}{\eta(\tau)^9}
+ \label{grp:theta-block}
+\end{equation}
+は重さ $-3$、指数1の $W(A_2)$ 不変弱Jacobi形式である
+\cite[Notation 3.8 and equation (5.9)]{WangWilliams2024}。
+また同論文のLemma 5.11により、重さ4,6、指数1で
+$E_{4,A_2}=1+O(q)$、$E_{6,A_2}=1+O(q)$ を満たすJacobi形式を取る。
+$\Theta_{E_8}(\tau,z_E)$ は指数1、重さ4の $E_8$ theta函数とする。
+
+\begin{proposition}
+\label{grp:three-lifts}
+次の三つのGritsenko liftは、それぞれ
+$M_8(\Gamma,1)$、$M_{10}(\Gamma,1)$、$M_{13}(\Gamma,1)$ の非零元である。
+\begin{align}
+ \mathcal G_8&=\operatorname{Grit}(\Theta_{E_8}E_{4,A_2}),\nonumber\\
+ \mathcal G_{10}&=\operatorname{Grit}(\Theta_{E_8}E_{6,A_2}),\nonumber\\
+ \mathcal G_{13}&=\operatorname{Grit}(\Theta_{E_8}\Delta\phi_{-3,A_2}),
+ \qquad\Delta=\eta^{24}.
+ \label{grp:explicit-lifts}
+\end{align}
+ここで直交直和に対する積は異なるJacobi変数に関する積であり、
+どの入力も $L$ に対して指数1を持つ。
+\end{proposition}
+\begin{proof}
+$A_2^\vee/A_2$ の各剰余類の最短ベクトルの平方長は $0,2/3,2/3$ である。
+指数1のJacobi形式のFourier係数は、楕円変換によって各剰余類の最短ベクトルに移せる。
+従って弱Jacobi形式の負のJacobi判別量は、最短代表での $q^0$ 項からのみ生じる。
+$E_{4,A_2}$ と $E_{6,A_2}$ の $q^0$ 項は定数1だけなので、両者は正則である。
+$\Delta\phi_{-3,A_2}$ の最短代表での非零係数は $q^1$ 以降にあり、
+その判別量は少なくとも $2-2/3=4/3>0$ である。
+従ってこれも正則Jacobi形式である。
+$\Theta_{E_8}$ との直積は正則性を保ち、重さは順に8,10,13となる。
+
+\cite[Theorem 3.5]{WangWilliams2024} により、正則Jacobi形式のGritsenko liftは
+$\widetilde{\mathrm O}^{+}(2U\perp L(-1))$ の自明characterを持つ正則保型形式である。
+そのFourier--Jacobi展開の指数1の係数は入力そのものである。
+前二者の入力は定数項1を持ち、第三の入力は非零theta積であるから、いずれのliftも非零である。
+\end{proof}
+
+\begin{remark}
+\label{grp:lifts-versus-coefficients}
+命題\ref{grp:three-lifts}は係数環との周期比較を用いない。
+後述する重さ8,10,13の係数半不変式との一致や比例定数は、
+仮定\ref{geo:period-comparison}の完成とFourier--Jacobi展開の照合を要する。
+この三つが保型形式環全体を生成するという主張はしていない。
+\end{remark}
+
+\subsection{格子偏極の定義に関する修正}
+\label{grp:small-cones}
+Dolgachev \cite[Theorem 3.1]{Dolgachev1996} の周期写像の記述を適用する際は、
+原論文の擬ample偏極の定義に修正が必要である。
+Alexeev--Engel \cite[Definition 4.2 and Theorem 4.7]{AlexeevEngel2025} は、
+$P$ の正錐内に十分一般の実ベクトル $h$ を固定し、$h$ の像がbigかつnefであることを要求する。
+これと同値なデータが同論文Definition 4.9のsmall coneである。
+単に $P$ のWeyl chamberがbigかつnefな類を含むという条件では、
+Picard格子が増大する場所における余分な壁を制御できない。
+
+修正後の滑らかなmarked moduliの周期写像は\cite[Theorem 4.7]{AlexeevEngel2025}、
+有理二重点を許した分離的moduliは\cite[Theorem 5.5 and Corollary 5.10]{AlexeevEngel2025}
+によって記述される。
+後者では $P^\perp$ の根のWeyl群による局所商を取ることに注意を要する。
+Weierstrass模型のファイバー類 $f$ をnefにするsmall coneの選択と、
+その模型のHodge線束の比較は仮定\ref{geo:period-comparison}に含める。
+$P=U\perp E_6(-1)$ ではこの注意は実質的であり、
+Weyl chamber内を切る平方長 $-4/3$ の双対格子ベクトルの具体例を研究ノートに与える。

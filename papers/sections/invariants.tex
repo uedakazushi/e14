@@ -1,0 +1,353 @@
+% !TeX root = ../e14.tex
+\section{Weierstrass 係数の半不変式環}\label{inv:section}
+本節では周期写像との比較から独立に，一つの有限生成次数付き代数を構成する．
+二つの局所正規形の交差，具体的な低重さ生成元，判別式の変換則は
+この代数における厳密な結果である．
+これを保型形式環と同一視するには，係数商と周期商の比較，Hodge 線束の同定，
+および境界での延長を別途証明する必要がある．
+したがって以下の有限次数計算だけで保型形式環の全生成を主張しない．
+
+\subsection{局所冪零導分と有限生成性}
+変数を
+\[
+ f(x)=\sum_{i=0}^{5}a_i x^i,\qquad
+ g(x)=c^2x^8+\sum_{j=0}^{7}b_jx^j
+\]
+とし，
+\[
+ B=\mathbb C[a_0,\ldots,a_5,b_0,\ldots,b_7,c]
+\]
+を考える．従来の記法との対応は
+$a_i=u_{i,8-i}$，$b_j=u_{j,12-j}$，$c=u_{4,2}$ である．
+加法群の作用 $x\mapsto x+t$ に対応する局所冪零導分は
+\begin{align}
+ D(a_i)&=(i+1)a_{i+1}\quad(0\leq i<5),&D(a_5)&=0,\notag\\
+ D(b_j)&=(j+1)b_{j+1}\quad(0\leq j<7),&D(b_7)&=8c^2,&D(c)&=0.
+ \label{inv:derivation}
+\end{align}
+二重次数 $(k,\ell)$ を
+\[
+ \deg(a_i)=(4,i-4),\qquad
+ \deg(b_j)=(6,j-6),\qquad
+ \deg(c)=(3,1)
+\]
+と定める．$D$ の二重次数は $(0,1)$ である．
+ここで $\ell$ は行列式一の対角座標変換の有効トーラス重さであり，
+$k$ は Hodge 線束との比較に使う候補重さである．
+\begin{definition}\label{inv:ring}
+係数半不変式環を
+\[
+ R=\bigoplus_{k\geq0}R_k,
+ \qquad R_k=\ker\bigl(D:B_{k,0}\longrightarrow B_{k,1}\bigr)
+\]
+と定める．同値に $R=(\ker D)^{\mathbb G_m}$ である．
+\end{definition}
+実際，対角変換 $\operatorname{diag}(\alpha,\gamma)$ は
+$a_i,b_j,c$ にそれぞれ
+$\alpha^{-i}\gamma^{-(8-i)}$，
+$\alpha^{-j}\gamma^{-(12-j)}$，
+$\alpha^{-4}\gamma^{-2}$ を掛ける．
+$\ell=0$，重さ $k$ の多項式は文字 $(\alpha\gamma)^{-k}$ で変換する．
+
+\begin{proposition}\label{inv:finite}
+$R$ は正規な有限生成 $\mathbb C$-代数である．
+\end{proposition}
+\begin{proof}
+独立変数 $b_8$ を加えた
+$B_0=\mathbb C[a_0,\ldots,a_5,b_0,\ldots,b_8]$ に
+$D(b_j)=(j+1)b_{j+1}$，$D(b_8)=0$ を入れる．
+これは二つの Jordan block を持つ線形の局所冪零導分であり，
+Weitzenb\"ock の有限生成定理により $C=\ker(D|_{B_0})$ は有限生成である．
+また
+\[
+ B=B_0[c]/(c^2-b_8)=B_0\oplus cB_0
+\]
+という $B_0$-加群の直和分解を $D$ が保つため，
+\[
+ \ker(D|_B)=C\oplus cC=C[c]/(c^2-b_8).
+\]
+よって $\ker D$ は有限生成であり，そのトーラス不変式環 $R$ も有限生成である．
+正規整域に作用する群の不変式環は正規である：不変分数体内で整な元は
+元の正規整域に属し，さらに群作用で固定される．これを $B$ に適用する．
+\end{proof}
+この証明は全生成元を列挙するものではない．
+線形段階 $C$ は二元五次式と二元八次式の joint covariants の源係数環でもあり，
+Roberts の同型を使った reductive invariant theory に帰着できる
+\cite[Theorem~4.4]{Sakai2026}．
+
+\subsection{二つの局所 slice と交差表示}
+$a_5\ne0$ 上では $p=a_4/(5a_5)$ として
+\[
+ \widehat f(x)=f(x-p),\qquad \widehat g(x)=g(x-p)
+\]
+と置く．帽子付き係数を $\widehat a_i,\widehat b_j$ と書くと
+$\widehat a_4=0$ である．次の式はすべて $D$-不変かつ $\ell=0$ である：
+\begin{align}
+ z&=c/a_5,&
+ s_{20-4i}&=a_5^{4-i}\widehat a_i\quad(0\leq i\leq3),\notag\\
+ s_2&=\widehat b_7/(8a_5),&
+ s_{30-4j}&=a_5^{6-j}\widehat b_j\quad(0\leq j\leq6).
+ \label{inv:s-coordinates}
+\end{align}
+したがって $z$ の重さは $-1$ で，残りの重さは
+\[
+ 2,6,8,10,12,14,16,18,20,22,26,30
+\]
+である．局所半不変式環は
+\[
+ S=\mathbb C[z,s_2,s_6,s_8,s_{10},s_{12},s_{14},
+ s_{16},s_{18},s_{20},s_{22},s_{26},s_{30}]
+\]
+となる．この主張は，$a_4$ を零にする加法群 slice と，
+$\ell(a_5)=1$ を使って有効トーラスを除く操作から従う．
+
+一方，$c\ne0$ 上では $q=b_7/(8c^2)$ として
+$\widetilde f(x)=f(x-q)$，$\widetilde g(x)=g(x-q)$ と置く．
+\begin{align}
+ t_{16-3i}&=c^{4-i}\widetilde a_i\quad(0\leq i\leq5),\notag\\
+ t_{24-3j}&=c^{6-j}\widetilde b_j\quad(0\leq j\leq6)
+ \label{inv:t-coordinates}
+\end{align}
+が局所半不変式環
+\[
+ T=\mathbb C[t_1,t_4,t_6,t_7,t_9,t_{10},t_{12},t_{13},t_{15},
+ t_{16},t_{18},t_{21},t_{24}]
+\]
+の自由生成元になる．ここで $\widetilde b_7=0$，$\widetilde b_8=c^2$ である．
+
+\begin{proposition}\label{inv:intersection}
+上記の具体的な埋め込みを使うと
+\[
+ R=S\cap T\ \subset\ S[z^{-1}]=T[t_1^{-1}].
+\]
+特に $S,T$ は局所半不変式環であり，その生成元をそのまま大域的な
+正則保型形式の生成元とみなしてはならない．
+\end{proposition}
+\begin{proof}
+$B$ は多項式環で，$a_5,c$ は互いに素なので
+$B=B[a_5^{-1}]\cap B[c^{-1}]$ が分数体内で成立する．
+この等式の両辺で $D$ の核と $\ell=0$ の部分を取ればよい．
+二つの局所式から $t_1=z^{-1}$ であり，共通局所化の等式も従う．
+\end{proof}
+
+変換式を曖昧さなく書くため
+\begin{align*}
+ h_8(x)&=x^5+s_8x^3+s_{12}x^2+s_{16}x+s_{20},\\
+ h_{12}(x)&=z^2x^8+8s_2x^7+s_6x^6+s_{10}x^5+s_{14}x^4
+   +s_{18}x^3+s_{22}x^2+s_{26}x+s_{30},\\
+ k_8(x)&=t_1x^5+t_4x^4+t_7x^3+t_{10}x^2+t_{13}x+t_{16},\\
+ k_{12}(x)&=x^8+t_6x^6+t_9x^5+t_{12}x^4+t_{15}x^3
+   +t_{18}x^2+t_{21}x+t_{24}
+\end{align*}
+と置くと，正しい変換は
+\begin{equation}\label{inv:transition}
+ k_8(x)=z^4h_8\left(\frac{x}{z}-\frac{s_2}{z^2}\right),\qquad
+ k_{12}(x)=z^6h_{12}\left(\frac{x}{z}-\frac{s_2}{z^2}\right)
+\end{equation}
+である．例えば
+\[
+ t_1=z^{-1},\quad t_4=-5s_2z^{-2},\quad
+ t_7=z^{-3}(s_8z^4+10s_2^2),\quad
+ t_6=z^{-2}(s_6z^2-28s_2^2).
+\]
+全ての係数は \eqref{inv:transition} の展開から再生成できる．
+特に，単なる平行移動だけの式や $h_8$ に掛ける係数を $z^5$ とする式は
+この次数付き環の変換式にならない．
+なお，負重さ変数 $z$ を含む商を線束として記述する場合，
+重み付き射影スタックとその粗空間の区別が必要である．
+全て偶数の正重さ上の $\mathcal O(-1)$ を，粗空間上の通常の直線束と
+同一視しない．
+
+\begin{proposition}[局所模型上の収縮]\label{inv:local-contraction}
+$w$ を $T$ の各生成元の重さとすると，$u_w=z^wt_w$ は $S$ の多項式で，
+$u_1=1$，$u_w|_{z=0}=0$ ($w>1$) である．従って局所係数商から
+$\mathbb P(1,4,6,7,9,10,12,13,15,16,18,21,24)$ への写像は
+$z=0$ にも延長し，この因子を $[1:0:\cdots:0]$ に送る．
+\end{proposition}
+\begin{proof}
+\eqref{inv:transition} の $x^i$ の係数に現れる $z$ の最小指数は，
+$k_8$ では $i-6$，$k_{12}$ では $j-8$ である．
+前者に $w=16-3i$ を加えると $10-2i\geq0$ で，等号は $i=5$ のみである．
+後者では $w=24-3j$ を加えると $16-2j>0$ ($0\leq j\leq6$) である．
+$u_1=zt_1=1$ だからこれらは同時には消えない．
+全ての $u_w$ は $S$ の重さ零であるので，係数商へ降下する．
+$z\ne0$ では重み付き射影座標の共通スカラーを $z$ とした元の変換と一致する．
+\end{proof}
+これは局所係数模型上の命題であり，Baily--Borelコンパクト化全体からの
+射の存在や大域的な収縮を証明したものではない．
+
+\subsection{具体的な低重さ生成元と関係式}
+以下の九つの多項式は全て $R$ に属する：
+\begin{align}
+ F_8&=2a_4^2-5a_3a_5,\notag\\
+ F_{10}&=10a_5b_5-12a_4b_6+21a_3b_7-56a_2c^2,\notag\\
+ F_{12}^{(1)}&=15b_6^2-35b_5b_7+56b_4c^2,\notag\\
+ F_{12}^{(2)}&=4a_4^3-15a_3a_4a_5+25a_2a_5^2.
+ \label{inv:first-even}
+\end{align}
+さらに
+\begin{align}
+ H&=2a_5b_4-2a_4b_5+3a_3b_6-7a_2b_7+28a_1c^2,\notag\\
+ J&=3a_3^2-8a_2a_4+20a_1a_5
+ \label{inv:HJ}
+\end{align}
+と置いて
+\begin{align}
+ F_{13}&=cH,\notag\\
+ F_{14}^{(1)}&=10a_5^2b_4-10a_4a_5b_5+4a_4^2b_6
+   +5a_3a_5b_6-7a_3a_4b_7+7a_3^2c^2,\notag\\
+ F_{14}^{(2)}&=a_5H,\notag\\
+ F_{14}^{(3)}&=c^2J,\notag\\
+ F_{15}&=ca_5J
+ \label{inv:first-odd}
+\end{align}
+と定める．$D(H)=D(J)=0$，$\ell(H)=-1$，$\ell(J)=-2$ なので，
+各式の所属は導分と次数を直接計算して確かめられる．
+例えば $F_8=-5s_8$ であり，
+\[
+ F_{10}=10s_{10}+168s_8s_2-56z^2s_{12}
+\]
+だから，局所 $t$ 座標での式に現れる見かけの極が相殺することも直接わかる．
+
+\begin{proposition}\label{inv:first-relation}
+上記九式は $R$ を重さ $15$ まで生成し，その重さでは全て非分解生成元である．
+これらの間に
+\begin{equation}\label{inv:relation28}
+ F_{13}F_{15}=F_{14}^{(2)}F_{14}^{(3)}
+\end{equation}
+という重さ $28$ の関係がある．
+\end{proposition}
+\begin{proof}
+関係式は両辺が $c^2a_5HJ$ に等しいため成立する．
+重さ $15$ 以下の生成主張は，\eqref{inv:derivation} の有限次元核の直接計算で示す．
+重さ $1$--$7,9,11$ の核は零であり，
+重さ $8,10,12,13,14,15$ の核の次元は順に $1,1,2,1,3,1$ である．
+表示した式はそれぞれの次数で線形独立であり，これらの数と一致する．
+最小正重さは $8$ なので，重さ $15$ 以下には正次数元同士の積がない．
+\end{proof}
+
+\subsection{次数別次元と有限範囲の完全性}\label{inv:bounded}
+$B$ の二変数 Hilbert 級数を
+\[
+ \mathcal B(t,u)=
+ \frac{1}{(1-t^3u)
+ \prod_{i=0}^{5}(1-t^4u^{i-4})
+ \prod_{j=0}^{7}(1-t^6u^{j-6})}
+\]
+とする．$u$ に関する定数項を $\operatorname{CT}_u$ と書く．
+\begin{proposition}\label{inv:hilbert}
+$R$ の Hilbert 級数は，形式冪級数として
+\begin{equation}\label{inv:hilbert-formula}
+ \operatorname{Hilb}_R(t)=
+ \operatorname{CT}_u\bigl((1-u^{-1})\mathcal B(t,u)\bigr)+t^3
+\end{equation}
+で与えられる．
+\end{proposition}
+\begin{proof}
+$B=B_0\oplus cB_0$ に分け，$B_0$ を $a$-次数 $a$，$b$-次数 $b$ ごとに見る．
+線形導分 $D$ は
+$\operatorname{Sym}^a(V_5)\otimes\operatorname{Sym}^b(V_8)$
+の $\mathfrak{sl}_2$ 上昇作用素である．
+ここで $V_n$ は最高重さ $n$ の既約表現である．
+通常の $\mathfrak{sl}_2$ 重さと $2\ell$ の差は $3a+4b$ である．
+偶数部分では最高重さ $3a+4b$，奇数部分 $cB_0$ では最高重さ
+$3a+4b-2$ の重複度が $R$ の次元を与える．
+この数が非負なら，最高重さの重複度は当該重さ空間の次元から
+二つ上の重さ空間の次元を引いた値に等しい．
+唯一の例外は奇数部分 $a=b=0$，すなわち $c$ の重さ $3$ であり，
+差分が $-1$ となるので $t^3$ を加えて補正する．
+これが \eqref{inv:hilbert-formula} である．
+\end{proof}
+
+実装では，$B_{k,0}$ と $B_{k,1}$ の全単項式を列挙し，$D$ の整数行列の核を
+有理数上で計算する．既得生成元の全単項式積が張る部分空間を除き，
+$R_+/(R_+)^2$ の次数別基底を取る．重さ $32$ までの結果は次の通りである．
+$d_k=\dim R_k$，$g_k=\dim(R_+/(R_+)^2)_k$ とする．
+\begin{center}\small
+\begin{tabular}{c|rrrrrrrrrrrrr}
+$k$&8&9&10&11&12&13&14&15&16&17&18&19&20\\\hline
+$d_k$&1&0&1&0&2&1&3&1&5&3&7&4&11\\
+$g_k$&1&0&1&0&2&1&3&1&4&3&6&4&8
+\end{tabular}
+\medskip
+
+\begin{tabular}{c|rrrrrrrrrrrr}
+$k$&21&22&23&24&25&26&27&28&29&30&31&32\\\hline
+$d_k$&7&15&10&22&17&31&23&44&35&60&49&83\\
+$g_k$&6&10&8&11&11&13&11&13&12&11&12&11
+\end{tabular}
+\end{center}
+$R_0=\mathbb C$，$R_1=\cdots=R_7=0$ である．
+したがって全ての最小斉次生成系は重さ $32$ 以下だけで $163$ 個の生成元を必要とする．
+これは自由な $13$ 変数環の表示ではなく，局所自由環の交差を計算していることの
+具体的な指標である．
+全ての $d_k$ は独立の $\mathfrak{sl}_2$ 文字計算とも重さ $32$ まで一致した．
+全生成元の積の核については重さ $27$ 以下で関係がなく，重さ $28$ で一次元となり，
+\eqref{inv:relation28} がその基底を与えることを有理数上で確認した．
+この計算は有限次数についての厳密線形代数であり，全次数の生成上界，
+全関係式の生成上界，または形式証明器による検証ではない．
+
+\subsection{判別式の重さと境界での消滅次数}\label{inv:discriminant}
+$\operatorname{disc}_n$ を次数 $n$ の形式的係数に対する通常の判別式とする．
+\[
+ \Delta_t=\frac{\operatorname{disc}_{16}(4k_8^3+27k_{12}^2)}
+                   {\operatorname{Res}_{5,8}(k_8,k_{12})^3},\qquad
+ \Delta_s=\frac{\operatorname{disc}_{16}(4h_8^3+27h_{12}^2)}
+                   {\operatorname{Res}_{5,8}(h_8,h_{12})^3}
+\]
+をまず有理式として定める．
+一般の二つの多項式について，分子は分母の三乗で割り切れる．
+その理由は，resultant の一般点で唯一の単純共通根を持つとき，
+その共通根を分離する横断パラメータ $\varepsilon$ に対し
+$4f^3+27g^2$ の二根の差の二乗がちょうど次数 $3$ で消えるためである．
+resultant は既約であるからこの局所次数が多項式の割り切れ方を与える．
+必要なら普遍係数環で割り切ってから，モニック条件または $g_8=c^2$ を代入する．
+
+\begin{proposition}\label{inv:disc-transform}
+$\Delta_t$ の重さは $336$ であり，二つの局所環の共通局所化では
+\begin{equation}\label{inv:disc54}
+ \Delta_t=z^{54}\Delta_s
+\end{equation}
+が成立する．さらに $z=0$ に沿う $\Delta_t$ の消滅次数は，一般点でちょうど $54$ である．
+\end{proposition}
+\begin{proof}
+$t$ の重さを $\deg x=3$ と合わせると $k_8$ の重さは $16$，
+$k_{12}$ の重さは $24$ である．$4k_8^3+27k_{12}^2$ は重さ $48$ の次数 $16$
+多項式で，最高係数は非零定数 $27$ である．したがってその判別式の重さは
+$3\cdot16\cdot15=720$ である．
+Resultant の重さは
+$8\cdot16+5\cdot24-3\cdot5\cdot8=128$ だから，商の重さは
+$720-3\cdot128=336$ となる．
+
+次に $y=x/z-s_2/z^2$ とする．\eqref{inv:transition} より
+\[
+ 4k_8(x)^3+27k_{12}(x)^2=z^{12}(4h_8(y)^3+27h_{12}(y)^2).
+\]
+判別式と resultant のアフィン変数変換則から
+\begin{align*}
+ \operatorname{disc}_{16}(4k_8^3+27k_{12}^2)
+   &=z^{12(2\cdot16-2)-16\cdot15}
+     \operatorname{disc}_{16}(4h_8^3+27h_{12}^2)
+     =z^{120}\operatorname{disc}_{16}(4h_8^3+27h_{12}^2),\\
+ \operatorname{Res}_{5,8}(k_8,k_{12})
+   &=z^{4\cdot8+6\cdot5-5\cdot8}
+     \operatorname{Res}_{5,8}(h_8,h_{12})
+     =z^{22}\operatorname{Res}_{5,8}(h_8,h_{12}).
+\end{align*}
+これらの商が \eqref{inv:disc54} を与える．
+
+$z=0$ では $h_{12}$ の次数が高々 $7$ となり，
+$4h_8^3+27h_{12}^2$ の次数は $15$，最高係数は $4$ である．
+形式的な次数 $16$ の判別式は，このとき最高係数 $4$ の二乗と
+次数 $15$ の判別式の積に特殊化する．
+一般の係数ではこの判別式も resultant も非零である．
+例えば $h_8=x^5$，$h_{12}=1$ とすれば
+$4h_8^3+27h_{12}^2=4x^{15}+27$ は単純根だけを持ち，resultant も非零である．
+従って $\Delta_s$ は $z=0$ の一般点で非零であり，次数はちょうど $54$ である．
+\end{proof}
+この式は $\Delta_t\in S\cap T=R$ も与える．
+周期写像との比較が成立するなら，$\Delta_t$ は重さ $336$ の大域的形式の候補であり，
+境界鏡に $54$ の重複を持つ．
+従って，この式を $(-2)$ 鏡だけを零因子とする形式の二乗と同一視することはできない．
+準引き戻しの二乗との同一性には，残りの零因子，文字，境界での延長と定数倍の同定を
+それぞれ照合する必要がある．
