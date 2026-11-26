@@ -218,7 +218,12 @@ def verify(max_weight):
         "boundary_module_reciprocity_identity": "t^156 H_N(t) = -H_R(t^-1)+t^-3",
         "boundary_module_agrees_with_T_through_weight": 27,
         "boundary_module_initial_dimensions": boundary_values[:8],
-        "boundary_module_minimum_generator_lower_bound": 15,
+        "boundary_module_minimum_generator_lower_bound_below_weight_8": 15,
+        "boundary_module_minimum_generator_lower_bound": 35,
+        "boundary_module_generator_bound_source": (
+            "15 initial generators plus 20 degrees from the paper\'s axis-evaluation proof; "
+            "the geometric/algebraic proof is not machine-verified here"
+        ),
         "independent_character_check_through_weight": max_weight,
         "dimensions": predicted,
         "scope": "Coefficient ring R; identification with an automorphic ring is separate.",

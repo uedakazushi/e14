@@ -34,6 +34,29 @@ assert r!=0 and d!=0
 assert D==2**120*d
 assert R==2**22*r
 assert sp.cancel(D/R**3-2**54*d/r**3)==0
+
+# The transition is triangular in these orders.  Its determinant controls
+# the canonical-form comparison on the two-chart space (not yet omega_R).
+s_order=[z,s[2],s[8],s[12],s[16],s[20],s[6],s[10],s[14],s[18],s[22],s[26],s[30]]
+t_order=[t[k] for k in [1,4,7,10,13,16,6,9,12,15,18,21,24]]
+jac=sp.Matrix(t_order).jacobian(s_order)
+assert all(jac[i,j]==0 for i in range(13) for j in range(i+1,13))
+assert sp.simplify(sp.prod(jac[i,i] for i in range(13))-5*z**27)==0
+
+# Explicit witnesses used to prove that the two discriminant incidences
+# have their stated generic multiplicities. These are independent of the
+# chart-scaling specialization above; no full universal expansion is used.
+i2_residual=sp.Poly((x**6+1)*(x**8+x**2+4),x)
+assert sp.gcd(i2_residual,i2_residual.diff()).degree()==0
+assert i2_residual.eval(0)!=0
+ii_residual=sp.Poly(4*x+27*(x**7+1)**2,x)
+assert sp.gcd(ii_residual,ii_residual.diff()).degree()==0
+assert ii_residual.eval(0)!=0
+eps=sp.symbols('eps')
+local_disc=sp.Poly(sp.discriminant(4*x**3+27*(x+eps)**2,x),eps)
+assert min(m[0] for m,c in local_disc.terms() if c)==3
 print('PASS: all 13 chart coefficients, weights, and inverse substitution.')
 print('PASS: exact specialized discriminant exponents 120, resultant 22, quotient 54.')
+print('PASS: triangular transition Jacobian is 5*z^27.')
+print('PASS: I2/type-II witnesses have no extra multiple roots; local resultant multiplicity is 3.')
 print('The specialized check supports, but does not replace, the symbolic transformation proof.')

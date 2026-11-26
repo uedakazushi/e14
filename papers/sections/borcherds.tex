@@ -81,7 +81,6 @@ $\operatorname{div}_Q(v)$ を $(v,Q)$ が生成するイデアルの正の生成
  H_6&=\sum_{\substack{v\in Q/\{\pm1\}\\
                  v^2=-6,\ \operatorname{div}_Q(v)=3}}v^\perp
  \end{split}
- \tag{\ref{bor:section}.1}\label{bor:mirrors}
 \]
 と定める。$H_6$ に全ての $(-6)$-ベクトルを入れてはいけない。
 
@@ -680,6 +679,19 @@ $N$ の有限生成性により $R$ 上有限である．$R[\theta]$ を含む�
 次数付き直和から Hilbert 級数が従う．
 \end{proof}
 
+\begin{remark}[元の係数と判別式の平方根による表示]
+\label{bor:coefficient-root-presentation}
+変数 $d$ を $d^2=Q(f,g)$、$\deg(d)=(87,-27)$、$D(d)=0$ として加える。
+この関係は導分とトーラス作用で保たれ、$B\oplus dB$ の分解を保つから
+\[
+ \left(B[d]/(d^2-Q(f,g))\right)^{\Ga\rtimes\Gm}
+ =R\oplus d(\ker D)_{\ell=27}
+ \simeq R\oplus\theta N,\qquad \theta=c^{27}d
+\]
+となる。これは元のWeierstrass係数に直接戻した不変式表示であり、
+最終的な有限生成元・全関係イデアルの列挙とは区別する。
+\end{remark}
+
 \subsection{判別式とdeterminant加群の同定}
 定理\ref{per:ring-comparison}の周期比較を使う。
 二つのsliceは自由な二次元群 $K=\ker\chi$ の商であり、
@@ -761,6 +773,8 @@ $27-j$ である。これらは全て $A(\Gamma)$ 上の加群として非分解
 \end{corollary}
 \begin{proof}
 $t_1^j=z^{-j}\in N$ であり、$\Phi_{168}$ の $H_6$ 位数は27だから
-正則性と表示した位数が従う。境界加群節の軸評価による非分解性と35元の下界を、
+正則性と表示した位数が従う。係数平方根表示では
+$\Psi_{168+j}=d\,a_5^j c^{27-j}$ である。
+系\ref{inv:boundary-module-generator-bound}の非分解性と35元の下界を、
 $N\to\Phi_{168}N$ の次数168の加群同型で移せば残りの主張を得る。
 \end{proof}
