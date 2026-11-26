@@ -174,6 +174,88 @@ def products(gens,k,start=0):
             ans.extend(mul(p,q) for q in products(gens,k-w,j))
     return ans
 
+def verify_explicit_boundary_classes(result):
+    """Certify short bases of ker(rho) in the weight-45/46 quotients.
+
+    Compare with the QQ quotient representatives already computed above;
+    then check the exact Laurent poles in the S chart.  This is a change
+    of basis in finite weights, not a claim of complete module generation.
+    """
+    X,Y,Z,V=sp.symbols('X Y Z W')
+    t1,t4,t6,t9=sp.symbols('t1 t4 t6 t9')
+    z,s2,s6,s10=sp.symbols('z s2 s6 s10')
+    alpha,beta=sp.symbols('alpha beta')
+    to_chart={X:t1,Y:-t4/5,Z:-t6/28,V:t9/112}
+    to_source={X:1/z,Y:s2/z**2,Z:s2**2/z**2-s6/28,
+               V:s2**3/z**3-3*s6*s2/(56*z)+s10*z/112}
+    to_surface={X:alpha,Y:alpha*beta,Z:beta**2,V:beta**3}
+    factors={10:Y*Z-X*V,13:Y*V-X*Z**2}
+    expected={10:s6*s2/(56*z**2)-s10/112,
+              13:s6*s2**2/(56*z**3)+(7*s10*s2-s6**2)/(784*z)}
+    for d,p in factors.items():
+        assert sp.expand(p.subs(to_source,simultaneous=True)-expected[d])==0
+        assert sp.expand(p.subs(to_surface,simultaneous=True))==0
+
+    def chart_polynomial(p):
+        terms=sp.Poly(sp.expand(p.subs(to_chart,simultaneous=True)),
+                      t1,t4,t6,t9,domain=sp.QQ).as_dict()
+        answer={}
+        for exponents,c in terms.items():
+            m=[0]*len(W)
+            for j,e in zip((0,1,2,4),exponents):m[j]=e
+            answer[tuple(m)]=c
+        return answer
+
+    reports=[]
+    for k in (45,46):
+        if k>result['bound']:continue
+        row=result['rows'][k]
+        pairs=[(i,(k-i)//3) for i in range(k%3,28,3)
+               if (k-i)//3>=0 and i+(k-i)//3<=27]
+        forms=[]
+        for i,j in pairs:
+            assert j>=2
+            forms.append(X**i*Z**(j//2) if j%2==0
+                         else X**i*Z**((j-3)//2)*V)
+        specifications=(
+            [(2+6*r,5-r,13,r) for r in range(4)]
+            +[(5+6*r,5-r,10,r) for r in range(3)]
+            if k==45 else
+            [(6*r,6-r,10,r) for r in range(4)]
+            +[(3+6*r,5-r,13,r) for r in range(3)])
+        extra=[]
+        for xp,zp,d,r in specifications:
+            p=X**xp*Z**zp*factors[d]
+            assert sp.expand(p.subs(to_surface,simultaneous=True))==0
+            laurent=sp.expand(p.subs(to_source,simultaneous=True))
+            pole=-min(int(term.as_powers_dict().get(z,0))
+                      for term in sp.Add.make_args(laurent))
+            assert pole==xp+2*zp+(2 if d==10 else 3)
+            assert pole<=27
+            sp.Poly(sp.expand(z**27*laurent),z,s2,s6,s10,domain=sp.QQ)
+            forms.append(p)
+            extra.append({'factor_weight':d,'r':r,'X_power':xp,
+                          'Z_power':zp,'pole_order':pole,
+                          'H6_multiplicity_after_Phi168':27-pole})
+        explicit=[chart_polynomial(p) for p in forms]
+        assert all(sum(e*w for e,w in zip(m,W))==k
+                   for p in explicit for m in p)
+        original=[{tuple(m):sp.Rational(c) for c,m in r['T_terms']}
+                  for r in row['representatives_R']]
+        dimension=row['indecomposables_R']
+        assert len(pairs)==row['unstable_image_dimension']
+        assert len(explicit)==dimension
+        mons=monomials(k)
+        assert len(pivots(original,mons))==dimension
+        assert len(pivots(explicit,mons))==dimension
+        assert len(pivots(original+explicit,mons))==dimension
+        reports.append({'weight':k,'quotient_dimension':dimension,
+                        'surface_representatives':[{'i':i,'j':j} for i,j in pairs],
+                        'kernel_classes':extra,'basis_change_verified_over':'QQ',
+                        'source_poles_verified':True,'rho_kernel_verified':True})
+    return {'coordinates':'X=t1, Y=-t4/5, Z=-t6/28, W=t9/112',
+            'factors':{'V10':'Y*Z-X*W','V13':'Y*W-X*Z**2'},'weights':reports}
+
 def calculate(input_path,K):
     assert K>=0
     raw=Path(input_path).read_bytes()
@@ -255,7 +337,7 @@ def calculate(input_path,K):
                    for r in result if r['weight']%2==0)
     odd_extra=sum(r['indecomposables_Reven']-r['unstable_image_dimension']
                   for r in result if r['weight']%2)
-    return {'bound':K,'T_weights':W,'exact_over':'QQ',
+    answer={'bound':K,'T_weights':W,'exact_over':'QQ',
             'input_sha256':hashlib.sha256(raw).hexdigest(),
             'input_spanning_verified':True,'source_membership_reverified':True,
             'boundary_kernel_certificates':certificates,
@@ -263,6 +345,8 @@ def calculate(input_path,K):
             'rows':result,'global_lower_bound_R':405+extra,
             'global_lower_bound_even':196+even_extra,
             'global_lower_bound_odd':209+odd_extra}
+    if K>=45:answer['explicit_boundary_classes']=verify_explicit_boundary_classes(answer)
+    return answer
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)

@@ -81,6 +81,10 @@ def table_digest(table):
 
 def calculate(source_path, extension_path, maximum, first_syzygies=False):
     data = json.loads(source_path.read_text())
+    if first_syzygies:
+        # This basis is rebuilt below, including every old weight.  Releasing
+        # the unused input avoids retaining two large syzygy certificates.
+        data.pop('first_syzygy_spaces', None)
     extension = json.loads(extension_path.read_text())
     available = max(row['weight'] for row in data['dimensions'])
     assert [r['weight'] for r in data['dimensions']] == list(range(1, available+1))

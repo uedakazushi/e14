@@ -6,7 +6,8 @@ It constructs all octic diagonal kernels in coefficient degrees 2,...,7,
 selects eight equations, certifies both chart radicals, and verifies the mixed
 transvectant normal forms, the eight-element regular sequence, and the sharp
 minimum weights of a ninth and a tenth element. It also checks an alternative
-23-equation family without replacing the original family used by module code.
+23-equation family without replacing the original family used by module code,
+and the explicit quadric component forcing an eleventh weight of at least 48.
 This is finite exact algebra, not a formal
 proof of the geometric descent or associated-prime arguments.
 """
@@ -159,7 +160,7 @@ def verify_regular_five(a, b, q2, q3, g12, j10, u, v):
 
 
 def verify_regular_eight_and_ninth(a, b, u, v, kernels, quintic):
-    """Exact source checks through the tenth form and two sharp weights.
+    """Exact source checks through the tenth form and the eleventh obstruction.
 
     Uses this module's sp and transvectant globals.  The geometric CM,
     associated-prime, and nullcone-descent arguments are in the manuscript.
@@ -407,6 +408,91 @@ def verify_regular_eight_and_ninth(a, b, u, v, kernels, quintic):
                      for e in range(36//weight+1) if old+e*weight < 36}
     assert set(tenth_obstruction_weights).isdisjoint(reachable)
 
+    # The sixth stratum after nine equations has the normalized family
+    # f=a1*x, g=x^8+b3*x^3+b1*x+b0; M36 restricts to b1*b3.
+    # Its b1=0 branch has invariant image C[b0,a1^2,a1*b3,b3^2].
+    quadric_family = {
+        a[5]:0,a[4]:0,a[3]:0,a[2]:0,a[0]:0,
+        b[8]:1,b[7]:0,b[6]:0,b[5]:0,b[4]:0,b[2]:0,b[1]:0,
+    }
+    sixth_nine_family = quadric_family.copy()
+    del sixth_nine_family[b[1]]
+    equal(m36.subs(sixth_nine_family),b[1]*b[3])
+    assert all(sp.expand(form.subs(quadric_family)) == 0
+               for form in nine_forms+[m36])
+    octic_invariant = transvectant(full_g,full_g,8,u,v)
+    p24 = sp.expand(octic_invariant*b[8]**2)
+    p26 = source_transvectant(f**2,10,g**3,24,8)
+    full_fg3 = transvectant(full_f,full_g,3,u,v)
+    p28 = source_transvectant(full_fg3.subs({u:x,v:1}),7,g**3,24,6)
+    p30 = kernels[8]
+    quadric_forms = [p24,p26,p28,p30]
+    quadric_weights = [24,26,28,30]
+    quadric_constants = [3251404800,1195656969830400,65547275673600,1]
+    quadric_images = [b[0],a[1]**2,a[1]*b[3],b[3]**2]
+    for form,weight,constant,image in zip(
+            quadric_forms,quadric_weights,quadric_constants,quadric_images):
+        derivative = sum((i+1)*a[i+1]*sp.diff(form,a[i]) for i in range(5))
+        derivative += sum((i+1)*b[i+1]*sp.diff(form,b[i]) for i in range(8))
+        equal(derivative,0)
+        for mon in sp.Poly(form,*a,*b,domain=sp.QQ).as_dict():
+            assert sum(e*w for e,w in zip(mon,[4]*6+[6]*9)) == weight
+            assert sum(e*w for e,w in zip(mon,[i-4 for i in range(6)]+
+                                              [j-6 for j in range(9)])) == 0
+        equal(form.subs(quadric_family),constant*image)
+    equal(quadric_images[2]**2,quadric_images[1]*quadric_images[3])
+    quadric_jacobian = sp.Matrix([
+        [sp.diff(image,z) for z in (b[0],a[1],b[3])]
+        for image in (quadric_images[0],quadric_images[1],quadric_images[3])
+    ]).det()
+    equal(quadric_jacobian,4*a[1]*b[3])
+    # ell=0 yields p=(3m+3q+6r)/2, hence m+q even and
+    # k=13m+15q+24r. The image has weights 24,26,28,30.
+    quadric_reachable = {0}
+    for weight in quadric_weights:
+        quadric_reachable = {old+e*weight for old in quadric_reachable
+            for e in range(48//weight+1) if old+e*weight < 48}
+    assert set([42,44,46]).isdisjoint(quadric_reachable)
+    missing_monomials = {}
+    for weight in (42,44,46):
+        solutions = [(m,q,r,p)
+            for m in range(weight//4+1)
+            for q in range(weight//6+1)
+            for r in range(weight//6+1)
+            for p in range(weight//6+1)
+            if 4*m+6*(p+q+r) == weight and 2*p == 3*m+3*q+6*r]
+        assert not solutions
+        missing_monomials[str(weight)] = solutions
+    # The C0 beta=0 branch kills the remaining multiples of six below 42;
+    # the C1 principal cut kills all weights not divisible by six.
+    eleventh_c0_weights = [20,22,26]
+    eleventh_c0_reachable = {0}
+    for weight in eleventh_c0_weights:
+        eleventh_c0_reachable = {old+e*weight for old in eleventh_c0_reachable
+            for e in range(42//weight+1) if old+e*weight < 42}
+    assert set(range(6,42,6)).isdisjoint(eleventh_c0_reachable)
+    eleventh_certificate = {
+        'eleventh_quadric_source_family':'f=a1*x; g=x^8+b3*x^3+b0',
+        'eleventh_sixth_nine_M36_restriction':'b1*b3',
+        'eleventh_quadric_ten_equations_vanish':'PASS',
+        'eleventh_quadric_forms':[
+            '(g,g)_8*g(w)^2','(f^2,g^3)_8(w)',
+            '((f,g)_3,g^3)_6(w)','K_(5,1)'],
+        'eleventh_quadric_form_weights':quadric_weights,
+        'eleventh_quadric_evaluation_constants':quadric_constants,
+        'eleventh_quadric_normalized_images':[str(z) for z in quadric_images],
+        'eleventh_quadric_D_and_gradings':'PASS',
+        'eleventh_quadric_ring':'QQ[U,V,W,Z]/(W^2-V*Z)',
+        'eleventh_quadric_image_jacobian':str(quadric_jacobian),
+        'eleventh_quadric_missing_source_monomials':missing_monomials,
+        'eleventh_C0_branch_semigroup_weights':eleventh_c0_weights,
+        'eleventh_C0_branch_missing_weights':list(range(6,42,6)),
+        'eleventh_necessary_weight_lower_bound':48,
+        'eleventh_existence_at_bound_proved':False,
+        'eleventh_obstruction_scope':
+            'all A_k with 0<k<48 after the fixed ten forms; geometric proof in manuscript',
+    }
+
     return {'eight_regular_sequence_source_D_and_gradings':'PASS',
             'eight_regular_sequence_direct_transvectants':'PASS',
             'sixth_source_normal_forms':'PASS',
@@ -438,7 +524,8 @@ def verify_regular_eight_and_ninth(a, b, u, v, kernels, quintic):
             'tenth_C0_semigroup_weights':tenth_semigroup_weights,
             'tenth_C0_missing_weights':tenth_obstruction_weights,
             'tenth_minimum_homogeneous_weight':36,
-            'tenth_minimality_scope':'all A_k with 0<k<36 after the fixed nine forms; geometric proof in manuscript'}
+            'tenth_minimality_scope':'all A_k with 0<k<36 after the fixed nine forms; geometric proof in manuscript',
+            **eleventh_certificate}
 
 
 def main():
