@@ -3,7 +3,7 @@
 
 Requires Python 3 and SymPy. No input files or random choices.
 It constructs all octic diagonal kernels in coefficient degrees 2,...,7,
-checks their two chart ideals, and verifies the mixed transvectant normal
+selects eight equations, certifies both chart radicals, and verifies the mixed transvectant normal
 forms used in the proof. This is finite exact algebra, not a formal proof.
 """
 
@@ -105,6 +105,14 @@ def main():
     u, v, A, B, C, q = sp.symbols('u v A B C q')
     kernels, dimensions = octic_kernels(b)
     octic_generators, octic_degrees, new_counts = remove_octic_products(b, kernels, dimensions)
+    full_octic_generators = octic_generators
+    selected_indices = [0, 2, 5, 6, 8, 13, 16, 17]
+    selected_kernel_labels = [(2, 0), (3, 1), (4, 3), (5, 1),
+                              (5, 4), (6, 9), (7, 11), (7, 12)]
+    octic_generators = [full_octic_generators[i] for i in selected_indices]
+    octic_degrees = [octic_degrees[i] for i in selected_indices]
+    assert octic_degrees == [2, 3, 4, 5, 5, 6, 7, 7]
+    assert sum(6*d for d in octic_degrees) == 234
     first = sp.groebner(
         [p.subs({b[8]: 1, b[7]: 0}) for p in octic_generators], *b[:7],
         order='lex', domain=sp.QQ
@@ -122,9 +130,13 @@ def main():
         56*b[4] + 15*b[6]**2,
         7*b[5]**2 + 4*b[6]**3,
     ]
-    assert [p.as_expr() for p in first.polys] == [
-        sp.Poly(p, *b[:7], domain=sp.QQ).monic().as_expr() for p in expected
-    ]
+    # Exact power-membership certificates. They imply that every common
+    # zero of the selected equations satisfies all reference equations.
+    # No radical computation or probabilistic rank test is assumed.
+    first_chart_powers = [3, 2, 2, 2, 2, 4, 2, 3, 2, 1, 4]
+    for polynomial, exponent in zip(expected, first_chart_powers):
+        assert first.reduce(sp.expand(polynomial**exponent))[1] == 0
+    assert len(first.polys) == 15
     parameterization = dict(zip(b[:7], [
         -7*q**8, 48*q**7, -140*q**6, 224*q**5, -210*q**4,
         112*q**3, -28*q**2
@@ -138,6 +150,14 @@ def main():
     third = kernels[0].subs({b[8]: 0, b[7]: 0})
     assert sp.Poly(third, b[6]).degree() == 2 and third != 0
     assert sp.expand(kernels[0] - (56*b[4]*b[8]-35*b[5]*b[7]+15*b[6]**2)/56) == 0
+
+    # Every smaller-weight even invariant vanishes at f=0, g=x^8+x:
+    # a surviving diagonal monomial has 2*e8=5*e1, hence degree >=7.
+    weight42_point = {x: 0 for x in b}
+    weight42_point.update({b[1]: 1, b[8]: 1})
+    offset7 = sum(dimensions[:-1])
+    assert all(p.subs(weight42_point) == 0 for p in kernels[:offset7])
+    assert kernels[offset7+11].subs(weight42_point) == 1
 
     # Four quintic equations a5^(r-1) * coefficient_(5-r)(f(x-p)).
     p = a[4] / (5*a[5])
@@ -153,6 +173,19 @@ def main():
 
     source = lambda p: sp.expand(p.subs({u: 1, v: 0}))
     g = sum(b[i]*u**i*v**(8-i) for i in range(9))
+    full_f = sum(a[i]*u**i*v**(5-i) for i in range(6))
+    global_q2 = transvectant(full_f, full_f, 2, u, v)/80
+    assert sp.expand(source(global_q2)-quintic[0]) == 0
+    assert sp.expand(global_q2.subs({u:0,v:1})-(a[0]*a[2]-sp.Rational(2,5)*a[1]**2)) == 0
+    quadric_matrix = sp.hessian(quintic[0], (a[3],a[4],a[5]))/2
+    assert quadric_matrix.det() != 0  # rank 3, hence geometrically irreducible
+    global_f10 = transvectant(full_f, g, 3, u, v)
+    f10_source = 36*(10*a[5]*b[5]-12*a[4]*b[6]+21*a[3]*b[7]-56*a[2]*b[8])
+    assert sp.expand(source(global_f10)-f10_source) == 0
+    regular_pair_point = {x:0 for x in list(a)+list(b)}
+    regular_pair_point.update({a[5]:1,b[5]:1})
+    assert quintic[0].subs(regular_pair_point) == 0
+    assert f10_source.subs(regular_pair_point) == 360
     for n in range(1, 7):
         obtained = source(transvectant(A**n*u**(5*n), g, n+2, u, v))
         constant = factorial(5*n)//factorial(4*n-2)*factorial(n+2)
@@ -183,29 +216,75 @@ def main():
         value = source(transvectant(left, right, r, u, v)).subs(substitution)
         ratio = sp.cancel(value/target)
         assert ratio.is_Rational and ratio != 0
+    # Each of the mixed n=1,...,6 equations is necessary among this family.
+    # For n0, take w=(1,0), f=u^5, g=u^(6-n0)v^(n0+2).
+    # This point is outside the nullcone but kills all other 22 equations.
+    # The finite-sevenfold-root octic case alone would miss these points.
+    for n0 in range(1, 7):
+        degree = 6-n0
+        counter_f, counter_g = u**5, u**degree*v**(8-degree)
+        counter_h = transvectant(counter_g, counter_g, 2, u, v)
+        counter_mixed = [source(transvectant(counter_f**n, counter_g, n+2, u, v))
+                         for n in range(1, 7)]
+        assert [i+1 for i,x in enumerate(counter_mixed) if x] == [n0]
+        for left,right,order in [(counter_f,counter_g**2,5),
+                                 (counter_f**2,counter_g**3,8),
+                                 (counter_f,counter_h**2,5),
+                                 (counter_f,counter_g*counter_h,5),
+                                 (counter_f,counter_h,3)]:
+            assert source(transvectant(left,right,order,u,v)) == 0
+        counter_a = {a[i]: int(i == 5) for i in range(6)}
+        counter_b = {b[i]: int(i == degree) for i in range(9)}
+        assert all(e.subs(counter_a) == 0 for e in quintic)
+        assert all(e.subs(counter_b) == 0 for e in octic_generators)
     weights = ([8, 12, 16, 20] + [6*d for d in octic_degrees]
                + [4*n+6 for n in range(1, 7)] + [16, 26, 28, 22, 16])
-    assert len(weights) == 33 and sum(weights) == 836
+    assert len(weights) == 23 and sum(weights) == 518
     codimension = len(weights) - 13
     last_shift_bound = sum(weights) - 156
-    module_bound = last_shift_bound - min(weights)*codimension
-    linear_relation_bound = last_shift_bound - min(weights)*(codimension-1)
-    assert codimension == 20 and last_shift_bound == 680
-    assert min(weights) == 8 and module_bound == 520 and linear_relation_bound == 528
+    sorted_weights = sorted(weights)
+    # Q2 and (f,g)_3 are a regular sequence, of weights 8 and 10.
+    # Quotienting the polynomial resolution preserves all minimal shifts.
+    remaining_weights = sorted_weights.copy()
+    for weight in [8, 10]:
+        remaining_weights.remove(weight)
+    assert len(remaining_weights) == 21 and sum(remaining_weights) == 500
+    assert (sum(remaining_weights) + (-156+8+10)) == last_shift_bound
+    sigma_c = sum(remaining_weights[:codimension])
+    sigma_c_minus_one = sum(remaining_weights[:codimension-1])
+    module_bound = last_shift_bound - sigma_c
+    linear_relation_bound = last_shift_bound - sigma_c_minus_one
+    assert codimension == 10 and last_shift_bound == 362
+    assert sigma_c == 164 and sigma_c_minus_one == 142
+    assert min(weights) == 8 and module_bound == 198 and linear_relation_bound == 220
     print(json.dumps({
         'status': 'PASS', 'coefficient_field': 'QQ',
         'octic_kernel_dimensions_d2_to_d7': dimensions,
         'octic_new_counts_d2_to_d7': new_counts,
+        'octic_selected_kernel_labels': selected_kernel_labels,
+        'octic_selected_original_indices': selected_indices,
         'octic_equation_count': len(octic_generators),
+        'octic_equation_weight_sum': sum(6*d for d in octic_degrees),
+        'first_chart_radical_certificate_powers': first_chart_powers,
         'first_chart_groebner_basis_size': len(first.polys),
         'second_chart_ideal': '(b0,b1,b2,b3,b4,b5)',
         'mixed_transvectant_normal_forms': 'PASS',
+        'weight42_necessary_even_generator': 'K_(7,11)(x^8+x)=1',
+        'mixed_n1_to_n6_omission_counterexamples': 'PASS',
         'nullcone_equation_max_automorphic_weight': 42,
         'nullcone_equation_max_standard_degree': 35,
         'nullcone_equation_count': len(weights),
         'nullcone_equation_weight_sum': sum(weights),
         'resolution_codimension': codimension,
         'resolution_last_shift_bound': last_shift_bound,
+        'nullcone_sorted_weights': sorted_weights,
+        'regular_sequence_weights': [8,10],
+        'regular_sequence_normal_forms': 'PASS',
+        'quotient_polynomial_weights': remaining_weights,
+        'quotient_polynomial_weight_sum': sum(remaining_weights),
+        'quotient_a_invariant': -138,
+        'koszul_sigma_c': sigma_c,
+        'koszul_sigma_c_minus_one': sigma_c_minus_one,
         'even_ring_generation_bound': module_bound,
         'even_ring_module_relation_bound': linear_relation_bound,
         'even_ring_algebra_relation_bound': 2*module_bound,

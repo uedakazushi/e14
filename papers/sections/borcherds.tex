@@ -781,16 +781,131 @@ $N\to\Phi_{168}N$ の次数168の加群同型で移せば残りの主張を得�
 \end{proof}
 
 \begin{corollary}\label{bor:full-generator-lower-bound}
-全指標環 $A(\Gamma_0)$ は少なくとも $712$ 個の斉次代数生成元を必要とする。
+全指標環 $A(\Gamma_0)$ は少なくとも $716$ 個の斉次代数生成元を必要とする。
 また、その determinant 部分には重さ $249$ の加群生成元が必ず現れる。
 \end{corollary}
 \begin{proof}
 $A(\Gamma_0)=R\oplus M$、$M=\Phi_{168}N$ と置く。
 非分解商の determinant 部分は $M/R_+M$ なので、
 命題\ref{inv:boundary-computed-lower-bound}から少なくとも493次元である。
-$M$ の最小重さは168だから、重さ40以下では $M^2$ の寄与はない。
-従って $R$ の219個の非分解元もこの非分解商で独立に残り、
-$493+219=712$ を得る。
+$M$ の最小重さは168だから、重さ42以下では $M^2$ の寄与はない。
+従って $R$ の重さ40以下の219個と重さ42の4個の非分解元も
+この非分解商で独立に残り、$493+219+4=716$ を得る
+（命題\ref{inv:even-module-computation}）。
 最後の主張は注意\ref{inv:boundary-det-high-weights}の
 $\Phi_{168}Z^{12}W$ の非分解性による。
+\end{proof}
+
+\subsection{全 determinant 加群の有限族と関係の停止上界}
+\begin{lemma}[境界加群の有限な transvectant 生成族]
+\label{bor:boundary-effective}
+定理\ref{inv:effective-bound}で構成した源係数 $q_i$ を使うと、
+\[
+ \left\{
+ c^{-27}\left(c^e\prod_iq_i^{\nu_i}\right)\big|_{b_8=c^2}:
+ e+\sum_i\nu_i\leq739,\quad
+ e+\sum_i\ell_i\nu_i=27
+ \right\}
+\]
+は $N$ の有限な $R$ 加群生成族である。
+この族の生成重さは27550以下である。
+従って全指標環 $\mathcal A=R\oplus\Phi_{168}N$ は
+保型重さ27750以下の元で生成される。
+\end{lemma}
+\begin{proof}
+$\mathcal K=C[c]/(c^2-b_8)$ であり、$C$ は $q_i$ で生成される。
+従って $\mathcal K_{\ell=27}$ の各元は、$q_i,c$ に関する
+$\ell$-重さ27の単項式の線形結合で表される。
+このような単項式から、非定数で $\ell$-重さ零の部分単項式を
+取れる限り取り除く。取り除いた部分の像は $R$ の元である。
+残りを $M$ とすると、その $\ell$-重さは27のままであり、
+非空な重さ零の部分多重集合を持たない。
+
+$M$ の重さ列に一個の補助的な重さ $-27$ を加えると、
+和が零になる原始的な列になる。
+実際、補助項を含まない真の零和部分集合は $M$ の条件に反し、
+補助項を含む真の零和部分集合があれば、その補集合が $M$ の
+非空な零和部分集合となる。
+$q_i,c$ と補助項の重さは全て $[-729,11]$ に入るため、
+補題\ref{inv:torus-length}の議論により補助項を含む長さは740以下、
+従って $M$ の長さは739以下である。
+既証の $N=c^{-27}\mathcal K_{\ell=27}$ により、記載した族が $N$ を生成する。
+
+各 $q_i$ について $k_i\leq\frac32m_i-3\ell_i$、$m_i\leq25$ であり、
+$c$ には上界計算用の数4を割り当てられる。
+$\ell(M)=27$ と $\deg_k(c^{-27})=-81$ から
+\[
+ \deg_k(c^{-27}M)
+ \leq\frac32\cdot25\cdot739-3\cdot27-81
+ =27550+\frac12.
+\]
+重さは整数なので27550以下である。
+$\Phi_{168}N$ の生成重さは従って27718以下となり、
+$R$ の27750という上界と合わせると最後の結論を得る。
+\end{proof}
+
+\begin{remark}
+この有限族は有効に指定された停止保証であり、全係数を展開し最小化したものではない。
+ここでは奇数部分の Cohen--Macaulay 性や局所コホモロジーの消失を仮定しない。
+\end{remark}
+
+\begin{corollary}[全指標環の有限表示の停止上界]
+\label{bor:full-relations-effective}
+定理\ref{inv:effective-bound}の $R$ の有限生成族を $F_1,\ldots,F_m$、
+補題\ref{bor:boundary-effective}の $N$ の有限生成族を
+$c^{-27}W_1,\ldots,c^{-27}W_l$ と書く。いずれも零は除く。
+$F_i$ の族では定数も除き、$N$ の族では定数1に対応する $W_j=c^{27}$ を保持する。
+\[
+ D_{m,l}=2(42790500)^{\,2^{m+l+15}}
+\]
+と置くと、$F_i$ と $\Phi_{168}c^{-27}W_j$ に関する
+全指標環 $\mathcal A$ の関係イデアルは、
+重さ $27750D_{m,l}$ 以下で生成される。
+\end{corollary}
+\begin{proof}
+必要なら $\Phi_{168}$ を非零定数倍して、係数判別式との規格化を
+$\Phi_{168}^{2}=\Delta_t$ とする。この規格化の選択は、
+Fourier 展開に関する絶対比例定数を計算したという意味ではない。
+命題\ref{bor:global-coefficient-discriminant}の多項式 $Q_0=Q(f,g)$ は
+$\Delta_t=c^{54}Q_0$、$\deg(Q_0)=(174,-54)$ を満たす。
+注意\ref{bor:coefficient-root-presentation}の係数平方根表示を使う。
+
+補助変数 $\eta$ に $k$-重さ87を与え、
+\[
+ B'=B[\eta]/(\eta^2-Q_0)
+\]
+と置く。この環は $B$ 加群として $B\oplus\eta B$ である。
+次の写像は環の単射である：
+\[
+ \mathcal A=R\oplus\Phi_{168}N\longrightarrow B',
+ \qquad a+\Phi_{168}n\longmapsto a+\eta c^{27}n.
+\]
+ここで $c^{27}N\subset B$ は既証の表示から従い、
+単射性は上記の $B$ 加群としての直和分解による。
+積の整合性は $\Phi_{168}^2=c^{54}Q_0$ から従う。
+従って $Q_0$ の非平方性を別に仮定する必要はない。
+
+$\deg_k F_i\leq27750$、$\deg_k W_j\leq27631$、
+$B$ の各変数の $k$-重さは少なくとも3である。
+ゆえに通常の全次数について
+\[
+ \deg F_i\leq9250,\qquad
+ \deg W_j\leq9210,\qquad
+ \deg Q_0\leq58.
+\]
+$B[\eta,X_1,\ldots,X_m,Z_1,\ldots,Z_l]$ におけるイデアル
+\[
+ J=(X_i-F_i,\ Z_j-\eta W_j,\ \eta^2-Q_0)
+\]
+は、通常の全次数9250以下の式で生成される。
+変数は全部で $m+l+16$ 個である。
+$B,\eta$ を消去する単項式順序に対し、
+Dub\'e の上界\cite[Corollary~8.3]{Dube1990}から、
+$J$ は全次数 $D_{m,l}$ 以下の Gr\"obner 基底を持つ。
+上の単射性とグラフの構成により、
+$J\cap\mathbb C[X_1,\ldots,X_m,Z_1,\ldots,Z_l]$
+は求める関係イデアルに等しい。
+各 $X_i,Z_j$ の重さは27750以下なので、
+消去で得た生成式の全斉次成分は重さ $27750D_{m,l}$ 以下である。
+斉次成分も核に属し、それらは核全体を生成する。
 \end{proof}
