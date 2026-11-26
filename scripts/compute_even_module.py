@@ -128,6 +128,24 @@ def weight42_covariants():
     return result
 
 
+def weight41_covariant():
+    """T restriction of c times the source of (f**2,g*(g,g)_2**2)_9."""
+    t = sp.symbols(' '.join('t'+str(w) for w in W))
+    f = [t[W.index(1+3*j)] for j in range(6)]
+    g = [sp.Integer(1), sp.Integer(0)]+[t[W.index(3*j)] for j in range(2, 9)]
+    u, v = sp.symbols('u v')
+    binary_g = sum(g[i]*u**(8-i)*v**i for i in range(9))
+    h = sp.Poly(transvectant(binary_g, binary_g, 2, u, v), u, v)
+    hcoeff = [h.coeff_monomial(u**(12-i)*v**i) for i in range(13)]
+    h2 = binary_power(hcoeff, 2, 9)
+    gh2 = [sp.expand(sum(g[j]*h2[i-j] for j in range(min(i, 8)+1)))
+           for i in range(10)]
+    expression = source_transvectant(binary_power(f, 2, 9), 10, gh2, 32, 9)
+    polynomial = sp.Poly(expression, *t, domain=sp.QQ).as_dict()
+    assert all(sum(e*w for e, w in zip(mon, W)) == 41 for mon in polynomial)
+    return polynomial
+
+
 def nullcone_equations():
     """The 23 current nullcone equations, with the paper's kernel labels."""
     a, b = sp.symbols('a0:6'), sp.symbols('b0:9')
@@ -304,6 +322,15 @@ def calculate(input_path, bound, extend_kernels=False, extend_odd_kernels=False,
     module = {'equations': [{'name': f['name'], 'weight': f['weight']} for f in equations],
               'module_generators_in_computed_range': sum(r['quotient_dimension'] for r in rows),
               'rows': rows}
+    explicit41_check = {}
+    if extend_odd_kernels and bound >= 41:
+        decomposables_R = [p for names, p in products(41) if len(names) >= 2]
+        rank = len(block_pivots(decomposables_R))
+        assert dimensions[41]-rank == 1
+        assert len(block_pivots(decomposables_R+[weight41_covariant()])) == dimensions[41]
+        explicit41_check = {'weight': 41, 'dimension_R': dimensions[41],
+                            'rank_R_decomposables': rank,
+                            'R_indecomposable_basis': ['c*(f^2,g*(g,g)_2^2)_9']}
     explicit42, explicit_check = {}, {}
     if bound >= 42:
         explicit42 = weight42_covariants()
@@ -352,6 +379,7 @@ def calculate(input_path, bound, extend_kernels=False, extend_odd_kernels=False,
             'even_kernel_extensions': extensions,
             'additional_odd_generators': additional_odd,
             'odd_kernel_extensions': odd_extensions,
+            'weight41_explicit_covariant': explicit41_check,
             'weight42_explicit_covariants': explicit_check,
             'algebra_indecomposable_rows': algebra_rows,
             'nullcone_module': module}

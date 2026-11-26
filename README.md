@@ -29,7 +29,7 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 | 有限生成の有効上界 | 五次・八次共変式とGordanの定理から、重さ27750以下の明示有限生成族を指定し、全生成性を証明。Dubéの定理による全関係の停止上界も与えた。この族は巨大で冗長であり、最小生成系の展開・全関係式は未決定。 |
 | 偶数部分の有限表示の範囲 | 零錐を切る23不変式を完全指定し、核・積・Gröbner基底を有理数で検算。最小分解の双対性から、Aの生成元は重さ198以下、全関係は重さ396以下で足りる。全係数の列挙は未実行。 |
 | 有限範囲の計算 | 有理数上の核・積の計算を重さ40まで実行。非分解生成元はこの範囲だけで219個、最小関係は644個。重さ28に最初の関係。別のT-chartの有理数計算でも完全性を検証。 |
-| 重さ42の追加元 | 既存219元の積は339次元だがR42は343次元。新しい4元を三つの八次核と (f³,g⁵)_13 で指定。A42の非分解元は5個、Aの重さ42までで143個。23式上の加群非分解商は同範囲で157次元。全生成性は未確定。 |
+| 重さ41・42の追加元 | R41には c(f²,gH²)_9 による1個、R42には三つの八次核と (f³,g⁵)_13 による4個の新生成元が必要。Rの重さ42までの非分解元は224個。A42の非分解元は5個、Aの同範囲では143個。23式上の加群非分解商は同範囲で157次元。全生成性は未確定。 |
 | det部分の停止範囲 | 全NのR加群生成族を因子数739以下・重さ27550以下で具体的に指定。全指標環の生成上界も27750。N_evenのA加群表示は生成198・関係396、det-evenは366・564、偶数全指標環の代数表示は366・732で足りる。全表示の展開は未実行。 |
 | 保型形式の具体例 | 重さ8、10、13の係数式は、同じ重さの非零正則Gritsenko liftと非零定数倍で一致する。比例定数は未計算。低重さ9元の式と重さ28の関係を明示。 |
 | 係数判別式 | `Δt=disc16(4k8³+27k12²)/Res5,8(k8,k12)³=CΦ168²`。重さ336、零因子 `2H2+54H6`。chart変換は `Δt=z^54Δs`。定数Cは非零で、絶対規格化は未決定。 |
@@ -46,8 +46,8 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 全環はCohen–Macaulayでないので、全環に自由加群分解を仮定せず、
 Cohen–Macaulayな偶数部分と奇数部分の有限加群を分けて計算する。
 偶数部分では23個の零錐方程式を使い、生成198・関係396という証明付きの範囲内で探索する。
-既存219元だけでは重さ42で不足することを確認し、必要な4元を追加した。
-次は偶数重さ44と、未計算の奇数重さ41から五次係数次数ごとの核計算を進める。
+既存219元に対し、重さ41で1元、重さ42で4元が必要であることを確定して追加した。
+次は偶数重さ44と、奇数重さ43から五次係数次数ごとの核計算を進め、重さ41・42の最小関係を求める。
 候補生成元が実際に張る部分環のHilbert級数を、決定済みの全有理式と比較する。
 det部分の有限加群表示と、lift・判別式の比例定数の決定も残る。
 
@@ -82,7 +82,7 @@ python scripts/compute_boundary_module.py --invariants /tmp/e14-invariants.json 
 python scripts/verify_bounded_presentation.py --invariants /tmp/e14-invariants.json
 python scripts/verify_canonical.py
 python scripts/verify_nullcone.py
-python scripts/compute_even_module.py --invariants /tmp/e14-invariants.json --max-weight 42 --extend-even-kernels --algebra-indecomposables --output /tmp/e14-even-module.json
+python scripts/compute_even_module.py --invariants /tmp/e14-invariants.json --max-weight 42 --extend-even-kernels --extend-odd-kernels --algebra-indecomposables --output /tmp/e14-even-module.json
 ```
 
 最初の二つと `verify_hilbert.py` は標準ライブラリのみ。他の検算と核計算はSymPyが必要。
@@ -93,7 +93,7 @@ python scripts/compute_even_module.py --invariants /tmp/e14-invariants.json --ma
 `verify_bounded_presentation.py` はT-chart上で全積の階数、全関係の恒等式・全核性、最小関係の補空間性を検証する。
 `compute_even_module.py` は入力のD不変性と次数を再検査し、T-chartでHilbert次元との一致を確認する。
 不足する偶数重さでは五次係数次数ごとにD核を補い、追加元の全係数、Aの代数非分解元と23式上の加群代表をJSONに出力する。
-重さ42までの成功を、重さ41のR生成元や重さ40を超える最小関係の計算と扱わない。
+両拡張オプションでRの生成元は重さ42まで確認できる。重さ40を超える最小関係の計算は含まない。
 
 組版には LuaLaTeX、LuaTeX-ja（`ltjsarticle`）と日本語フォント（原ノ味）、latexmk、BibTeX、標準AMSパッケージが必要。
 
@@ -116,6 +116,7 @@ chartの全13係数と逆変換、判別式の変換次数、E8根の射影・Bo
 標準加群・類群・深さ・det被覆の双対性と、有効生成上界の証明は独立担当でも点検した。
 Luna、Stacks、CayleyのTable87、OliveのTheorem5.7とTable10を一次資料で確認し、重みの有限検算を実行した。
 零錐を切る23式の証明と最小分解による198/396の上界も独立に点検し、零錐の有理数上の核・積・Gröbner基底計算を再実行した。
+重さ41・42の追加核と明示transvectantを有理数上で確認し、Rの224元、Aの143元、23式上の加群非分解商157次元を得た。全単項式を別に列挙したT-chartの階数計算とも一致した。
 外部解析・不変式理論の定理を計算や形式証明器で証明したとは扱わない。
-現行稿v0.6はLuaLaTeX/latexmkで62頁に組版した。欠字・未解決参照・Overfull boxはなく、PDFとSyncTeXの出力先はbuild/で一致する。今回の全頁画像確認は保存前の最終確認として実行中。
+現行稿v0.6はLuaLaTeX/latexmkで62頁に組版し、全頁の表示を確認した。欠字・未解決参照・Overfull boxはなく、167個のラベルと25件の文献の参照を確認した。PDFとSyncTeXの出力先はbuild/で一致する。
 形式証明器およびVS Code UIからの操作は未実施。TeX環境と残る非致命的な診断は研究ノートに記す。
