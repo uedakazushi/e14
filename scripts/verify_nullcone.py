@@ -5,7 +5,9 @@ Requires Python 3 and SymPy. No input files or random choices.
 It constructs all octic diagonal kernels in coefficient degrees 2,...,7,
 selects eight equations, certifies both chart radicals, and verifies the mixed
 transvectant normal forms, the eight-element regular sequence, and the sharp
-minimum weight of a ninth element. This is finite exact algebra, not a formal
+minimum weights of a ninth and a tenth element. It also checks an alternative
+23-equation family without replacing the original family used by module code.
+This is finite exact algebra, not a formal
 proof of the geometric descent or associated-prime arguments.
 """
 
@@ -157,7 +159,7 @@ def verify_regular_five(a, b, q2, q3, g12, j10, u, v):
 
 
 def verify_regular_eight_and_ninth(a, b, u, v, kernels, quintic):
-    """Exact source checks for the eight forms and a sharp ninth weight.
+    """Exact source checks through the tenth form and two sharp weights.
 
     Uses this module's sp and transvectant globals.  The geometric CM,
     associated-prime, and nullcone-descent arguments are in the manuscript.
@@ -327,6 +329,84 @@ def verify_regular_eight_and_ninth(a, b, u, v, kernels, quintic):
                      for e in range(25//weight+1) if old+e*weight <= 24}
     assert set(obstruction_weights).isdisjoint(reachable)
 
+    # Tenth form.  K_(6,8) is not among the original 23 parameters.
+    # The alternative nullcone family is checked separately in main().
+    m36 = kernels[21]+kernels[22]+quintic[2]*quintic[3]
+    derivative = sum((i+1)*a[i+1]*sp.diff(m36,a[i]) for i in range(5))
+    derivative += sum((i+1)*b[i+1]*sp.diff(m36,b[i]) for i in range(8))
+    equal(derivative,0)
+    for mon in sp.Poly(m36,*a,*b,domain=sp.QQ).as_dict():
+        assert sum(e*w for e,w in zip(mon,[4]*6+[6]*9)) == 36
+        assert sum(e*w for e,w in zip(mon,[i-4 for i in range(6)]+
+                                              [j-6 for j in range(9)])) == 0
+    j10 = source_transvectant(f,5,g,8,3)
+    j14 = source_transvectant(f**2,10,g,8,4)
+    nine_forms = [quintic[0],j10,quintic[1],g12,j14,j16,l18,t22,l30]
+    zero_point = {z:0 for z in a+b}
+    third_constant = sp.Rational(29380522500001,1269210513392640000)
+    tenth_points = [
+        zero_point | {a[5]:1,a[0]:1,b[7]:1,b[1]:1},
+        zero_point | {a[5]:1,a[1]:1,a[0]:1},
+        zero_point | {a[5]:1,a[1]:sp.Rational(45,112),b[8]:1,b[6]:1,
+                      b[4]:-sp.Rational(15,56),b[2]:-sp.Rational(15,784),
+                      b[0]:third_constant},
+        zero_point | {a[0]:1,b[7]:1,b[3]:1,b[1]:1},
+        zero_point | {b[8]:1,b[6]:1,b[5]:1,b[4]:-sp.Rational(15,56),
+                      b[2]:-sp.Rational(25,392),b[1]:sp.Rational(519,38416),b[0]:1},
+        zero_point | {a[1]:1,b[8]:1,b[3]:1,b[1]:1},
+    ]
+    expected_tenth_values = [
+        -sp.Rational(35,2048),sp.Integer(1),
+        sp.Rational(1469214119520001,1269210513392640000),
+        -sp.Rational(35,2048),sp.Rational(135475,134456),sp.Integer(1),
+    ]
+    tenth_witnesses = []
+    for index,(point,expected_value) in enumerate(zip(tenth_points,expected_tenth_values),1):
+        assert all(sp.expand(form.subs(point)) == 0 for form in nine_forms)
+        value = sp.cancel(m36.subs(point))
+        assert value == expected_value and value != 0
+        tenth_witnesses.append({'stratum':index,
+            'nonzero_source_coordinates':{str(z):str(value) for z,value in point.items() if value},
+            'M36_value':str(value)})
+
+    # On the fifth stratum the ninth equation is an irreducible primitive
+    # linear polynomial in b1.  Other ninth cuts are the unit-linear
+    # equations already recorded above; the sixth has reduced support H=0.
+    c1_k54 = sp.factor(k54.subs(c1,simultaneous=True))
+    expected_c1_k54 = (38416*b[1]*b[5]+4116*b[3]*b[5]*b[6]
+                      -231*b[5]**2*b[6]**2-288*b[6]**5)/38416
+    equal(c1_k54,expected_c1_k54)
+    equal(sp.diff(c1_k54,b[1]),b[5])
+    assert sp.gcd(b[5],c1_k54.subs(b[1],0)) == 1
+
+    # Images of two ninth cuts have dimension four, not merely source
+    # dimension six.  This is required for the all-A minimality argument.
+    c0_cut = {**c0,b[0]:0,a[5]:1}
+    c0_four = [quintic[2].subs(c0_cut),quintic[3].subs(c0_cut)]
+    c0_four += [source_transvectant(f**n,5*n,g,8,n+2).subs(c0_cut)
+                for n in (4,5)]
+    c0_four_determinant = sp.Matrix([
+        [sp.diff(form,z) for z in (a[1],a[0],b[2],b[1])]
+        for form in c0_four]).det()
+    assert c0_four_determinant != 0
+    c1_b1 = -c1_k54.subs(b[1],0)/b[5]
+    equal(c1_k54.subs(b[1],c1_b1),0)
+    c1_cut_variables = [b[0],b[3],b[5],b[6]]
+    c1_cut_point = dict(zip(c1_cut_variables,[0,0,1,1]))
+    c1_cut_forms = [sp.cancel(kernels[i].subs(c1,simultaneous=True).subs(b[1],c1_b1))
+                    for i in (8,22,35,36)]
+    c1_cut_determinant = sp.Matrix([
+        [sp.diff(form,z).subs(c1_cut_point) for z in c1_cut_variables]
+        for form in c1_cut_forms]).det()
+    assert c1_cut_determinant == sp.Rational(1737787521,226775649501184)
+    tenth_semigroup_weights = [16,20,22,26]
+    tenth_obstruction_weights = [6,12,18,24,30]
+    reachable = {0}
+    for weight in tenth_semigroup_weights:
+        reachable = {old+e*weight for old in reachable
+                     for e in range(36//weight+1) if old+e*weight < 36}
+    assert set(tenth_obstruction_weights).isdisjoint(reachable)
+
     return {'eight_regular_sequence_source_D_and_gradings':'PASS',
             'eight_regular_sequence_direct_transvectants':'PASS',
             'sixth_source_normal_forms':'PASS',
@@ -344,7 +424,21 @@ def verify_regular_eight_and_ninth(a, b, u, v, kernels, quintic):
             'ninth_C0_semigroup_weights':semigroup_weights,
             'ninth_C0_missing_weights':obstruction_weights,
             'ninth_minimum_homogeneous_weight':30,
-            'ninth_minimality_scope':'all A_k with 0<k<30; geometric proof in manuscript'}
+            'ninth_minimality_scope':'all A_k with 0<k<30; geometric proof in manuscript',
+            'tenth_fixed_form':'K_(6,8)+K_(6,9)+Q4*Q5',
+            'tenth_regular_form_weight':36,
+            'tenth_source_D_and_gradings':'PASS',
+            'tenth_six_component_nonvanishing_witnesses':tenth_witnesses,
+            'tenth_C1_primitive_linear_equation':str(c1_k54),
+            'tenth_C0_four_independent_restrictions':'PASS',
+            'tenth_C1_cut_jacobian_forms':[(5,1),(6,9),(7,11),(7,12)],
+            'tenth_C1_cut_jacobian_variables':[str(z) for z in c1_cut_variables],
+            'tenth_C1_cut_jacobian_point':[0,0,1,1],
+            'tenth_C1_cut_jacobian_determinant':str(c1_cut_determinant),
+            'tenth_C0_semigroup_weights':tenth_semigroup_weights,
+            'tenth_C0_missing_weights':tenth_obstruction_weights,
+            'tenth_minimum_homogeneous_weight':36,
+            'tenth_minimality_scope':'all A_k with 0<k<36 after the fixed nine forms; geometric proof in manuscript'}
 
 
 def main():
@@ -398,6 +492,27 @@ def main():
     third = kernels[0].subs({b[8]: 0, b[7]: 0})
     assert sp.Poly(third, b[6]).degree() == 2 and third != 0
     assert sp.expand(kernels[0] - (56*b[4]*b[8]-35*b[5]*b[7]+15*b[6]**2)/56) == 0
+
+    # An alternative 23-equation presentation replaces K_(6,9) by
+    # K_(6,8)+K_(6,9).  Preserve the ORIGINAL family and its outputs above:
+    # the two ideals need only have the same radical, not be equal.
+    alternative_octic_generators = octic_generators.copy()
+    assert sp.expand(alternative_octic_generators[5]-kernels[22]) == 0
+    alternative_octic_generators[5] += kernels[21]
+    alternative_first = sp.groebner(
+        [p.subs({b[8]:1,b[7]:0}) for p in alternative_octic_generators],
+        *b[:7],order='lex',domain=sp.QQ)
+    alternative_first_chart_powers = [3,2,2,3,2,4,3,3,2,1,4]
+    for polynomial,exponent in zip(expected,alternative_first_chart_powers):
+        assert alternative_first.reduce(sp.expand(polynomial**exponent))[1] == 0
+    assert len(alternative_first.polys) == 18
+    alternative_second = sp.groebner(
+        [p.subs({b[8]:0,b[7]:1,b[6]:0}) for p in alternative_octic_generators],
+        *b[:6],order='lex',domain=sp.QQ)
+    assert [p.as_expr() for p in alternative_second.polys] == list(b[:6])
+    alternative_parameterization = {b[8]:1,b[7]:0,**parameterization}
+    assert all(sp.expand(p.subs(alternative_parameterization)) == 0
+               for p in alternative_octic_generators)
 
     # Every smaller-weight even invariant vanishes at f=0, g=x^8+x:
     # a surviving diagonal monomial has 2*e8=5*e1, hence degree >=7.
@@ -523,6 +638,18 @@ def main():
     assert ninth_a_invariant == -14 and ninth_last_shift == last_shift_bound
     assert (ninth_sigma_c,ninth_sigma_c_minus_one) == (sigma_c,sigma_c_minus_one)
     assert (ninth_module_bound,ninth_linear_relation_bound) == (136,166)
+    # Use the alternative 23 parameters, then replace their weight-36
+    # parameter by M36 via the graded triangular change Y36 -> Y36+Q4*Q5.
+    tenth_remaining_weights = ninth_remaining_weights.copy()
+    tenth_remaining_weights.remove(regular_extensions['tenth_regular_form_weight'])
+    tenth_a_invariant = ninth_a_invariant+36
+    tenth_sigma_c = sum(tenth_remaining_weights[:codimension])
+    tenth_sigma_c_minus_one = sum(tenth_remaining_weights[:codimension-1])
+    tenth_last_shift = sum(tenth_remaining_weights)+tenth_a_invariant
+    assert len(tenth_remaining_weights) == 13 and sum(tenth_remaining_weights) == 340
+    assert tenth_a_invariant == 22 and tenth_last_shift == 362
+    assert (tenth_sigma_c,tenth_sigma_c_minus_one) == (226,196)
+    assert (tenth_last_shift-tenth_sigma_c,tenth_last_shift-tenth_sigma_c_minus_one) == (136,166)
     print(json.dumps({
         'status': 'PASS', 'coefficient_field': 'QQ',
         'octic_kernel_dimensions_d2_to_d7': dimensions,
@@ -534,6 +661,12 @@ def main():
         'first_chart_radical_certificate_powers': first_chart_powers,
         'first_chart_groebner_basis_size': len(first.polys),
         'second_chart_ideal': '(b0,b1,b2,b3,b4,b5)',
+        'alternative_octic_replacement': 'K_(6,9) -> K_(6,8)+K_(6,9)',
+        'alternative_first_chart_radical_certificate_powers': alternative_first_chart_powers,
+        'alternative_first_chart_groebner_basis_size': len(alternative_first.polys),
+        'alternative_second_chart_ideal': '(b0,b1,b2,b3,b4,b5)',
+        'alternative_comparison_scope': 'same nullcone radical; equality of parameter ideals not asserted',
+        'module_computation_parameter_family': 'original 23 equations, unchanged',
         'mixed_transvectant_normal_forms': 'PASS',
         'weight42_necessary_even_generator': 'K_(7,11)(x^8+x)=1',
         'mixed_n1_to_n6_omission_counterexamples': 'PASS',
@@ -566,6 +699,17 @@ def main():
         'ninth_even_ring_module_relation_bound': ninth_linear_relation_bound,
         'ninth_even_ring_algebra_relation_bound': 2*ninth_module_bound,
         'ninth_bound_improvement': False,
+        'tenth_regular_sequence_weights': regular_weights+[30,36],
+        'tenth_parameter_family': 'alternative 23 equations',
+        'tenth_quotient_polynomial_weights': tenth_remaining_weights,
+        'tenth_quotient_polynomial_weight_sum': sum(tenth_remaining_weights),
+        'tenth_quotient_a_invariant': tenth_a_invariant,
+        'tenth_koszul_sigma_c': tenth_sigma_c,
+        'tenth_koszul_sigma_c_minus_one': tenth_sigma_c_minus_one,
+        'tenth_even_ring_generation_bound': 136,
+        'tenth_even_ring_module_relation_bound': 166,
+        'tenth_even_ring_algebra_relation_bound': 272,
+        'tenth_bound_improvement': False,
     }, indent=2))
 
 
