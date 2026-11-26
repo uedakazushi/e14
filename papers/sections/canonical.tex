@@ -1,5 +1,5 @@
 % !TeX root = ../e14.tex
-% 2026-11-27 / v0.6
+% 2026-11-27 / v0.7
 \section{標準加群と determinant 二次被覆}\label{can:section}
 本節では $A=R^{\mathrm{ev}}$ と置き，標準加群を
 Hilbert 級数だけでなく加群として決定する．
@@ -209,30 +209,31 @@ $R$ の深さは，次の局所コホモロジー計算で別に決定する．
 \subsection{標準加群と全指標環の有効な生成上界}
 
 \begin{proposition}\label{can:even-effective}
-$N^{\mathrm{ev}}$ は $A$ 加群として重さ198以下の元で生成され、
-全ての加群関係式は重さ396以下で生成される。
-従って $\Phi_{168}N^{\mathrm{ev}}$ は重さ366以下の元で生成され、
-その $A$ 加群関係式の生成重さは564以下である。
+$N^{\mathrm{ev}}$ は $A$ 加群として重さ164以下の元で生成され、
+全ての加群関係式は重さ328以下で生成される。
+従って $\Phi_{168}N^{\mathrm{ev}}$ は重さ332以下の元で生成され、
+その $A$ 加群関係式の生成重さは496以下である。
 また全指標環の偶数部分
 \[
  \mathcal A^{\mathrm{ev}}=A\oplus\Phi_{168}N^{\mathrm{ev}}
 \]
-は重さ366以下の元で生成され、全関係イデアルは
-重さ732以下で生成される。
+は重さ332以下の元で生成され、全関係イデアルは
+重さ664以下で生成される。
 \end{proposition}
 \begin{proof}
 23個の nullcone 方程式に対応する多項式環を $\mathcal P$ とし、
 $A$ の最小斉次 $\mathcal P$-自由分解を
 $F_i=\bigoplus_j\mathcal P(-b_{ij})$ と書く。
 その長さは $23-13=10$ であり、$\mathcal P$ の重さ総和は518である。
-補題\ref{inv:regular-nullcone-pair}の重さ8,10の正則列に対応する
-変数を $Y_8,Y_{10}$ と書く。
+命題\ref{inv:regular-nullcone-five}の重さ8,10,12,12,14の正則列に対応する
+変数を $Y_1,\ldots,Y_5$ と書く。
 $F_\bullet\otimes_{\mathcal P}\overline{\mathcal P}$、
-$\overline{\mathcal P}=\mathcal P/(Y_8,Y_{10})$ は、
-$A/(Q_2,J_{10})$ の最小自由分解であり、シフト $b_{ij}$ は変わらない。
+$\overline{\mathcal P}=\mathcal P/(Y_1,\ldots,Y_5)$ は、
+$\overline A=A/(Q_2,J_{10},Q_3,G_{12},J_{14})$ の最小自由分解であり、
+シフト $b_{ij}$ は変わらない。
 
-残った21変数の小さい方から $i$ 個の重さの和を $\sigma'_i$ とする。
-$\operatorname{indeg}(A/(Q_2,J_{10}))=0$ なので、
+残った18変数の小さい方から $i$ 個の重さの和を $\sigma'_i$ とする。
+$\operatorname{indeg}\overline A=0$ なので、
 $\overline{\mathcal P}$ の Koszul 複体による Tor の次数下界から
 $b_{ij}\geq\sigma'_i$ となる。
 一方、$F_{10-i}^*=\operatorname{Hom}_{\mathcal P}(F_{10-i},\mathcal P(-518))$
@@ -243,18 +244,18 @@ $N^{\mathrm{ev}}$ の第 $i$ 分解項の基底次数は
  518-b_{10-i,j}-156\leq362-\sigma'_{10-i}
 \]
 となる。
-$\sigma'_{10}=164$、$\sigma'_9=142$ だから、
+$\sigma'_{10}=198$、$\sigma'_9=172$ だから、
 $N^{\mathrm{ev}}$ の $\mathcal P$ 加群生成元を $n_1,\ldots,n_u$ とすれば
-$\deg n_j\leq198$ であり、最初の $\mathcal P$-線形関係式の重さは220以下である。
+$\deg n_j\leq164$ であり、最初の $\mathcal P$-線形関係式の重さは190以下である。
 
 系\ref{inv:even-generation-bound}の証明により、
 $A$ の $\mathcal P$-加群生成系を $h_0=1,h_1,\ldots,h_t$、
-$\deg h_a\leq198$ と取れる。
+$\deg h_a\leq164$ と取れる。
 各 $a\geq1,j$ に対し、斉次な係数で
 \[
  h_a n_j=\sum_\nu q_{aj\nu}(f)n_\nu
 \]
-と展開する。この関係の重さは $\deg h_a+\deg n_j\leq396$ である。
+と展開する。この関係の重さは $\deg h_a+\deg n_j\leq328$ である。
 これらと上記の $\mathcal P$-線形関係式が、$n_j$ に関する
 全ての $A$-線形関係式を生成する。
 実際、任意の $A$ 係数を $\sum_a p_a(f)h_a$ と展開し、
@@ -270,7 +271,7 @@ $\Phi_{168}$ を掛けると生成元および線形関係式の重さは168だ�
  \qquad p_{ij}=\Phi_{168}^{2}n_i n_j
 \]
 を課す。右辺が $A$ に属することは、全指標環の積と偶奇から従う。
-その重さは $336+\deg n_i+\deg n_j\leq732$ である。
+その重さは $336+\deg n_i+\deg n_j\leq664$ である。
 これらにより全ての式を $T$ に関して一次以下に還元できる。
 $A\oplus\Phi_{168}N^{\mathrm{ev}}$ が $A$ 加群として直和であるため、
 残った核は $A$ の関係と上述の加群関係で生成される。

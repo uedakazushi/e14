@@ -99,6 +99,61 @@ def transvectant(f, g, r, u, v):
     ))
 
 
+def verify_regular_five(a, b, q2, q3, g12, j10, u, v):
+    """Exact identities underlying the five-element regular-sequence proof.
+
+    Only polynomial identities, ranks, and normal forms are asserted here.
+    Height five and descent to A are proved in the manuscript.
+    Uses this module's sympy alias sp and transvectant().
+    """
+    f = sum(a[i]*u**i*v**(5-i) for i in range(6))
+    g = sum(b[i]*u**i*v**(8-i) for i in range(9))
+    j14 = sp.expand(transvectant(f**2, g, 4, u, v).subs({u:1, v:0}))
+    expected = (
+        120960*a[5]**2*b[4]-120960*a[5]*a[4]*b[5]
+        +40320*(2*a[5]*a[3]+a[4]**2)*b[6]
+        -35280*(2*a[5]*a[2]+2*a[4]*a[3])*b[7]
+        +40320*(2*a[5]*a[1]+2*a[4]*a[2]+a[3]**2)*b[8]
+    )
+    assert sp.expand(j14-expected) == 0
+    assert sp.expand(q2-(a[5]*a[3]-sp.Rational(2,5)*a[4]**2)) == 0
+    assert sp.expand(q3-(a[5]**2*a[2]-sp.Rational(3,5)*a[5]*a[4]*a[3]
+                         +sp.Rational(4,25)*a[4]**3)) == 0
+    assert sp.expand(g12-(56*b[4]*b[8]-35*b[5]*b[7]+15*b[6]**2)/56) == 0
+    assert sp.expand(j10-36*(10*a[5]*b[5]-12*a[4]*b[6]
+                             +21*a[3]*b[7]-56*a[2]*b[8])) == 0
+    equations = [q2,j10,q3,g12,j14]
+    weights = [8,10,12,12,14]
+    ks = [4]*6+[6]*9
+    ells = [i-4 for i in range(6)]+[j-6 for j in range(9)]
+    for p, weight in zip(equations, weights):
+        derivative = sum((i+1)*a[i+1]*sp.diff(p,a[i]) for i in range(5))
+        derivative += sum((j+1)*b[j+1]*sp.diff(p,b[j]) for j in range(8))
+        assert sp.expand(derivative) == 0
+        for mon in sp.Poly(p,*a,*b,domain=sp.QQ).as_dict():
+            assert sum(e*k for e,k in zip(mon,ks)) == weight
+            assert sum(e*ell for e,ell in zip(mon,ells)) == 0
+    assert (sp.hessian(q2,(a[3],a[4],a[5]))/2).rank() == 3
+    point = {a[i]:0 for i in range(6)}
+    point.update({a[5]:1,a[2]:1})
+    assert q2.subs(point) == 0 and q3.subs(point) == 1
+    assert (sp.hessian(g12,b)/2).rank() == 5
+    matrix = sp.Matrix([[sp.diff(p,x) for x in b] for p in (j10,j14)])
+    assert sp.expand(matrix[:,[4,5]].det()+43545600*a[5]**3) == 0
+    boundary = matrix.subs({a[5]:0,a[4]:0})
+    assert sp.expand(boundary[:,[7,8]].det()-30481920*a[3]**3) == 0
+    rank_one = boundary.subs(a[3],0)
+    assert rank_one == sp.Matrix([[0]*8+[-2016*a[2]],[0]*9])
+    assert rank_one.subs(a[2],0) == sp.zeros(2,9)
+    linear_nullcone = {a[5]:0,a[4]:0,b[8]:0,b[7]:0,b[6]:0}
+    assert all(sp.expand(p.subs(linear_nullcone)) == 0 for p in equations)
+    return {'regular_sequence_weights':weights,
+            'five_regular_sequence_source_checks':'PASS',
+            'octic_quadric_rank':5,
+            'linear_rank_strata_normal_forms':'PASS',
+            'linear_nullcone_subspace_dimension':10}
+
+
 def main():
     b = sp.symbols('b0:9')
     a = sp.symbols('a0:6')
@@ -243,20 +298,22 @@ def main():
     codimension = len(weights) - 13
     last_shift_bound = sum(weights) - 156
     sorted_weights = sorted(weights)
-    # Q2 and (f,g)_3 are a regular sequence, of weights 8 and 10.
+    regular_five = verify_regular_five(
+        a, b, quintic[0], quintic[1], kernels[0], f10_source, u, v)
+    # The manuscript proves the five-element regular sequence by CM descent.
     # Quotienting the polynomial resolution preserves all minimal shifts.
     remaining_weights = sorted_weights.copy()
-    for weight in [8, 10]:
+    for weight in regular_five['regular_sequence_weights']:
         remaining_weights.remove(weight)
-    assert len(remaining_weights) == 21 and sum(remaining_weights) == 500
-    assert (sum(remaining_weights) + (-156+8+10)) == last_shift_bound
+    assert len(remaining_weights) == 18 and sum(remaining_weights) == 462
+    assert (sum(remaining_weights) + (-156+sum(regular_five['regular_sequence_weights']))) == last_shift_bound
     sigma_c = sum(remaining_weights[:codimension])
     sigma_c_minus_one = sum(remaining_weights[:codimension-1])
     module_bound = last_shift_bound - sigma_c
     linear_relation_bound = last_shift_bound - sigma_c_minus_one
     assert codimension == 10 and last_shift_bound == 362
-    assert sigma_c == 164 and sigma_c_minus_one == 142
-    assert min(weights) == 8 and module_bound == 198 and linear_relation_bound == 220
+    assert sigma_c == 198 and sigma_c_minus_one == 172
+    assert min(weights) == 8 and module_bound == 164 and linear_relation_bound == 190
     print(json.dumps({
         'status': 'PASS', 'coefficient_field': 'QQ',
         'octic_kernel_dimensions_d2_to_d7': dimensions,
@@ -278,11 +335,10 @@ def main():
         'resolution_codimension': codimension,
         'resolution_last_shift_bound': last_shift_bound,
         'nullcone_sorted_weights': sorted_weights,
-        'regular_sequence_weights': [8,10],
-        'regular_sequence_normal_forms': 'PASS',
+        **regular_five,
         'quotient_polynomial_weights': remaining_weights,
         'quotient_polynomial_weight_sum': sum(remaining_weights),
-        'quotient_a_invariant': -138,
+        'quotient_a_invariant': -100,
         'koszul_sigma_c': sigma_c,
         'koszul_sigma_c_minus_one': sigma_c_minus_one,
         'even_ring_generation_bound': module_bound,

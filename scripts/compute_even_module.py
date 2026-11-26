@@ -11,6 +11,7 @@ that their list is complete.  No modular ranks or random choices are used.
 
 import argparse
 import json
+from collections import Counter
 from functools import lru_cache
 from math import factorial, gcd, lcm
 from pathlib import Path
@@ -53,11 +54,13 @@ def source_monomials(weight, ell=0, position=0):
                                             ell-e*SOURCE_ELL[position], position+1))
 
 
-def kernel_generators(weight):
+def kernel_generators(weight, degrees=None):
     """An exact D-kernel basis, calculated in quintic-degree blocks."""
     source, target = source_monomials(weight), source_monomials(weight, 1)
     result = []
     for degree in sorted({sum(mon[:6]) for mon in source}):
+        if degrees is not None and degree not in degrees:
+            continue
         src = [mon for mon in source if sum(mon[:6]) == degree]
         dst = [mon for mon in target if sum(mon[:6]) == degree]
         lookup = {mon: j for j, mon in enumerate(dst)}
@@ -82,6 +85,43 @@ def kernel_generators(weight):
     return result
 
 
+def kernel_completion(weight, columns, old_pivots, expected_dimension):
+    """Complete only deficient blocks; never reduce a full block a second time.
+
+    If sum(dim source - dim target) is the known Hilbert dimension, every
+    D block is surjective.  Thus its kernel dimension is known before its
+    nullspace is calculated.  Otherwise we calculate all kernel blocks.
+    All ranks and complements are over QQ.
+    """
+    positions = [W.index(16-3*i) for i in range(6)]
+    degree = lambda p: sum(next(iter(p))[i] for i in positions)
+    old_dimensions = Counter(degree(columns[j]) for j in old_pivots)
+    src = Counter(sum(mon[:6]) for mon in source_monomials(weight))
+    dst = Counter(sum(mon[:6]) for mon in source_monomials(weight, 1))
+    dimensions = {d: src[d]-dst[d] for d in sorted(src.keys() | dst.keys())}
+    full_kernel = None
+    if sum(dimensions.values()) != expected_dimension:
+        full_kernel = kernel_generators(weight)
+        dimensions = Counter(sum(terms[0][1][:6]) for terms, _ in full_kernel)
+    assert sum(dimensions.values()) == expected_dimension
+    assert all(0 <= old_dimensions[d] <= dimension for d, dimension in dimensions.items())
+    needed = {d for d, dimension in dimensions.items() if old_dimensions[d] < dimension}
+    kernel = (kernel_generators(weight, needed) if full_kernel is None else
+              [(terms, p) for terms, p in full_kernel if sum(terms[0][1][:6]) in needed])
+    assert len(kernel) == sum(dimensions[d] for d in needed)
+    old_basis = [columns[j] for j in old_pivots if degree(columns[j]) in needed]
+    complement = block_pivots(old_basis+[p for _, p in kernel])
+    assert len(complement) == sum(dimensions[d] for d in needed)
+    selected = [kernel[j-len(old_basis)] for j in complement if j >= len(old_basis)]
+    assert len(old_pivots)+len(selected) == expected_dimension
+    metadata = {'kernel_block_dimensions': dict(dimensions),
+                'old_product_block_ranks': dict(old_dimensions),
+                'computed_kernel_blocks': sorted(needed)}
+    print({'phase': 'kernel_completion', 'weight': weight,
+           'new_generators': len(selected), **metadata}, flush=True)
+    return selected, metadata
+
+
 def falling(n, r):
     return factorial(n) // factorial(n-r) if 0 <= r <= n else 0
 
@@ -96,6 +136,13 @@ def binary_power(coefficients, exponent, limit):
                 product[i+j] += a*b
         result = [sp.expand(x) for x in product]
     return result
+
+
+def binary_product(left, right, limit):
+    """Product coefficients in increasing powers of v, truncated."""
+    return [sp.expand(sum(left[j]*right[i-j]
+                         for j in range(max(0, i-len(right)+1), min(i, len(left)-1)+1)))
+            for i in range(min(limit+1, len(left)+len(right)-1))]
 
 
 def source_transvectant(left, left_degree, right, right_degree, order):
@@ -144,6 +191,40 @@ def weight41_covariant():
     polynomial = sp.Poly(expression, *t, domain=sp.QQ).as_dict()
     assert all(sum(e*w for e, w in zip(mon, W)) == 41 for mon in polynomial)
     return polynomial
+
+
+def weight43_44_covariants():
+    """Sources of c(f,h*t**2)_4, c(f,h**2*u)_4, and (f**2,h**3)_8.
+
+    Here h=(g,g)_2, t=(g,g)_4, and u=(g,g)_6.  On the T chart c=1.
+    """
+    variables = sp.symbols(' '.join('t'+str(w) for w in W))
+    f = [variables[W.index(1+3*j)] for j in range(6)]
+    g = [sp.Integer(1), sp.Integer(0)]+[variables[W.index(3*j)] for j in range(2, 9)]
+    x, y = sp.symbols('u v')
+    binary_g = sum(g[i]*x**(8-i)*y**i for i in range(9))
+
+    def quadratic(order):
+        p = sp.Poly(transvectant(binary_g, binary_g, order, x, y), x, y)
+        degree = 16-2*order
+        return [p.coeff_monomial(x**(degree-i)*y**i) for i in range(degree+1)]
+
+    h, t, u = (quadratic(order) for order in (2, 4, 6))
+    expressions = [
+        (43, 'c*(f,h*t^2)_4', source_transvectant(
+            f, 5, binary_product(h, binary_power(t, 2, 4), 4), 28, 4)),
+        (43, 'c*(f,h^2*u)_4', source_transvectant(
+            f, 5, binary_product(binary_power(h, 2, 4), u, 4), 28, 4)),
+        (44, '(f^2,h^3)_8', source_transvectant(
+            binary_power(f, 2, 8), 10, binary_power(h, 3, 8), 36, 8)),
+    ]
+    result = {}
+    for weight, name, expression in expressions:
+        polynomial = sp.Poly(expression, *variables, domain=sp.QQ).as_dict()
+        assert polynomial and all(sum(e*w for e, w in zip(mon, W)) == weight
+                                  for mon in polynomial)
+        result.setdefault(weight, []).append((name, polynomial))
+    return result
 
 
 def nullcone_equations():
@@ -204,7 +285,7 @@ def nullcone_equations():
 
 
 def calculate(input_path, bound, extend_kernels=False, extend_odd_kernels=False,
-              algebra_indecomposables=False):
+              algebra_indecomposables=False, generators_output=None):
     source = json.loads(input_path.read_text())
     available = max(row['weight'] for row in source['dimensions'])
     assert 0 <= bound <= available+(8 if extend_kernels or extend_odd_kernels else 0)
@@ -238,6 +319,7 @@ def calculate(input_path, bound, extend_kernels=False, extend_odd_kernels=False,
 
     dimensions, bases, additional, extensions = hilbert(bound), {}, [], []
     additional_odd, odd_extensions = [], []
+    extension_bases = {}
     if extend_kernels or extend_odd_kernels or bound >= 42:
         # R has no positive weights below 8.  Thus all factors that enter
         # R-decomposables of weight <= bound lie in weights <= bound-8.
@@ -252,52 +334,65 @@ def calculate(input_path, bound, extend_kernels=False, extend_odd_kernels=False,
                 continue
             candidates = products(weight)
             columns = [p for _, p in candidates]
-            old_rank = len(block_pivots(columns))
-            kernel = kernel_generators(weight)
-            assert len(kernel) == dimensions[weight], ('odd kernel Hilbert mismatch', weight)
-            complement = block_pivots(columns+[p for _, p in kernel])
-            assert len(complement) == dimensions[weight]
-            selected = [j-len(columns) for j in complement if j >= len(columns)]
-            assert len(selected) == dimensions[weight]-old_rank
-            for index, j in enumerate(selected, 1):
-                terms, polynomial = kernel[j]
+            old_pivots = block_pivots(columns)
+            old_rank = len(old_pivots)
+            extension_bases[weight] = [columns[j] for j in old_pivots]
+            selected, metadata = kernel_completion(weight, columns, old_pivots,
+                                                   dimensions[weight])
+            for index, (terms, polynomial) in enumerate(selected, 1):
                 name = 'F'+str(weight)+'_'+str(index)
                 assert name not in {g[0] for g in generators}
                 additional_odd.append({'name': name, 'weight': weight, 'terms': terms})
                 generators.append((name, weight, polynomial))
             odd_extensions.append({'weight': weight, 'previous_product_rank': old_rank,
                                    'dimension_R': dimensions[weight],
-                                   'new_R_indecomposables': len(selected)})
+                                   'new_R_indecomposables': len(selected), **metadata})
             products.cache_clear()
-            assert len(block_pivots([p for _, p in products(weight)])) == dimensions[weight]
     for weight in range(0, bound+1, 2):
         candidates = products(weight)
         columns = [p for _, p in candidates]
         chosen = block_pivots(columns)
         if len(chosen) < dimensions[weight] and extend_kernels and weight > available:
             old_rank = len(chosen)
-            kernel = kernel_generators(weight)
-            assert len(kernel) == dimensions[weight], ('kernel Hilbert mismatch', weight)
-            complement = block_pivots(columns+[p for _, p in kernel])
-            assert len(complement) == dimensions[weight]
-            selected = [j-len(columns) for j in complement if j >= len(columns)]
-            assert len(selected) == dimensions[weight]-old_rank
-            for index, j in enumerate(selected, 1):
-                terms, polynomial = kernel[j]
+            extension_bases[weight] = [columns[j] for j in chosen]
+            selected, metadata = kernel_completion(weight, columns, chosen,
+                                                   dimensions[weight])
+            new_candidates = []
+            for index, (terms, polynomial) in enumerate(selected, 1):
                 name = 'F'+str(weight)+'_'+str(index)
                 assert name not in {g[0] for g in generators}
                 additional.append({'name': name, 'weight': weight, 'terms': terms})
                 generators.append((name, weight, polynomial))
+                new_candidates.append(((name,), polynomial))
             extensions.append({'weight': weight, 'previous_product_rank': old_rank,
                                'dimension_R': dimensions[weight],
-                               'new_R_indecomposables': len(selected)})
+                               'new_R_indecomposables': len(selected), **metadata})
             products.cache_clear()
-            candidates = products(weight)
-            columns = [p for _, p in candidates]
-            chosen = block_pivots(columns)
+            chosen = chosen+tuple(range(len(candidates), len(candidates)+len(new_candidates)))
+            candidates = candidates+tuple(new_candidates)
         assert len(chosen) == dimensions[weight], ('Hilbert mismatch', weight)
         bases[weight] = [candidates[j] for j in chosen]
         print({'phase': 'A_basis', 'weight': weight, 'dimension': len(chosen)}, flush=True)
+    if generators_output:
+        full_generators = [
+            {key: generator[key] for key in ('name', 'weight', 'terms')}
+            for generator in source['generators'] if generator['weight'] <= bound
+        ]+additional_odd+additional
+        full_generators.sort(key=lambda generator: (
+            generator['weight'], int(generator['name'].rsplit('_', 1)[1])))
+        generators_output.write_text(json.dumps({
+            'coefficient_field': 'QQ', 'maximum_weight': bound,
+            'variables': source['variables'], 'weights': SOURCE_WEIGHTS,
+            'torus_weights': [2*w for w in SOURCE_ELL],
+            'dimensions': [{'weight': weight, 'dimension': dimensions[weight]}
+                           for weight in range(bound+1)],
+            'generators': full_generators,
+            'all_R_weights_through_bound_verified': extend_odd_kernels,
+            'even_spanning_hilbert_verified': True,
+            'relations_computed': False,
+        }, indent=2)+'\n')
+        print({'phase': 'generator_output', 'path': str(generators_output),
+               'generator_count': len(full_generators)}, flush=True)
     equations = nullcone_equations()
     rows = []
     for weight in range(0, bound+1, 2):
@@ -345,6 +440,28 @@ def calculate(input_path, bound, extend_kernels=False, extend_odd_kernels=False,
                           'R_indecomposable_basis': ['K_7_2', 'K_7_10', 'K_7_12',
                                                     '(f^3,g^5)_13'],
                           'A_basis_checked': False}
+    explicit43_44_check = {}
+    if bound >= 43:
+        positions = [W.index(16-3*i) for i in range(6)]
+        degree = lambda p: sum(next(iter(p))[i] for i in positions)
+        for weight, forms in weight43_44_covariants().items():
+            if weight > bound:
+                continue
+            if weight in extension_bases:
+                old_basis = extension_bases[weight]
+            else:
+                decomposables_R = [p for names, p in products(weight) if len(names) >= 2]
+                old_basis = [decomposables_R[j] for j in block_pivots(decomposables_R)]
+            affected = {degree(p) for _, p in forms}
+            relevant = [p for p in old_basis if degree(p) in affected]
+            assert len(old_basis)+len(forms) == dimensions[weight]
+            assert len(block_pivots(relevant+[p for _, p in forms])) == len(relevant)+len(forms)
+            explicit43_44_check[weight] = {
+                'dimension_R': dimensions[weight], 'rank_R_decomposables': len(old_basis),
+                'quintic_degrees': sorted(affected), 'affected_block_old_rank': len(relevant),
+                'affected_block_new_rank': len(relevant)+len(forms),
+                'R_indecomposable_basis': [name for name, _ in forms],
+            }
     algebra_rows = []
     if algebra_indecomposables:
         for weight in range(2, bound+1, 2):
@@ -381,6 +498,7 @@ def calculate(input_path, bound, extend_kernels=False, extend_odd_kernels=False,
             'odd_kernel_extensions': odd_extensions,
             'weight41_explicit_covariant': explicit41_check,
             'weight42_explicit_covariants': explicit_check,
+            'weight43_44_explicit_covariants': explicit43_44_check,
             'algebra_indecomposable_rows': algebra_rows,
             'nullcone_module': module}
 
@@ -394,11 +512,13 @@ if __name__ == '__main__':
     parser.add_argument('--extend-odd-kernels', action='store_true',
                         help='Also complete missing odd kernels and verify all R weights.')
     parser.add_argument('--algebra-indecomposables', action='store_true')
+    parser.add_argument('--generators-output', type=Path,
+                        help='Write verified coefficient generators before the module computations.')
     parser.add_argument('--output', type=Path)
     arguments = parser.parse_args()
     result = calculate(arguments.invariants, arguments.max_weight,
                        arguments.extend_even_kernels, arguments.extend_odd_kernels,
-                       arguments.algebra_indecomposables)
+                       arguments.algebra_indecomposables, arguments.generators_output)
     if arguments.output:
         arguments.output.write_text(json.dumps(result, indent=2)+'\n')
     print({'module_generator_lower_bound': result['nullcone_module'][
