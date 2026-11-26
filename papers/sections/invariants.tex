@@ -71,9 +71,98 @@ Weitzenb\"ock の有限生成定理により $C=\ker(D|_{B_0})$ は有限生成�
 元の正規整域に属し，さらに群作用で固定される．これを $B$ に適用する．
 \end{proof}
 この証明は全生成元を列挙するものではない．
-線形段階 $C$ は二元五次式と二元八次式の joint covariants の源係数環でもあり，
-Roberts の同型を使った reductive invariant theory に帰着できる
-\cite[Theorem~4.4]{Sakai2026}．
+
+\subsection{還元群の不変式環としての表示}\label{inv:reductive-section}
+$V_n$ を $\mathrm{SL}_2$ の最高重さ $n$ の既約表現とし，
+\[
+ \mathcal S=\mathbb C[V_5\oplus V_8\oplus V_1]
+ =\mathbb C[a_0,\ldots,a_5,b_0,\ldots,b_8,u,v]
+\]
+を考える．係数には二項係数を吸収せず，普遍二元式を
+\[
+ \mathfrak f(u,v)=\sum_{i=0}^{5}a_i u^iv^{5-i},\qquad
+ \mathfrak g(u,v)=\sum_{j=0}^{8}b_j u^jv^{8-j}
+\]
+と書く．係数への上昇作用素は $D$，下降作用素 $L$ は
+\[
+ L(a_i)=(6-i)a_{i-1},\qquad L(b_j)=(9-j)b_{j-1}
+\]
+であり，添字 $-1$ の係数は零とする．$H=[D,L]$ は
+$H(a_i)=(2i-5)a_i$，$H(b_j)=(2j-8)b_j$ である．
+補助変数への作用素は順に
+\[
+ -v\partial_u,\qquad -u\partial_v,\qquad -u\partial_u+v\partial_v
+\]
+と取る．この規約では $\mathfrak f,\mathfrak g$ が同時
+$\mathrm{SL}_2$ 作用の不変式になる．
+$\mathrm{SL}_2$ と可換な $\mathbb G_m$ 作用を，座標 $a_i,b_j,u,v$ の重さが
+それぞれ $-3,-4,1,1$ になるように定める．この重さを $\lambda$-重さと呼ぶ．
+候補保型重さ $k$ は $a_i,b_j,u,v$ にそれぞれ $4,6,0,0$ を与える．
+
+\begin{proposition}\label{inv:reductive-realization}
+$R^{\mathrm{ev}}=\bigoplus_{k\text{ even}}R_k$ とすると
+\begin{equation}\label{inv:even-reductive}
+ R^{\mathrm{ev}}\simeq
+ \mathcal S^{\mathrm{SL}_2\times\mathbb G_m}.
+\end{equation}
+また $c$ を $\mathrm{SL}_2$ に関して不変，$\lambda$-重さ $2$，$k$-重さ $3$
+とすれば，次数付き環として
+\begin{equation}\label{inv:full-reductive}
+ R\simeq
+ \left(\mathcal S[c]/(c^2-\mathfrak g(u,v))\right)
+ ^{\mathrm{SL}_2\times\mathbb G_m}.
+\end{equation}
+特に偶数部分環 $R^{\mathrm{ev}}$ は Cohen--Macaulay である．
+\end{proposition}
+\begin{proof}
+Roberts の同型 \cite[Theorem~4.4]{Sakai2026} は，共変式を
+$(u,v)=(1,0)$ で評価する源係数写像
+$\mathcal S^{\mathrm{SL}_2}\simeq C=\ker(D|_{B_0})$ である．
+本節の規約でその逆写像を確認しておく．$p\in C$ が最高重さ $m$ を持つとき，
+\begin{equation}\label{inv:roberts-inverse}
+ p\longmapsto \sum_{r=0}^{m}\frac{L^r(p)}{r!}\,u^{m-r}v^r
+\end{equation}
+である．$D L^r(p)=r(m-r+1)L^{r-1}(p)$ と $L^{m+1}(p)=0$ により，
+右辺は三つの作用素に関して不変で，$(1,0)$ での値が $p$ になる．
+逆に不変式の各係数は源係数からこの式で一意に定まる．
+源係数写像は積を保つので，これはベクトル空間だけでなく代数の同型である．
+$a$-次数 $a$，$b$-次数 $b$，補助変数の次数 $m$ の共変式に対し，
+源係数は $\mathfrak{sl}_2$ 最高重さ $m$ を持つので
+\[
+ m=2\ell+3a+4b.
+\]
+その $\lambda$-重さ $m-3a-4b$ は従って $2\ell$ に等しい．
+よって $\mathbb G_m$ 不変部分は $C_{\ell=0}$ に写る．
+$B=B_0\oplus cB_0$ では第一項の $k$-重さが全て偶数，第二項が全て奇数であり，
+$R^{\mathrm{ev}}=C_{\ell=0}$ だから \eqref{inv:even-reductive} を得る．
+
+$L^r(b_8)=r!b_{8-r}$ だから，\eqref{inv:roberts-inverse} は
+$b_8$ を厳密に $\mathfrak g$ に写す．
+$c^2-\mathfrak g$ は $\mathrm{SL}_2$ 不変で，$\lambda$-重さ $4$，$k$-重さ $6$
+を持つので，その主イデアルは両群の作用で保たれる．
+標数零での $\mathrm{SL}_2$ 不変式関手の完全性により，
+商環の不変式環は不変式環の商で計算できる．ここでは
+$c^2-\mathfrak g$ 自身が不変かつ非零因子なので，不変式環とその主イデアルの
+交わりもこの元が生成する主イデアルに等しい．従って
+\[
+ \left(\mathcal S[c]/(c^2-\mathfrak g)\right)^{\mathrm{SL}_2}
+ \simeq C[c]/(c^2-b_8).
+\]
+$c$ の $\lambda$-重さも $2\ell(c)$ であるため，さらに $\mathbb G_m$ 不変部分を取ると
+\eqref{inv:full-reductive} となる．
+最後に $\mathcal S$ は多項式環であり，$\mathrm{SL}_2\times\mathbb G_m$ は
+標数零で線形還元的なので，Hochster--Roberts の定理
+\cite[Main Theorem, p.~115]{HochsterRoberts1974} を
+\eqref{inv:even-reductive} に適用できる．
+\end{proof}
+
+\begin{remark}\label{inv:reductive-use}
+この表示は，共変式の多重次数と $m-3a-4b$ の対角条件を使う
+有限表示アルゴリズムの具体的な入力を与える．
+一方，\eqref{inv:full-reductive} の被作用環は特異な超曲面環なので，
+偶数部分に用いた Hochster--Roberts の定理をそのまま $R$ 全体に適用することはできない．
+実際，系~\ref{inv:not-cm} は $R$ 全体が Cohen--Macaulay でないことを示す．
+\end{remark}
 
 \subsection{二つの局所 slice と交差表示}
 $a_5\ne0$ 上では $p=a_4/(5a_5)$ として
@@ -226,7 +315,7 @@ $z\ne0$ では重み付き射影座標の共通スカラーを $z$ とした元�
 最小正重さは $8$ なので，重さ $15$ 以下には正次数元同士の積がない．
 \end{proof}
 
-\subsection{次数別次元と有限範囲の完全性}\label{inv:bounded}
+\subsection{Hilbert 級数の定数項公式}\label{inv:bounded}
 $B$ の二変数 Hilbert 級数を
 \[
  \mathcal B(t,u)=
@@ -259,6 +348,173 @@ $3a+4b-2$ の重複度が $R$ の次元を与える．
 これが \eqref{inv:hilbert-formula} である．
 \end{proof}
 
+\subsection{Hilbert 級数の有理式と Cohen--Macaulay 性の障害}
+\label{inv:hilbert-rational-section}
+有限個の正整数からなる多重集合 $W$ に対し
+$D_W(t)=\prod_{d\in W}(1-t^d)$ と置き，次の三つの集合を用いる：
+\begin{align*}
+ W_3&=(1,4,6,7,9,10,12,13,15,16,18,21,24),\\
+ W_4&=(1,2,6,8,10,12,14,16,18,20,22,26,30),\\
+ W_6&=(2,3,4,10,12,16,18,22,24,28,30,36,42).
+\end{align*}
+これらは以下の留数の分母を記録するものであり，$R$ の生成元や
+斉次パラメータ系の次数を表すものではない．
+
+\begin{theorem}\label{inv:hilbert-rational}
+係数半不変式環 $R$ の Hilbert 級数は
+\begin{equation}\label{inv:hilbert-rational-formula}
+ H_R(t)=t^3+\frac{1}{D_{W_3}(t)}
+              -\frac{t}{D_{W_4}(t)}
+              +\frac{t^5}{D_{W_6}(t)}
+\end{equation}
+である．特に $\dim R=13$ であり，
+\begin{equation}\label{inv:hilbert-leading-pole}
+ \lim_{t\to1}(1-t)^{13}H_R(t)
+ =\frac{691}{5164940132352000}.
+\end{equation}
+さらに有理関数として $t=\infty$ における多項式部分は $t^3$ である．
+\end{theorem}
+\begin{proof}
+命題~\ref{inv:hilbert} の定数項を計算する．$0<t<1$ を十分小さく取り，
+\[
+ I(t,u)=\frac{(1-u^{-1})\mathcal B(t,u)}{u}
+\]
+を $u$ の有理関数と見る．$|u|=1$ 上で各幾何級数が絶対収束するので，
+この円周上の積分は定数項に一致する．
+$\mathcal B$ における正の $u$ 重さは三変数 $c,a_5,b_7$ の $1$ だけであり，
+円周の外側の有限極は $u=t^{-3},t^{-4},t^{-6}$ の三つの単純極である．
+負の $u$ 重さの絶対値の和は
+$1+2+3+4+1+2+3+4+5+6=31$ だから，$u=0$ では $I(t,u)=O(u^{29})$ である．
+また $u=\infty$ では $I(t,u)=O(u^{-4})$ であり，無限遠の留数は零である．
+従って定数項は，三つの外側の極における留数の和に $-1$ を掛けたものになる．
+
+$E=\{3,4,6\}$ と置くと，$u=t^{-d}$ における寄与は
+\begin{equation}\label{inv:exterior-residue}
+ -\operatorname{Res}_{u=t^{-d}} I(t,u)\,du
+ =\frac{1-t^d}{
+ (1-t^4)(1-t^6)
+ \displaystyle\prod_{e\in E\setminus\{d\}}(1-t^{e-d})
+ \displaystyle\prod_{r=1}^{4}(1-t^{4+rd})
+ \displaystyle\prod_{s=1}^{6}(1-t^{6+sd})}.
+\end{equation}
+負の指数を $1-t^{-n}=-t^{-n}(1-t^n)$ により直し，
+分子の $1-t^d$ を一つの分母因子と約分すると，$d=3,4,6$ の寄与は順に
+$D_{W_3}^{-1},-tD_{W_4}^{-1},t^5D_{W_6}^{-1}$ となる．
+命題~\ref{inv:hilbert} の例外補正 $t^3$ を加えれば
+\eqref{inv:hilbert-rational-formula} を得る．
+これは有限個の係数から補間した式ではなく，全次数の定数項公式の評価である．
+
+三つの集合はいずれも $13$ 個の重さを持つので，$t=1$ における極の次数は
+高々 $13$ である．その最高極の係数は
+\[
+ \frac{1}{5135593881600}
+ -\frac{1}{15941173248000}
+ +\frac{1}{556224321945600}
+ =\frac{691}{5164940132352000}>0
+\]
+であるから，実際に $13$ 位の極を持つ．
+有限生成正次数付き代数の Hilbert 級数の極次数は Krull 次元に等しく，
+命題~\ref{inv:finite} と合わせて $\dim R=13$ が従う．
+最後に $\sum W_3=156$，$\sum W_4=185$，$\sum W_6=247$ なので，
+三つの留数項は無限遠で順に $O(t^{-156}),O(t^{-184}),O(t^{-242})$ である．
+従って $H_R(t)=t^3+O(t^{-156})$ である．
+\end{proof}
+
+\begin{corollary}\label{inv:not-cm}
+$R$ は Cohen--Macaulay 環ではない．従って Gorenstein 環でも完全交叉環でもない．
+また，どの整数 $e$ に対しても
+\begin{equation}\label{inv:no-reciprocity}
+ H_R(t^{-1})=(-1)^{13}t^eH_R(t)
+\end{equation}
+は成立しない．
+\end{corollary}
+\begin{proof}
+もし $R$ が Cohen--Macaulay なら，正次数の斉次パラメータ系
+$h_1,\ldots,h_{13}$ は正則列である．$d_i=\deg h_i>0$ と置くと
+\[
+ H_R(t)=\frac{H_{R/(h_1,\ldots,h_{13})}(t)}
+                   {\prod_{i=1}^{13}(1-t^{d_i})}.
+\]
+分子は有限次元次数付きベクトル空間の Hilbert 多項式であり，その最高係数は正である．
+一方，分母の最高係数は $(-1)^{13}=-1$ であるから，
+右辺の無限遠での最高項の係数は負である．
+これは定理~\ref{inv:hilbert-rational} の最高項 $+t^3$ と矛盾する．
+完全交叉環は Gorenstein，Gorenstein 環は Cohen--Macaulay なので前半が従う．
+後半は $t\to0$ で比較すればよい．左辺は $t^{-3}+O(t^{156})$，
+右辺は $-t^e(1+O(t^8))$ であるため，次数も係数も同時には一致しない．
+\end{proof}
+
+\begin{corollary}\label{inv:even-canonical}
+偶数部分環 $R^{\mathrm{ev}}$ は，現在の $k$-次数で $a$-不変量 $-156$ を持つ．
+その標準加群の Hilbert 級数の最初の項は
+\[
+ H_{\omega_{R^{\mathrm{ev}}}}(t)
+ =t^{156}+t^{158}+2t^{160}+3t^{162}+O(t^{164})
+\]
+である．従って標準加群は少なくとも $7$ 個の斉次生成元を必要とし，
+$R^{\mathrm{ev}}$ も Gorenstein 環ではない．
+\end{corollary}
+\begin{proof}
+$R$ はその偶数 Veronese 部分環上有限だから，$\dim R^{\mathrm{ev}}=13$ である．
+命題~\ref{inv:reductive-realization} の Cohen--Macaulay 性を使い，
+斉次パラメータの多項式環上での有限自由分解を双対化すると
+\[
+ H_{\omega_{R^{\mathrm{ev}}}}(t)
+ =(-1)^{13}H_{R^{\mathrm{ev}}}(t^{-1}),\qquad
+ H_{R^{\mathrm{ev}}}(t)=\frac{H_R(t)+H_R(-t)}{2}
+\]
+を得る．定理~\ref{inv:hilbert-rational} を無限遠で展開すると，
+$t^3$ の項は偶数射影で消え，$D_{W_3}$ の項が
+\[
+ H_{R^{\mathrm{ev}}}(t)
+ =-t^{-156}(1+t^{-2}+2t^{-4}+3t^{-6}+O(t^{-8}))
+\]
+を与える．他の二項はこの範囲に寄与しない．
+標準加群の最小非零次数は $156$ なので $a$-不変量は $-156$ である．
+$R^{\mathrm{ev}}$ の正次数部分は重さ $8$ から始まるため，
+標準加群の重さ $156$ から $162$ までの部分は正次数元との積では生成されない．
+その次元の和は $1+1+2+3=7$ であり，最後の主張が従う．
+\end{proof}
+
+\begin{remark}\label{inv:rational-fraction-check}
+一つの既約分数としての表示も有限の整数多項式演算で再現できる．
+$D(0)=1$ と規格化した
+\[
+ D=\operatorname{lcm}(D_{W_3},D_{W_4},D_{W_6}),\qquad
+ N=t^3D+D/D_{W_3}-tD/D_{W_4}+t^5D/D_{W_6}
+\]
+に対し，$\gcd(N,D)=1$，$\deg D=287$，$\deg N=290$ を
+\texttt{scripts/verify\_hilbert\_rational.py} の厳密多項式計算で確認した．
+同じ実装は三留数の簡約と最高極の係数を確認し，既存の独立な
+$\mathfrak{sl}_2$ 文字展開と重さ $32$ まで一致する．
+この有限比較は留数による全次数の証明とは別の検算であり，
+保型形式環と $R$ の比較を与えるものではない．
+また一つ下の Laurent 係数は
+\[
+ H_R(t)=\frac{691}{5164940132352000}
+ \left((1-t)^{-13}+\frac{460}{7}(1-t)^{-12}\right)
+ +O\bigl((1-t)^{-11}\bigr)
+\]
+となる．
+\end{remark}
+
+\begin{remark}\label{inv:hilbert-completeness-criterion}
+この有理式を全生成性の判定に使う際には，候補生成元が実際に張る部分環の
+Hilbert 級数を知る必要がある．具体的な $f_1,\ldots,f_m\in R$ に対し，
+\[
+ S=\mathbb C[X_1,\ldots,X_m],\qquad
+ I=\ker\bigl(S\longrightarrow B,\ X_i\longmapsto f_i\bigr)
+\]
+とする．消去計算などでこの実際の核 $I$ を求め，
+$H_{S/I}(t)=H_R(t)$ を有理関数として示せれば，
+$S/I\hookrightarrow R$ が各次数で同じ有限次元を持つため $S/I\simeq R$ が従う．
+候補関係式のイデアル $J\subset I$ について
+$H_{S/J}=H_R$ と確認しただけでは，$J=I$ も全生成性も結論できない．
+また本系の非 Cohen--Macaulay 性により，$13$ 個の斉次パラメータからなる
+多項式部分環上の有限自由加群分解を仮定した停止判定は使えない．
+\end{remark}
+
+\subsection{有限次数の生成元と関係式の完全性}\label{inv:finite-weight-calc}
 実装では，$B_{k,0}$ と $B_{k,1}$ の全単項式を列挙し，$D$ の整数行列の核を
 有理数上で計算する．既得生成元の全単項式積が張る部分空間を除き，
 $R_+/(R_+)^2$ の次数別基底を取る．重さ $32$ までの結果は次の通りである．

@@ -1,6 +1,8 @@
 # U⊕E6 偏極K3曲面の保型形式環
 
-2026-11-26 / v1.0。研究草稿・計算資産。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
+Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
+
+2026-11-26 / v1.1。研究草稿・計算資産。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
 
 **最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読む。**
 対象は `P=U⊕E6(-1)` 偏極K3曲面と、直交補格子 `Q=2U⊕E8(-1)⊕A2(-1)` の保型形式環。
@@ -19,7 +21,9 @@
 | Borcherds積 | `Θ_(E8⊕E6)/Δ` を入力とする重さ168の形式 `Φ168` を明示。領域上の零因子は `H2+27H6`。`H6` はnorm −6、divisibility 3の鏡に限る。 |
 | 障害 | A2 thetaのSerre微分から `b=27a` を証明。二種類の鏡に零・極が支持される積は `Φ168` の冪に限られる。Bruinierの逆定理による有限位数指標の形式への拡張も記載。純 `H2`、純 `H6`、被約 `H2+H6` の正倍を零因子とする形式は存在しない。 |
 | det部分 | `A(SÕ⁺(Q))` は `A(Õ⁺(Q))[T]/(T²−Φ168²)` の正規化、`deg T=168`。単純な一生成元拡大が既に正規とは主張しない。 |
-| 係数環 `R` | Weierstrass係数の局所冪零導分による有限生成正規環。二つの局所多項式環の交差表示、全次数のHilbert級数の定数項公式、低次の具体的元を記載。 |
+| 係数環 `R` | Weierstrass係数の局所冪零導分による有限生成正規環。二つの局所多項式環の交差表示と、reductive群による超曲面不変式表示を記載。 |
+| 全Hilbert級数・深さ | 三つの外側留数から全次数の有理式を決定。Krull次元13、無限遠の多項式部分 `t³` から `R` は非Cohen–Macaulay。偶数部分はCohen–Macaulayだが非Gorensteinで、a不変量は−156、標準加群に最低7生成元が必要。 |
+| 独立な体積比較 | Hirzebruch–Mumford体積は `691/10329880264704000`。保型形式の次元漸近と係数環の主要項が一致する。主要項の一致だけでは環の同定を結論しない。 |
 | 有限範囲の計算 | 有理数上の核・積の計算を重さ32まで実行。非分解生成元はこの範囲だけで163個。重さ28に最初の関係。全次数の生成性は未証明。 |
 | 保型形式の具体例 | 周期比較とは独立に、重さ8、10、13の非零正則Gritsenko liftを構成。係数式との一致は未証明。 |
 | 係数判別式 | `disc16(4k8³+27k12²)/Res5,8(k8,k12)³` は重さ336。chart変換で `Δt=z^54 Δs`。`Φ168²` との同定には周期・Hodge比較が残る。 |
@@ -58,10 +62,12 @@ python scripts/verify_borcherds.py
 python scripts/verify_small_cone.py
 python scripts/verify_charts.py
 python scripts/verify_hilbert.py
+python scripts/verify_hilbert_rational.py
+python scripts/verify_volume.py
 python scripts/compute_invariants.py --max-weight 32
 ```
 
-最初の二つとHilbert検算は標準ライブラリのみ。chart検算と核計算はSymPyが必要。
+最初の二つと `verify_hilbert.py` は標準ライブラリのみ。他の検算と核計算はSymPyが必要。
 核計算は各次数の導分行列、既得生成元の全積、関係空間を有理数上で計算する。
 任意の出力先は `--summary /tmp/e14-summary.md`、全係数を含むJSONは `--output /tmp/e14-invariants.json` で指定できる。
 通常は生成コードだけを保存する。有限範囲の成功から全次数の完全性は従わない。
@@ -81,5 +87,6 @@ GitHub認証を伴う保存は接続済みコネクタからも行える。CLI�
 2026-11-26に、重さ32までの有理数線形代数、chartの全13係数と逆変換、
 判別式の変換次数、E8根の射影・Borcherds入力・障害係数、small-cone反例を再実行した。
 証明の重点点検は鏡の軌道、指標の可換化定理とBorcherds逆定理の仮定、det環の正規化、幾何模型の基本性質に対して行った。
-LuaLaTeX・latexmk・BibTeXで20頁のPDFとSyncTeXを生成し、全頁の表示と参照・引用の解決を確認した。
+全Hilbert有理式の留数・既約分母分子・独立文字計算との一致と、体積の局所型・Bernoulli数を厳密検算した。
+現行稿の組版・表示確認の状態は研究ノートに記す。
 形式証明器およびVS Code UIからの操作は未実施。TeX環境と残る非致命的な診断は研究ノートに記す。

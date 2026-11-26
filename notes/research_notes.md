@@ -1,6 +1,6 @@
 # E14：現在有効な研究ノート
 
-2026-11-26 / v0.2。入口は [研究方針](../00_research_plan.md)。
+2026-11-26 / v0.3。入口は [研究方針](../00_research_plan.md)。
 証明の正本は [主原稿](../papers/e14.tex) とその分割節。ここには論文に重複しない着手情報、障害、検証範囲を置く。
 
 ## 1. 主張の依存と次の作業
@@ -13,7 +13,9 @@
 | Φ168とH2+27H6 | Borcherds1998、Ma2019を入力。E8根の射影・主部を厳密検算 | Borcherds節 |
 | 二種類の鏡の重複度比1:27 | 明示的重さ7 cusp obstruction。一般の有限位数指標への拡張はBruinier2014 | `bor:no-pure` |
 | 係数環Rの有限生成性とS∩T | Weitzenböck、トーラス不変式、局所sliceの代数的証明 | `inv:finite`, `inv:intersection` |
-| Hilbert級数 | sl2最高重さの重複度による全次数の定数項公式 | `inv:hilbert` |
+| Hilbert級数 | sl2定数項を三留数で評価した全次数の有理式 | `inv:hilbert`, `inv:hilbert-rational` |
+| 深さ・標準加群 | Rは非CM、偶数部分はCMだが非Gorenstein。後者のa不変量−156、標準加群に最低7生成元 | `inv:reductive-realization`, `inv:not-cm`, `inv:even-canonical` |
+| 保型次元の主要項 | GHS2007の局所密度・体積を独立計算し、係数環の主要項と一致。環の同定とは別 | `grp:hm-volume` |
 | 163個の非分解生成元、重さ28の最初の関係 | 重さ32までの有理数線形代数。全次数の上界ではない | `inv:bounded`, `inv:relation28` |
 | RとA(Γ)の同定 | **未完成**。標識、small cone、Hodge線束、余次元1の比較が必要 | `geo:period-comparison` |
 | ΔtとΦ168²の一致 | **条件付きの比較目標**。重さ336と消失次数54だけでは不十分 | `inv:discriminant` |
@@ -56,7 +58,11 @@ F_{13}F_{15}=F_{14}^{(2)}F_{14}^{(3)}
 対角重み条件に対するHilbert basisを計算する方法が候補になる。
 Sakai2026の二元四次式・六次式の194生成元は別の環であり転用できないが、Roberts同型と探索方法は参考になる。
 単に重さを増やして新生成元がしばらく出ないことは停止証明にならない。
-全Hilbert級数の有理式化、既知の次数上界、またはSAGBI完備性の証明を併用する。
+全Hilbert級数は `inv:hilbert-rational` の三項有理式で決定済みである。候補環からRへの単射を確認した上で、そのHilbert級数がこの有理式と等しいことを証明すれば全生成性を得る。有限区間の係数一致だけでは十分でない。
+
+Rは次元13で、Hilbert有理式の無限遠の多項式部分が正の `t³` である。奇数次元のCM環が斉次パラメータ多項式環上で有限自由なら、無限遠の最高係数は負になるため、RはCMではない。偶数部分は正則多項式環のSL2×Gm不変式環としてCMである。この部分の標準加群のHilbert級数は `−H_even(t⁻¹)`、初項は `t^156+t^158+2t^160+3t^162` なので、a不変量は−156、標準加群は最低7生成元を要し、偶数部分もGorensteinではない。全環にHironaka自由分解を仮定する計算方針を採らない。
+
+GHS2007の体積公式を係数環と独立に適用すると、Γの体積は `691/10329880264704000` で、次元漸近の `k^12/12!` の係数は `691/5164940132352000` となる。Hilbert有理式から求める係数と厳密に一致するが、低次元・関係式・周期同定をこれだけで決定できるわけではない。
 
 ### 特殊化と正規化の候補
 
@@ -121,12 +127,14 @@ t-chartの正重みの和156と係数判別式の重さ336は `−156+336/2=12` 
 
 - `scripts/compute_invariants.py --max-weight 32`：有理数上の全核、積空間、関係空間。重さ32までの表と163個を再実行で確認。
 - `scripts/verify_hilbert.py`：sl2文字による独立の次数別次元確認。核のコードを再利用しない。
+- `scripts/verify_hilbert_rational.py`：三留数の簡約、既約分子分母の次数290/287、13位極、無限遠の多項式部分、独立文字計算との重さ32までの一致を厳密確認。標準加群の初項も検算する。
+- `scripts/verify_volume.py`：行列式3、mod 2/mod 3の階数、mod 2二次形式の非分裂型、一般化Bernoulli数、Hirzebruch–Mumford体積とHilbert主要項の一致を厳密確認。
 - `scripts/verify_charts.py`：13個の変換係数、重さ、逆変換を記号的に確認。判別式変換は理論の指数120/22/54と一つの有理特殊化を確認。普遍判別式の全係数展開は行っていない。
 - `scripts/verify_borcherds.py`：E8の240根と射影数72、6、6×27、A2 theta/Serre微分の初期係数、積のWeyl指数31/30を厳密計算。
 - `scripts/verify_small_cone.py`：以下のGram行列・内積・正錐内部点を有理数で確認。
 - 数学的証明は主原稿と下節に記載。有限計算は全周期比較や全有限表示を証明していない。
 - Python 3.12.14、SymPy 1.14.0で上記計算を実行した。使用バージョンは `requirements.txt` とREADMEに記載。
-- LuaLaTeX＋latexmk＋BibTeXによる主原稿の組版に成功し、20頁のPDFを全頁画像で確認した。参照・引用の未解決、欠字、overfull/underfull boxはなく、PDFとSyncTeXが `build/` に生成されることを確認した。VS Code設定は整合を確認したが、UIからのビルド・前方逆方検索は未実施。
+- 現行稿のLuaLaTeX組版と全頁表示確認は、局所周期比較の本文統合後に実施する。VS Code設定は整合を確認したが、UIからのビルド・前方逆方検索は未実施。
 - 実行環境では不足していたTeX依存とフォントを作業環境内に補い、LuaHBTeX 1.18.0、LaTeX 2026-11-01、L3 2026-11-16を使用した。通常の完全なTeX Live環境ではREADMEの `latexmk` を用いる。環境固有のパッケージ・フォント・キャッシュはrepoへ収録しない。
 - 非致命的な診断として、namerefの `\label` 再定義警告とLuaTeX-jaの `lltjp-array: patch FAILED (\@tabular 2)` が残る。表と相互参照の実際の表示は確認したが、異なるTeXバージョンでの互換性までは検証していない。
 
