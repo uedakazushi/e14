@@ -107,10 +107,11 @@ $c=a_5=0$ なら最小性から $b_7\ne0$ で、Kodaira型は $\mathrm{II}^{*}$�
 
 \begin{remark}[ここで必要なmoduliの区別]
 上記の模型の構成、交点格子、函数体の一致は直接の幾何学的計算である。
-任意の擬ample $P$-偏極をこの模型で表示し、その同型を完全に記述するには、
+任意の擬ample $P$-偏極をこの模型で表示し、その同型を記述する際には、
 nefな $U$ の選択、指定した $E_6$ の有効根とファイバー成分の対応、
 special locusでの標識の延長を揃える必要がある。
-これらを確認しないまま係数商が全周期空間と同じであるとは主張しない。
+これらを第\ref{sec:periods}節で確認し、各重さのHodge同次函数を比較する。
+裸の係数stackと周期商stackを無条件に同一視する方法は用いない。
 \end{remark}
 
 \subsection{座標変換とHodge character}
@@ -129,15 +130,8 @@ $\chi(G)=ad$ である。従って重さ $k$ の係数式は対角bidegree $(k,k
 重み付き射影空間上ではこの元は $z\mapsto-z$ という楕円反転に等しい。
 従って $c$ の符号を忘れることと、Hodge lineを保った商を取ることを混同してはならない。
 
-\begin{assumption}[周期比較で完成させる事項]
-\label{geo:period-comparison}
-指定した偏極とHodge線束を持つWeierstrass係数商が、
-$\Gamma$ のperiod cone商と余次元1まで一致し、両者の正則切断が
-余次元2以上を越えて延長するものとする。
-特に $H_2$ ではPicard--Lefschetz反射による降下、$H_6$ では
-平方根係数・楕円反転・Hodge characterの同時整合を含める。
-\end{assumption}
-この比較が完成すれば、補題\ref{geo:bad-locus}、正規性、Koecher原理により
-後述の係数半不変式環 $R$ と $A(\Gamma)$ を同定できる。
-現時点ではこの比較を独立の未完成部分として残し、係数計算を条件付きでのみ保型形式へ移す。
-
+この座標表示とHodge characterを、適合するsmall coneを用いた周期写像と比較する。
+その全域での同定は定理\ref{per:ring-comparison}で証明する。
+$H_2$ のA1平滑化では周期横断座標の平方が係数座標になる一方、
+$H_6$ では平方根 $c$ 自身が周期横断座標の単元倍になる。
+奇数重さも含めた比較には、この違いとHodge線束上の符号を同時に使う。

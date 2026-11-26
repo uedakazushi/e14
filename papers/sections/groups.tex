@@ -1,5 +1,5 @@
 % !TeX root = ../e14.tex
-% 2026-11-26 / v0.2
+% 2026-11-26 / v0.4
 \section{保型形式環と既知の構造定理}
 \label{grp:section}
 
@@ -131,6 +131,8 @@ $\alpha_2(Q)=2^{14}P_2(6)(1+2^{-7})$ となる。
 $691/376610217984000$ である。これらが表示した体積を与える。
 Hirzebruch--Mumford比例原理から次元の主要項は
 $2\operatorname{vol}_{\mathrm{HM}}(\Gamma)k^{12}/12!$ となる。
+\cite[Proposition~1.2 and the following paragraph, p.~221]{GHS2007Volume}
+により、cusp形式と全正則形式は同じ主要項を持つ。
 $-1\notin\Gamma$ なので偶数重さへの制限はない。
 命題\ref{inv:hilbert-rational}で得る係数環の主要項はこれに一致する。
 \end{proof}
@@ -187,8 +189,10 @@ $\widetilde{\mathrm O}^{+}(2U\perp L(-1))$ の自明characterを持つ正則保�
 \begin{remark}
 \label{grp:lifts-versus-coefficients}
 命題\ref{grp:three-lifts}は係数環との周期比較を用いない。
-後述する重さ8,10,13の係数半不変式との一致や比例定数は、
-仮定\ref{geo:period-comparison}の完成とFourier--Jacobi展開の照合を要する。
+定理\ref{per:ring-comparison}と命題\ref{inv:first-relation}の次元計算により、
+後述の係数半不変式 $F_8,F_{10},F_{13}$ はそれぞれ
+$\mathcal G_8,\mathcal G_{10},\mathcal G_{13}$ の非零定数倍である。
+比例定数の決定には、Hodgeの規格化を固定したFourier--Jacobi展開の照合を要する。
 この三つが保型形式環全体を生成するという主張はしていない。
 \end{remark}
 
@@ -206,7 +210,8 @@ Picard格子が増大する場所における余分な壁を制御できない�
 有理二重点を許した分離的moduliは\cite[Theorem 5.5 and Corollary 5.10]{AlexeevEngel2025}
 によって記述される。
 後者では $P^\perp$ の根のWeyl群による局所商を取ることに注意を要する。
-Weierstrass模型のファイバー類 $f$ をnefにするsmall coneの選択と、
-その模型のHodge線束の比較は仮定\ref{geo:period-comparison}に含める。
+Weierstrass模型のファイバー類 $f$ をnefにするsmall coneは
+補題\ref{per:cone}で構成し、その模型とHodge線束の比較を
+第\ref{sec:periods}節で証明する。
 $P=U\perp E_6(-1)$ ではこの注意は実質的であり、
 Weyl chamber内を切る平方長 $-4/3$ の双対格子ベクトルの具体例を研究ノートに与える。

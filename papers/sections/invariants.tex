@@ -3,9 +3,9 @@
 本節では周期写像との比較から独立に，一つの有限生成次数付き代数を構成する．
 二つの局所正規形の交差，具体的な低重さ生成元，判別式の変換則は
 この代数における厳密な結果である．
-これを保型形式環と同一視するには，係数商と周期商の比較，Hodge 線束の同定，
-および境界での延長を別途証明する必要がある．
-したがって以下の有限次数計算だけで保型形式環の全生成を主張しない．
+定理\ref{per:ring-comparison}により，これらを保型形式環の結果として解釈できる．
+その幾何学的同定と，本節の代数的計算の証明は独立に与える．
+以下の有限次数計算だけで保型形式環の全生成を主張するものではない．
 
 \subsection{局所冪零導分と有限生成性}
 変数を
@@ -514,6 +514,140 @@ $H_{S/J}=H_R$ と確認しただけでは，$J=I$ も全生成性も結論でき
 多項式部分環上の有限自由加群分解を仮定した停止判定は使えない．
 \end{remark}
 
+\subsection{境界極を許す係数加群}\label{inv:boundary-module-section}
+局所環 $S,T$ を共通の次数付き分数体内で考え，$R$-加群
+\begin{equation}\label{inv:boundary-module-definition}
+ N=T\cap z^{-27}S
+\end{equation}
+を定める．$T$ は正次数の多項式環なので $N_k=0$ ($k<0$) である．
+まず係数環内の代数的な加群として扱い，保型形式のdeterminant部分との
+同定はBorcherds節で行う．
+
+\begin{proposition}\label{inv:boundary-module}
+$\mathcal K=\ker(D|_B)$ とし，その $\ell=27$ の部分を $\mathcal K^{(27)}$ と書くと，
+\begin{equation}\label{inv:boundary-module-transfer}
+ N=c^{-27}\mathcal K^{(27)}
+\end{equation}
+である．この等式は $R$-加群の同型を与え，$k$-次数を $-81$ だけずらす．
+特に $N$ は有限生成 $R$-加群である．その Hilbert 級数は
+\begin{equation}\label{inv:boundary-module-hilbert}
+ H_N(t)=\frac{1}{D_{W_3}(t)}
+             -\frac{t^{28}}{D_{W_4}(t)}
+             +\frac{t^{86}}{D_{W_6}(t)}
+\end{equation}
+であり，次の有理関数の恒等式が成立する：
+\begin{equation}\label{inv:boundary-module-reciprocity}
+ t^{156}H_N(t)=-H_R(t^{-1})+t^{-3}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+$n\in N$ に対し $p=c^{27}n$ と置く．$n\in T$ より
+$p\in B[c^{-1}]$ であり，$n=z^{-27}s$ ($s\in S$) より
+$p=a_5^{27}s\in B[a_5^{-1}]$ である．$B$ は多項式環，$(a_5,c)$ の余次元は $2$
+なので，この二つの局所環の交差は $B$ である．従って $p\in B$ であり，
+$D(p)=0$，$\ell(p)=27$ となる．逆に $p\in\mathcal K^{(27)}$ なら
+$c^{-27}p\in T$ で，$z^{27}c^{-27}p=a_5^{-27}p\in S$ だから
+\eqref{inv:boundary-module-transfer} を得る．
+
+有限生成性も代数的に従う．有限生成環 $\mathcal K$ に
+$\ell(w)=-27$ の変数を加えた $\mathcal K[w]$ のトーラス不変式環は有限生成である．
+生成元を $w$-次数に関して斉次に選べば，その $w$-次数 $1$ の部分
+$\mathcal K^{(27)}w$ は $w$-次数 $0$ の部分 $R$ 上有限生成となる．
+
+$B=B_0\oplus cB_0$ を $a$-次数 $a$，$b$-次数 $b$ で分解すると，
+$\ell=27$ の核を数える最高重さはそれぞれ
+$54+3a+4b$ と $52+3a+4b$ である．両者は常に非負なので，
+命題~\ref{inv:hilbert} に現れた例外補正は今回はない．従って
+\[
+ H_N(t)=t^{-81}\operatorname{CT}_u
+ \bigl(u^{-27}(1-u^{-1})\mathcal B(t,u)\bigr).
+\]
+定理~\ref{inv:hilbert-rational} の積分関数に $u^{-27}$ を掛けると，
+$u=0$ では $O(u^2)$，無限遠では $O(u^{-31})$ となる．
+外側の三つの極 $u=t^{-d}$ の留数に掛かる因子は $t^{27d}$ である．
+さらに $t^{-81}$ を掛けると，$d=3,4,6$ の項の指数は順に
+$0,28,86$ となり，\eqref{inv:boundary-module-hilbert} を得る．
+最後に，三分母はいずれも $13$ 個の Euler 因子からなり，
+$D_W(t^{-1})=-t^{-\sum W}D_W(t)$ である．
+$\sum W_3=156$，$\sum W_4=185$，$\sum W_6=247$ を
+\eqref{inv:hilbert-rational-formula} に代入すれば
+\eqref{inv:boundary-module-reciprocity} が従う．
+\end{proof}
+
+\begin{corollary}\label{inv:boundary-module-low-weights}
+$0\leq k\leq27$ で $N_k=T_k$ である．また，$N$ のどの最小斉次 $R$-生成系も
+重さ $0$ から $7$ までだけで $15$ 個の元を必要とする．
+$N/R_+N$ のこの範囲の基底は次の単項式で与えられる：
+\[
+\begin{array}{c|l}
+ \text{重さ}&\text{基底}\\\hline
+ 0\leq k\leq3&t_1^k\\
+ 4&t_1^4,\ t_4\\
+ 5&t_1^5,\ t_1t_4\\
+ 6&t_1^6,\ t_1^2t_4,\ t_6\\
+ 7&t_1^7,\ t_1^3t_4,\ t_1t_6,\ t_7
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+$H_T=D_{W_3}^{-1}$ であり，\eqref{inv:boundary-module-hilbert} の第二項は重さ $28$，
+第三項は重さ $86$ から始まる．従って $N\subset T$ の各次数の次元が
+重さ $27$ までは等しく，$N_k=T_k$ である．
+さらに $R_+$ は重さ $8$ から始まり，$N$ に負次数はないので，
+重さ $7$ 以下では $R_+N$ が零である．表示した $T$ の単項式は
+各重さの基底であり，その総数は $4+2+2+3+4=15$ である．
+\end{proof}
+
+\begin{corollary}\label{inv:boundary-module-generator-bound}
+$N$ は $R$-加群として少なくとも $35$ 個の斉次生成元を必要とする．
+特に $1,t_1,\ldots,t_1^{27}$ は全て $N/R_+N$ で非零である．
+また $N^{\mathrm{ev}}=\bigoplus_{k\text{ even}}N_k$ は
+$R^{\mathrm{ev}}$-加群として少なくとも $17$ 個の斉次生成元を必要とする．
+\end{corollary}
+\begin{proof}
+$T$ の $t_1$ 軸への評価を $\rho:T\to\mathbb C[t_1]$ とする．
+この軸は元の係数で $a_5=t_1,c=1$，その他の係数が零の場合に対応する．
+$a_5,c$ はともに正の $\ell$-重さを持つので，$R$ の正次数元は
+$a_5,c$ だけの単項式を含まない．従って $\rho(R_+)=0$ である．
+
+$n\in N$ なら $z^{27}n\in S$ である．$S$ の全ての $s$ 座標を零とする評価を
+$\sigma:S\to\mathbb C[z]$ とすると，二 chart の変換式から
+\[
+ \sigma(z^{27}n)=z^{27}\rho(n)(z^{-1})
+\]
+が成立する．左辺は $z$ の多項式なので $\deg\rho(n)\leq27$ である．
+逆に $0\leq j\leq27$ では $z^{27}t_1^j=z^{27-j}\in S$ だから $t_1^j\in N$ である．
+よって $\rho$ は
+\[
+ N/R_+N\longrightarrow\mathbb C[t_1]_{\leq27}
+\]
+への次数を保つ全射を与える．従って各重さ $0,\ldots,27$ に少なくとも一つの
+非分解生成元がある．系~\ref{inv:boundary-module-low-weights} の
+重さ $0$ から $7$ の $15$ 個に，重さ $8$ から $27$ の $20$ 個を加えれば
+下界 $35$ を得る．
+偶数部分では，同じ評価が $\mathbb C[t_1^2]_{\deg_{t_1}\leq26}$ への全射を与える．
+重さ $0,2,4,6$ の $7$ 個に，重さ $8,10,\ldots,26$ の $10$ 個を加えると
+下界 $17$ となる．
+\end{proof}
+
+\begin{remark}\label{inv:boundary-canonical-comparison}
+$N^{\mathrm{ev}}=\bigoplus_{k\text{ even}}N_k$ とすると，
+\eqref{inv:boundary-module-reciprocity} の偶数部分は
+\[
+ t^{156}H_{N^{\mathrm{ev}}}(t)
+ =-H_{R^{\mathrm{ev}}}(t^{-1})
+ =H_{\omega_{R^{\mathrm{ev}}}}(t)
+\]
+を与える．従って系~\ref{inv:even-canonical} の $7$ 個の初期生成元の次元は，
+上表の偶数重さの $7$ 個の単項式と一致する．
+ここで証明したのは加群の Hilbert 級数の一致であり，
+標準加群との同型はここでは主張しない．
+保型形式のdeterminant部分との同定には，後節の除数の比較を用いる．
+従って上の $17$ という加群生成元数の下界を，Hilbert 級数の一致だけから
+標準加群の生成元数の下界へ移すことはできない．
+全加群の生成次数上界や全関係式も，この有限範囲の基底だけからは従わない．
+\end{remark}
+
 \subsection{有限次数の生成元と関係式の完全性}\label{inv:finite-weight-calc}
 実装では，$B_{k,0}$ と $B_{k,1}$ の全単項式を列挙し，$D$ の整数行列の核を
 有理数上で計算する．既得生成元の全単項式積が張る部分空間を除き，
@@ -602,8 +736,6 @@ $4h_8^3+27h_{12}^2=4x^{15}+27$ は単純根だけを持ち，resultant も非零
 従って $\Delta_s$ は $z=0$ の一般点で非零であり，次数はちょうど $54$ である．
 \end{proof}
 この式は $\Delta_t\in S\cap T=R$ も与える．
-周期写像との比較が成立するなら，$\Delta_t$ は重さ $336$ の大域的形式の候補であり，
-境界鏡に $54$ の重複を持つ．
-従って，この式を $(-2)$ 鏡だけを零因子とする形式の二乗と同一視することはできない．
-準引き戻しの二乗との同一性には，残りの零因子，文字，境界での延長と定数倍の同定を
-それぞれ照合する必要がある．
+定理\ref{per:ring-comparison}により，$\Delta_t$ は重さ $336$ の大域的保型形式である．
+$H_6$ 上での次数は $54$ であり，$(-2)$ 鏡だけを零因子とする形式の二乗ではない．
+残りの零因子を調べて準引き戻しの二乗と同定する論証を、Borcherds節で与える．

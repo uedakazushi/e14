@@ -544,15 +544,223 @@ Corollary~\ref{bor:no-pure} の不可能性がある。
 また行列式被覆の被約 branch divisor の支持は $H_2\cup H_6$ であり、
 $\Phi_{168}$ はその支持を持つが両成分を同じ重複で定義しない。
 
-Weierstrass chart 上の代数的判別式と $D_{336}$ の同定には、
-その chart の period map、Hodge 束の重みの規格化、
-$H_6$ を横断する延長と零因子を照合する必要がある。
-chart 変換で $54$ 次の零が確認されることは
-$D_{336}$ との強い整合条件であるが、
-chart 上の恒等式だけを大域的な period 比較の証明の代用とはしない。
-さらに Proposition~\ref{bor:normalization} は
-$A$ の有限個の生成元・全関係式を与えず、
-行列式部分が $\Phi_{168}$ 一つで $A$-加群として生成されるとも述べない。
-保型形式環全体の有限表示と生成元の具体化は別に解決すべき課題である。
+以下では、定理\ref{per:ring-comparison}を用いて係数判別式を
+$D_{336}$ と同定し、上の二次正規化を具体的な有限加群として表示する。
+全環の有限生成元・全関係イデアルの列挙は、その後に残る課題である。
 \end{remark}
 
+\subsection{係数判別式の因子と大域式}
+\begin{lemma}\label{bor:coefficient-discriminant}
+$T$ 上で $F=k_8$，$G=k_{12}$ と置く．従って $F$ は次数高々 $5$，
+$G$ はモニックな次数 $8$ の多項式で，$x^7$ の係数は零である．
+$h=4F^3+27G^2$ とすれば，$\operatorname{disc}_{16}(h)$ の既約因子は
+共通根の因子 $\operatorname{Res}_{5,8}(F,G)$ と，$F,G$ がともに非零となる点で
+$h$ が重根を持つ因子の二つである．前者の重複は $3$，後者の重複は $1$ である．
+特に
+\[
+ \Delta_t=\operatorname{disc}_{16}(4F^3+27G^2)/\operatorname{Res}_{5,8}(F,G)^3
+\]
+は $T$ の既約な多項式を非零定数倍したもので，平方因子を持たない．
+後者の一般点は Weierstrass 曲面の $A_1$ 特異点，すなわち $I_2$ ファイバーに対応する．
+\end{lemma}
+\begin{proof}
+共通根の incidence は，点 $p$ を固定した二条件 $F(p)=G(p)=0$ で定まる．
+係数への条件は独立であるから，これは $\mathbb A^1_p$ 上のアフィン束で既約である．
+一般点では共通根は一つだけなので，その像は既約因子である．
+resultant 自体も，一般の単純共通根を横断する変形に沿って単純に消えるため，
+この因子の既約方程式となる．
+
+$F(p),G(p)\ne0$ かつ $h(p)=h'(p)=0$ という条件は，$r\ne0$ を用いて
+\begin{equation}\label{bor:i2-incidence}
+ F(p)=-3r^2,\qquad G(p)=2r^3,\qquad G'(p)+rF'(p)=0
+\end{equation}
+と書ける．実際 $r=-3G(p)/(2F(p))$ である．
+$(p,r)\in\mathbb A^1\times\mathbb G_m$ を固定すると，これは係数への独立な
+三つのアフィン線形条件である．$F$ の定数係数，$G$ の定数係数と一次係数で
+三条件を解けるから，incidence は階数 $10$ のアフィン束で，次元 $12$ の既約多様体である．
+固定した $(F,G)$ に対する $(p,r)$ は有限個しかないので，像の閉包も既約因子である．
+
+一般のこの因子上では $h$ の唯一の重根は二重根である．
+例えば $F=-3$，$G=x^8+x^2+2$ では
+\[
+ h=27x^2(x^6+1)(x^8+x^2+4)
+\]
+となり，$0$ 以外の根は全て単純である．この点は resultant 因子には属さない．
+一般の点で $h''(p)\ne0$ なので，近傍の臨界点 $p(s)$ は正則に解ける．
+二重根に対応する判別式の局所方程式は単元を除いて $h(p(s),s)$ であり，
+$G$ の定数係数に関するその微分は $54G(p)\ne0$ である．
+従ってこの因子での判別式の重複は $1$ である．
+\eqref{bor:i2-incidence} は曲面の点 $(x,y,z)=(p,r,0)$ の特異条件でもあり，
+一般点では Hessian が非退化なので $A_1$ 特異点である．
+
+一方，一般の共通根を $x=0$ とし，$F=f_1x+O(x^2)$，
+$G=g_1x+\varepsilon+O(x^2)$，$f_1g_1\ne0$ とする．
+$G$ の零点は $q=-\varepsilon/g_1+O(\varepsilon^2)$，
+$h$ の近傍の臨界点は $q+O(\varepsilon^2)$ であるから，その臨界値は
+$-4f_1^3\varepsilon^3/g_1^3+O(\varepsilon^4)$ となる．
+他の根が単純である一般点では，判別式はこの臨界値の単元倍であり，重複はちょうど $3$ である．
+この一般条件は例えば $F=x$，$G=x^8+x$ で実現する．このとき
+$h=x^2\{4x+27(x^7+1)^2\}$ で，括弧内は零を根に持たず平方因子も持たない．
+対応するファイバーは一般に type $\mathrm{II}$ で，曲面自体は滑らかである．
+
+最後に $h$ の最高係数は常に $27$ であるため，無限遠での次数低下による因子はない．
+有限の重根では，$F(p)=0$ なら $G(p)=0$，それ以外は
+\eqref{bor:i2-incidence} に属するので，以上の二因子が全てである．
+\end{proof}
+
+\begin{proposition}\label{bor:global-coefficient-discriminant}
+元の係数多項式 $f,g$ に対し
+\[
+ Q(f,g)=\frac{\operatorname{disc}_{16}(4f^3+27g^2)}
+                   {\operatorname{Res}_{5,8}(f,g)^3}
+\]
+は $B$ の多項式で，二重次数は $(174,-54)$ である．さらに $B$ 上で
+\begin{equation}\label{bor:global-c54-discriminant}
+ \Delta_t=c^{54}Q(f,g)
+\end{equation}
+が成立する．従って右辺は $D$-不変かつ二重次数 $(336,0)$ を持つ具体的な元である．
+\end{proposition}
+\begin{proof}
+一般の二つの多項式の普遍係数環でも，共通根の resultant は既約であり，
+上の局所計算はその一般点で判別式がちょうど $3$ 次消えることを示す．
+従ってまず普遍係数環で割り切り，その後で $b_8=c^2$ を代入できる．
+$k$-重さについて，分子は $12\cdot30=360$，resultant は $8\cdot4+5\cdot6=62$
+なので商は $174$ である．同様に $\ell$-重さは分子が $-120$，resultant が $-22$，
+商が $-54$ となる．
+
+$q=b_7/(8c^2)$ とすれば，$c\ne0$ 上の slice は
+\[
+ k_8(x)=c^4f(x/c-q),\qquad k_{12}(x)=c^6g(x/c-q)
+\]
+である．従って判別式は $c^{12\cdot30-16\cdot15}=c^{120}$，
+resultant は $c^{4\cdot8+6\cdot5-5\cdot8}=c^{22}$ を受け，
+その商は $c^{54}$ を受ける．両辺が多項式なので等式は全 $B$ に延長する．
+平行移動は判別式も resultant も変えないため $D$-不変性も従う．
+$c=0$ の一般点で $Q\ne0$ であることは $f=x^5,g=1$ で確認できる．
+ここまでの $c^{54}$ は係数空間内の主張であり，周期領域の $H_6$ の法線との同定は
+周期比較の一部である．
+\end{proof}
+
+\subsection{係数環の二次正規化}
+\begin{proposition}\label{bor:coefficient-quadratic-normalization}
+$\theta$ を重さ $168$ の元で $\theta^2=\Delta_t$ を満たすものとする．
+$K=\operatorname{Frac}R$ とすると，$K(\theta)$ 内の正規化は
+\begin{equation}\label{bor:coefficient-quadratic-ring}
+ \overline{R[\theta]}=R\oplus\theta N,
+ \qquad N=T\cap z^{-27}S.
+\end{equation}
+積は $\theta^2=\Delta_t$ と $\Delta_tN^2\subset R$ で与えられ，Hilbert 級数は
+\begin{equation}\label{bor:coefficient-quadratic-hilbert}
+ H_R(t)+t^{168}H_N(t)
+ =t^3+\frac{1+t^{168}}{D_{W_3}(t)}
+       -\frac{t+t^{196}}{D_{W_4}(t)}
+       +\frac{t^5+t^{254}}{D_{W_6}(t)}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+まず $\operatorname{Frac}S=\operatorname{Frac}T=K$ である．実際，既出の
+$D$-不変式 $H$ は $\ell(H)=-1$ を持つので，$p/a_5^r\in S$ は
+$(pH^r)/(a_5H)^r$ として $R$ の分数に書ける．$T$ では $cH$ を用いればよい．
+補題~\ref{bor:coefficient-discriminant} により $\Delta_t$ は $T$ で平方因子を持たず，
+$K$ の平方ではない．従って $T[\theta]$ は正規な二次超曲面環である．
+これは hypersurface の $S_2$ 性と，平方因子がないことによる余次元一の正則性から従う．
+
+$\Delta_t=z^{54}\Delta_s$ であり，$\Delta_s$ は $z$ を因子に持たない．
+$z\ne0$ では $\Delta_s$ も平方因子を持たないため，$S$ 全体でも同様である．
+従って $\eta=\theta z^{-27}$ とした $S[\eta]$，$\eta^2=\Delta_s$ も正規である．
+$K(\theta)=K\oplus\theta K$ の係数を比較すると
+\[
+ T[\theta]\cap S[\eta]
+ =(T\cap S)\oplus\theta(T\cap z^{-27}S)=R\oplus\theta N.
+\]
+正規整域の同じ分数体内での交差は正規である．また
+$\Delta_t\in T\cap z^{54}S$ より $\Delta_tN^2\subset R$ であるから右辺は環をなし，
+$N$ の有限生成性により $R$ 上有限である．$R[\theta]$ を含む有限な正規環で
+分数体が $K(\theta)$ だから，これが所望の整閉包である．
+次数付き直和から Hilbert 級数が従う．
+\end{proof}
+
+\subsection{判別式とdeterminant加群の同定}
+定理\ref{per:ring-comparison}の周期比較を使う。
+二つのsliceは自由な二次元群 $K=\ker\chi$ の商であり、
+補題\ref{per:bad2}の係数側の除外集合は、各sliceでも余次元二以上である。
+従って $T$ は $H_6$ の外の余次元一の全点を覆い、
+$S$ の $z=0$ は $H_6$ の一般点の横断座標を与える。
+$H_2$ の平滑化座標は周期法線の平方、$H_6$ の $z$ は周期法線の単元倍である。
+
+\begin{proposition}\label{bor:det-module}
+ある $C\in\mathbb C^\times$ に対し
+\[
+ \Delta_t=C\Phi_{168}^2
+\]
+である．$\Phi_{168}$ を $\Phi_{168}^2=\Delta_t$ となるよう規格化すると
+\begin{equation}\label{bor:det-module-formula}
+ M_*(\Gamma,\det)=\Phi_{168}N,\qquad
+ A(\Gamma_0)=R\oplus\Phi_{168}N
+\end{equation}
+となる．積と Hilbert 級数は
+\eqref{bor:coefficient-quadratic-ring}，\eqref{bor:coefficient-quadratic-hilbert} で与えられる．
+\end{proposition}
+\begin{proof}
+係数判別式は $T$ 上の $I_2$ 因子で単純に消えるため，period 領域上では $H_2$ に
+重複 $2$ を持つ．$z^{54}$ の変換則は $H_6$ に重複 $54$ を与え，
+余分な因子はない．従ってその因子は $\Phi_{168}^2$ と同じ $2H_2+54H_6$ である．
+両者は同じ重さ $336$，自明指標を持つ．比は重さ零で余次元一の極を持たず，
+Baily--Borel境界の余次元が少なくとも11であること、
+正規延長とコンパクト化の射影性から非零定数となる．
+この議論は規格化定数の値を計算するものではない．
+
+$F\in M_k(\Gamma,\det)$ に対し $n=F/\Phi_{168}$ は重さ $k-168$ の
+自明指標の有理保型形式である．
+命題\ref{bor:normalization}より $n\in\operatorname{Frac}A=\operatorname{Frac}R$ とみなせる．$H_2$ では反射が period cone の点自体を固定するため，
+$F$ は全ての重さで少なくとも一次消える．従って比 $n$ は $H_2$ で正則である．
+それ以外の $H_6$ 外の因子でも極を持たないので $n\in T$ となる．
+$H_6$ においては $\Phi_{168}$ の位数が $27$ なので，$n$ の極の位数は高々 $27$，
+従って $n\in z^{-27}S$ である．逆に $n\in N$ なら $\Phi_{168}n$ は
+全ての余次元一の点で正則で，正規性と Koecher 原理により保型形式に延長する．
+よって第一式を得る．$\Gamma/\Gamma_0$ の二つの指標への分解から第二式が従う．
+\end{proof}
+
+\begin{remark}[Hodge parity と $H_6$]\label{bor:h6-parity-audit}
+$H_6$ の一般点の射影的安定化元は $-s_v$ であり，period cone 上の代表を $-1$ 倍する．
+局所法線を $u$ とすると，重さ $k$，determinant 指標の形式は
+\[
+ F(-u)=(-1)^{k+1}F(u)
+\]
+を満たす．従って偶数重さでは少なくとも一次消えるが，奇数重さでは零次も許される．
+比 $n=F/\Phi_{168}$ は $n(-u)=(-1)^k n(u)$ を満たす．
+$S$ の $z$ 以外の生成元は全て偶数重さで，$\deg z=-1$ なので，この条件は
+$N$ の次数付き構造に自動的に含まれる．偶数次数の元の極は実際には高々 $26$，
+奇数次数の元の極は高々 $27$ である．
+このため，全ての determinant 形式が $H_6$ で一次以上消えると仮定する必要はない．
+\end{remark}
+
+\begin{corollary}\label{bor:h6-nonzero-weight195}
+上の規格化のもとで
+\[
+ \Psi_{195}=\Phi_{168}t_1^{27}=\Phi_{168}/z^{27}
+\]
+は重さ $195$，determinant 指標の正則形式であり，$H_6$ への制限は恒等的には零でない．
+$S$ 上の二次正規化ではこれは $\eta$ に等しく，$\eta^2=\Delta_s$ である．
+\end{corollary}
+\begin{proof}
+$t_1^{27}=z^{-27}\in N$ だから正則性が従う．また $\Delta_s$ は $z=0$ の一般点で
+非零なので，$\eta$ もその一般点で非零である．$\deg\eta=168+27=195$ である．
+\end{proof}
+
+\begin{corollary}[具体的なdeterminant形式と生成元数]
+\label{bor:det-generators-lower-bound}
+$0\leq j\leq27$ に対し
+\[
+ \Psi_{168+j}=\Phi_{168}t_1^j
+              =\Phi_{168}(a_5/c)^j
+\]
+は重さ $168+j$ の正則determinant形式であり、$H_6$ の一般点での消失次数は
+$27-j$ である。これらは全て $A(\Gamma)$ 上の加群として非分解である。
+また $M_*(\Gamma,\det)$ の斉次生成元には少なくとも35個が必要である。
+\end{corollary}
+\begin{proof}
+$t_1^j=z^{-j}\in N$ であり、$\Phi_{168}$ の $H_6$ 位数は27だから
+正則性と表示した位数が従う。境界加群節の軸評価による非分解性と35元の下界を、
+$N\to\Phi_{168}N$ の次数168の加群同型で移せば残りの主張を得る。
+\end{proof}

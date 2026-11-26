@@ -1,4 +1,4 @@
-% 日本語LuaLaTeX現行稿。2026-11-26 / v0.3
+% 日本語LuaLaTeX現行稿。2026-11-26 / v0.4
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -40,7 +40,7 @@
 \newcommand{\GammaO}{\mathrm O^{+}(Q)}
 \title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の保型形式環と判別形式}
 \author{Kenji Hashimoto \and Atsuhira Nagano \and Kazushi Ueda}
-\date{2026年11月26日\quad v0.3（研究草稿）}
+\date{2026年11月26日\quad v0.4（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -49,11 +49,13 @@ stable群と全直交群の射影商を区別し、重さ168の準引き戻し�
 ベクトル値形式 $\Theta_{E_8\perp E_6}/\Delta$ のBorcherds積として記述する。
 その零因子は $H_2+27H_6$ であり、重さ7の明示的障害形式によって
 この二種類の鏡だけに支持されるBorcherds積の重複度比を決定する。
-Weierstrass係数からは有限生成な半不変式環、二つの局所表示、低重さの具体的元と関係式を得る。
+適合するsmall coneを構成し、相対Weierstrass回復と二種類の鏡でのHodge線束の比較により、
+保型形式環を係数半不変式環と同定する。二つの局所表示と低重さの具体的元・関係式を得る。
 そのHilbert級数を三つの留数から有理式として決定し、環全体はCohen--Macaulayでないが
 偶数部分はCohen--Macaulayであることを示す。
 保型形式のHirzebruch--Mumford体積から得る次元漸近は、この係数環の主要項と一致する。
-係数環と保型形式環の全域での比較および有限表示の完成は残る課題として明示する。
+係数判別式をこのBorcherds積の二乗と比較し、determinant部分を境界極を許す有限加群で記述する。
+全環の有限生成元の列挙と全関係イデアルの決定は残る課題として明示する。
 \end{abstract}
 \tableofcontents
 
@@ -67,23 +69,30 @@ $P^\perp\cong Q=2U\perp E_8(-1)\perp A_2(-1)$ とおく。
 保型形式環 $A(\Gamma)$ を有限個の具体的生成元と全関係式で表示することである。
 第二の目標は、幾何学的判別因子とBorcherds積の対応を、重複度まで含めて決定することである。
 
-\subsection{証明された範囲と残る比較}
+\subsection{主結果と有限表示に残る課題}
 格子・群については、$\mathrm O^{+}(Q)=\Gamma\times\{\pm1\}$、
 $(-6)$-鏡のdivisibility条件、determinant被覆の分岐を直接調べる。
 Borcherdsの一般理論を入力として、$\Phi_{168}$ の零因子を $H_2+27H_6$ と求める。
 さらに $A_2$ theta級数のSerre微分により $b=27a$ という主部の障害を明示する。
-これらは係数環と周期領域の未完成な比較に依存しない。
+これらは係数環と周期領域の比較から独立に導出する。
 
 Weierstrass係数については、局所冪零微分の核の対角部分環 $R$ を代数的に定める。
-その有限生成性、局所slice、低重さの元、関係式は係数環の内部で証明・計算する。
-$R\cong A(\Gamma)$ という主張は、周期写像とHodge lineの全域での比較を要する。
-従って本稿は、有限重さの計算を全保型形式環の有限表示と同一視しない。
+定理\ref{per:ring-comparison}で $R\cong A(\Gamma)$ を証明する。
+その証明はファイバー類に適合するsmall cone、切断の既約性、族としての模型の回復、
+$H_2$ と $H_6$ で異なる反射降下、閉じた余次元二集合を越える延長を用いる。
+係数環の内部では有限生成性、局所slice、全Hilbert級数、低重さの元と関係式を証明・計算する。
+全環はCohen--Macaulayでないが偶数部分はCohen--Macaulayであり、後者もGorensteinではない。
+一方、有限重さの計算だけで全保型形式環の有限表示が完成するわけではない。
 主結果の新規性については、下記の一次資料との比較を進めている段階である。
 
 \subsection{先行研究との関係}
 格子偏極K3曲面と周期空間の基本的な対応にはDolgachev \cite{Dolgachev1996}、
 その定義と周期写像の修正にはAlexeev--Engel \cite{AlexeevEngel2025}、
 楕円曲面のWeierstrass表示にはSch\"utt--Shioda \cite{MR2732092} を用いる。
+$E_7$ から $E_6$ への局所比較は、Katz--Morrison \cite{KatzMorrison1992} の
+同変な同時解消、Looijenga \cite{Looijenga1975} の局所周期定理を入力とする。
+Hirzebruch--Mumford体積の独立計算は \cite{GHS2007Volume}、
+偶数部分のCohen--Macaulay性は \cite{HochsterRoberts1974} に依拠する。
 Hashimoto--Ueda \cite{MR4356167} の $2U\perp E_8(-1)$ に対する環の決定は
 隣接する $U\perp E_8(-1)$ 偏極の場合に当たり、本稿のrank 14の場合の有限表示を与えるものではない。
 Borcherds \cite{Borcherds1998}、Ma \cite{Ma2019} のliftと準引き戻し、
@@ -94,26 +103,33 @@ Bruinier \cite{Bruinier2014} の逆定理は判別形式の構成と障害の入
 
 \input{sections/groups}
 \input{sections/geometry}
+\input{sections/periods}
 \input{sections/invariants}
 \input{sections/borcherds}
 
 \section{有限表示に向けて}
 \label{sec:remaining}
-現在の構造記述は、係数半不変式環の計算とBorcherds積の因子の決定という二つの部分から成る。
-最終的な有限表示には、次の三点が必要である。
-第一に、周期写像がHodge line付きで全ての余次元1の点において係数商と一致することを証明し、
-正規性によって余次元2以上を補う。
-第二に、同時covariant環から対角条件を満たす有限生成系を取り出し、
+定理\ref{per:ring-comparison}により、保型形式環の有限表示の問題は
+本稿の具体的な係数半不変式環の有限表示へ帰着した。
+全Hilbert級数と二つのchartの交差表示、determinant部分に対応する
+境界極の加群が得られている。
+最終的な有限表示には、次の二つの計算的・代数的な完成が必要である。
+
+第一に、同時covariant環から対角条件を満たす有限生成系を取り出し、
 本稿で決定したHilbert級数または有効な生成次数上界で全生成性を証明する。
 環全体はCohen--Macaulayでないので、パラメータ多項式環上の自由加群表示を
 全環に仮定する方法は使えない。偶数部分のCohen--Macaulay性と、
 奇数部分の有限加群構造を分けて利用する。
-第三に、関係イデアルの完全性を示し、determinant部分の正規化も計算する。
+第二に、関係イデアルの完全性を示し、determinant部分の有限加群表示と
+その積の構造を具体的な生成元上で計算する。
 低次の核計算はこの問題の入力であり、停止の根拠にはならない。
 
-判別形式については、$H_2$、$H_6$、被約分岐因子、重複度を持つ $\Phi_{168}$ の零因子を
-区別する必要がある。係数判別式の次数336と境界での消失次数54の一致は、
-$\Phi_{168}^{2}$ との比較に具体的な道を与えるが、周期比較の代用にはならない。
+重さ8、10、13の係数式とGritsenko liftの比例は、次元1の主張から従う。
+その非零比例定数の決定には、残差二形式の規格化を固定した
+Fourier--Jacobi展開の比較を要する。
+判別式についても、Borcherds積との非零定数倍の同定と、
+積の先頭係数まで指定した絶対規格化は分けて扱う。
+全ての生成元の規格化と全関係式の明示を、残る主要目標とする。
 
 \begingroup
 \interlinepenalty=10000

@@ -82,10 +82,16 @@ def verify():
     assert b7_chi == sp.Rational(98, 3)
     assert l_negative_six == sp.Rational(-14, 3)
 
-    # Pairing the gamma factors with zeta(2),...,zeta(12), and
-    # the odd-character functional equation, gives the factor -192.
+    # Pair the gamma factors with zeta(2),...,zeta(12), then apply
+    # the odd-character functional equation.  Evaluate the factor
+    # from gamma values independently of the target rational volume.
+    archimedean_factor = sp.simplify(
+        3 * sp.gamma(7) * sp.gamma(sp.Rational(-5, 2))
+        / (sp.sqrt(sp.pi) * sp.gamma(4))
+    )
+    assert archimedean_factor == -192
     volume = sp.factor(2 * projective_index * euler_correction
-                       * (-192) * bernoulli_product * l_negative_six)
+                       * archimedean_factor * bernoulli_product * l_negative_six)
     assert volume == sp.Rational(691, 10329880264704000)
     hilbert_leading = sum(Fraction(sign, prod(weights))
                          for sign, _, weights in TERMS)

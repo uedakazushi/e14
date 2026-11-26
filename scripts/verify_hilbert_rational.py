@@ -7,6 +7,10 @@ in papers/sections/invariants.tex, not interpolation of a finite series:
   H_R(t) = t^3 + 1/D_A(t) - t/D_B(t) + t^5/D_C(t),
   D_W(t) = product(1-t^d for d in W).
 
+For the boundary-pole module N=T intersect z^-27 S, the same exterior
+residues give H_N=1/D_A-t^28/D_B+t^86/D_C.  An exact polynomial identity
+checks t^156 H_N(t) = -H_R(t^-1)+t^-3.
+
 This script checks the residue simplifications, the reduced rational
 numerator and denominator, the order and leading coefficient at t=1,
 and agreement with the independent sl2-character expansion.  The leading
@@ -40,6 +44,11 @@ TERMS = (
     (1, 5, (2, 3, 4, 10, 12, 16, 18, 22, 24, 28, 30, 36, 42)),
 )
 POSITIVE_U_DEGREES = (3, 4, 6)
+BOUNDARY_POLE_ORDER = 27
+BOUNDARY_TERMS = tuple(
+    (sign, shift + (d - 3) * BOUNDARY_POLE_ORDER, weights)
+    for d, (sign, shift, weights) in zip(POSITIVE_U_DEGREES, TERMS)
+)
 
 
 def exterior_residue_term(d):
@@ -84,6 +93,17 @@ def rational_coefficients(max_weight):
     if max_weight >= 3:
         answer[3] = 1
     for sign, shift, weights in TERMS:
+        if shift > max_weight:
+            continue
+        values = euler_series(weights, max_weight - shift)
+        for k, value in enumerate(values):
+            answer[k + shift] += sign * value
+    return answer
+
+
+def boundary_coefficients(max_weight):
+    answer = [0] * (max_weight + 1)
+    for sign, shift, weights in BOUNDARY_TERMS:
         if shift > max_weight:
             continue
         values = euler_series(weights, max_weight - shift)
@@ -159,6 +179,23 @@ def verify(max_weight):
     canonical_initial = {156 + k: first_term[k] for k in range(0, 7, 2)}
     assert canonical_initial == {156: 1, 158: 1, 160: 2, 162: 3}
 
+    # Verify the entire module/reciprocity identity after clearing
+    # denominators.  With D(0)=1 and deg D=287, t^287 D(t^-1)=-D(t).
+    t = numerator.gen
+    boundary_numerator = sp.Poly(0, t)
+    assert tuple(shift for _, shift, _ in BOUNDARY_TERMS) == (0, 28, 86)
+    for sign, shift, weights in BOUNDARY_TERMS:
+        term_denominator = sp.Poly(prod(1 - t**d for d in weights), t)
+        boundary_numerator += sp.Poly(sign * t**shift, t) * denominator.exquo(term_denominator)
+    denominator_reversed = sp.Poly.from_list(list(reversed(denominator.all_coeffs())), t)
+    numerator_reversed = sp.Poly.from_list(list(reversed(numerator.all_coeffs())), t)
+    assert denominator_reversed == -denominator
+    assert numerator_reversed + denominator == sp.Poly(t**159, t) * boundary_numerator
+    boundary_values = boundary_coefficients(max(max_weight, 27))
+    assert boundary_values[:28] == euler_series(TERMS[0][2], 27)
+    assert boundary_values[:8] == [1, 1, 1, 1, 2, 2, 3, 4]
+    assert sum(boundary_values[:8]) == 15
+
     predicted = rational_coefficients(max_weight)
     independent = hilbert_coefficients(max_weight)
     assert predicted == independent, "Mismatch with independent character expansion"
@@ -177,6 +214,11 @@ def verify(max_weight):
         "even_ring_a_invariant": -156,
         "even_ring_canonical_initial_dimensions": canonical_initial,
         "even_ring_canonical_minimum_generator_lower_bound": 7,
+        "boundary_module_formula": "1/D_A - t^28/D_B + t^86/D_C",
+        "boundary_module_reciprocity_identity": "t^156 H_N(t) = -H_R(t^-1)+t^-3",
+        "boundary_module_agrees_with_T_through_weight": 27,
+        "boundary_module_initial_dimensions": boundary_values[:8],
+        "boundary_module_minimum_generator_lower_bound": 15,
         "independent_character_check_through_weight": max_weight,
         "dimensions": predicted,
         "scope": "Coefficient ring R; identification with an automorphic ring is separate.",
@@ -199,6 +241,7 @@ def main():
     print("PASS: reduced numerator/denominator degrees 290/287; gcd=1.")
     print("PASS: order-13 pole at t=1; coefficient 691/5164940132352000.")
     print("PASS: polynomial part at infinity is +t^3 (odd-dimensional CM obstruction).")
+    print("PASS: boundary-module rational identity; N_k=T_k for k<=27; 15 generators needed below weight 8.")
     print(f"PASS: independent character expansion agrees through weight {args.max_weight}.")
     if args.output is not None:
         print(f"Summary written to {args.output}")
