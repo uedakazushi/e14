@@ -10,6 +10,7 @@ does not prove generation or relations beyond the specified weight.
 """
 
 import argparse
+import hashlib
 import json
 from collections import defaultdict
 from functools import lru_cache
@@ -38,7 +39,7 @@ def exact_rref(columns, monomials=None):
         monomials = sorted(set(m for column in columns for m in column))
     matrix = Matrix(len(monomials), len(columns),
                     lambda i, j: columns[j].get(monomials[i], 0))
-    reduced, pivots = DomainMatrix.from_Matrix(matrix).to_field().rref()
+    reduced, pivots = DomainMatrix.from_Matrix(matrix).to_field().rref(method='GJ')
     return reduced.to_Matrix(), tuple(pivots)
 
 
@@ -114,7 +115,9 @@ def calculate(source_path, extension_path, maximum, first_syzygies=False):
     required = sorted({k-w for k in range(available+1, maximum+1) for w in weights
                        if 0 < k-w <= available})
     if first_syzygies:
-        required = list(range(1, available+1))
+        # A nonconstant syzygy coefficient has weight at least min(weights).
+        # No larger relation can occur in the requested homogeneous kernels.
+        required = list(range(1, min(available, maximum-min(weights))+1))
     old_minimal = defaultdict(list)
     for record in data['minimal_relations']:
         old_minimal[record['weight']].append(relation_polynomial(record))
@@ -207,6 +210,9 @@ def calculate(source_path, extension_path, maximum, first_syzygies=False):
     data['generators'] = generators
     data['extension_verification'] = {
         'field': 'QQ', 'source_weight_bound': available, 'weight_bound': maximum,
+        'source_sha256': hashlib.sha256(source_path.read_bytes()).hexdigest(),
+        'extension_sha256': hashlib.sha256(extension_path.read_bytes()).hexdigest(),
+        'source_relation_weights_reverified': required,
         'source_membership_verified': True, 'T_spanning_hilbert_verified': True,
         'full_relation_kernels_verified': True, 'minimal_relation_quotients_verified': True,
         'rows': rows}

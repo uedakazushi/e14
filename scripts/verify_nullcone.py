@@ -154,6 +154,111 @@ def verify_regular_five(a, b, q2, q3, g12, j10, u, v):
             'linear_nullcone_subspace_dimension':10}
 
 
+def verify_regular_eight(a, b, u, v, kernels):
+    """Exact source checks for the eight-element regular-sequence proof.
+
+    Uses this module's sp and transvectant globals.  The geometric CM,
+    associated-prime, and nullcone-descent arguments are in the manuscript.
+    Source strata below refer to reduced supports, not reduced source schemes.
+    """
+    x = sp.Dummy('source_x')
+    f = sum(a[i]*x**i for i in range(6))
+    g = sum(b[i]*x**i for i in range(9))
+    full_f = sum(a[i]*u**i*v**(5-i) for i in range(6))
+    full_g = sum(b[i]*u**i*v**(8-i) for i in range(9))
+    full_h = transvectant(full_g, full_g, 2, u, v)
+    h = sp.expand(full_h.subs({u:x, v:1}))
+
+    def source_transvectant(left, m, right, n, r):
+        left, right = sp.Poly(left,x), sp.Poly(right,x)
+        return sp.expand(sp.factorial(r)*sum(
+            (-1)**j*sp.factorial(m-j)/sp.factorial(m-r)
+            *sp.factorial(n-r+j)/sp.factorial(n-r)
+            *left.nth(m-j)*right.nth(n-r+j) for j in range(r+1)))
+
+    j16 = source_transvectant(f,5,g**2,16,5)
+    j18 = source_transvectant(f**3,15,g,8,5)
+    t22 = source_transvectant(f,5,g*h,20,5)
+    g12, k31 = kernels[0], kernels[2]
+    l18 = k31+j18
+    for source,left,right,r in ((j16,full_f,full_g**2,5),
+                                (j18,full_f**3,full_g,5),
+                                (t22,full_f,full_g*full_h,5)):
+        direct = transvectant(left,right,r,u,v).subs({u:1,v:0})
+        assert sp.expand(direct-source) == 0
+
+    for p,weight in ((j16,16),(j18,18),(k31,18),(l18,18),(t22,22)):
+        derivative = sum((i+1)*a[i+1]*sp.diff(p,a[i]) for i in range(5))
+        derivative += sum((i+1)*b[i+1]*sp.diff(p,b[i]) for i in range(8))
+        assert sp.expand(derivative) == 0
+        for mon in sp.Poly(p,*a,*b,domain=sp.QQ).as_dict():
+            assert sum(e*w for e,w in zip(mon,[4]*6+[6]*9)) == weight
+            assert sum(e*w for e,w in zip(mon,[i-4 for i in range(6)]+
+                                              [i-6 for i in range(9)])) == 0
+
+    def equal(p,q):
+        assert sp.cancel(p-q) == 0
+
+    depressed = {a[4]:0,a[3]:0,a[2]:0,b[5]:0,
+                 b[4]:-sp.Rational(2,3)*a[1]*b[8]/a[5]}
+    rank_one = {a[5]:0,a[4]:0,a[3]:0,b[8]:0}
+    rank_zero = {a[5]:0,a[4]:0,a[3]:0,a[2]:0}
+    equal(g12.subs(depressed,simultaneous=True),
+          sp.Rational(15,56)*(b[6]**2-sp.Rational(112,45)*a[1]*b[8]**2/a[5]))
+    equal(j16.subs(depressed,simultaneous=True),
+          -9600*b[8]*(6552*a[0]*b[8]-817*a[1]*b[7]-3*a[5]*b[3]))
+    equal(j16.subs(rank_one),-524160*a[2]*b[7]**2)
+    equal(j16.subs(rank_zero),-7862400*b[8]*(8*a[0]*b[8]-a[1]*b[7]))
+    equal(sp.diff(k31,b[2]),b[8]**2)
+    equal(sp.diff(j18,b[2]),0)
+    equal(sp.diff(t22,b[1]),67737600*a[5]*b[8]**2)
+
+    # I-: a5 != 0, b8=0. The seventh equation eliminates b3.
+    im = {b[8]:0,b[6]:0}
+    im_l = sp.factor(l18.subs(depressed,simultaneous=True).subs(im))
+    equal(im_l,302400*a[5]**2*(11*a[1]*b[7]+143*a[5]*b[3]))
+    im_solution = {b[3]:-a[1]*b[7]/(13*a[5])}
+    equal(im_l.subs(im_solution),0)
+    equal(t22.subs(depressed,simultaneous=True).subs(im).subs(im_solution),
+          -sp.Rational(14238241920,13)*a[1]*b[7]**3)
+
+    # I+: a5*b8 != 0. Eliminate a1,a0, then b2; b1 stays free.
+    beta = 45*a[5]*b[6]**2/(112*b[8]**2)
+    gamma = (817*beta*b[7]+3*a[5]*b[3])/(6552*b[8])
+    ip = {a[1]:beta,a[0]:gamma}
+    ip_l = sp.cancel(l18.subs(depressed,simultaneous=True).subs(ip,simultaneous=True))
+    equal(sp.diff(ip_l,b[2]),b[8]**2)
+    ip_b2 = -ip_l.subs(b[2],0)/b[8]**2
+    equal(ip_l.subs(b[2],ip_b2),0)
+    ip_t = sp.cancel(t22.subs(depressed,simultaneous=True)
+                    .subs(ip,simultaneous=True).subs(b[2],ip_b2))
+    equal(sp.diff(ip_t,b[1]),67737600*a[5]*b[8]**2)
+
+    # II-: deg f<=1, b8=0, b7 != 0 off the nullcone; eliminate b4.
+    iim = {b[8]:0,b[5]:3*b[6]**2/(7*b[7])}
+    iim_l = sp.cancel(l18.subs(rank_zero).subs(iim,simultaneous=True))
+    equal(iim_l,3*(49*b[4]*b[7]**2-5*b[6]**3)/1568)
+    iim_solution = {b[4]:5*b[6]**3/(49*b[7]**2)}
+    equal(iim_l.subs(iim_solution),0)
+    equal(t22.subs(rank_zero).subs(iim,simultaneous=True).subs(iim_solution),
+          -1093962240*a[1]*b[7]**3)
+
+    # II+: deg f<=1, b8 != 0; eliminate a0,b4, then b2.
+    iip = {a[0]:a[1]*b[7]/(8*b[8]),
+           b[4]:(35*b[5]*b[7]-15*b[6]**2)/(56*b[8])}
+    iip_l = sp.cancel(l18.subs(rank_zero).subs(iip,simultaneous=True))
+    equal(sp.diff(iip_l,b[2]),b[8]**2)
+    iip_b2 = -iip_l.subs(b[2],0)/b[8]**2
+    equal(iip_l.subs(b[2],iip_b2),0)
+    equal(t22.subs(rank_zero).subs(iip,simultaneous=True).subs(b[2],iip_b2),
+          234420480*a[1]*(32*b[5]*b[8]**2-24*b[6]*b[7]*b[8]+7*b[7]**3))
+    return {'eight_regular_sequence_source_D_and_gradings':'PASS',
+            'eight_regular_sequence_direct_transvectants':'PASS',
+            'sixth_source_normal_forms':'PASS',
+            'seventh_four_linear_eliminations':'PASS',
+            'eighth_four_component_nonvanishings':'PASS'}
+
+
 def main():
     b = sp.symbols('b0:9')
     a = sp.symbols('a0:6')
@@ -300,20 +405,22 @@ def main():
     sorted_weights = sorted(weights)
     regular_five = verify_regular_five(
         a, b, quintic[0], quintic[1], kernels[0], f10_source, u, v)
-    # The manuscript proves the five-element regular sequence by CM descent.
+    regular_eight = verify_regular_eight(a, b, u, v, kernels)
+    regular_weights = [8, 10, 12, 12, 14, 16, 18, 22]
+    # The manuscript proves regularity off the nullcone and then descends to A.
     # Quotienting the polynomial resolution preserves all minimal shifts.
     remaining_weights = sorted_weights.copy()
-    for weight in regular_five['regular_sequence_weights']:
+    for weight in regular_weights:
         remaining_weights.remove(weight)
-    assert len(remaining_weights) == 18 and sum(remaining_weights) == 462
-    assert (sum(remaining_weights) + (-156+sum(regular_five['regular_sequence_weights']))) == last_shift_bound
+    assert len(remaining_weights) == 15 and sum(remaining_weights) == 406
+    assert sum(remaining_weights)-156+sum(regular_weights) == last_shift_bound
     sigma_c = sum(remaining_weights[:codimension])
     sigma_c_minus_one = sum(remaining_weights[:codimension-1])
     module_bound = last_shift_bound - sigma_c
     linear_relation_bound = last_shift_bound - sigma_c_minus_one
     assert codimension == 10 and last_shift_bound == 362
-    assert sigma_c == 198 and sigma_c_minus_one == 172
-    assert min(weights) == 8 and module_bound == 164 and linear_relation_bound == 190
+    assert sigma_c == 226 and sigma_c_minus_one == 196
+    assert min(weights) == 8 and module_bound == 136 and linear_relation_bound == 166
     print(json.dumps({
         'status': 'PASS', 'coefficient_field': 'QQ',
         'octic_kernel_dimensions_d2_to_d7': dimensions,
@@ -336,9 +443,12 @@ def main():
         'resolution_last_shift_bound': last_shift_bound,
         'nullcone_sorted_weights': sorted_weights,
         **regular_five,
+        **regular_eight,
+        'initial_regular_sequence_weights': regular_five['regular_sequence_weights'],
+        'regular_sequence_weights': regular_weights,
         'quotient_polynomial_weights': remaining_weights,
         'quotient_polynomial_weight_sum': sum(remaining_weights),
-        'quotient_a_invariant': -100,
+        'quotient_a_invariant': -44,
         'koszul_sigma_c': sigma_c,
         'koszul_sigma_c_minus_one': sigma_c_minus_one,
         'even_ring_generation_bound': module_bound,
