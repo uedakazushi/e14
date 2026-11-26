@@ -86,7 +86,7 @@ python scripts/verify_canonical.py
 python scripts/verify_nullcone.py
 python scripts/verify_scroll.py
 python scripts/verify_plucker.py --invariants /tmp/e14-invariants.json
-python scripts/compute_even_module.py --invariants /tmp/e14-invariants.json --max-weight 50 --extend-even-kernels --extend-odd-kernels --algebra-indecomposables --output /tmp/e14-even-module.json
+python scripts/compute_even_module.py --invariants /tmp/e14-invariants.json --max-weight 50 --extend-even-kernels --extend-odd-kernels --algebra-indecomposables --generators-output /tmp/e14-generators.json --coordinate-output /tmp/e14-kernel-coordinates.json --output /tmp/e14-even-module.json
 python scripts/extend_presentation.py --invariants /tmp/e14-invariants.json --generator-extension /tmp/e14-even-module.json --max-weight 50 --first-syzygies --output /tmp/e14-presentation.json
 ```
 
@@ -96,9 +96,10 @@ python scripts/extend_presentation.py --invariants /tmp/e14-invariants.json --ge
 通常は生成コードだけを保存する。有限範囲の成功から全次数の完全性は従わない。
 全次数の生成上界27750は、有限計算とは独立のGordan・零和長さの証明による。
 `verify_bounded_presentation.py` はT-chart上で全積の階数、全関係の恒等式・全核性、最小関係の補空間性を検証する。
-`compute_even_module.py` は入力のD不変性と次数を再検査し、T-chartでHilbert次元との一致を確認する。
+`compute_even_module.py` は入力のD不変性と次数を再検査し、本文の核の自由座標でHilbert次元との一致を確認する。
 不足する偶数重さでは五次係数次数ごとにD核を補い、追加元の全係数、Aの代数非分解元と23式上の加群代表をJSONに出力する。
-両拡張オプションでRの生成元を延長できる。重さ50までを計算済みである。関係とfirst syzygyは extend_presentation.py で別に計算する。
+両拡張オプションでRの生成元を延長できる。重さ0〜50を再開なしで通し計算し、全偶数重さのAと加群商も再検算した。関係とfirst syzygyは extend_presentation.py で別に計算する。
+再開には全生成元JSONを `--invariants`、同じ基底の加群JSONを `--resume-module` に渡す。全生成元の名前・重さ・正規化した係数表のdigestが一致しなければ拒否する。digestのない旧出力は再開に使わず再計算する。
 
 組版には LuaLaTeX、LuaTeX-ja（`ltjsarticle`）と日本語フォント（原ノ味）、latexmk、BibTeX、標準AMSパッケージが必要。
 
@@ -123,6 +124,6 @@ Luna、Stacks、CayleyのTable87、OliveのTheorem5.7とTable10を一次資料�
 零錐を切る23式と8式の正則列、最小分解による136/272の上界を独立に点検し、層ごとの式・核・積・Gröbner基底を有理数上で再検算した。
 重さ45〜50の追加核・積・最小関係を独立な源係数とT-chartで照合し、明示transvectantもQQで確認した。核の自由座標補題を本文に証明し、実装の小範囲同値性と実入力の全基底一致も別に点検した。十元のPlücker部分環、5関係の全Rでの最小性も厳密検算した。
 外部解析・不変式理論の定理を計算や形式証明器で証明したとは扱わない。
-現行稿v0.8の組版・全頁目視確認は準備中であり、改訂前のPDFを現在の本文の検証済み出力とは扱わない。
-参照・引用・ラベル重複と組版診断は、現行稿のビルド後に確認する。PDFとSyncTeXの出力先はbuild/である。
+現行稿v0.8をLuaLaTeX/latexmkで73頁に組版し、最終版の全73頁を画像表示して確認した。
+176個のラベルと25件の文献の参照を照合し、未定義参照・引用、ラベル重複、Overfull/Underfullの診断はない。PDFとSyncTeXの出力先はbuild/である。
 形式証明器およびVS Code UIからの操作は未実施。TeX環境と残る非致命的な診断は研究ノートに記す。

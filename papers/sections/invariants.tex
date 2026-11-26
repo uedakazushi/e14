@@ -448,7 +448,8 @@ $Y,C,E$ の係数式の $a_1,a_0$ を含む項から、それぞれ必要な独�
 10個の小行列式は形式多項式として各重さで独立であり、
 全て重さ36未満なので、全環の最小関係系の一部に選べる。
 上の重さ44の二式は、$r_{13}$ の係数を見ると独立である。
-ここでの計算は重さ44までに限られ、全環の高次 syzygy を決定したとはしていない。
+ここでの三式は重さ44までを説明する。重さ50までの全環の syzygy は
+命題\ref{inv:first-syzygies}で計算する。
 
 \subsection{十元の Pl\"ucker 部分環}
 五次係数 $a_i$、八次係数 $b_j$ と平方根 $c$ を使い、
@@ -1701,19 +1702,17 @@ $Q_2=Q_3=0$ を用いると
 \]
 と書ける。以下の $b_j$ も同じ平行移動後の八次係数を表す。
 $J_{10}=J_{14}=G_{12}=0$ は
-\[
+\begin{equation}\label{inv:regular-eight-five-locus}
  b_5=0,\qquad b_4=-\frac{2\beta}{3\alpha}b_8,\qquad
- b_6^2=\frac{112\beta}{45\alpha}b_8^2
- \tag{*}
-\]
+ b_6^2=\frac{112\beta}{45\alpha}b_8^2.
+\end{equation}
 となる。この10次元の被約層は既約である。
 実際、最後の式は $\beta$ に関する一次の原始多項式であり、
 $b_8^2$ と $b_6^2$ が互いに素なので既約である。
 この層において
-\[
+\begin{equation}\label{inv:regular-eight-sixth-locus}
  J_{16}=-9600b_8(6552\gamma b_8-817\beta b_7-3\alpha b_3)
- \tag{**}
-\]
+\end{equation}
 であり、自由な $b_3$ の係数から恒等的には零でない。
 
 $a_5=0$ なら $Q_2=0$ より $a_4=0$ である。
@@ -1744,7 +1743,7 @@ $b_7=b_6=b_8=0$ を強制するので、この層も零錐に入る。
 従って残る零点は次の四層で覆われる。
 各層で明記しない低い係数と平行移動のパラメータは自由である。
 \begin{enumerate}
-\item $\alpha\ne0,b_8=0$：式 $(*)$ から
+\item $\alpha\ne0,b_8=0$：式\eqref{inv:regular-eight-five-locus} から
 $b_6=b_5=b_4=0$ となる。9次元の既約な層であり、
 \[
  K_{3,1}=0,\qquad
@@ -1752,7 +1751,7 @@ $b_6=b_5=b_4=0$ となる。9次元の既約な層であり、
 \]
 $b_3$ の係数は単元である。
 
-\item $\alpha\ne0,b_8\ne0$：式 $(*)$, $(**)$ から
+\item $\alpha\ne0,b_8\ne0$：式\eqref{inv:regular-eight-five-locus}, \eqref{inv:regular-eight-sixth-locus} から
 \[
  \beta=\frac{45\alpha b_6^2}{112b_8^2},\qquad
  \gamma=\frac{817\beta b_7+3\alpha b_3}{6552b_8}

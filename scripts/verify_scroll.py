@@ -4,6 +4,8 @@
 The manuscript proves completeness of the ten relations by straightening.
 Here we verify D-membership, the Jacobian, a Groebner basis of the stated
 ideal, its weighted Hilbert series, and the three lowest minor syzygies.
+The complete syzygy spaces in weights 43--46 are checked over QQ in the
+polynomial ring on these eight forms, independently of the full ring R.
 This does not compute a presentation of the whole automorphic ring.
 """
 
@@ -11,6 +13,7 @@ from itertools import combinations
 import json
 
 import sympy as sp
+from sympy.polys.matrices import DomainMatrix
 
 
 def main():
@@ -70,11 +73,37 @@ def main():
                 Y*r[0,1]-X*r[0,2]+V*r[1,2],
                 C*r[0,1]-W*r[0,3]+U*r[1,3]]
     assert all(sp.expand(p) == 0 for p in syzygies)
+    # The largest multiplier weight is 46-28=18 < 2*13.  Thus every
+    # possible coefficient is linear in the eight variables; the following
+    # columns include the entire relation-module map in each stated weight.
+    minor_weights = []
+    for minor in minors.values():
+        degrees = {sum(e*w for e,w in zip(mon,weights))
+                   for mon in sp.Poly(minor,*q).monoms()}
+        assert len(degrees) == 1
+        minor_weights.append(degrees.pop())
+    syzygy_spaces = []
+    for weight, expected_dimension in zip(range(43,47),[1,2,3,4]):
+        columns = [sp.Poly(variable*minor,*q,domain=sp.QQ).as_dict()
+                   for minor, degree in zip(minors.values(),minor_weights)
+                   for variable, variable_weight in zip(q,weights)
+                   if degree+variable_weight == weight]
+        monomials = sorted({mon for column in columns for mon in column})
+        coefficient_matrix = sp.Matrix(len(monomials),len(columns),
+                                       lambda i,j: columns[j].get(monomials[i],0))
+        exact_matrix = DomainMatrix.from_Matrix(coefficient_matrix).convert_to(sp.QQ)
+        rank = len(exact_matrix.rref(method='GJ')[1])
+        dimension = len(columns)-rank
+        assert dimension == expected_dimension, ('scroll syzygies',weight)
+        syzygy_spaces.append({'weight':weight,'columns':len(columns),
+                              'rank':rank,'dimension':dimension})
     print(json.dumps({'status':'PASS','field':'QQ','source_D_and_gradings':True,
                       'jacobian':'200*a5^3','generators':8,'relations':10,
                       'groebner_basis_size':len(groebner.polys),
                       'weighted_hilbert_identity':True,
-                      'minor_syzygy_weights':[43,44,44]},indent=2))
+                      'minor_syzygy_weights':[43,44,44],
+                      'scroll_syzygy_spaces':syzygy_spaces,
+                      'syzygy_scope':'eight-form subalgebra, not the full ring R'},indent=2))
 
 
 if __name__ == '__main__':
