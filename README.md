@@ -22,9 +22,12 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 | 障害 | A2 thetaのSerre微分から `b=27a` を証明。二種類の鏡に零・極が支持される積は `Φ168` の冪に限られる。Bruinierの逆定理による有限位数指標の形式への拡張も記載。純 `H2`、純 `H6`、被約 `H2+H6` の正倍を零因子とする形式は存在しない。 |
 | det部分 | `M_*(Γ,det)=Φ168·N`、`N=T∩z^-27 S`。全Hilbert級数と有限生成性を得る。`A(Γ₀)=R⊕Φ168N` は二次拡大の正規化であり、det部分には最低493個のR加群生成元が必要。二次元の退化面から405元を明示し、重さ249のdet形式が非分解。 |
 | 周期比較と係数環 `R` | 適合small cone、相対Weierstrass回復、H2/H6でのHodge同次函数の比較とHartogs延長により `R≅A(Γ)` を証明。Rは有限生成正規環で、二つの局所多項式環の交差とreductive不変式による表示を持つ。 |
-| 全Hilbert級数・深さ | 三つの外側留数から全次数の有理式を決定。Krull次元13、無限遠の多項式部分 `t³` から `R` は非Cohen–Macaulay。偶数部分はCohen–Macaulayだが非Gorensteinで、a不変量は−156、標準加群に最低7生成元が必要。 |
+| 全Hilbert級数・深さ | 三つの外側留数から全次数の有理式を決定。Krull次元13、`H²_(R_+)(R)=C(-3)`、頂点での深さは正確に2。偶数部分AはCohen–Macaulayだが非Gorensteinで、a不変量は−156、typeは少なくとも236。 |
+| 標準加群・因子類群 | `ω_R=N(-156)`、`ω_A=N_even(-156)` を加群として証明。`Cl(R)=Cl(A)=Z`、標準類は生成元の−27倍・−26倍。両環は頂点で非Q-Gorenstein。 |
+| 全指標環の標準加群 | `𝒜=A(Γ₀)` は `ω_𝒜≅𝒜(12)` を満たすquasi-Gorenstein環で、頂点の深さは2。Cohen–MacaulayでもGorensteinでもない。 |
 | 独立な体積比較 | Hirzebruch–Mumford体積は `691/10329880264704000`。保型形式の次元漸近と係数環の主要項が一致する。主要項の一致だけでは環の同定を結論しない。 |
-| 有限範囲の計算 | 有理数上の核・積の計算を重さ40まで実行。非分解生成元はこの範囲だけで219個、最小関係は644個。重さ28に最初の関係。全次数の生成性は未証明。 |
+| 有限生成の有効上界 | 五次・八次共変式とGordanの定理から、重さ27750以下の明示有限生成族を指定し、全生成性を証明。この族は巨大で冗長であり、最小生成系の展開・全関係式は未決定。 |
+| 有限範囲の計算 | 有理数上の核・積の計算を重さ40まで実行。非分解生成元はこの範囲だけで219個、最小関係は644個。重さ28に最初の関係。別のT-chartの有理数計算でも完全性を検証。 |
 | 保型形式の具体例 | 重さ8、10、13の係数式は、同じ重さの非零正則Gritsenko liftと非零定数倍で一致する。比例定数は未計算。低重さ9元の式と重さ28の関係を明示。 |
 | 係数判別式 | `Δt=disc16(4k8³+27k12²)/Res5,8(k8,k12)³=CΦ168²`。重さ336、零因子 `2H2+54H6`。chart変換は `Δt=z^54Δs`。定数Cは非零で、絶対規格化は未決定。 |
 
@@ -34,7 +37,8 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 
 ## 残る核心
 
-残る主問題は、有限個の全生成元を列挙し、全関係イデアルの完全性を証明することである。
+残る主問題は、明示有限族を実用的な全生成系へ縮小・展開し、全関係イデアルを決定することである。
+重さ27750の上界は理論的な停止を保証するが、その範囲の単純な総当たりは実用的でない。
 周期比較が完成したため、係数環の厳密計算は保型形式環の計算として使える。
 全環はCohen–Macaulayでないので、全環に自由加群分解を仮定せず、
 Cohen–Macaulayな偶数部分と奇数部分の有限加群を分けて計算する。
@@ -44,7 +48,7 @@ det部分の有限加群表示と、lift・判別式の比例定数の決定も�
 ## 現行資料
 
 - [研究方針](00_research_plan.md)：目標、達成基準、優先順位、一般原則・保存許可。
-- [研究ノート](notes/research_notes.md)：壁の具体例、有限表示の計算方針、標準加群への着想、一次資料と検証範囲。
+- [研究ノート](notes/research_notes.md)：壁の具体例、有限表示の計算方針、標準加群・深さの依存、一次資料と検証範囲。
 - [主原稿](papers/e14.tex)：日本語LuaLaTeX。本文を `papers/sections/` に分割。
 - [文献](papers/references.bib)：使用する一次資料に限定。
 - [計算コード](scripts/)：正確な核計算、chart変換、根の射影、障害形式、small-cone壁の再現。
@@ -69,12 +73,16 @@ python scripts/verify_h6_local.py
 python scripts/compute_invariants.py --max-weight 40 --output /tmp/e14-invariants.json
 python scripts/verify_boundary_fiber.py
 python scripts/compute_boundary_module.py --invariants /tmp/e14-invariants.json --max-weight 27
+python scripts/verify_bounded_presentation.py --invariants /tmp/e14-invariants.json
+python scripts/verify_canonical.py
 ```
 
 最初の二つと `verify_hilbert.py` は標準ライブラリのみ。他の検算と核計算はSymPyが必要。
 核計算は各次数の導分行列、既得生成元の全積、関係空間を有理数上で計算する。
 任意の出力先は `--summary /tmp/e14-summary.md`、全係数を含むJSONは `--output /tmp/e14-invariants.json` で指定できる。
 通常は生成コードだけを保存する。有限範囲の成功から全次数の完全性は従わない。
+全次数の生成上界27750は、有限計算とは独立のGordan・零和長さの証明による。
+`verify_bounded_presentation.py` はT-chart上で全積の階数、全関係の恒等式・全核性、最小関係の補空間性を検証する。
 
 組版には LuaLaTeX、LuaTeX-ja（`ltjsarticle`）と日本語フォント（原ノ味）、latexmk、BibTeX、標準AMSパッケージが必要。
 
@@ -94,6 +102,9 @@ chartの全13係数と逆変換、
 証明の重点点検は鏡の軌道、指標の可換化定理とBorcherds逆定理の仮定、det環の正規化、幾何模型の基本性質に対して行った。
 全Hilbert有理式と境界加群の留数・有理式恒等式、独立文字計算との一致、体積の局所型・Bernoulli数、H6局所Jacobian代数とE7/E6根データを厳密検算した。
 二次元の退化面の像・405個の単項式liftを記号計算し、Nの重さ27までの非分解商を有理数上で計算した。入力生成元はDによる消滅・次数・Hilbert次元との階数一致で再検証する。
-周期比較の相対構成・標識・Hodge符号・余次元二集合を論理点検した。外部解析定理を計算で証明したとは扱わない。
+周期比較の相対構成・標識・Hodge符号・余次元二集合を論理点検した。
+標準加群・類群・深さ・det被覆の双対性と、有効生成上界の証明は独立担当でも点検した。
+Luna、Stacks、CayleyのTable87、OliveのTheorem5.7とTable10を一次資料で確認し、重みの有限検算を実行した。
+外部解析・不変式理論の定理を計算や形式証明器で証明したとは扱わない。
 現行稿v0.5は統合・組版の途中。直前のv0.4は43頁すべての表示を確認済み。現行版の最終確認後にこの状態を更新する。
 形式証明器およびVS Code UIからの操作は未実施。TeX環境と残る非致命的な診断は研究ノートに記す。

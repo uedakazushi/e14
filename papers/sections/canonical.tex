@@ -1,0 +1,371 @@
+% !TeX root = ../e14.tex
+% 2026-11-27 / v0.5
+\section{標準加群と determinant 二次被覆}\label{can:section}
+本節では $A=R^{\mathrm{ev}}$ と置き，標準加群を
+Hilbert 級数だけでなく加群として決定する．
+次数の移動は $M(a)_k=M_{k+a}$，従って
+$H_{M(a)}(t)=t^{-a}H_M(t)$ とする．
+$R$ が Cohen--Macaulay でない場合も，$\omega_R$ は正規多様体
+$\operatorname{Spec}R$ の正則部分の最高次微分形式を反射的に延長した
+標準加群を意味する．有限型環の双対化複体から定義しても同じものである
+\cite[Tags 0AWE, 0DW3]{StacksProject}．
+
+\subsection{大きな自由閉軌道部分}
+命題\ref{inv:reductive-realization}の記号を使い，
+\[
+ \mathcal T=\mathcal S[c]/(c^2-\mathfrak g(u,v)),\qquad
+ X_{\mathrm{ev}}=\operatorname{Spec}\mathcal S,\qquad
+ X=\operatorname{Spec}\mathcal T
+\]
+と置く．両者とも次元は17であり，
+$A=\mathcal S^{\mathrm{SL}_2\times\mathbb G_m}$，
+$R=\mathcal T^{\mathrm{SL}_2\times\mathbb G_m}$ である．
+作用の核は $\{(I,1),(-I,-1)\}$ であるから，有効群は
+\[
+ G=(\mathrm{SL}_2\times\mathbb G_m)/\boldsymbol\mu_2
+ \simeq\mathrm{GL}_2
+\]
+である．ここで $(u,v)$ 上の作用によってこの同型を固定する．
+従って，前節の $\lambda$-重さ2の指標が $G$ の $\det$ に対応する．
+対角1PSの $(u,v)$ 上の重さを $(r,s)$ とすると，座標の重さは
+\begin{equation}\label{can:weights}
+ \begin{aligned}
+ a_i&:(1-i)r+(i-4)s, & b_j&:(2-j)r+(j-6)s,\\
+ u&:r, & v&:s, & c&:r+s.
+ \end{aligned}
+\end{equation}
+
+\begin{lemma}\label{can:factorial-source}
+$\mathcal T$ は正規な一意分解整域であり，
+$X$ の特異集合は $\{u=v=c=0\}$ で余次元2である．
+$\mathcal S,\mathcal T$ の単元はともに $\mathbb C^\times$ だけである．
+\end{lemma}
+\begin{proof}
+$\mathcal T[u^{-1}]$ では関係式から $b_8$ を消去でき，これは
+$a_0,\ldots,a_5,b_0,\ldots,b_7,u^{\pm1},v,c$ の多項式Laurent環である．
+また $c^2-\mathfrak g$ は $b_8$ に関して原始な一次式なので既約であり，
+$\mathcal T$ は整域である．$\mathfrak g$ の $b_j$ による偏微分は
+$u^jv^{8-j}$ であるから，Jacobian criterion により特異集合は正確に
+$u=v=c=0$ となる．超曲面環の $S_2$ 性と余次元一の正則性から正規である．
+さらに
+\[
+ \mathcal T/(u)=
+ \mathbb C[a_0,\ldots,a_5,b_0,\ldots,b_8,v,c]/(c^2-b_0v^8)
+\]
+は整域である．実際，関係式は $b_0$ に関して原始な一次式である．
+よって $u$ は素元であり，上記局所化に Nagata の判定
+\cite[Tag 034O, Lemma 10.120.7]{StacksProject}を適用すれば
+$\mathcal T$ は一意分解整域である．
+最後に，$a_i,b_j,u,v$ の次数を2，$c$ の次数を9とする補助的な正次数付けでは
+$c^2-\mathfrak g$ の次数は18である．従って $\mathcal T$ の単元は定数だけであり，
+$\mathcal S$ にも同じ結論が成り立つ．
+\end{proof}
+
+\begin{lemma}\label{can:principal-locus}
+$X_{\mathrm{ev}}$ と $X$ のそれぞれに，滑らかで閉じた自由 $G$ 軌道からなる
+$G$ 不変開部分 $E_{\mathrm{ev}},E$ が存在し，
+\[
+ E_{\mathrm{ev}}\longrightarrow U_{\mathrm{ev}}\subset\operatorname{Spec}A,
+ \qquad E\longrightarrow U\subset\operatorname{Spec}R
+\]
+は主 $G$ 束である．これら四つの開部分の補集合は，いずれも余次元2以上である．
+さらに $X^\circ=X\setminus\{u=v=0\}$ において $X^\circ\setminus E$ の余次元は少なくとも3である．
+\end{lemma}
+\begin{proof}
+まず source 側で，閉軌道でない点と正次元の安定化群を持つ閉軌道の点を調べる．
+Hilbert--Mumford の定理により，前者には非自明な1PSによる極限が存在する
+\cite[Introduction and Section 2.4]{BateHerpelMartinRoehrle2017}．
+後者の安定化群は還元的なので1PSを含む
+\cite[I, Section 2, p.~84]{Luna1973}．
+いずれの場合も，1PSで極限を持つ点の集合に含まれる．
+点と座標環の作用の双対による符号は1PSをその逆に置換して吸収し，
+\eqref{can:weights}の非負重み空間を調べればよい．
+共役によって $r\ge s$ とできる．$r<0$ なら $u=v=0$ であり，
+$X$ では関係式により $c=0$ も従う．この集合は両方の source で次元15である．
+それ以外の非自明1PSについて，非負重み空間の次元は次のように評価できる：
+\[
+\begin{array}{c|c|c|c}
+ (r,s)&X_{\mathrm{ev}}\text{ 内}&X\text{ 内}&
+       \text{共役全体を加えた次元の上界}\\\hline
+ r=0>s&13&13&14\\
+ r>0>s&11&12&13\\
+ r>0,\ s\ge0&7&8&9
+\end{array}
+\]
+第二，第三行の $X$ の値は，$c$ を加えた線形空間の次元による上界である．
+第一行では $v=a_5=b_7=b_8=c=0$ となり，$\mathfrak g=0$ は自動なので次元13である．
+第二行では $a_4,a_5,b_6,b_7,b_8,v$ の6座標が負の重さを持つ．
+第三行では $a_2,\ldots,a_5,b_3,\ldots,b_8$ の10座標が負である．
+非負重み空間は対応する放物部分群で保たれるので，共役全体を取るために
+加える次元は高々 $\dim(G/P)=1$ でよい．
+重みの符号が変わるのは有限本の直線上だけなので，無限個の1PSを調べても
+有限個のこのような集合の合併で足りる．従ってここでの補集合は余次元2以上である．
+
+次に有限で非自明な安定化群を調べる．$(u,v)\ne(0,0)$ とし，
+共役で $(u,v)=(1,0)$ とする．このベクトルの安定化群は一次のアフィン群である．
+標数零においてその有限部分群は巡回群であり，アフィン群内の共役によって
+$\operatorname{diag}(1,\zeta)$，$\zeta$ は1の原始 $m$ 乗根，を生成元に取れる．
+この元による固定座標は $u$ と
+\[
+ a_i\ (i\equiv4\bmod m),\qquad
+ b_j\ (j\equiv6\bmod m)
+\]
+である．$c$ は固定されない．固定空間の次元は
+\[
+\begin{array}{c|ccccc}
+ m&2&3&4&5&6\\\hline
+ X_{\mathrm{ev}}&9&6&5&4&4\\
+ X&8&6&5&4&4
+\end{array}
+\]
+である．$X$ の $m=2$ の場合には，$v=c=0$ と $u\ne0$ により
+$b_8=0$ も必要になる．$m>6$ では固定座標は $u,a_4,b_6$ に限られ，
+その点は1PSにも固定されるので既に扱った場合に含まれる．
+共役全体を加えても次元増加は高々2である．
+従って有限非自明な安定化群の集合も source 内で余次元2以上である．
+これにより自由閉軌道の開部分は空でなく，source 内で大きい．
+$X$ の特異集合は $u=v=0$ に含まれるので，この開部分は滑らかである．
+
+Luna の slice 定理により，閉じた自由軌道の像は商の開部分となり，
+その上の逆像は主 $G$ 束となる
+\cite[III, Section 1, theorem on p.~97 and Corollary 1 on p.~98]{Luna1973}．
+商の補集合の余次元も確認する．商の各点には唯一の閉軌道が対応する．
+$u=v=0$ 上では中心1PSにより原点へ退化するので，商への像は一点である．
+$(u,v)\ne0$ の閉軌道で安定化群が正次元なら，その還元的安定化群は
+$\operatorname{diag}(1,t)$ と共役なトーラスを含み，固定空間は
+$u,a_4,b_6$ の三次元空間である．
+有限非自明な場合の商への像は上表の固定空間の像に含まれる．
+商写像は $G$ 不変なので，共役を加えてもその像は変わらない．
+従って非principal部分の次元は $\operatorname{Spec}A$ で高々9，
+$\operatorname{Spec}R$ で高々8である．両商の次元は13なので，
+その補集合の余次元はそれぞれ少なくとも4，5である．
+\end{proof}
+
+\subsection{標準加群の同定}
+\begin{theorem}\label{can:modules}
+次数付き加群として
+\begin{equation}\label{can:module-formula}
+ \omega_A\simeq N^{\mathrm{ev}}(-156),\qquad
+ \omega_R\simeq N(-156)
+\end{equation}
+が成立する．特に $N$ は階数1の反射的 $R$ 加群である．
+\end{theorem}
+\begin{proof}
+補題\ref{can:principal-locus}の主束 $E\to U$ に対し，余接束の完全列は
+\[
+ 0\longrightarrow \pi^*\Omega_U^1
+ \longrightarrow\Omega_E^1
+ \longrightarrow\mathcal O_E\otimes\mathfrak g^*
+ \longrightarrow0
+\]
+である．$G=\mathrm{GL}_2$ の随伴表現の行列式は自明なので，
+$\pi^*\omega_U\simeq\omega_E$ が $G$ 同変に成立する．
+$k$-次数付けによる作用は $G$ と可換であり，縦方向の基本ベクトル場の次数は0なので，
+この同型は次数も保つ．$E_{\mathrm{ev}}\to U_{\mathrm{ev}}$ にも同じ議論を適用する．
+source と商の両側で補集合の余次元が2以上であるため，
+正規性と標準加群の反射性により，この同型を大域切断へ移せる．
+従って標準加群は source の標準加群の $G$ 不変部分で計算できる．
+
+$\mathcal S$ の最高次微分形式は，$k$-重さ
+$6\cdot4+9\cdot6=78$ と $\lambda$-重さ
+$6(-3)+9(-4)+2=-52$ を持つ．
+よって，$C=\ker(D|_{B_0})$ と置くと Roberts 同型により
+\[
+ \omega_A\simeq
+ (\mathcal S^{\mathrm{SL}_2})_{\lambda=52}(-78)
+ \simeq C_{\ell=26}(-78).
+\]
+一方 $\mathcal T$ では超曲面の随伴公式により，標準形式の $k$-重さは
+$78+3-6=75$，$\lambda$-重さは $-52+2-4=-54$ である．
+従って $\mathcal K=\ker(D|_B)=C\oplus cC$ とすれば
+\[
+ \omega_R\simeq
+ (\mathcal T^{\mathrm{SL}_2})_{\lambda=54}(-75)
+ \simeq\mathcal K_{\ell=27}(-75).
+\]
+既証明の $N=c^{-27}\mathcal K_{\ell=27}$ と $\deg_k(c^{27})=81$ から，
+後者は $N(-156)$ に等しい．
+また $N$ の偶数部分は
+\[
+ N^{\mathrm{ev}}=c^{-26}C_{\ell=26}
+\]
+であり，$\deg_k(c^{26})=78$ だから前者も
+$N^{\mathrm{ev}}(-156)$ に等しい．
+\end{proof}
+
+\begin{remark}\label{can:type-transfer}
+これは Hilbert 級数の一致より強い，加群の同型である．従って
+$N^{\mathrm{ev}}$ に対する最小生成元数の下界は，そのまま
+Cohen--Macaulay 環 $A$ の頂点における type の下界になる．
+また $N^{\mathrm{ev}}$ の重さ $d$ の非分解元は，$\omega_A$ の重さ $d+156$ の
+非分解元に対応する．
+命題\ref{inv:boundary-computed-lower-bound}から，特に $\operatorname{type}(A)\ge236$ である．
+また $Z^{13}\in N^{\mathrm{ev}}$ から $\omega_A$ の重さ234の非分解元を得る．
+$\omega_R$ には少なくとも493個の生成元が必要であり，
+$Z^{12}W\in N$ から重さ237の非分解元を得る．$\omega_R$ の同定は $R$ の Cohen--Macaulay 性を仮定しておらず，
+$R$ の深さは，次の局所コホモロジー計算で別に決定する．
+\end{remark}
+
+\subsection{深さと最初の局所コホモロジー}
+\begin{theorem}\label{can:depth}
+$\mathfrak m=R_+$ とすると，次数付き $R$ 加群として
+\[
+ H^2_{\mathfrak m}(R)\simeq\mathbb C(-3)
+\]
+であり，$\operatorname{depth}R_{\mathfrak m}=2$ である．
+\end{theorem}
+\begin{proof}
+$X^\circ=X\setminus\{u=v=0\}$ と置く．これは滑らかである．
+補題\ref{can:principal-locus}の証明では，$X^\circ\setminus E$ の次元は
+高々14，従って $X^\circ$ 内の余次元は少なくとも3であることも示した．
+正則な局所環でこの余次元条件を使うと，
+\cite[Tag 0AVY, Lemmas 47.11.1 and 47.11.4]{StacksProject}により，この閉集合に台を持つ
+$\mathcal O_{X^\circ}$ の局所コホモロジーは次数3未満で消える．
+従って制限写像は $G$ 同変な同型
+\[
+ H^1(X^\circ,\mathcal O)\simeq H^1(E,\mathcal O)
+\]
+を与える．
+
+$X^\circ=D(u)\cup D(v)$ は二つのaffine開部分で覆われ，
+$\mathcal T=\mathcal S\oplus c\mathcal S$ は $\mathcal S$ 加群としての直和である．
+従って
+\[
+ H^1(X^\circ,\mathcal O)
+ \simeq H^2_{(u,v)}(\mathcal S)\oplus cH^2_{(u,v)}(\mathcal S).
+\]
+右辺の単項式は
+\[
+ a^\alpha b^\beta u^{-i}v^{-j}c^\varepsilon,
+ \qquad i,j\ge1,\quad\varepsilon\in\{0,1\}
+\]
+で表され，$\lambda$-重さは
+$-3|\alpha|-4|\beta|-i-j+2\varepsilon$ である．
+重さ0となるのは $\alpha=\beta=0$，$i=j=1$，$\varepsilon=1$ の場合だけである．
+この類 $c/(uv)$ は $\mathrm{SL}_2$ にも固定される．
+実際，$H^2_{(u,v)}(\mathbb C[u,v])$ の補助次数 $-2$ の部分は
+一次元の $\mathrm{SL}_2$ 表現であり，自明である．従って
+\[
+ H^1(E,\mathcal O)^G=\mathbb C\,[c/(uv)]
+\]
+で，その $k$-重さは3である．
+
+主束 $E\to U$ はaffine射である．$U$ の有限affine被覆を引き戻して
+\v Cech複体を取り，標数零の還元群の不変式関手の完全性を使えば
+\[
+ H^1(U,\mathcal O_U)\simeq H^1(E,\mathcal O_E)^G
+ \simeq\mathbb C(-3)
+\]
+となる．$Z=\operatorname{Spec}R\setminus U$ とすると，affineスキーム上の
+局所コホモロジーの完全列から
+$H^2_Z(R)\simeq\mathbb C(-3)$ を得る．
+正次数の $R$ の元は重さを上げるので，この一次元加群を零にする．
+従ってこの加群の台は頂点だけである．
+
+正規性と $\operatorname{codim}Z\ge2$ から $H^0_Z(R)=H^1_Z(R)=0$ である．
+$V(\mathfrak m)\subset Z$ に対する台の合成のspectral sequence
+\cite[Tag 0952, Lemma 47.9.6]{StacksProject}
+\[
+ H^p_{\mathfrak m}(H^q_Z(R))\Longrightarrow H^{p+q}_{\mathfrak m}(R)
+\]
+の全次数2を取ると，$H^2_{\mathfrak m}(R)=H^0_{\mathfrak m}(H^2_Z(R))
+=\mathbb C(-3)$ となる．正規性から深さは少なくとも2であり，
+この非消失から深さは正確に2である．
+\end{proof}
+
+\subsection{因子類群と頂点での非 $\mathbb Q$-Gorenstein 性}
+主束の降下によって，$G$ の指標 $\det$ で線形化した自明束に対応する
+因子類を，それぞれ $\xi_A,\xi_R$ と書く．
+\begin{theorem}\label{can:class-groups}
+\[
+ \operatorname{Cl}(A)=\mathbb Z\xi_A,\qquad
+ \operatorname{Cl}(R)=\mathbb Z\xi_R,
+\]
+かつ
+\[
+ [\omega_A]=-26\xi_A,\qquad [\omega_R]=-27\xi_R
+\]
+である．特に両環は，斉次極大イデアルで定まる頂点において
+$\mathbb Q$-Gorenstein ではない．
+\end{theorem}
+\begin{proof}
+source の大きな滑らかな開部分を $E_\bullet$，商の開部分を $U_\bullet$ と書く．
+補題\ref{can:factorial-source}と多項式環の一意分解性から
+$\operatorname{Pic}(E_\bullet)=0$，
+$\mathcal O(E_\bullet)^\times=\mathbb C^\times$ である．
+主束に沿った線形化直線束の降下により
+\[
+ \operatorname{Cl}(A)\ \text{または}\ \operatorname{Cl}(R)
+ \simeq\operatorname{Pic}(U_\bullet)
+ \simeq\operatorname{Pic}^G(E_\bullet)
+\]
+となる．最後の群を直接計算する．基礎直線束は自明なので，
+その線形化は $G\times E_\bullet$ 上の可逆函数による cocycle で与えられる．
+余次元二延長により，この函数は $G\times X_\bullet$ 上へ延長する．
+source 環は一意分解整域で，$G=\mathrm{GL}_2$ であるから，
+この積の可逆函数は定数と $\det(g)$ の整数冪だけである．
+単位元での規格化により定数は1で，異なる整数は同型な線形化を与えない．
+従って $\operatorname{Pic}^G(E_\bullet)\simeq X^*(G)=\mathbb Z\det$ である．
+標準形式の $\lambda$-重さ $-52,-54$ は，それぞれ $\det^{-26},\det^{-27}$
+に対応するので，標準類の表示も従う．
+
+頂点で標準因子の正の整数倍が Cartier だったと仮定する．
+対応する次数付き階数1反射的加群 $M=\omega^{[n]}$ は頂点で自由なので，
+$M/\mathfrak mM$ の次元は1である．斉次元を一つ選んでこの商を生成すると，
+次数付き Nakayama の補題により，その元は $M$ 全体を生成する．
+$M$ は階数1の torsion-free 加群なので，結局 $M$ は次数をずらした自由加群である．
+これは因子類群において $n[\omega]=0$ を意味し，上記の非零な無限位数の類と矛盾する．
+\end{proof}
+
+\subsection{determinant 被覆の quasi-Gorenstein 性}
+\begin{theorem}\label{can:det-cover}
+$\mathcal A=A(\Gamma_0)=R\oplus\Phi_{168}N$ とすると
+\begin{equation}\label{can:det-cover-formula}
+ \omega_{\mathcal A}\simeq\mathcal A(12).
+\end{equation}
+また $\operatorname{depth}\mathcal A_{\mathcal A_+}=2$ である．
+従って $\mathcal A$ は quasi-Gorenstein であるが，
+Cohen--Macaulay ではなく，Gorenstein でもない．
+\end{theorem}
+\begin{proof}
+$\mathcal A$ は $R$ 上有限で同じ次元13を持つ．有限射に対する双対化複体の公式
+\cite[Tags 0AX0, 0AX1]{StacksProject}の最低次コホモロジーを取ると
+\[
+ \omega_{\mathcal A}
+ \simeq\operatorname{Hom}_R(\mathcal A,\omega_R)
+\]
+を得る．ここでは Cohen--Macaulay 性は要らない．実際，正規化された
+双対化複体は $-13$ より低い次数にコホモロジーを持たず，
+$R\operatorname{Hom}$ の次数 $-13$ に寄与する項は
+$\operatorname{Hom}_R(\mathcal A,\omega_R)$ だけである．
+
+$N$ は階数1反射的加群なので $\operatorname{Hom}_R(N,N)=R$ である．
+これは高さ一の各局所化で $N$ が自由であることと，
+正規整域がこれらの局所化の共通部分であることから従う．
+$\omega_R=N(-156)$ と $\mathcal A=R\oplus N(-168)$ を使うと，
+$R$ 加群として
+\[
+ \omega_{\mathcal A}\simeq N(-156)\oplus R(12)
+ \simeq\mathcal A(12)
+\]
+となる．$\mathcal A$ 加群としての同型も確認する．
+\[
+ \ell:\mathcal A\longrightarrow N(-156),\qquad
+ \ell(a+\Phi_{168}n)=n
+\]
+は次数 $-12$ の $R$ 線形写像である．
+$b\mapsto (x\mapsto\ell(bx))$ によって，$\mathcal A(12)$ から
+$\operatorname{Hom}_R(\mathcal A,N(-156))$ への次数0の $\mathcal A$ 線形写像を得る．
+$b=a+\Phi n$，$x=r+\Phi m$ に対し $\ell(bx)=am+rn$ であり，
+$\operatorname{Hom}_R(N,N)=R$ からこの写像は同型である．
+
+最後に $\mathfrak m=R_+$ とすると，有限性と正次数付けから
+$\sqrt{\mathfrak m\mathcal A}=\mathcal A_+$ である．
+もし $\mathcal A$ が頂点で Cohen--Macaulay ならば，
+$H^i_{\mathfrak m}(\mathcal A)=0$ が $i<13$ で成り立つ．
+$R$ は $\mathcal A$ の $R$ 加群直和因子なので，
+$H^i_{\mathfrak m}(R)=0$ も全ての $i<13$ で成り立つことになる．
+これは定理\ref{can:depth}と矛盾する．
+より正確には $H^2_{\mathfrak m}(R)$ は $H^2_{\mathfrak m}(\mathcal A)$ の直和因子なので，
+後者も非零である．$\mathcal A$ の正規性と合わせ，頂点の深さは正確に2となる．
+\end{proof}
