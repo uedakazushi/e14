@@ -2,7 +2,7 @@
 
 Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 
-2026-11-26 / v1.2。研究草稿・計算資産。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
+2026-11-27 / v1.3。研究草稿・計算資産。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
 
 **最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読む。**
 対象は `P=U⊕E6(-1)` 偏極K3曲面と、直交補格子 `Q=2U⊕E8(-1)⊕A2(-1)` の保型形式環。
@@ -20,11 +20,11 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 | 指標 | GHSの可換化定理の仮定を確認し、stable群の指標は自明指標とdetの二つ、stable特殊直交群の非自明な指標は存在しない。 |
 | Borcherds積 | `Θ_(E8⊕E6)/Δ` を入力とする重さ168の形式 `Φ168` を明示。領域上の零因子は `H2+27H6`。`H6` はnorm −6、divisibility 3の鏡に限る。 |
 | 障害 | A2 thetaのSerre微分から `b=27a` を証明。二種類の鏡に零・極が支持される積は `Φ168` の冪に限られる。Bruinierの逆定理による有限位数指標の形式への拡張も記載。純 `H2`、純 `H6`、被約 `H2+H6` の正倍を零因子とする形式は存在しない。 |
-| det部分 | `M_*(Γ,det)=Φ168·N`、`N=T∩z^-27 S`。全Hilbert級数と有限生成性を得る。`A(Γ₀)=R⊕Φ168N` は二次拡大の正規化であり、det部分には最低35個のR加群生成元が必要。 |
+| det部分 | `M_*(Γ,det)=Φ168·N`、`N=T∩z^-27 S`。全Hilbert級数と有限生成性を得る。`A(Γ₀)=R⊕Φ168N` は二次拡大の正規化であり、det部分には最低493個のR加群生成元が必要。二次元の退化面から405元を明示し、重さ249のdet形式が非分解。 |
 | 周期比較と係数環 `R` | 適合small cone、相対Weierstrass回復、H2/H6でのHodge同次函数の比較とHartogs延長により `R≅A(Γ)` を証明。Rは有限生成正規環で、二つの局所多項式環の交差とreductive不変式による表示を持つ。 |
 | 全Hilbert級数・深さ | 三つの外側留数から全次数の有理式を決定。Krull次元13、無限遠の多項式部分 `t³` から `R` は非Cohen–Macaulay。偶数部分はCohen–Macaulayだが非Gorensteinで、a不変量は−156、標準加群に最低7生成元が必要。 |
 | 独立な体積比較 | Hirzebruch–Mumford体積は `691/10329880264704000`。保型形式の次元漸近と係数環の主要項が一致する。主要項の一致だけでは環の同定を結論しない。 |
-| 有限範囲の計算 | 有理数上の核・積の計算を重さ32まで実行。非分解生成元はこの範囲だけで163個。重さ28に最初の関係。全次数の生成性は未証明。 |
+| 有限範囲の計算 | 有理数上の核・積の計算を重さ40まで実行。非分解生成元はこの範囲だけで219個、最小関係は644個。重さ28に最初の関係。全次数の生成性は未証明。 |
 | 保型形式の具体例 | 重さ8、10、13の係数式は、同じ重さの非零正則Gritsenko liftと非零定数倍で一致する。比例定数は未計算。低重さ9元の式と重さ28の関係を明示。 |
 | 係数判別式 | `Δt=disc16(4k8³+27k12²)/Res5,8(k8,k12)³=CΦ168²`。重さ336、零因子 `2H2+54H6`。chart変換は `Δt=z^54Δs`。定数Cは非零で、絶対規格化は未決定。 |
 
@@ -66,7 +66,9 @@ python scripts/verify_hilbert.py
 python scripts/verify_hilbert_rational.py
 python scripts/verify_volume.py
 python scripts/verify_h6_local.py
-python scripts/compute_invariants.py --max-weight 32
+python scripts/compute_invariants.py --max-weight 40 --output /tmp/e14-invariants.json
+python scripts/verify_boundary_fiber.py
+python scripts/compute_boundary_module.py --invariants /tmp/e14-invariants.json --max-weight 27
 ```
 
 最初の二つと `verify_hilbert.py` は標準ライブラリのみ。他の検算と核計算はSymPyが必要。
@@ -86,10 +88,12 @@ GitHub認証を伴う保存は接続済みコネクタからも行える。CLI�
 
 ## 検証状態
 
-2026-11-26に、重さ32までの有理数線形代数、chartの全13係数と逆変換、
+2026-11-27に核・積・最小関係の有理数線形代数を重さ40まで拡張した。
+chartの全13係数と逆変換、
 判別式の変換次数、E8根の射影・Borcherds入力・障害係数、small-cone反例を再実行した。
 証明の重点点検は鏡の軌道、指標の可換化定理とBorcherds逆定理の仮定、det環の正規化、幾何模型の基本性質に対して行った。
 全Hilbert有理式と境界加群の留数・有理式恒等式、独立文字計算との一致、体積の局所型・Bernoulli数、H6局所Jacobian代数とE7/E6根データを厳密検算した。
+二次元の退化面の像・405個の単項式liftを記号計算し、Nの重さ27までの非分解商を有理数上で計算した。入力生成元はDによる消滅・次数・Hilbert次元との階数一致で再検証する。
 周期比較の相対構成・標識・Hodge符号・余次元二集合を論理点検した。外部解析定理を計算で証明したとは扱わない。
-現行稿v0.4をLuaLaTeX/latexmkで組版し、43頁すべての表示を確認した。未解決の参照・引用、欠字、数式のはみ出しは認めなかった。
+現行稿v0.5は統合・組版の途中。直前のv0.4は43頁すべての表示を確認済み。現行版の最終確認後にこの状態を更新する。
 形式証明器およびVS Code UIからの操作は未実施。TeX環境と残る非致命的な診断は研究ノートに記す。

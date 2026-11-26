@@ -598,60 +598,182 @@ $H_T=D_{W_3}^{-1}$ であり，\eqref{inv:boundary-module-hilbert} の第二項�
 各重さの基底であり，その総数は $4+2+2+3+4=15$ である．
 \end{proof}
 
-\begin{corollary}\label{inv:boundary-module-generator-bound}
-$N$ は $R$-加群として少なくとも $35$ 個の斉次生成元を必要とする．
-特に $1,t_1,\ldots,t_1^{27}$ は全て $N/R_+N$ で非零である．
-また $N^{\mathrm{ev}}=\bigoplus_{k\text{ even}}N_k$ は
-$R^{\mathrm{ev}}$-加群として少なくとも $17$ 個の斉次生成元を必要とする．
-\end{corollary}
-\begin{proof}
-$T$ の $t_1$ 軸への評価を $\rho:T\to\mathbb C[t_1]$ とする．
-この軸は元の係数で $a_5=t_1,c=1$，その他の係数が零の場合に対応する．
-$a_5,c$ はともに正の $\ell$-重さを持つので，$R$ の正次数元は
-$a_5,c$ だけの単項式を含まない．従って $\rho(R_+)=0$ である．
 
-$n\in N$ なら $z^{27}n\in S$ である．$S$ の全ての $s$ 座標を零とする評価を
-$\sigma:S\to\mathbb C[z]$ とすると，二 chart の変換式から
+\subsection{二次元の退化面と境界加群の生成元数}
+\label{inv:boundary-surface-section}
+以下の評価は $t_1$ 軸への評価を二次元へ拡張するものである。
+元の係数に
 \[
- \sigma(z^{27}n)=z^{27}\rho(n)(z^{-1})
+ a_5=A,\qquad b_7=8B,\qquad c=1,
+ \qquad a_0=\cdots=a_4=b_0=\cdots=b_6=0
 \]
-が成立する．左辺は $z$ の多項式なので $\deg\rho(n)\leq27$ である．
-逆に $0\leq j\leq27$ では $z^{27}t_1^j=z^{27-j}\in S$ だから $t_1^j\in N$ である．
-よって $\rho$ は
+を代入し、$c$-chart の平行移動 $x\mapsto x-B$ を行う。
+得られる二式は
 \[
- N/R_+N\longrightarrow\mathbb C[t_1]_{\leq27}
+ k_8=A(x-B)^5,\qquad
+ k_{12}=(x-B)^8+8B(x-B)^7
 \]
-への次数を保つ全射を与える．従って各重さ $0,\ldots,27$ に少なくとも一つの
-非分解生成元がある．系~\ref{inv:boundary-module-low-weights} の
-重さ $0$ から $7$ の $15$ 個に，重さ $8$ から $27$ の $20$ 個を加えれば
-下界 $35$ を得る．
-偶数部分では，同じ評価が $\mathbb C[t_1^2]_{\deg_{t_1}\leq26}$ への全射を与える．
-重さ $0,2,4,6$ の $7$ 個に，重さ $8,10,\ldots,26$ の $10$ 個を加えると
-下界 $17$ となる．
+であり、これによって次数付き環準同型
+\[
+ \rho:T\longrightarrow\mathbb C[A,B],\qquad
+ \deg A=1,\quad\deg B=3
+\]
+が定まる。
+
+\begin{proposition}\label{inv:boundary-surface-image}
+$\rho(T)=\mathbb C[A,AB,B^2,B^3]$ であり、$\rho(R_+)=0$ である。
+また任意の整数 $m\geq0$ に対して
+\[
+ N^{(m)}=T\cap z^{-m}S
+\]
+と置くと、ベクトル空間として
+\begin{equation}\label{inv:boundary-surface-truncation}
+ \rho(N^{(m)})
+ =\left\langle A^iB^j:
+ i,j\geq0,\ i+j\leq m,\ (i,j)\ne(0,1)\right\rangle_{\mathbb C}
+\end{equation}
+である。特に右辺は $N^{(m)}/R_+N^{(m)}$ の次数付き商である。
+\end{proposition}
+\begin{proof}
+直接展開すると
+\[
+ \rho(t_1)=A,\quad \rho(t_4)=-5AB,\quad
+ \rho(t_6)=-28B^2,\quad\rho(t_9)=112B^3.
+\]
+その他の $T$ 生成元の像も、非零定数倍の $AB^j$ または $B^j$ で、
+後者では $j\geq2$ である。従って $T$ の像は表示した単項式環になる。
+元の係数で代入後に残る $a_5,b_7,c$ は全て $\ell$-重さ $1$ である。
+$R_+$ の元は $\ell$-重さ零で正の $k$-重さを持つから、これら三変数だけの
+単項式を含まず、この代入で零になる。平行移動不変性から $\rho(R_+)=0$ が従う。
+
+$S$ 側で $s_2$ 以外の全ての $s$ 座標を零にする準同型を
+$\sigma:S\to\mathbb C[z,s_2]$ とする。$A\ne0$ で二つの代入は
+\[
+ z=A^{-1},\qquad s_2=B/A
+\]
+によって一致する。従って $n\in N^{(m)}$ に対して
+\[
+ \sigma(z^m n)=z^m\rho(n)(z^{-1},s_2z^{-1}).
+\]
+右辺で $A^iB^j$ は $s_2^jz^{m-i-j}$ に移る。
+異なる $(i,j)$ は異なる Laurent 単項式に移るので、左辺が多項式であることから
+$\rho(n)$ に現れる全ての単項式は $i+j\leq m$ を満たす。
+$\rho(T)$ の単項式には $B$ が含まれないので、右辺への包含を得る。
+
+逆包含のため
+\[
+ X=t_1,\qquad Y=-\frac{t_4}{5},\qquad
+ Z=-\frac{t_6}{28},\qquad W=\frac{t_9}{112}
+\]
+と置く。その $S[z^{-1}]$ における表示は
+\begin{align*}
+ X&=z^{-1},&Y&=s_2z^{-2},\\
+ Z&=s_2^2z^{-2}-\frac{s_6}{28},&
+ W&=s_2^3z^{-3}-\frac{3s_6s_2}{56z}+\frac{s_{10}z}{112}.
+\end{align*}
+従って $z=0$ における極次数の上界は順に $1,2,2,3$ である。
+許された $(i,j)$ に対して
+\begin{equation}\label{inv:boundary-explicit-family}
+ U_{ij}=
+ \begin{cases}
+ X^i Z^{j/2},& j\text{ が偶数},\\
+ X^iZ^{(j-3)/2}W,& j\geq3\text{ が奇数},\\
+ X^{i-1}Y,& j=1,\ i\geq1
+ \end{cases}
+\end{equation}
+と定める。これは $T$ の元で、極次数は高々 $i+j\leq m$ だから
+$N^{(m)}$ に属する。また $\rho(U_{ij})=A^iB^j$ である。
+これで逆包含も得られ、最後の主張は $\rho(R_+)=0$ から従う。
 \end{proof}
 
-\begin{remark}\label{inv:boundary-canonical-comparison}
-$N^{\mathrm{ev}}=\bigoplus_{k\text{ even}}N_k$ とすると，
-\eqref{inv:boundary-module-reciprocity} の偶数部分は
+\begin{corollary}\label{inv:boundary-surface-lower-bound}
+$N=N^{(27)}$ は $R$-加群として少なくとも $405$ 個の斉次生成元を必要とする。
+式\eqref{inv:boundary-explicit-family} の $405$ 元は
+$N/R_+N$ で線形独立であり、重さは $i+3j$ である。
+また $R^{\mathrm{ev}}$ 上では、$N^{\mathrm{ev}}$ は少なくとも $196$ 個、
+$N^{\mathrm{odd}}$ は少なくとも $209$ 個の斉次生成元を必要とする。
+重さ $78$ の $Z^{13}$ と重さ $81$ の $Z^{12}W$ はそれぞれ非分解である。
+\end{corollary}
+\begin{proof}
+$i+j\leq27$ の非負整数対は $28\cdot29/2=406$ 個あり、$(0,1)$ を除くと $405$ 個となる。
+その像は異なる単項式だから、$R_+N$ を法として線形独立である。
+$i+3j\equiv i+j\pmod2$ なので、偶数重さの個数は
 \[
- t^{156}H_{N^{\mathrm{ev}}}(t)
- =-H_{R^{\mathrm{ev}}}(t^{-1})
- =H_{\omega_{R^{\mathrm{ev}}}}(t)
+ \sum_{r=0}^{13}(2r+1)=196
 \]
-を与える．従って系~\ref{inv:even-canonical} の $7$ 個の初期生成元の次元は，
-上表の偶数重さの $7$ 個の単項式と一致する．
-ここで証明したのは加群の Hilbert 級数の一致であり，
-標準加群との同型はここでは主張しない．
-保型形式のdeterminant部分との同定には，後節の除数の比較を用いる．
-従って上の $17$ という加群生成元数の下界を，Hilbert 級数の一致だけから
-標準加群の生成元数の下界へ移すことはできない．
-全加群の生成次数上界や全関係式も，この有限範囲の基底だけからは従わない．
+であり、奇数重さの個数は $405-196=209$ である。
+$R^{\mathrm{ev}}_+$ の像も零だから同じ独立性を使える。
+最後の二元の像は $B^{26}$ と $B^{27}$ であり、許された単項式に含まれる。
+\end{proof}
+
+\begin{remark}\label{inv:boundary-det-high-weights}
+周期比較と determinant 加群の同定により、$\Phi_{168}U_{ij}$ は
+重さ $168+i+3j$ の具体的な正則 determinant 形式を与える。
+これら $405$ 元は $R$-加群として非分解であり、$H_6$ の一般点での消失次数は
+$27-i-j$ である。最後の主張は $U_{ij}$ の $z=0$ での最高極係数が
+$s_2^j$ であることから従う。特に重さ $246$ の
+$\Phi_{168}Z^{13}$ と重さ $249$ の $\Phi_{168}Z^{12}W$ は非分解である。
+前者は $H_6$ 上で一次消え、後者は一般点で非零である。
 \end{remark}
+
+\begin{proposition}[有限範囲の厳密計算による改善]
+\label{inv:boundary-computed-lower-bound}
+$g_k=\dim(N/R_+N)_k$、
+$e_k=\dim(N/R^{\mathrm{ev}}_+N)_k$、
+$r_k=\dim\rho(N)_k$ と置く。$0\leq k\leq27$ における厳密な値は次の通りである。
+\begin{center}\small
+\begin{tabular}{c|rrrrrrrrrrrrrr}
+$k$&0&1&2&3&4&5&6&7&8&9&10&11&12&13\\\hline
+$g_k$&1&1&1&1&2&2&3&4&4&5&6&7&7&9\\
+$e_k$&1&1&1&1&2&2&3&4&4&5&6&7&7&10\\
+$r_k$&1&1&1&1&2&2&3&3&3&4&4&4&5&5
+\end{tabular}
+
+\medskip
+\begin{tabular}{c|rrrrrrrrrrrrrr}
+$k$&14&15&16&17&18&19&20&21&22&23&24&25&26&27\\\hline
+$g_k$&8&10&10&10&11&12&12&14&14&14&15&16&16&17\\
+$e_k$&8&10&10&12&11&15&12&15&14&15&15&19&16&19\\
+$r_k$&5&6&6&6&7&7&7&8&8&8&9&9&9&10
+\end{tabular}
+\end{center}
+従って
+\[
+ \mu_R(N)\geq493,\qquad
+ \mu_{R^{\mathrm{ev}}}(N^{\mathrm{ev}})\geq236,\qquad
+ \mu_{R^{\mathrm{ev}}}(N^{\mathrm{odd}})\geq270.
+\]
+これらは下界であり、全生成元数を決定する主張ではない。
+\end{proposition}
+\begin{proof}
+表の計算は \texttt{scripts/compute\_boundary\_module.py} で再現する。
+入力は既存の核計算コードが与える $R$ の生成元の係数であるが、入力の
+正しさと使用する次数での完全性を次のように再検証する。
+各多項式の二重次数と $D$ による消滅を整数演算で確認し、$T$ へ制限する。
+重さ $k\leq27$ ごとに、入力生成元の全単項式積の像の行列の階数を
+$\mathbb Q$ 上で求め、その値が定理\ref{inv:hilbert-rational}の
+$\dim R_k$ と一致することを確認する。$R\hookrightarrow T$ は単射だから、
+これにより使用範囲の $R_k$ が実際に全て張られている。
+
+この範囲では $N_k=T_k$ である。従って $R$ の各生成元に
+対応する重さの $T$ の全単項式を掛け、それらを列とする整数行列の
+$\mathbb Q$ 上の階数を $\dim T_k$ から引けば $g_k$ を得る。
+偶数部分の環は、入力の偶数重さ生成元と、奇数重さ生成元二つの積で
+使用範囲まで生成される。同じ方法により $e_k$ を得る。
+浮動小数や有限体での階数推定は用いない。
+
+$\sum_{k=0}^{27}g_k=232$、$\sum_{k=0}^{27}r_k=144$ だから、
+系\ref{inv:boundary-surface-lower-bound}の全次数の下界を、この範囲だけ実際の次元に
+置き換えると $405+(232-144)=493$ となる。
+偶数の $k\leq27$ では $\sum e_k=110$、$\sum r_k=70$ であるから
+$196+(110-70)=236$、奇数では対応する和が $135,74$ なので
+$209+(135-74)=270$ となる。
+\end{proof}
 
 \subsection{有限次数の生成元と関係式の完全性}\label{inv:finite-weight-calc}
 実装では，$B_{k,0}$ と $B_{k,1}$ の全単項式を列挙し，$D$ の整数行列の核を
 有理数上で計算する．既得生成元の全単項式積が張る部分空間を除き，
-$R_+/(R_+)^2$ の次数別基底を取る．重さ $32$ までの結果は次の通りである．
+$R_+/(R_+)^2$ の次数別基底を取る．重さ $40$ までの結果は次の通りである．
 $d_k=\dim R_k$，$g_k=\dim(R_+/(R_+)^2)_k$ とする．
 \begin{center}\small
 \begin{tabular}{c|rrrrrrrrrrrrr}
@@ -666,16 +788,42 @@ $k$&21&22&23&24&25&26&27&28&29&30&31&32\\\hline
 $d_k$&7&15&10&22&17&31&23&44&35&60&49&83\\
 $g_k$&6&10&8&11&11&13&11&13&12&11&12&11
 \end{tabular}
+\medskip
+
+\begin{tabular}{c|rrrrrrrr}
+$k$&33&34&35&36&37&38&39&40\\\hline
+$d_k$&68&111&94&150&131&199&173&264\\
+$g_k$&7&12&6&8&9&4&5&5
+\end{tabular}
 \end{center}
 $R_0=\mathbb C$，$R_1=\cdots=R_7=0$ である．
-したがって全ての最小斉次生成系は重さ $32$ 以下だけで $163$ 個の生成元を必要とする．
+したがって全ての最小斉次生成系は重さ $40$ 以下だけで $219$ 個の生成元を必要とする．
 これは自由な $13$ 変数環の表示ではなく，局所自由環の交差を計算していることの
 具体的な指標である．
-全ての $d_k$ は独立の $\mathfrak{sl}_2$ 文字計算とも重さ $32$ まで一致した．
+全ての $d_k$ は独立の $\mathfrak{sl}_2$ 文字計算とも重さ $40$ まで一致した．
 全生成元の積の核については重さ $27$ 以下で関係がなく，重さ $28$ で一次元となり，
 \eqref{inv:relation28} がその基底を与えることを有理数上で確認した．
-この計算は有限次数についての厳密線形代数であり，全次数の生成上界，
-全関係式の生成上界，または形式証明器による検証ではない．
+さらに、得られた生成元を変数とする重み付き多項式環を $P$、実際の核を $I$ とすると、
+$I/(P_+I)$ の各次数も厳密に計算できる。
+全関係空間 $I_k$ を得た後、全ての生成変数 $X_i$ について
+\[
+ (P_+I)_k=\sum_i X_i I_{k-\deg X_i}
+\]
+の係数行列の階数を有理数上で求め、その商の基底を選ぶ。
+低次の\emph{全}関係空間を用いているので、変数一個との積だけで全ての分解可能な関係を尽くす。
+従って関係空間の次元と最小関係数は区別され、結果は次の通りとなる。
+\begin{center}\small
+\begin{tabular}{c|rrrrrrrrrrrrr}
+$k$&28&29&30&31&32&33&34&35&36&37&38&39&40\\\hline
+$\dim I_k$&1&1&3&6&13&15&33&35&62&75&107&135&189\\
+$\dim(I/P_+I)_k$&1&1&3&6&13&15&33&35&61&74&103&128&171
+\end{tabular}
+\end{center}
+特に重さ $40$ 以下だけで $644$ 個の最小関係が必要である。
+コード \texttt{scripts/compute\_invariants.py} は生成元・全関係・最小関係の
+係数を有理数上で出力でき、次数別の基底からこの有限範囲の完全性を再現できる。
+この計算は有限次数についての厳密線形代数であり、全次数の生成上界、
+全関係式の生成上界、または形式証明器による検証ではない。
 
 \subsection{判別式の重さと境界での消滅次数}\label{inv:discriminant}
 $\operatorname{disc}_n$ を次数 $n$ の形式的係数に対する通常の判別式とする．

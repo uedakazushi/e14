@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify dim R_k through weight 32 by the sl2-character constant-term formula.
+"""Verify dim R_k through weight 40 by the sl2-character constant-term formula.
 
 Independently expands inv:hilbert-formula in papers/sections/invariants.tex:
   Hilb_R(t) = CT_u((1-u^-1) B(t,u)) + t^3,
@@ -34,9 +34,10 @@ if __name__ == "__main__":
         1, 0, 0, 0, 0, 0, 0, 0,  # Weights 0--7.
         1, 0, 1, 0, 2, 1, 3, 1, 5, 3, 7, 4, 11,  # Weights 8--20.
         7, 15, 10, 22, 17, 31, 23, 44, 35, 60, 49, 83,  # Weights 21--32.
+        68, 111, 94, 150, 131, 199, 173, 264,  # Weights 33--40.
     ]
-    actual = hilbert_coefficients(32)
-    assert len(expected) == 33
+    actual = hilbert_coefficients(40)
+    assert len(expected) == 41
     for k, (value, target) in enumerate(zip(actual, expected)):
         assert value == target, f"weight {k}: got {value}, expected {target}"
-    print("PASS: Hilbert dimensions agree through weight 32.")
+    print("PASS: Hilbert dimensions agree through weight 40.")

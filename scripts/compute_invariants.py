@@ -2,6 +2,7 @@
 """Exact bounded-weight computation for the E14 Weierstrass semi-invariant algebra.
 D f_i=(i+1)f_(i+1), D g_i=(i+1)g_(i+1), D g_7=8c².
 Use k weights 4,6,3 and torus weights 2i-8,2i-12,2.
+The period comparison identifies this algebra with A(tilde O^+(Q)).
 No assertion that bounded-weight generators generate the entire algebra.
 """
 import sys,json,argparse
@@ -62,6 +63,43 @@ def products(gens,k):
    if weights[i]<=left:rec(i,left-weights[i],idxs+(i,),multiply(p,gens[i]['poly']))
  rec(0,k,(),{(0,)*len(names):1})
  return out
+def minimal_relation_spaces(result):
+ """Compute I_k/(P_+ I)_k from the exact relation bases in the certificate.
+
+ Multiplication by individual variables suffices: all lower-degree relation
+ spaces, including their decomposable elements, have already been recorded.
+ The input relation bases are computed over Q, not by modular rank estimates.
+ """
+ generators=result['generators']
+ weights={g['name']:g['weight'] for g in generators}
+ order={g['name']:i for i,g in enumerate(generators)}
+ by_weight={}
+ for rel in result['relations']:
+  poly={tuple(sorted(mon,key=order.__getitem__)):int(coeff)
+        for coeff,mon in rel['terms']}
+  by_weight.setdefault(rel['weight'],[]).append((rel,poly))
+ selected=[]
+ for row in result['dimensions']:
+  k=row['weight'];basis=by_weight.get(k,[])
+  if not basis:
+   row['minimal_relations']=0;continue
+  decomposables=[]
+  for name,weight in weights.items():
+   for _,poly in by_weight.get(k-weight,[]):
+    decomposables.append({tuple(sorted(mon+(name,),key=order.__getitem__)):coeff
+                          for mon,coeff in poly.items()})
+  polys=decomposables+[poly for _,poly in basis]
+  monomials=sorted(set().union(*(p.keys() for p in polys)),
+                   key=lambda mon:tuple(order[n] for n in mon))
+  matrix=Matrix(len(monomials),len(polys),
+                lambda i,j:polys[j].get(monomials[i],0))
+  pivots=matrix.rref()[1]
+  assert len(pivots)==len(basis), 'lower relations do not lie in the full relation space'
+  indices=[j-len(decomposables) for j in pivots if j>=len(decomposables)]
+  row['minimal_relations']=len(indices)
+  selected.extend(basis[j][0] for j in indices)
+ result['minimal_relations']=selected
+ return result
 report=[];gens=[];relations=[]
 for k in range(1,KMAX+1):
  src=mons(k);dst=mons(k,2); dsti={m:i for i,m in enumerate(dst)}
@@ -92,14 +130,16 @@ for k in range(1,KMAX+1):
  if args.verbose:
   for g in gens[-new:] if new else []:print(g['name'],expr(g['poly']),flush=True)
 result={'variables':names,'weights':ks,'torus_weights':hs,'dimensions':report,'generators':[dict(name=g['name'],weight=g['weight'],terms=[(int(v),list(m)) for m,v in g['poly'].items()],expression=expr(g['poly'])) for g in gens],'relations':relations}
+minimal_relation_spaces(result)
 if args.output:
  args.output.parent.mkdir(parents=True,exist_ok=True)
  args.output.write_text(json.dumps(result,indent=2)+'\n')
 if args.summary:
- lines=['# E14 coefficient semi-invariant computation', '', 'Exact rational linear algebra. This is the coefficient algebra, not an established identification with the automorphic ring.', '', '| Weight | dim R_k | New generators | Relation-space dimension |','| ---: | ---: | ---: | ---: |']
- lines += [f"| {r['weight']} | {r['dimension']} | {r['new_generators']} | {r['relations']} |" for r in report]
- lines += ['',f"Total indecomposable generators through weight {KMAX}: {len(gens)}.", 'No claim of completeness above the stated weight.', 'Relation-space dimensions include multiples of lower-weight relations.']
+ lines=['# E14 bounded presentation', '', 'Exact rational linear algebra for the coefficient algebra identified with A(Gamma) by the period comparison theorem.', '', '| Weight | dim R_k | New generators | Relation-space dimension | Minimal relations |','| ---: | ---: | ---: | ---: | ---: |']
+ lines += [f"| {r['weight']} | {r['dimension']} | {r['new_generators']} | {r['relations']} | {r['minimal_relations']} |" for r in report]
+ lines += ['',f"Total indecomposable generators through weight {KMAX}: {len(gens)}.", f"Total minimal relations through weight {KMAX}: {len(result['minimal_relations'])}.", 'No claim of completeness above the stated weight.', 'Relation-space dimensions include multiples of lower-weight relations; minimal relations are computed modulo those multiples.']
  args.summary.parent.mkdir(parents=True,exist_ok=True)
  args.summary.write_text('\n'.join(lines)+'\n')
 print(f'Total indecomposable generators through weight {KMAX}: {len(gens)}')
+print(f"Total minimal relations through weight {KMAX}: {len(result['minimal_relations'])}")
 

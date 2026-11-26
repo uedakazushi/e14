@@ -213,16 +213,15 @@ def verify(max_weight):
         "polynomial_part_at_infinity": "t^3",
         "even_ring_a_invariant": -156,
         "even_ring_canonical_initial_dimensions": canonical_initial,
-        "even_ring_canonical_minimum_generator_lower_bound": 7,
+        "even_ring_canonical_initial_generator_lower_bound": 7,
         "boundary_module_formula": "1/D_A - t^28/D_B + t^86/D_C",
         "boundary_module_reciprocity_identity": "t^156 H_N(t) = -H_R(t^-1)+t^-3",
         "boundary_module_agrees_with_T_through_weight": 27,
         "boundary_module_initial_dimensions": boundary_values[:8],
         "boundary_module_minimum_generator_lower_bound_below_weight_8": 15,
-        "boundary_module_minimum_generator_lower_bound": 35,
-        "boundary_module_generator_bound_source": (
-            "15 initial generators plus 20 degrees from the paper\'s axis-evaluation proof; "
-            "the geometric/algebraic proof is not machine-verified here"
+        "boundary_module_global_generator_bounds": (
+            "See verify_boundary_fiber.py and compute_boundary_module.py; "
+            "global bounds also use the manuscript's two-dimensional specialization proof."
         ),
         "independent_character_check_through_weight": max_weight,
         "dimensions": predicted,
@@ -232,8 +231,8 @@ def verify(max_weight):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--max-weight", type=int, default=32,
-                        help="bound for the independent character check (default: 32)")
+    parser.add_argument("--max-weight", type=int, default=40,
+                        help="bound for the independent character check (default: 40)")
     parser.add_argument("--output", type=Path, help="optional JSON summary path")
     args = parser.parse_args()
     if args.max_weight < 0:
