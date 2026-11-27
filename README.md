@@ -2,7 +2,7 @@
 
 Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 
-2026-11-27 / v1.16。研究草稿・計算資産。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
+2026-11-27 / v1.17。研究草稿・計算資産。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
 
 **最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読む。**
 対象は `P=U⊕E6(-1)` 偏極K3曲面と、直交補格子 `Q=2U⊕E8(-1)⊕A2(-1)` の保型形式環。
@@ -21,10 +21,11 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 | 全体の構造 | 全Hilbert有理式と体積の独立検算、標準加群、Cl(A)=Cl(R)=Zと標準類−26/−27を得る。AはCM、a=−156、type≥321。RのH²=C(−3)、深さ2。det被覆はquasi-Gorensteinだが深さ2。 |
 | 奇数部分の回収 | q=q5、δ=q²、V=V14に対し `J=√(δA)=qR_odd=(δA:V)`、`R=A⊕q^{-1}J`。Aの全表示から一つの通常のcolonと加群関係・積でRを復元できる。Jの全表示は未計算。 |
 | 奇偶被覆・導手 | 高さ一分岐はBcのみ、頂点では非平坦。A[q]のRへの導手は `c=IH⊕qA`、`IH=(VA:n)`。A[q]・c・M*はCM、正規化Rは深さ2。通常のM²は反射的平方Icより真に小さい。 |
-| 二chartと全生成判定 | 指定50元・最大重さ48のC*で `R=C*_n∩C*_q5`。C*以後のBでは `B=R ⇔ (nB:q5)=nB`。元23零錐式も含めば `n^45R,q5^61R,(n,q5)^90R⊂B`。根基除算61段・固定colon90段は理論保証で、全反復は未実行。 |
-| 偶数環の圧縮した有限判定 | 六正則元で割り、`4d+6e≤136, d+e≤30` の404次数で既知153元の像を調べれば全生成を判定できる。商の総次元141614、最大ブロック3340。式・全次元は独立検算済み、基底・乗法・全階数は未計算。 |
+| 二chartと全生成判定 | 指定50元・最大重さ48のC*で `R=C*_n∩C*_q5`。C*以後のBでは `B=R ⇔ (nB:q5)=nB`。元23零錐式も含めば `n^45R,q5^59R,(n,q5)^90R⊂B`。根基除算59段・固定colon90段は理論保証で、全反復は未実行。 |
+| 偶数環の圧縮した有限判定 | 七正則元商の `4d+6e≤136,d+e≤29` の395次数（総次元87128、最大2094）、または十一正則元商の重さ136以下（総次元16958、最大680）で全生成を判定できる。全領域の階数は未計算。 |
+| 商の実計算と生成72 | 正深さの商と源のD核の同型・明示右逆を証明。四式のQQ Gröbner基底とmod32003の階数証明書により、既知153偶数元がAの重さ72以下を生成する。七式商も72以下の全126ブロック、定数込み3875次元の実基底を構成した。 |
 | 有限範囲の計算 | Rの重さ58以下の非分解元232個、最小関係11973個。一次syzygyは全核14585・最小13884、二次syzygyは58で初めて一次元。Aの非分解元は153個、元23式上の加群商は58以下で210次元。全生成元数とは未確定。 |
-| 停止上界 | Aの代数生成136・全関係272。元23式上で生成136・一次関係166、係数総次数は30・35。CM加群L=(ker D)_(ell=1)は138・168、IHは148・178。非CMなMへ転用しない。Mの最終分解項は23変数上でP(−521)。 |
+| 停止上界 | Aの代数生成136・全関係272。元23式上で生成136・一次関係166、係数総次数は29・34。CM加群L=(ker D)_(ell=1)は138・168、IHは148・178。非CMなMへ転用しない。Mの最終分解項は23変数上でP(−521)。 |
 | 完全表示した部分環 | Gr(2,8)の28元70式、二次整閉包CとS4,S5、全P-chartの有限正規化と導手を具体化。42最小元の有限双有理基礎環Bredの全核は84入力式の飽和で指定。飽和と全正規化の展開は未実行。 |
 | 保持する障害・具体例 | C14はR1だが非S2。P根基除算第二段階≤24にも重さ16の不足が残る。固定十元を含むHSOPの和≥1204で、全自由基底を使う方法は生成136を改善しない。二次共役はRを保たない。 |
 | det部分と規格化 | det部分はΦ168N、N=T∩z^−27S。全Hilbert級数、660生成元下界、退化面の405元を得る。全指標環の代数生成元は最低892個。全加群表示とliftの絶対規格化は未完成。 |
@@ -33,9 +34,9 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 
 ## 残る核心と次の一手
 
-まず偶数環Aの六正則元商を二重次数ごとに構成し、404ブロックで既知153元の像が張るかを正確に判定する。141614は商の次元和であり、計算を完了したという意味ではない。非還元群源の商とD核を無条件に交換せず、A内の積空間または還元群表示のReynolds降下を使う。
+偶数環Aについては既知153元による生成を重さ72まで証明し、七正則元商の基底も同じ範囲で構成した。次はこの商の乗法を再帰的に保持し、L18,L30,M36,F48をさらに割って、十一式商のk≤136・総次元16958の全生成判定を完成する。源の商とD核の交換は本件の正深さ・Cartan重み条件のもとで証明済みで、商代表を実不変式へ持ち上げる明示式もある。七式商の二重次数を使う別判定は395ブロック・総次元87128である。
 
-Aの全生成を確定してから全関係を証明し、一つのcolon `J=(q5²A:V14)`、Jの全加群関係、積 `j_i j_j/q5²` によりRを復元する。既知232元の環B58の全colon判定も並行する。q5根基除算61段・固定colon90段はこのB58に適用できるが、B58=R自体は未証明である。C*単独からの18499段とは仮定を区別する。
+Aの全生成を確定してから全関係を証明し、一つのcolon `J=(q5²A:V14)`、Jの全加群関係、積 `j_i j_j/q5²` によりRを復元する。既知232元の環B58の全colon判定も並行する。q5根基除算59段・固定colon90段はこのB58に適用できるが、B58=R自体は未証明である。C*単独からの18499段とは仮定を区別する。
 
 構造結果の公表準備は全表示の完成と並行する。著者確認・公表・論文の物理的な分割は未実行。det全表示と絶対規格化は、基礎となる自明指標環の表示方法を確定してから進める。
 
@@ -52,7 +53,7 @@ Aの全生成を確定してから全関係を証明し、一つのcolon `J=(q5�
 
 ## 再生成
 
-Python 3.10以降とSymPyを使用する。今回の実行環境はPython 3.12.14、SymPy 1.14.0。
+Python 3.10以降とSymPy、独立な有限体階数検算にはNumPyを使用する。今回の実行環境はPython 3.12.14、SymPy 1.14.0。
 必要なら `python -m pip install -r requirements.txt` で依存を入れ、repo直下から以下を実行する。
 `compute_invariants.py` 内の変数 `f0,…,f5,g0,…,g7,c` は本文の `a0,…,a5,b0,…,b7,c` に対応する。
 
@@ -69,6 +70,7 @@ python scripts/verify_boundary_fiber.py
 python scripts/verify_bounded_presentation.py --invariants /tmp/e14-invariants.json
 python scripts/verify_canonical.py
 python scripts/verify_parity_completion.py --output /tmp/e14-parity-completion.json
+python scripts/verify_source_quotient.py --output /tmp/e14-source-quotient.json
 python scripts/verify_nullcone.py
 python scripts/verify_scroll.py
 python scripts/verify_plucker.py --invariants /tmp/e14-invariants.json
@@ -80,6 +82,9 @@ python scripts/compute_finite_base_relations.py --output /tmp/e14-finite-base.js
 python scripts/compute_finite_base_relations.py --minimal-only --integrality14 5 --output /tmp/e14-integrality14.json
 python scripts/compute_finite_base_relations.py --minimal-only --module14 5 --output /tmp/e14-module14.json
 python scripts/compute_even_module.py --invariants /tmp/e14-invariants.json --max-weight 58 --extend-even-kernels --extend-odd-kernels --algebra-indecomposables --generators-output /tmp/e14-generators.json --coordinate-output /tmp/e14-kernel-coordinates.json --output /tmp/e14-even-module.json
+python scripts/compute_even_quotient.py --generators /tmp/e14-generators.json --module /tmp/e14-even-module.json --max-weight 72 --output /tmp/e14-quotient4.json
+python scripts/verify_even_quotient.py --generators /tmp/e14-generators.json --module /tmp/e14-even-module.json --certificate /tmp/e14-quotient4.json --output /tmp/e14-quotient4-check.json
+python scripts/compute_seven_quotient.py --generators /tmp/e14-generators.json --module /tmp/e14-even-module.json --input-four /tmp/e14-quotient4.json --output /tmp/e14-quotient7.json
 python scripts/compute_quadratic_coordinates.py --generators /tmp/e14-generators.json --max-weight 58 --output /tmp/e14-quadratic.json --summary /tmp/e14-quadratic-summary.md
 python scripts/compute_boundary_module.py --invariants /tmp/e14-generators.json --max-weight 48
 python scripts/extend_presentation.py --invariants /tmp/e14-invariants.json --generator-extension /tmp/e14-even-module.json --max-weight 58 --first-syzygies --output /tmp/e14-presentation.json
@@ -89,7 +94,9 @@ Plücker部分環・局所二次表示・整閉包C・同一関数体のS4の構
 
 有限基礎環の再現には `verify_finite_base.py` と `compute_finite_base_relations.py` を使う。後者は重い核JSONを必要とせず、42/46最小性、二次座標、42変数の全84入力を源式から再生成する。全係数出力は約3.6 MB、通し計算は本環境で約96秒。`--minimal-only --integrality14 5` は整次数の下界を約142秒、`--minimal-only --module14 5` は二元拡大の加群商と還元係数を約136秒で再現する。`verify_boundary_models.py` は全P-chartの復元式と導手を確認する。`verify_normalization_charts.py` は二境界の全座標復元・残余二族・F15の短式を約2秒で、`compute_normalization_steps.py` は第一根基除算環の重さ24までを約4秒、`--second-step --max-weight 24` で第二段階・重さ16拡張を約36秒で再現する。`verify_two_chart_completion.py` は二つの完全なchart・新残余族を、`compute_s2_completion.py --max-weight 24 --output /tmp/s2.json` は固定colonの初回を約4秒で再現する。全反復は未実行である。
 
-`verify_parity_completion.py` は過去の係数JSONを必要とせず、源恒等式・23式の二重次数・導手上界の算術と、六正則元商の全404ブロックのHilbert次元を約1秒で再計算する。正規化・CM性・有限判定の全次数の論証は主原稿にあり、このスクリプトによる機械証明とはしない。
+`verify_parity_completion.py` は源恒等式・23式の二重次数・導手上界の算術、七式商の395ブロックと十一式商のHilbert次元を約1秒で再計算する。`verify_source_quotient.py` は入力JSONなしで七式の全微分transvectant、四式のQQ Gröbner基底の全所属証明書と55 S対、右逆の例を検算する。一般の同型・CM性・有限判定の証明は主原稿にある。
+
+`compute_even_quotient.py` は同じ153候補の源を再検査し、QQ Gröbner正規形をmod32003へ還元して全126ブロック・9030選択列の非零小行列式を得る（定数込み9031次元、72まで約172秒）。`verify_even_quotient.py` は指数tupleを使う別の正規形とNumPy消去で全選択語・全小行列式を独立に確認する。`compute_seven_quotient.py` は残る三式の積空間5156次元を除いて、七式商の実基底3875次元を得る（72まで約309秒）。全て有理数上の基底を与える証明書であり、有限体での観察だけではない。階数不足は標数零での不足の証明にはならない。再生成可能な出力JSONはGitでは追跡しない。
 
 最初の二つと `verify_hilbert.py` は標準ライブラリのみ。他の検算と核計算はSymPyが必要。
 核計算は各次数の導分行列、既得生成元の全積、関係空間を有理数上で計算する。
@@ -116,8 +123,8 @@ GitHub認証を伴う保存は接続済みコネクタからも行える。CLI�
 
 ## 検証状態
 
-2026-11-27の研究更新では、奇偶colon・分岐・導手・CM性・最終syzygyと、係数総次数の上界・全体導手・有限圧縮判定を相互に論理点検した。Van den Berghのstrongly critical条件とTheorem 1.3(1)を著者公開一次資料で確認した。`verify_parity_completion.py` の源恒等式・次数・数値検算は全て成功。404ブロックの商次元は別の重み単項式DPでも一致し、偶数重さ136以下は既存のHilbert有理式とも一致した。
+2026-11-27の研究更新では、奇偶被覆・CM導手の既存証明に加え、七正則元の次数改善、十一式商の有限判定、忠実な源の商と核の明示持ち上げを論理点検した。四式QQ Gröbner基底の所属・全S対、七式の独立全微分式、72以下の全126ブロックの非零小行列式を検算した。七式商の各ブロックでは理想部分と商代表の双方の階数が理論値へ到達した。Hilbert次元は独立な単項式DPと有理式でも一致した。
 
 重さ58までの生成元・関係・syzygy、局所chart、零錐、境界加群などの既存QQ計算と再現コードを保持する。今回、大規模な全関係・全syzygy計算を再実行したわけではない。個別の検証範囲、独立照合と環境上の制約は研究ノートを参照する。
 
-六正則元商の基底・乗法と全生成候補の階数、B58の全colon、Jの全加群表示、正規化の全反復は未実行。形式証明器は未使用。組版・参照検査とTeX環境の状態は研究ノートに記す。PDF・SyncTeXはbuild/に生成し、Gitでは追跡しない。
+七式商の72を越える基底、十一式商の全判定、B58の全colon、Jの全加群表示、正規化の全反復は未実行。奇数59〜71の全核、58を越える全関係・syzygyも未計算。形式証明器は未使用。組版・参照検査は研究ノートに記す。PDF・SyncTeXはbuild/に生成し、Gitでは追跡しない。

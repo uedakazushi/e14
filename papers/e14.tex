@@ -1,4 +1,4 @@
-% 日本語LuaLaTeX現行稿。2026-11-27 / v0.18
+% 日本語LuaLaTeX現行稿。2026-11-27 / v0.19
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -40,7 +40,7 @@
 \newcommand{\GammaO}{\mathrm O^{+}(Q)}
 \title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の保型形式環と判別形式}
 \author{Kenji Hashimoto \and Atsuhira Nagano \and Kazushi Ueda}
-\date{2026年11月27日\quad v0.18（研究草稿）}
+\date{2026年11月27日\quad v0.19（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -80,10 +80,11 @@ determinant 部分を境界極を許す有限加群で記述し、
 低重さの小行列式部分環、最初の一次・二次 syzygy、追加形式の transvectant 表示を与える。
 古典的共変式理論から重さ27750以下の明示有限生成族を指定し、
 偶数部分では零錐式と最小自由分解の双対性により生成136・関係272という停止上界を得る。
-係数二重次数と六正則元を用いると、既知の偶数生成候補の全生成性は
-総次元141614の有限な商空間で判定できる。
+係数二重次数と七正則元を用いて全生成判定を総次元87128の商へ帰着し、
+十一正則元では総次元16958まで縮める。源の商と微分作用素の核の交換を証明し、
+有理数上の正規形と有限体階数の証明書から、既知153個の偶数候補による生成を重さ72まで確認する。
 また元の23零錐式を含む二chart中間環では、具体的な全体導手から
-根基除算61段・固定イデアル商90段の停止保証を得る。
+根基除算59段・固定イデアル商90段の停止保証を得る。
 実用的な全生成元の選別と全関係イデアルの展開、絶対規格化は残る課題である。
 \end{abstract}
 \tableofcontents
@@ -195,10 +196,10 @@ $(nB:q_5)=nB$ を停止判定とする固定イデアル商の有限反復を与
 元の23零錐式を含む中間環、特に既知232元の生成環 $B_{58}$ では、
 定理\ref{inv:explicit-two-conductor-elements}により
 \[
- n^{45}R\subset B_{58},\qquad q_5^{61}R\subset B_{58},\qquad
+ n^{45}R\subset B_{58},\qquad q_5^{59}R\subset B_{58},\qquad
  (n,q_5)^{90}R\subset B_{58}
 \]
-という全体の導手を得る。これにより根基除算は61段、固定colonは90段で十分である。
+という全体の導手を得る。これにより根基除算は59段、固定colonは90段で十分である。
 これらは理論上界であり、反復の全実行や $B_{58}=R$ の証明ではない。
 初回は重さ24まで $\mathcal C_*[F_{15}]$ に一致するが、重さ16で全環と異なる。
 飽和の Gr\"obner 基底と正規化の全展開は未実行であり、
@@ -229,11 +230,14 @@ $F_{48}=J_{22}J_{26}+J_{24}^2+K_{4,3}^2$ を明示し、
 これらの延長だけでは136・272の上界は改善しない。
 零錐外の源係数chartでの正則性から残る頂点支持の核をCM性で除き、
 重み付きKoszul複体の次数評価を適用する。
-命題\ref{inv:coefficient-total-module-bound}では係数総次数による上界30も得る。
-両上界と六元正則列を組み合わせると、
-命題\ref{inv:compressed-even-generation}により全生成判定は404個の二重次数、
-商の総次元141614、最大ブロック3340の線形代数に帰着する。
-商の基底・乗法表と候補の像の全階数計算は未実行である。
+命題\ref{inv:coefficient-total-module-bound}では係数総次数による上界29も得る。
+七元正則列と組み合わせると、命題\ref{inv:compressed-even-generation}により
+全生成判定は395個の二重次数、商の総次元87128、最大ブロック2094へ帰着する。
+さらに命題\ref{inv:eleven-compressed-even-generation}の十一式商では総次元16958となる。
+命題\ref{can:source-quotient-exact}により源の商を使えることを保証し、
+命題\ref{inv:even-generation-72}ではQQ正規形と有限体小行列式を用いて
+既知153候補による生成を重さ72まで証明する。七式商の基底も同じ範囲で構成した。
+全判定領域の計算は未完了である。
 重さ58までの核・積と最小関係を厳密に計算し、
 追加生成元を八次核と短いtransvectantで構成する
 （命題\ref{inv:even-module-computation}）。
@@ -312,6 +316,7 @@ Hilbert・Siegelの場合にTsuyumine \cite[Introduction and Section 1]{Tsuyumin
 \input{sections/geometry}
 \input{sections/periods}
 \input{sections/invariants}
+\input{sections/quotients}
 \input{sections/borcherds}
 \input{sections/canonical}
 
@@ -326,11 +331,12 @@ Hilbert・Siegelの場合にTsuyumine \cite[Introduction and Section 1]{Tsuyumin
 
 偶数環 $A$ については、命題\ref{inv:compressed-even-generation}が
 既知153元の全生成性を有限の商空間で判定する条件を与える。
-係数次数 $4d+6e\le136$、$d+e\le30$ の404ブロックに対し、
-六正則元で割った後の次元和は141614、最大ブロックは3340である。
-この商の厳密な基底・乗法と候補生成元の像を構成することが、
-計算上の次の課題である。商のHilbert次元を求めたことと、
-これらの像が全空間を張ると確認したことは異なる。
+係数次数 $4d+6e\le136$、$d+e\le29$ の395ブロックに対し、
+七正則元で割った後の次元和は87128、最大ブロックは2094である。
+十一正則元を使えば、保型重さ136以下の判定空間は総次元16958となる。
+源の四式正規形を用いた計算から、偶数生成72までと同範囲の七式商基底を得た。
+次は七式商の乗法を再帰的に保持し、残る四式の像を除いて十一式商の全判定を完成する。
+全領域のHilbert次元と、実際に候補像が張ると確認した範囲を区別する。
 生成性の判定後には、生成136・関係272の上界と有限加群構造を使い、
 全関係の完全性を証明する必要がある。
 
@@ -345,7 +351,7 @@ $M$ は深さ2なので、偶数環やCMな導手の次数上界を自動的に�
 定理\ref{inv:explicit-two-conductor-elements}の全体導手を満たす。
 従って全次数の $(nB_{58}:q_5)=nB_{58}$、または $B_{58}/q_5B_{58}$ の
 被約性を証明して全生成を確定する経路もある。
-根基除算61段・固定colon90段という上界は不足元を有限に回収する保証であり、
+根基除算59段・固定colon90段という上界は不足元を有限に回収する保証であり、
 実用的な反復の全実行を意味しない。
 $\mathcal C_*$ 単独の18499段、$P$ による第二根基除算の重さ24まで、
 固定colon初回の重さ24までという結果は、それぞれ異なる入力・検証範囲を持つ。

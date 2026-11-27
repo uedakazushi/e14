@@ -3,7 +3,8 @@
 
 This checks the source polynomials, the 23 nullcone bidegrees, the new
 module degree bounds, the integer maxima used for conductor bounds, and
-all 404 compressed Hilbert blocks using two integer character algorithms.
+all 395 bigraded compressed Hilbert blocks and the eleven-form quotient
+using two integer character algorithms.
 The global normalization, reflexivity, CM, and termination arguments are
 mathematical proofs in the manuscript, not conclusions of this script.
 No coefficient file or previous computation output is required.
@@ -96,16 +97,16 @@ def coefficient_bounds():
         e=(f['weight']-4*d)//6
         assert d>=0 and e>=0
         rows.append({'name':f['name'],'k':f['weight'],'d':d,'e':e,'t':d+e})
-    six={'Q2','M1','Q3','K_2_0','M2','FG2'}
-    eight=six|{'K_3_1','FGH'}
-    assert six.issubset({f['name'] for f in rows})
+    seven={'Q2','M1','Q3','K_2_0','M2','FG2','FGH'}
+    eight=seven|{'K_3_1'}
+    assert seven.issubset({f['name'] for f in rows})
     assert sum(f['d'] for f in rows)==41
     assert sum(f['e'] for f in rows)==59
     assert sum(f['t'] for f in rows)==100
     assert sum(f['k'] for f in rows)==518
-    t_remaining=sorted(f['t'] for f in rows if f['name'] not in six)
+    t_remaining=sorted(f['t'] for f in rows if f['name'] not in seven)
     k_remaining=sorted(f['k'] for f in rows if f['name'] not in eight)
-    assert (sum(t_remaining[:10]),sum(t_remaining[:9]))==(42,37)
+    assert (sum(t_remaining[:10]),sum(t_remaining[:9]))==(43,38)
     assert (sum(k_remaining[:10]),sum(k_remaining[:9]))==(226,196)
     # Positive gradings attain their minimum on these finite ranges;
     # larger d or e can only increase either objective.
@@ -121,13 +122,13 @@ def coefficient_bounds():
     L_relation = 518-154-sum(k_remaining[:9])
     A_t=100-28-sum(t_remaining[:10])
     A_t_relation=100-28-sum(t_remaining[:9])
-    assert (A_k,L_k,L_relation,A_t,A_t_relation)==(136,138,168,30,35)
+    assert (A_k,L_k,L_relation,A_t,A_t_relation)==(136,138,168,29,34)
     admissible=[(d,e) for d in range(35) for e in range(23)
                 if 4*d+6*e<=A_k and d+e<=A_t]
     n_even=max(2*e for d,e in admissible)
     q_even=max(2*(d+e) for d,e in admissible)
     I_even=max(2*d+4*e-1 for d,e in admissible if e>0)
-    assert (n_even,q_even,I_even)==(44,60,89)
+    assert (n_even,q_even,I_even)==(44,58,89)
     # All admissible points are a superset of the actual module degrees;
     # these are sufficient uniform exponents, not claimed optimal ones.
     return {'nullcone_bidegrees':rows,'remaining_t_weights':t_remaining,
@@ -139,7 +140,9 @@ def coefficient_bounds():
                                't_generators':A_t,'t_P_relations':A_t_relation},
             'I_H_module_bounds':{'k_generators':L_k+10,
                                  'k_P_relations':L_relation+10,
-                                 'k_A_relations':A_k+L_k+10},
+                                 'k_A_relations':A_k+L_k+10,
+                                 't_generators':A_t+2,
+                                 't_P_relations':A_t_relation+2},
             'conductor_exponents':{'n':n_even+1,'q5':q_even+1,'I':I_even+1},
             'critical_weights':[[-1,-2],[-2,-1],[-3,0],[0,-3]]}
 
@@ -170,9 +173,9 @@ def even_bigraded_dimension(d, e):
 
 
 def compressed_even_dimensions():
-    six=[(2,0),(1,1),(3,0),(0,2),(2,1),(1,2)]
+    seven=[(2,0),(1,1),(3,0),(0,2),(2,1),(1,2),(1,3)]
     factor={(0,0):1}
-    for a,b in six:
+    for a,b in seven:
         nxt=Counter(factor)
         for (d,e),value in factor.items(): nxt[d+a,e+b] -= value
         factor={key:value for key,value in nxt.items() if value}
@@ -200,24 +203,36 @@ def compressed_even_dimensions():
     rows=[]
     for d in range(35):
         for e in range(23):
-            if 4*d+6*e > 136 or d+e > 30:
+            if 4*d+6*e > 136 or d+e > 29:
                 continue
             full=even_bigraded_dimension(d,e)
             reduced=sum(value*even_bigraded_dimension(d-a,e-b)
                         for (a,b),value in factor.items())
             assert reduced >= 0,(d,e,reduced)
-            rows.append({'d':d,'e':e,'k':4*d+6*e,'A':full,'A_mod_six':reduced})
+            rows.append({'d':d,'e':e,'k':4*d+6*e,'A':full,'A_mod_seven':reduced})
     result={'admissible_bidegrees':len(rows),
             'A_dimension_sum':sum(row['A'] for row in rows),
-            'quotient_dimension_sum':sum(row['A_mod_six'] for row in rows),
-            'largest_quotient_block':max(rows,key=lambda row:row['A_mod_six']),
+            'quotient_dimension_sum':sum(row['A_mod_seven'] for row in rows),
+            'largest_quotient_block':max(rows,key=lambda row:row['A_mod_seven']),
             'all_even_Hilbert_coefficients_through_136_verified':True,
             'independent_monomial_characters_verified':True,
             'rows':rows}
-    assert result['admissible_bidegrees']==404
-    assert result['A_dimension_sum']==10037176
-    assert result['quotient_dimension_sum']==141614
-    assert result['largest_quotient_block']['A_mod_six']==3340
+    assert result['admissible_bidegrees']==395
+    assert result['A_dimension_sum']==9789449
+    assert result['quotient_dimension_sum']==87128
+    assert result['largest_quotient_block']['A_mod_seven']==2094
+    quotient=[v if k%2==0 else 0 for k,v in enumerate(exact_series)]
+    regular_weights=[8,10,12,12,14,16,18,22,30,36,48]
+    for weight in regular_weights:
+        quotient=[v-(quotient[k-weight] if k>=weight else 0)
+                  for k,v in enumerate(quotient)]
+    assert min(quotient)>=0
+    assert sum(quotient)==16958 and max(quotient)==680
+    assert sum(quotient[60:])==15895 and quotient[136]==680
+    result['eleven_form_quotient']={
+        'weights':regular_weights,'dimensions':quotient,
+        'dimension_sum':sum(quotient),'largest_dimension':max(quotient),
+        'new_dimension_sum_above_58':sum(quotient[60:])}
     return result
 
 
