@@ -1,4 +1,4 @@
-% 日本語LuaLaTeX現行稿。2026-11-28 / v0.32
+% 日本語LuaLaTeX現行稿。2026-11-28 / v0.33
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -40,330 +40,200 @@
 \newcommand{\GammaO}{\mathrm O^{+}(Q)}
 \title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の保型形式環と判別形式}
 \author{Kenji Hashimoto \and Atsuhira Nagano \and Kazushi Ueda}
-\date{2026年11月28日\quad v0.32（研究草稿）}
+\date{2026年11月28日\quad v0.33（公表準備稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
-$U\perp E_6(-1)$ 偏極K3曲面に付随する保型形式環の具体的な有限表示を研究する。
-直交補格子 $Q=2U\perp E_8(-1)\perp A_2(-1)$ の stable 群と全直交群、
-自明指標と determinant 指標を区別し、適合する small cone と局所周期比較を用いて
-自明指標環を Weierstrass 係数半不変式環 $R$ と同定する。
-この環の最小生成族を232個の具体的な斉次形式で与え、その最大重さが51であることを証明する。
-偶数部分 $A$ は153元・最大重さ54、奇数部分 $M$ は $A$ 上103元・最大重さ51で最小生成される。
-元23零錐式上での $A$ の最小加群生成元数は214、最大重さは66である。
-指定した生成族に対する全関係の生成重さは、$R$ で168、$A$ で166、
-$M$ の $A$ 加群関係で171以下である。
-指定した232元に対し、元の15変数の係数で定まる有限個の整数行列式が全関係を生成することを証明する。
-全5356個の奇数生成元積の係数を決定する。純八次部分全体を、
-32最小生成元・342最小関係で完全表示し、最大関係重さ102を得る。
-五次係数次数一の偶数加群について、純八次の七元パラメータ環上の
-210自由基底と、42最小生成元の全関係の重さ上界130を与える。
-ベクトル値形式 $\Theta_{E_8\perp E_6}/\Delta$ の Borcherds 積は重さ168を持ち、
-零因子は $H_2+27H_6$ である。重さ7の明示的障害形式からこの重複度比の必要性を示し、
-係数判別式が同積の二乗の非零定数倍であることを証明する。
-
-$R$ の十三次元の Pl\"ucker 部分環を28元・70式で完全表示し、
-その上の二次関数体拡大、整閉包、および境界での有限正規化と導手を具体化する。
-零錐方程式を縮小して42最小元・最大重さ42の有限双有理基礎環を構成し、
-全核を84入力式の飽和として指定する。
-重さ14の二元を加えた中間環は $R_1$ を満たすが $S_2$ を満たさない。
-さらに明示した六形式を加えると、二つの大きい開集合で全環に一致する。
-一方の局所環は十三の大域形式による Laurent 多項式環、
-他方も十三変数多項式環の一つの多項式による局所化である。
-その交叉が全 $R$ であり、固定した一つのイデアル商による正規化反復と有効な停止上界を得る。
-$P$ による根基除算は第二段階まで重さ24以下を決定し、
-重さ15・17の具体元と、第二段階にも残る重さ16の不足を明示する。
-
-全 Hilbert 級数を三つの留数の有理式として求め、
-Hirzebruch--Mumford 体積から得る次元漸近との一致を確認する。
-標準加群と因子類群を同定し、$R$ の中間局所コホモロジーが
-$H^2=\mathbb C(-3)$ 以外で消えることを証明する。
-$R$ の頂点の深さは2、標準加群の深さは12となる。
-これらの局所コホモロジーから、頂点局所環とその標準加群はBuchsbaumであり、
-パラメータ欠損がそれぞれ66と1であることも従う。
-$r$ 次Veronese部分環は、$r=1,3$ の場合だけCohen--Macaulayでない。
-偶数部分は Cohen--Macaulay で非 Gorenstein、
-determinant 被覆は quasi-Gorenstein かつBuchsbaumで、不変量67を持つが、
-Cohen--Macaulayではない。その全Veronese部分環もBuchsbaumであり、
-Cohen--Macaulayでないのは $r=1,3,9$ に限られる。
-quasi-Gorensteinとなるのは $r\mid12$ の場合、
-Gorensteinとなるのは $r=2,4,6,12$ の場合に限られる。
-奇偶被覆では、奇数部分を一つの通常のイデアル商で回復し、
-分岐因子・反射的平方・頂点での非平坦性を決定する。
-全環を正規化に持つ有限二次環は Cohen--Macaulay であり、
-その導手と奇数加群の双対も maximal Cohen--Macaulay となる。
-determinant 部分を境界極を許す有限加群で記述し、
-二次元の退化面から405個の非分解形式を構成して、その生成元数に660という下界を与える。
-
-有理数上の厳密計算により、重さ58以下の非分解商と最小関係11973個を決定する。
-低重さの小行列式部分環、最初の一次・二次 syzygy、追加形式の transvectant 表示を与える。
-古典的共変式理論による明示有限生成族を保持し、
-偶数部分のCM性と奇数部分の局所コホモロジー・双対複体から、
-全環 $R$ の生成136・関係272という有効上界を得る。
-係数二重次数と七正則元を用いて全生成判定を総次元87128の商へ帰着し、
-十一正則元では総次元16958まで縮める。源の商と微分作用素の核の交換を証明し、
-有理数上の有限代数で実際の候補語を評価し、有限体上の非零小行列式を用いて、
-偶数の87128次元と奇数の80282次元からなる全有限判定を完了する。
-次数付きNakayamaの補題と重さ58以下の非分解性を合わせ、上記の全生成性と最小性を得る。
-偶数・奇数の全証明書は、別実装による独立整数検算でも確認した。
-二chart中間環からの根基除算には58段、固定イデアル商には89段の停止保証を得る。
-元の23零錐式も含む場合は、具体的な全体導手の冪も決定する。
-determinant 部分にも重さ304以下の生成元と重さ355以下の加群関係を与え、
-全指標環を重さ608以下の関係で表示する。全関係の最小化と絶対規格化は残る。
+$U\perp E_6(-1)$ 偏極K3曲面の周期領域に付随する保型形式環を、
+Weierstrass係数の半不変式環として具体的に記述する。
+stable直交群の自明指標環は232個の斉次形式で最小生成され、その最大重さは51である。
+この生成族に対する全関係を、重さ168以下の有限個の整数係数行列式で与える。
+全生成性の証明では、構造定理による有限次数への帰着と、保存した厳密計算の証明書を組み合わせる。
+また、$\Theta_{E_8\perp E_6}/\Delta$ のBorcherds積 $\Phi_{168}$ が
+零因子 $H_2+27H_6$ を持つこと、係数判別式がその二乗の非零定数倍であることを示す。
+ここで $H_6$ はノルム $-6$、divisibility $3$ の原始ベクトルの鏡である。
+さらに標準加群と全中間局所コホモロジーを決定する。
+自明指標環は深さ2のBuchsbaum環であり、その $r$ 次Veronese部分環が
+Cohen--Macaulayでないのは $r=1,3$ の場合に限られる。
+determinant指標を含む環についても、全Veronese部分環の
+Cohen--Macaulay性とGorenstein性を決定する。
+境界の正規化・導手、純八次部分の完全表示、固定係数次数の加群を具体的な応用として扱う。
+全環の最小関係表の展開と保型形式の絶対規格化は、得られた有限表示とは別の課題として残る。
 \end{abstract}
+
 \tableofcontents
+\clearpage
 
-\section{問題と結果の範囲}
+\section{序論}
 \label{sec:introduction}
-本稿の対象は $P=U\perp E_6(-1)$ 偏極K3曲面の12次元モジュライ空間である。
-ここで $E_6,E_8,A_2$ は正定値根格子とし、負符号を明示する。
-K3格子 $\Lambda=3U\perp2E_8(-1)$ 内の標準的原始埋め込みに対し
-$P^\perp\cong Q=2U\perp E_8(-1)\perp A_2(-1)$ とおく。
-第一の目標は、連結成分を保つstable群 $\Gamma=\widetilde{\mathrm O}^{+}(Q)$ の
-保型形式環 $A(\Gamma)$ を有限個の具体的生成元と全関係式で表示することである。
-第二の目標は、幾何学的判別因子とBorcherds積の対応を、重複度まで含めて決定することである。
-
-\subsection{主結果と有限表示}
-格子・群については、$\mathrm O^{+}(Q)=\Gamma\times\{\pm1\}$、
-$(-6)$-鏡のdivisibility条件、determinant被覆の分岐を直接調べる。
-Borcherdsの一般理論を入力として、$\Phi_{168}$ の零因子を $H_2+27H_6$ と求める。
-さらに $A_2$ theta級数のSerre微分により $b=27a$ という主部の障害を明示する。
-これらは係数環と周期領域の比較から独立に導出する。
-
-定理\ref{inv:source-border-determinants}は自明指標環について、
-232変数の整数係数行列式で全関係を与える。源での恒等式と、
-表示多項式を源係数からの一定の代表へ順次移す合同式により完全性を証明する。
-
-Weierstrass係数については、局所冪零微分の核の対角部分環 $R$ を代数的に定める。
-定理\ref{per:ring-comparison}で $R\cong A(\Gamma)$ を証明する。
-その証明はファイバー類に適合するsmall cone、切断の既約性、族としての模型の回復、
-$H_2$ と $H_6$ で異なる反射降下、閉じた余次元二集合を越える延長を用いる。
-係数環の内部では有限生成性、局所slice、全Hilbert級数、低重さの元と関係式を証明・計算する。
-命題\ref{inv:plucker-eight}では、源係数の具体的な二十八式が生成する部分環
-$S_3\subset R$を七十個のPl\"ucker関係で完全表示する。
-保型重さを忘れると$\operatorname{Gr}(2,8)$のアフィン錐の座標環であり、
-全環と同じ次元13を持つ。その上で全環の関数体は正確に二次拡大となる。
-系\ref{inv:plucker-local-cover}は、重さ60の具体的な元
-$h=q_5p_{14}(2q_1^3-q_4^2)$を逆にした環$R_h$を、
-$S_{3,h}$上の具体的形式$F_{32}$と一つのモニック二次式で完全表示する。
-ただし$R$は$S_3$上有限ではない。$S_3$の頂点上に閉じた一次元族を構成し、
-その二次拡大内の整閉包だけでは$R$を回復できないことを示す。
-命題\ref{inv:plucker-normalization}では、その整閉包$C$を
+格子偏極K3曲面の周期空間を保型形式で記述するには、
+環の抽象的な有限生成性に加えて、幾何学的な座標に結び付いた生成元と関係式が必要となる。
+本稿では $P=U\perp E_6(-1)$ 偏極の場合を扱う。
+$E_6,E_8,A_2$ を正定値根格子とし、K3格子
+$\Lambda=3U\perp2E_8(-1)$ 内の標準的な原始埋め込みに対して
 \[
- C=S_3[Y_{67}]/(Y_{67}^2-15G_{134})
+ Q=P^\perp\cong2U\perp E_8(-1)\perp A_2(-1),\qquad
+ \Gamma=\widetilde{\mathrm O}^{+}(Q)
 \]
-と完全表示する。$G_{134}$は具体的に与えた既約元であり、
-$Y_{67}$も源係数の多項式として明示する。
-さらに$Z_{54}=Y_{67}/q_5\in R$を加えた部分環$S_4$について
-\[
- C\subsetneq S_4\subsetneq R,\qquad
- \operatorname{Frac}S_4=\operatorname{Frac}R
-\]
-を得る。命題\ref{inv:plucker-birational-model}は$S_4$を
-二十九元・七十一式で完全表示する。
-命題\ref{inv:boundary-S5}では、$Z_{54}=30n_{24}T_{30}$ と分解して
-より低重さの一元を加えた $S_5=S_3[T_{30}]$ を完全表示する。
-源の因数分解から $h=0$ は四つの素因子に分かれる。
-定理\ref{inv:boundary-normalization-chart}は、$P=p_{14}$ を逆にした全環を
-$S_3[(Pn_{24})^{-1}]$ 上の重さ26、54の二元と二式で完全表示する。
-さらに $q_1$ を逆にすると、$S_4,S_5$ の有限正規化と
-導手 $(q_5,d_{40})$ を決定できる。
-この局所化条件の必要性は、命題\ref{inv:normalization-open-obstruction}の
-一次元ファイバーで確認する。
-定理\ref{inv:P-chart-finite-normalization}では、基礎環に重さ16の $Q_4$ を加えて
-この非有限性を解消する。重さ38、42の源形式 $\Xi_{38},\Upsilon_{42}$ を構成し、
-全 $P$-chart の有限正規化を $\Upsilon_{42}$ の単首二次式で完全表示する。
-導手は $q_1q_5R[P^{-1}]$ であり、$q_1$ を逆にする制限は不要となる。
-$Z_{54}$ も加えた基礎環では導手が $(q_4,q_5)R[P^{-1}]$ となる。
-この中間環は高さ一では正規だが、導手の高さ二素点で深さ1となる。
-従って境界の高さ一の解析だけでは正規化の完了を判定できない。
-定理\ref{inv:P-chart-four-existing-forms}では、元の零錐形式のうち
-$Q_4,Q_5,J_{18},M_{16}$ だけで全 $P$-chart を生成することを証明する。
-係数イデアルの明示的なB\'ezout恒等式と、$\Upsilon_{42}$ の大域的復元式が証明を与える。
-分母を持つ元を加える操作は、Kaliman--Zaidenberg が整理した
-$A[I/f]$ 型の affine modification \cite[Definition 1.1]{KalimanZaidenberg1999}である。
-本件では $S_4=C[Y_{67}/q_5]$、$S_5=S_4[Z_{54}/n_{24}]$ に当たり、
-具体的な源形式、全関係、正規化の成立範囲を計算する。
-定理\ref{inv:finite-birational-base}では零錐を切る23式も使い、
-有限双有理な部分環の正規化として全 $R$ を回収する。
-命題\ref{inv:finite-base-reduced}では零錐方程式の冗長性を除き、
-純八次式の同重さの和を用いて、最大重さ42の42生成元を持つ
-より小さい基礎環 $\mathcal B_{\mathrm{red}}$ を構成する。
-命題\ref{inv:finite-base-minimal}の有理数計算は、この42元が
-当該基礎環の最小生成系であることを示す。
-命題\ref{inv:finite-base-saturation}は42変数・84入力式の飽和として
-その全関係イデアルを指定する。
-この基礎環は既に $P\ne0$ で $R$ と一致する。
-系\ref{inv:P-test-ideal}では、Grauert--Remmert判定に基づく
-Greuel--Laplagne--Seelischの正規化算法
-\cite[Proposition 2.2 and Lemma 3.1]{GreuelLaplagneSeelisch2010}を適用する。
-具体的には $J_i=\sqrt{P\mathcal B_i}$ を用いたイデアル商の反復が有限回で $R$ に到達する。
-これは既知の算法の適用であり、本件では $P$ 一つを非零因子として使えることを上の局所一致で保証する。
-さらに $PR$ が根基であることを証明し、
-命題\ref{inv:P-reduced-normalization-criterion}で $B=R$ と $B/PB$ の被約性を同値にする。
-根基除算 $B\mapsto B[\sqrt{PB}/P]$ も有限停止し、
-命題\ref{inv:radical-division-first-step}と命題\ref{inv:radical-division-second-step}では、
-第一・第二段階を重さ24まで決定する。第二段階にも重さ16の不足が残るので、
-反復には少なくとも三段階が必要である。
-重さ14の二元を加えた $\mathcal C_{14}$ は、
-系\ref{inv:two-weight14-R1}により $R_1$ を満たすが $S_2$ を満たさず、
-全環は式\eqref{eq:normalization-three-open-intersection}の三局所環の交叉となる。
-従って残る問題は余次元二以上での切断の回収である。
-既知の $F_{15}$ は正確に第二根基除算段階へ入り、
-式\eqref{eq:F15-monic-quadratic}のモニック二次式を満たす。
-一方、$\mathcal B_{\mathrm{red}}$ に属さない重さ14形式のモニック整次数は全て6以上である
-（系\ref{inv:weight14-uniform-monic-obstruction}）。
-定理\ref{inv:two-chart-completion-base}では、六形式を追加した $\mathcal C_*$ により
-全 $n$-chart と全 $q_5$-chart を同時に回収する。
-それぞれ十三の大域形式による完全な局所多項式表示を持ち、
-$R=(\mathcal C_*)_n\cap(\mathcal C_*)_{q_5}$ となる。
-残る差は $V(n,q_5)$ に支持され、定理\ref{inv:fixed-colon-completion}は
-$(nB:q_5)=nB$ を停止判定とする固定イデアル商の有限反復を与える。
-二重次数に応じた明示分母上界から、系\ref{inv:fixed-colon-effective-steps}の
-停止段数89を得る。ここでは全環の生成重さ136という上界を用いる。
-元の23零錐式を含む中間環、特に既知232元の生成環 $B_{58}$ では、
-定理\ref{inv:explicit-two-conductor-elements}により
-\[
- n^{45}R\subset B_{58},\qquad q_5^{58}R\subset B_{58},\qquad
- (n,q_5)^{89}R\subset B_{58}
-\]
-という全体の導手を得る。これにより根基除算は58段、固定colonは89段で十分である。
-両停止段数は $\mathcal C_*$ 単独からも各代数生成元の回収により得られるが、
-全体導手の包含では元23式を含むという仮定を保持する。
-これらは理論上界であり、反復の全実行や $B_{58}=R$ の証明ではない。
-初回は重さ24まで $\mathcal C_*[F_{15}]$ に一致するが、重さ16で全環と異なる。
-飽和の Gr\"obner 基底と正規化の全展開は未実行であり、
-全 $R$ の実用的な有限表示の完成とは区別する。
-定理\ref{inv:effective-bound}では、古典的な共変式の生成定理から
-重さ27750以下の有界なtransvectantと最高重み射影による有限生成族を与える。
-この族の全係数は有限の微分公式で指定されるが、極めて冗長であり、
-最小生成系と全関係式を展開して列挙したものではない。
-偶数部分では、零錐を切る23不変式を完全に指定し、
-重み付き最小自由分解を使って生成重さ136・関係重さ272の上界を得る
-（系\ref{inv:even-generation-bound}）。
-この上界には重さ8,10,12,12,14,16,18,22の八元正則列を使う。
-命題\ref{inv:regular-nullcone-nine}では九元目を重さ30で構成し、
-最初の八元を固定した場合の最小可能重さが正確に30であることも示す。
-さらに命題\ref{inv:regular-nullcone-ten}で十元目を重さ36で構成し、
-固定した九元の後ではこれが最小可能重さであることを示す。
-命題\ref{inv:eleventh-obstruction}では十元商の三次元成分を
-$\mathbb C[U,V,W,Z]/(W^2-VZ)$、重さ$(24,26,28,30)$として完全表示する。
-この成分と他の二成分から重さ48未満を排除し、
-命題\ref{inv:regular-nullcone-eleven}では
-$F_{48}=J_{22}J_{26}+J_{24}^2+K_{4,3}^2$ を明示し、
-六層の全ての成分で正則性を証明する。
-固定十元列を含む斉次パラメータ系には、
-系\ref{inv:fixed-ten-hsop-obstruction}の重さ和1204以上という障害がある。
-その Artinian 商の最高重さは1048以上なので、全自由基底をそのまま
-代数生成族に採用する方法では、生成上界136を改善できない。
-零錐を切る23式の選択を一部変更するとこの十元列を含められるが、
-これらの延長だけでは136・272の上界は改善しない。
-零錐外の源係数chartでの正則性から残る頂点支持の核をCM性で除き、
-重み付きKoszul複体の次数評価を適用する。
-命題\ref{inv:coefficient-total-module-bound}では係数総次数による上界29も得る。
-七元正則列と組み合わせると、命題\ref{inv:compressed-even-generation}により
-全生成判定は395個の二重次数、商の総次元87128、最大ブロック2094へ帰着する。
-さらに命題\ref{inv:eleven-compressed-even-generation}の十一式商では総次元16958となる。
-命題\ref{can:source-quotient-exact}により源の商を使えることを保証し、
-命題\ref{inv:even-generation-certified}ではQQ正規形と有限体小行列式を用いて
-既知153候補による生成を重さ96まで証明する。七式商の基底も重さ96まで構成した。
-十一式商についても、四つの固定式の乗法を実際に計算し、重さ96までの基底6107次元を得た。
-有限QQモデルからの直接生成により、偶数136・奇数135までの全判定領域を認証し、
-全次数の生成 $E_{58}=A$、$T_{58}=M$、$B_{58}=R$ を得た
-（命題\ref{inv:direct-even-generation-certified}、\ref{odd:direct-generation-certified}）。
-さらに定理\ref{inv:parameter-module-completion}で、元23式上の
-$A$ の最小加群生成元214個・最大重さ66を決定する。
-重さ58までの核・積と最小関係を厳密に計算し、
-追加生成元を八次核と短いtransvectantで構成する
-（命題\ref{inv:even-module-computation}）。
+と置く。$Q$ の符号は $(2,12)$ であり、対応する周期領域は12次元である。
+本稿の二つの中心的な問題は、$\Gamma$ の保型形式環の具体的な有限表示と、
+Weierstrass模型の判別式のBorcherds積による記述である。
+この環は多項式環ではなく、その奇数部分には深さの欠損が現れる。
+この欠損を決定することが、生成元の完全性を有限計算で証明するためにも必要となる。
 
+\subsection{群と環の記法}
+保型形式の重さと指標の規約は式\eqref{grp:automorphic-convention}を用いる。
+全稿で次の記法を固定し、重さの偶奇とdeterminant指標を区別する。
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+記号 & 意味 \\
+\midrule
+$R=A(\Gamma)$ & stable群の自明指標の保型形式環 \\
+$A=R^{\mathrm{ev}}$ & 偶数重さの部分環、全直交群の自明指標環 \\
+$M=R^{\mathrm{odd}}$ & 奇数重さの部分、$A$ 上の加群 \\
+$\Gamma_0=\Gamma\cap\mathrm{SO}(Q)$ & determinant指標の核 \\
+$M_{\det}=\bigoplus_k M_k(\Gamma,\det)$ & determinant指標の部分 \\
+$\mathcal A=A(\Gamma_0)=R\oplus M_{\det}$ & 自明指標とdeterminant指標を合わせた環 \\
+\bottomrule
+\end{tabular}
+\end{center}
+命題\ref{bor:projective-groups}と命題\ref{bor:characters}により
+$\mathrm O^+(Q)=\Gamma\times\{\pm1\}$ であり、$\Gamma$ の指標は自明とdeterminantの二つである。
+両直交群の射影周期領域上の像は一致するが、中心の作用を忘れると
+Hodge線束と奇数重さの形式を失う。このため $A$ と $R$ は同一視しない。
+次数シフトは $N(s)_k=N_{k+s}$ とし、$\C(-3)$ は重さ3に集中する一次元空間を表す。
 
-純八次部分と混合一次部分では、全関係の構成をより小さく完了または圧縮できる。
-定理\ref{inv:pure-octic-full-ring}は純八次全環の32元342関係の全最小表示を与える。
-偶数部分の21元105関係、奇数部分の $P_8$ 上41元76関係と
-$A_g$ 上15元220関係、120個の奇数積を用いた構成である。
-混合一次部分は純八次七パラメータ環上自由であり、
-210自由基底と $A_g$ 上の全関係の重さ上界130を得る
-（命題\ref{inv:mixed-one-free-certified}、\ref{inv:mixed-one-Ag-relation-bound}）。
-$A_g$ 上では階数6・最小42生成の非自由な最大CM加群であり、
-そのCM性は既知の共変式判定の仮定を本件で検証して導く。
-純八次部分は古典的八次共変式環の指定した対角部分であり、
-これらの具体的表示・加群構造の先行研究に対する新規性は未確認である。
+\subsection{係数環と有限表示}
+特別な $\mathrm{IV}^*$ ファイバーを無限遠に置いたWeierstrass模型では、
+係数を $f(x)=\sum_{i=0}^{5}a_i x^i$、
+$g(x)=c^2x^8+\sum_{j=0}^{7}b_jx^j$ と書ける。
+係数環 $B=\C[a_0,\ldots,a_5,b_0,\ldots,b_7,c]$ に、
+底の平行移動に対応する導分 $D$ と二重次数 $(k,\ell)$ を入れる：
+\begin{gather*}
+ D(a_i)=(i+1)a_{i+1},\quad D(a_5)=0,\quad
+ D(b_j)=(j+1)b_{j+1},\quad D(b_7)=8c^2,\quad D(c)=0,\\
+ \deg a_i=(4,i-4),\qquad \deg b_j=(6,j-6),\qquad \deg c=(3,1).
+\end{gather*}
+最初の二つの漸化式はそれぞれ $i<5$、$j<7$ に限る。
+半不変式環は $\bigoplus_k\ker(D:B_{k,0}\to B_{k,1})$ である。
+周期写像との同定を用いた後は、この環にも $R$ の記号を用いる。
 
-$A=R^{\mathrm{ev}}$、$N=T\cap z^{-27}S$ とすると、定理\ref{can:modules}は
+\begin{theorem}[係数表示と最小生成族]
+\label{intro:finite-presentation}
+上の係数半不変式環は、Hodge重さを保って $A(\Gamma)$ と同型である。
+本文と源係数表で指定する232個の整数係数半不変式は $R$ の最小斉次代数生成族であり、
+その最大重さは51である。この族に対応する232変数の多項式環から $R$ への
+全射の核は、定理\ref{inv:source-border-determinants}の整数係数行列式で生成される。
+各行列式の重さは168以下である。
+偶数環と奇数加群も含めた生成元数と関係の上界は次の通りである。
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+対象 & 最小生成元数 & 最大生成重さ & 全関係の生成重さの上界 \\
+\midrule
+$R$（$\C$-代数） & 232 & 51 & 168 \\
+$A$（$\C$-代数） & 153 & 54 & 166 \\
+$M$（$A$-加群） & 103 & 51 & 171 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+周期比較は定理\ref{per:ring-comparison}、全生成性は
+命題\ref{inv:direct-even-generation-certified}と命題\ref{odd:direct-generation-certified}、
+最小性と関係の上界は系\ref{odd:minimal-generators-and-relation-bounds}による。
+全生成性の証明では、まず偶数環のCohen--Macaulay性と奇数加群の局所コホモロジーから
+有限な二重次数領域を求める。その後、$A$ 上で正則な七式による商を取り、
+この領域にある偶数395成分・総次元87128と、
+奇数297成分・総次元80282について候補の語が基底を与えることを認証する。
+有限次数の非分解性と合わせて上の最小性を得る。
+行列式表示の全核性は、有限個のブロックを試すだけでなく、
+源係数への写像の切断と関係上界168から証明する。
+この表示は零式・従属式を許す。全重さの最小関係表を展開したという主張は含まない。
+
+\subsection{判別式と二つの鏡}
+$H_2$ をノルム $-2$ の原始ベクトルの鏡の和、
+$H_6$ をノルム $-6$、divisibility $3$ の原始ベクトルの鏡の和とする。
+零因子の重複度は周期領域上で測る。
+\begin{theorem}[Borcherds判別形式]
+\label{intro:discriminant}
+$\Theta_{E_8\perp E_6}/\Delta$ のBorcherds liftは、重さ168、
+determinant指標の保型形式 $\Phi_{168}$ を与え、
 \[
- \omega_A=N^{\mathrm{ev}}(-156),\qquad \omega_R=N(-156)
+ \operatorname{div}(\Phi_{168})=H_2+27H_6
 \]
-を与える。偶数環はCohen--Macaulayであり、その頂点のtypeは少なくとも321である。
-全環については $H^2_{R_+}(R)=\mathbb C(-3)$、従って深さは2である
-（定理\ref{can:depth}）。定理\ref{odd:full-local-cohomology}では、
-さらに $H^i_{R_+}(R)=0$（$0\le i<13$, $i\ne2$）を証明し、
-$\operatorname{depth}\omega_R=12$ を得る。
-Van den Berghの不安定層の局所コホモロジーに関する方法
-\cite[Corollary 6.8 and Lemmas 6.1--6.7]{VanDenBergh1991Covariants}を入力とし、
-本件の16個の1PS符号型、補助次数の保存とコホモロジー指数を追って導く。
-残る $H^3$ は標準加群のHilbert相反式とEuler式で消える。
-系\ref{odd:buchsbaum-invariant}はさらに、頂点での局所環 $R_{R_+}$ が
-Buchsbaumであり、任意の局所パラメータイデアルについて余長と重複度の差が66となることを示す。
-標準加群の同じ差は1である。これは斉次パラメータだけに限った主張ではない。
-両環の因子類群は無限巡回群で、
-標準類はそれぞれ $-26$ 倍、$-27$ 倍の生成元であり、頂点で
-$\mathbb Q$-Gorensteinではない（定理\ref{can:class-groups}）。
-奇数部分を $M$、$q=q_5$、$\delta=q^2$ とすると、
-命題\ref{can:odd-colon-reconstruction}は
+を満たす。幾何学的な係数判別式 $\Delta_t$ に対して
+$\Delta_t=C\Phi_{168}^2$ となる $C\in\C^*$ が存在する。
+また、これら二つの鏡だけに支持されるBorcherds積の有効零因子
+$aH_2+bH_6$ は $b=27a$ を満たす。
+\end{theorem}
+
+積の構成は定理\ref{bor:explicit-product}、重複度の制約は
+命題\ref{bor:ratio-for-input}と定理\ref{bor:all-supported-products}、
+係数判別式との比較は命題\ref{bor:global-coefficient-discriminant}と
+命題\ref{bor:det-module}にある。
+重さ7のベクトル値cusp形式が主部に課す障害を明示し、比 $1:27$ を導く。
+係数模型側では有限点での $I_2$ と型IIの退化を分け、
+$H_2$ と $H_6$ における異なる反射降下を使って零因子を比較する。
+定数 $C$ の値は固定していない。
+
+\subsection{深さとVeronese部分環}
+環の次元は13である。$R_+$、$\mathcal A_+$ をそれぞれの斉次極大イデアルとする。
+\begin{theorem}[中間局所コホモロジー]
+\label{intro:local-cohomology}
+$A$ はCohen--Macaulayであり、$0\le i<13$ に対して
 \[
- J=\sqrt{\delta A}=qM=(\delta A:V_{14}),\qquad
- R=A\oplus q^{-1}J
+ H^i_{R_+}(R)=
+ \begin{cases}\C(-3)&i=2,\\0&i\ne2,\end{cases}
+ \qquad
+ H^i_{\mathcal A_+}(\mathcal A)=
+ \begin{cases}\C(-3)&i=2,\\\C(-9)&i=12,\\0&i\ne2,12\end{cases}
 \]
-を与える。従って $A$ の全表示が得られれば、通常のイデアル商と
-有限加群の関係・乗法から全 $R$ を復元できる。
-命題\ref{can:parity-cover-local}と命題\ref{can:odd-class-depth}では、
-この二次被覆の高さ一分岐、因子類、頂点での非平坦性を決定する。
-命題\ref{can:quadratic-order-conductor}と
-系\ref{can:cm-order-noncm-normalization}は、Cohen--Macaulayな二次環 $A[q]$ の
-導手を $I_H\oplus qA$ と同定する。その正規化 $R$ は深さ2であるが、
-導手と $M^*$ は maximal Cohen--Macaulay である。
-系\ref{odd:effective-module-bound}はcanonical dual
-$K=\operatorname{Hom}_A(M,\omega_A)$ の深さ12とhyper-Torを使い、
-$M$ の加群生成135・最初の $\mathcal P$-関係165・全 $A$-関係271を与える。
-従って全 $R$ の代数生成136・全関係272が従う。
-これは非CMな $M$ に偶数環のCM上界を移したものではない。
-命題\ref{odd:parameter-koszul}では奇数加群を部分パラメータ列で割る際の
-KoszulホモロジーとHilbert補正を決定する。
-七式商と源の核は重さ41を越えると一致するため、
-系\ref{odd:seven-compressed-generation}により奇数部分の全生成判定は
-重さ59から135、係数総次数28以下の297ブロック・総次元80282へ帰着する。
-さらに四式の源への比較核を六つの明示類で完全に決める。
-命題\ref{odd:eleven-actual-quotient}により、十一式商を実際の四式商内で構成すれば
-有限長部分も保持でき、全生成判定は39重さ・15516次元へ帰着する。
-四式商における実際の階数証明書と独立検算により、奇数部分の生成を重さ87まで確定した。
-有限QQモデルによる直接生成では、重さ135・係数総次数28までの全297成分を認証し、
-既知103奇数元が $M$ 全体を生成することを得る。
-偶数側の全136・係数総次数29までの判定と合わせ、既知232元が全環を生成する
-（命題\ref{odd:direct-generation-certified}）。
-系\ref{odd:minimal-generators-and-relation-bounds}により、この生成族は最小で最大重さは51、
-指定した232変数による全関係は重さ168以下で生成される。
-系\ref{odd:minimal-algebra-syzygy-tail}は、この232変数多項式環上で射影次元230、
-最後の自由加群 $S(-6632)$ と、その前の十段をKoszul尾部として決定する。
-これは元の23変数上の分解とは異なり、全関係や全syzygyを列挙した結果ではない。
-命題\ref{odd:last-nullcone-syzygy}では、23変数上の最小分解の長さ21と
-末尾 $F_{11},\ldots,F_{21}$ の全シフトをKoszul分解から決定する。
-一方、全指標環 $\mathcal A=A(\Gamma_0)$ は
-$\omega_{\mathcal A}\simeq\mathcal A(12)$ を満たすが、深さは同じく2である
-（定理\ref{can:det-cover}）。
-その中間局所コホモロジーも $H^2=\mathbb C(-3)$ と
-$H^{12}=\mathbb C(-9)$ の二つに決まる。
-この内部次数の順序から欠損複体の接続射が消え、頂点でBuchsbaum不変量67を得る。
-全Veronese部分環もBuchsbaumで、その不変量は $r=1,3$ で67、$r=9$ で1、
-その他で0である（補題\ref{can:graded-deficiency-splitting}、系\ref{can:det-cover-buchsbaum}）。
-さらに全 $N$ の有限生成族を因子数739以下の単項式で指定し、
-全指標環にも生成重さ27750と全関係の停止上界を与える
-（補題\ref{bor:boundary-effective}、系\ref{bor:full-relations-effective}）。
-標準加群の双対性を用いると、偶数全指標環では生成重さ304・関係重さ608まで縮められる
-（命題\ref{can:even-effective}）。命題\ref{bor:short-cover-tor}と
-定理\ref{bor:source-full-cover}では八つの正則元と局所コホモロジーを用い、
-奇数重さも含む全指標環に同じ304・608の上界を証明し、有限表示を与える。
-主結果の新規性については、下記の一次資料との比較を進めている段階である。
+が成り立つ。頂点の局所環はそれぞれBuchsbaumで、不変量は66と67である。
+任意の正整数 $r$ に対し、$R^{(r)}=\bigoplus_{j\ge0}R_{rj}$ が
+Cohen--Macaulayでないのは $r=1,3$ に限られ、
+$\mathcal A^{(r)}$ がCohen--Macaulayでないのは $r=1,3,9$ に限られる。
+さらに $\mathcal A^{(r)}$ がquasi-Gorensteinであることは $r\mid12$ と同値であり、
+Gorensteinであることは $r\in\{2,4,6,12\}$ と同値である。
+\end{theorem}
+
+証明は定理\ref{odd:full-local-cohomology}、系\ref{odd:buchsbaum-invariant}、
+系\ref{odd:veronese-cm}、定理\ref{can:det-cover}と
+系\ref{can:det-cover-buchsbaum}にある。
+偶数部分のCohen--Macaulay性だけでは奇数部分の結論は得られない。
+不安定層の局所コホモロジー、標準加群のHilbert相反式、次数付き双対性を使い、
+欠損の次数と長さを決定する。
+$\mathcal A$ の二つの欠損は内部次数の順序により導来圏で分裂する。
+この追加の議論から、斉次なパラメータに限らずBuchsbaum性が従う。
+
+\subsection{補助結果と構成}
+主結果を具体的な計算に利用するため、境界の部分環・正規化・導手も記述する。
+特に $q=q_5\in M$ に対して
+\[
+ J=(q^2A:V_{14})=qM,\qquad R=A\oplus q^{-1}J
+\]
+が成り立ち、奇数部分を一つの通常のイデアル商から回復できる
+（命題\ref{can:odd-colon-reconstruction}）。
+また、Cohen--Macaulayな二次環 $A[q]$ の正規化は深さ2の $R$ となり、
+その導手も明示できる（系\ref{can:cm-order-noncm-normalization}）。
+全5356個の奇数生成元積は有理係数で構成されている。
+純八次全環は32最小生成元・342最小関係で完全表示され、
+偶数環の混合一次部分 $A_1$ は純八次七パラメータ環上の210自由基底を持つ。
+これらの証明と計算入力を本文後半にまとめる。
+
+本稿は、周期比較、係数代数、判別式と環の構造、具体的な部分表示の順に構成する。
+まず第\ref{grp:section}--\ref{sec:periods}節で群と幾何学を定める。
+第\ref{inv:section}節から係数代数を構成し、境界模型、Hilbert級数、
+零錐と有限商の認証を扱う。
+第\ref{bor:section}節でBorcherds積、第\ref{can:section}節で標準加群と奇偶被覆を調べ、
+第\ref{inv:source-presentation}節で全関係の行列式表示を与える。
+第\ref{inv:pure-octic-section}、\ref{inv:mixed-modules-section}節では、
+純八次部分と固定係数次数の表示を詳しく述べる。
+依存関係の要点は、局所コホモロジーから有限次数上界を導き、
+その上界と計算証明書から全生成を得て、最後に行列式で全核を記述することである。
+有限体上の非零小行列式は有理数上の独立性の証明書として用い、
+周期比較や全次数の消失定理の代用にはしない。
 
 \subsection{先行研究との関係}
 格子偏極K3曲面と周期空間の基本的な対応にはDolgachev \cite{Dolgachev1996}、
@@ -376,7 +246,7 @@ Hirzebruch--Mumford体積の独立計算は \cite{GHS2007Volume}、
 奇数部分の双対と導手のCohen--Macaulay性には
 Van den Bergh \cite[Theorem 1.3(1)]{VanDenBergh1991Covariants} の
 strongly critical指標に関する共変式加群の定理を用いる。
-本件の $GL_2$ 座標表現で三つの指標条件を具体的に検証し、
+本件の $GL_2$ 座標表現でstable pointの存在と三つの指標条件を具体的に検証し、
 導手の源表示と次数上界へ適用する。
 Hashimoto--Ueda \cite{MR4356167} の $2U\perp E_8(-1)$ に対する環の決定は
 隣接する $U\perp E_8(-1)$ 偏極の場合に当たり、本稿のrank 14の場合の有限表示を与えるものではない。
@@ -387,10 +257,14 @@ $\operatorname{Sym}^{8}\oplus\operatorname{Sym}^{12}$ の $SL_2$ 不変式環か
 Weierstrass係数の不変式表示と余次元一でのorbifold比較は、本稿に直接関連する先行手法である。
 本稿は $U\perp E_6(-1)$ 偏極、直交補格子 $2U\perp E_8(-1)\perp A_2(-1)$ に対し、
 非還元群による係数表示と奇偶の非CM欠損を扱う。
-同論文の結果から、本稿の既知232生成候補の完備性は従わない。
+同論文は本稿の232個の最小生成元を与えるものではなく、
+その全生成性と最小性は本件の係数表現から証明する。
 Borcherds \cite{Borcherds1998}、Ma \cite{Ma2019} のliftと準引き戻し、
 Bruinier \cite{Bruinier2014} の逆定理は判別形式の構成と障害の入力である。
-保型形式環の非多項式性はWang \cite{Wang2021} の既知分類の帰結であり、
+保型形式環の非多項式性はShvartsman--Vinberg
+\cite{ShvartsmanVinberg2017}の次元障害に属する既知の現象であり、
+本稿では格子と群の仮定を直接照合できる
+Wang \cite[Theorem 4.3]{Wang2021}を適用する。
 本研究の新しい非自由性定理として主張しない。
 有限生成の有効上界には、Cayley \cite[Table 87]{Cayley1871}に記された
 五次式の23共変式と、Olive \cite[Theorem 5.7 and Table 10]{Olive2015}の
@@ -409,7 +283,8 @@ neatな算術群に対し、境界の次元と階数の条件からBaily--Borel�
 本件の領域は次元12・階数2、最大有理境界成分は次元1・階数1なので、
 同定理の奇数 $m=12-1=11$ の条件を満たす。従ってneatな有限指数部分群に移れば
 同定理が適用されるが、現在の $\Gamma$ は反射を含みneatではない。
-\cite[Section 7, p.~380]{Tsuyumine1988II}では種数3 Siegelの場合に全Veroneseの非CM性と深さ5を得ている。
+\cite[Section 7, p.~380]{Tsuyumine1988II}では種数3 Siegel全群の場合に全Veronese部分環の非CM性を示し、
+元の保型形式環の深さを5と計算している。
 本件では欠損が重さ3だけにあるため、系\ref{odd:veronese-cm}により
 $R^{(r)}$ が非CMとなるのは $r=1,3$ に限られ、$\operatorname{Proj}R$ 自体はCMである。
 全指標環では二つの欠損の内部次数が順序付けられるため、
@@ -426,107 +301,58 @@ Buchsbaumのパラメータ欠損による特徴付けは既知であり
 \input{sections/geometry}
 \input{sections/periods}
 \input{sections/invariants}
+\input{sections/plucker_models}
+\input{sections/boundary_models}
+\input{sections/hilbert_boundary}
+\input{sections/generation}
 \input{sections/quotients}
 \input{sections/borcherds}
 \input{sections/canonical}
+\input{sections/source_presentation}
 \input{sections/pure_octic}
 \input{sections/pure_octic_odd}
 \input{sections/mixed_modules}
-\input{sections/source_presentation}
 
-\section{有限表示の展開と残る課題}
+\section{残る問題}
 \label{sec:remaining}
-定理\ref{per:ring-comparison}により、保型形式環の有限表示は
-具体的な係数半不変式環 $R$ の有限表示へ帰着した。
-既知232元の生成環は全 $R$ に等しく、その生成族は最小で最大重さ51である。
-定理\ref{inv:source-border-determinants}はこの232元について、源の係数から
-全関係を行列式で与える。各式の展開や最小化には、以下の偶奇分解と
-小さい自由加群による計算も利用できる。
+自明指標環の最小生成族と全関係の行列式表示は得られた。
+ここでは、それをさらに利用しやすくする三つの問題を挙げる。
 
-偶数環 $A$ については、命題\ref{inv:compressed-even-generation}が
-既知153元の全生成性を有限の商空間で判定する条件を与える。
-係数次数 $4d+6e\le136$、$d+e\le29$ の395ブロックに対し、
-七正則元で割った後の次元和は87128、最大ブロックは2094である。
-十一正則元を使えば、保型重さ136以下の判定空間は総次元16958となる。
-源の四式正規形を用いた計算から、偶数生成96までと重さ96以下の七式商基底を得た。
-残る四式による乗法も重さ96まで計算し、十一式商の基底6107次元を構成した。
-有限QQモデルの直接生成では、偶数の全395成分・定数込み87128次元と、
-奇数59から135の全297成分・80282次元について実際の候補語からなる基底を認証した。
-偶数は280モデル・8112座標、奇数は264モデル・7920座標を用いる。
-両証明書の全モデル・保存語・小行列式は独立整数検算でも確認した。
-低奇数の保存像1211次元は、実際の $N_7$ の重さ58以下の1232次元の全基底ではない。
-全生成の証明は、この低像の忠実性を仮定せず、既知58以下の生成性を用いる。
-系\ref{odd:minimal-generators-and-relation-bounds}により最小数232・153・103と
-全関係の上界168・166・171・184を得る。系\ref{odd:source-module-determinants}は偶奇別の関係式も与える。
-
-$A$ の全表示を入力にすると、命題\ref{can:odd-colon-reconstruction}と
-系\ref{can:odd-colon-presentation}により、奇数部分は
-一つの通常のイデアル商 $J=(q_5^2A:V_{14})$ から回復できる。
-具体的には命題\ref{odd:parity-presentation-assembly}に従い、
-$A$ の153変数による全関係を重さ166以下、$M$ の103元による全 $A$ 関係を171以下で構成し、
-奇数元の5356個の非順序対の積表示を組み合わせる。
-命題\ref{odd:all-products-certified}で全5356個の有理表示を構成・独立検算し、
-系\ref{odd:J-generator-polynomials}では $J$ の全103生成多項式を得た。
-系\ref{odd:source-module-determinants}の二種類の関係を使えば、$A\oplus M$ の256変数表示を得る。
-偶数側の追加24元は奇数対の積なので消去でき、232変数表示へ降りる。
-この構成経路の初期関係上界171と、抽象的な上界168は区別する。
-完全な斉次表示を得た後には、168を越える関係を省いても全イデアルを生成する。
+\paragraph{疎な関係式と最小自由分解。}
+定理\ref{inv:source-border-determinants}の表示は全核を指定するが、
+零式や従属な式を多く含む。
 重さ168だけでも232変数の単項式は $215\,958\,656\,370$ 個あるため、
-全単項式を一律に列挙する方法は計算規模の障害を持つ。
-係数二重次数、七式・十一式商、既知の加群構造を用いて関係構成を圧縮する。
-純八次の偶数部分 $A_g$ では、定理\ref{inv:pure-octic-algebra-presentation}により
-21最小生成元・105最小関係による全表示を得た。
-八つの元零錐式上の28行28列の全最小加群表示と、
-七元パラメータ環上の明示35自由基底も得られる。
-さらに奇数部分 $M_g$ の全加群関係と120個の奇数積を組み合わせ、
-定理\ref{inv:pure-octic-full-ring}で純八次全体 $R_g$ を
-32最小生成元・342最小関係、最大関係重さ102で完全表示した。
-混合一次部分 $A_1$ は $T_7$ 上自由階数210であり、具体的基底も認証した。
-$A_g$ 上は階数6の非自由な最大CM加群で、42元で最小生成される。
-その関係加群は $T_7$ 上自由階数1260、全関係の生成重さは130以下である。
-次にはその1260関係の具体的係数を復元し、$A_g$ 上の冗長性を除く。
-$P_8$ 上の全最小 Betti 数は162対162と決定したが、
-最小微分行列の全係数はまだ構成していない。
-五次係数次数三の部分は非CMであるため、全ての固定次数で
-$T_7$ 自由性を前提にすることはできない。
-全 $A$ では、これらの固定次数の構造と純八次関係を使い、
-さらに高い混合二重次数へ進む。
-商で得た関係は、パラメータ倍の項まで持ち上げ、有理数上の源恒等式として確認する必要がある。
-通常の平方と反射的平方の違いも、乗法の計算で保持しなければならない。
+一律な列挙には大きな計算を要する。
+既知の5356個の奇数積、純八次部分の最小表示、
+元23零錐式上の214個の最小加群生成元を用いて、混合関係を圧縮することが課題となる。
+偶数環の混合一次部分 $A_1$ では、210自由基底に対して1260個の自由関係が存在し、
+その重さは130以下である。$P_8$ 上の最小Betti数162対162も決定したが、
+これらの微分の全係数は未構成である。
+全 $R$ に対する重さごとの最小関係・初期syzygyの明示計算は58以下であり、
+全核の有限表示とは区別する。
+固定係数次数三では非Cohen--Macaulayとなるため、
+混合一次の自由基底を用いる方法を全次数へ一律には拡張できない。
 
-他方、$B_{58}$ は二つの完全なchartを持ち、
-定理\ref{inv:explicit-two-conductor-elements}の全体導手を満たす。
-全生成の確定により、既存の同値判定から
-$(nB_{58}:q_5)=nB_{58}$ と $B_{58}/q_5B_{58}$ の被約性も従う。
-根基除算58段・固定colon89段という上界は不足元を有限に回収する保証であり、
-より小さい中間環から反復を全実行したことを意味しない。
-$\mathcal C_*$ 単独でも同じ58・89段で停止するが、全体導手の包含とは区別する。
-$P$ による第二根基除算と固定colon初回の実計算は重さ24までであり、
-これらは異なる入力・反復に対する有限範囲の結果である。
-境界模型、42元基礎環の飽和による全核、低次の不足元と整次数の障害は、
-これらの完成計算を検査する具体例として保持する。
+\paragraph{determinant指標の最小表示。}
+定理\ref{bor:source-full-cover}は全指標環にも有限表示を与える。
+生成重さ304・関係重さ608という上界は最小性を意味しない。
+境界極を許す加群の源表示とその双対性から、
+最小生成族・関係族を取り出すことが残る。
+奇偶被覆とdeterminant被覆は異なる二次拡大であり、
+一方の加群関係を他方へそのまま移すことはできない。
 
-指定した232変数の表示写像 $S\to R$ は全射である。
-その核を $I$、源で消える候補斉次関係のイデアルを $I'\subset I$ とすると、
-$S/I'$ と $R$ のHilbert級数の一致から $I'=I$ が従う。
-さらに $I$ は重さ168以下で生成されるため、全ての $k\le168$ で
-$I'_k=I_k$ と示せば十分である。
-源での消失だけでは $I'\subset I$ しか保証しないので、
-定理\ref{inv:source-border-determinants}では切断による合同式から逆包含を示した。
-
-定理\ref{bor:source-full-cover}の最後の二族は determinant 部分の
-全加群関係と全積を、源の多項式 $Q_0$ と有理係数の切断で指定する。
-これらの最小化と係数の全展開はさらに計算を要する。
-局所二次式の判別式と、Borcherds積の二乗に等しい $\Delta_t$ は別の対象である。
-重さ8、10、13の係数式とGritsenko liftの非零比例定数は、
-残差二形式とcusp座標を固定したFourier--Jacobi展開で比較する。
-判別式も非零定数倍での同定と絶対規格化を区別する。
+\paragraph{Fourier--Jacobi展開と絶対規格化。}
+重さ8、10、13の係数形式とGritsenko liftの比較、
+および $\Delta_t=C\Phi_{168}^2$ は非零定数倍までの同定である。
+残差二形式とcusp座標を固定し、Fourier--Jacobi係数から比例定数を求める問題が残る。
+$U\perp E_8(-1)$ への特殊化は、隣接する既知の環の係数規格化と比較するための
+具体的な検査を与える。
 
 \paragraph{生成AIの利用。}
-この研究草稿の作成では、ChatGPTを文献調査、証明案の検討、
-計算コードの作成・検算、および原稿編集の補助に用いた。
-本文の証明、独立な論理点検、有理数上の有限計算、未解決の課題を区別して記載し、
-生成AIによる検討を形式証明器による検証として扱っていない。
+本稿の作成では、ChatGPTを文献調査、証明案の検討、計算コードの作成・検算、
+および原稿編集の補助に用いた。
+本文の数学的証明、個別の論理点検、有理数上の計算、整数による証明書の検査を区別する。
+生成AIによる検討を形式証明器による検証としては扱っていない。
 
 \begingroup
 \small

@@ -2,7 +2,8 @@
 % 現行稿 2026-11-28 / v0.29
 \subsection{奇数加群の全中間局所コホモロジーと有効表示}
 
-$M_0=(C_0)_{\ell=-1}$、$M=cM_0=M_0(-3)$ と置く。
+$C_0=\ker(D|_{B_0})$、$M_0=(C_0)_{\ell=-1}$、
+$M=cM_0=M_0(-3)$ と置く。
 命題\ref{inv:reductive-realization}の
 $\mathcal S=\mathbb C[V_5\oplus V_8\oplus V_1]$、$G=\mathrm{GL}_2$ を使うと、
 $M_0$ は $\mathcal S$ の指標 $\det^{-1}$ の半不変部分である。
@@ -142,9 +143,10 @@ $M=M_0(-3)$ の重さ移動を加えて結論を得る。
 \end{proof}
 
 \begin{theorem}\label{odd:full-local-cohomology}
-$R$ と $M$ の頂点における中間局所コホモロジーは
+$R$ と $M$ の頂点における中間局所コホモロジーは、
+次数付き $A$ 加群として
 \[
- H^i_{\mathfrak a}(M)=H^i_{R_+}(R)=
+ H^i_{\mathfrak a}(M)\simeq H^i_{R_+}(R)\simeq
  \begin{cases}\mathbb C(-3)&i=2,\\0&0\le i<13,\ i\ne2\end{cases}
 \]
 である。さらに $K=\operatorname{Hom}_A(M,\omega_A)$ について

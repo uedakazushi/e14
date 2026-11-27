@@ -1,0 +1,209 @@
+# 計算・証明書の再現案内
+
+2026-11-28 / v1.0
+
+本稿の計算は、保存入力の整合性、有限範囲の整数・有理数計算、数学的な停止上界の三層からなる。以下のコマンドはすべて **リポジトリ直下** で実行する。`scripts/` へ移動する必要はない。
+
+現行結果の再検算には、同梱した証明書を復元して `verify_*.py` を使う。候補の探索や証明書の作り直しは後半の再生成手順に分ける。証明の正本は [主原稿](../papers/e14.tex)、研究上の優先順位は [研究方針](../00_research_plan.md)、個別の補足は [研究ノート](../notes/research_notes.md) である。
+
+## 1. 環境と出力先
+
+Python と [requirements.txt](../requirements.txt) の依存を用意する。2026-11-28 の検算環境は Python 3.12.14、SymPy 1.14.0、NumPy 2.5.5、python-flint 0.9.0。復元プログラムだけなら Python 標準ライブラリで動く。各 checker は `assert` による厳密検査を含むため、`-O` を付けず、`PYTHONOPTIMIZE` を設定しない通常の Python で実行する。
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+mkdir -p build/checks build/generated
+```
+
+`build/` と `.venv/` は Git の追跡対象外である。圧縮入力・証明書は `certificates/` に保持し、展開物、再計算結果、ログをそこへ混在させない。TeX の組版は repo 直下の `latexmk` を使う。
+
+C++17 コンパイラは `--native` による任意の高速化だけに必要である。`source_quotient_kernel.py` が `CXX`（未指定なら `g++`）を使い、共有ライブラリを `build/native/` に作る。`--compact` は native 実装の圧縮格納を選ぶ。`--exact-blas` は演算前に整数範囲と内積上界を検査した binary64 演算による高速化であり、全生成の最終 checker は整数演算を用いる。
+
+## 2. 現行入力18件を復元する
+
+```bash
+python scripts/restore_certificates.py --output-dir build/certified
+```
+
+[manifest](../certificates/manifest.json) にある圧縮前後の SHA256、入力間の hash 参照、名前付き生成元表の binding を検査してから書き出す。成功時の件数は `archives_verified=18`、`current_input_hash_links_verified=41`、`named_generator_bindings_verified=18`。同一内容の既存ファイルは保持し、異なる内容には上書きしない。これはファイルの整合性の検査であり、数学的な階数証明書の検算は次節以降で行う。manifest の版は計算資産の版であり、原稿の版と同時に更新する必要はない。
+
+| 展開される入力・証明書 | 役割 | 検算プログラム |
+| --- | --- | --- |
+| `inputs/generators.json`, `inputs/even-module.json` | 232個の源多項式と偶奇の生成語の共通入力 | 各 checker が binding・必要な源恒等式を検査 |
+| `even-direct.json`, `odd-direct.json` | 偶数136・総次数29、奇数135・総次数28の有限生成判定 | `verify_fiber_generation.py` |
+| `even-four.json`, `even-seven.json`, `even-eleven.json` | 偶数の四式・七式・十一式商、重さ96以下 | `verify_even_quotient.py`, `verify_seven_quotient.py`。十一式96全域は生成処理内の検証 |
+| `odd-four.json`, `odd-seven.json`, `odd-eleven.json` | 奇数の四式・七式・十一式商、重さ87以下 | `verify_odd_quotient.py`, `verify_odd_seven_quotient.py`, `verify_odd_eleven_quotient.py` |
+| `odd-products.json` | 平方を含む5356個の奇数積、最大重さ102 | `verify_odd_products.py` |
+| `even-parameters.json` | 23式上の最小214加群生成族、最大重さ66 | `verify_even_parameter_quotient.py` |
+| `pure-octic-module.json`, `pure-octic-algebra.json` | 純八次偶数部分の自由表示・21元105関係 | `verify_pure_octic_relations.py`, `verify_pure_octic_algebra.py` |
+| `pure-odd-P8-module.json`, `pure-odd-Ag-relations.json` | 純八次奇数部分の41元76関係・15元220関係 | `verify_pure_odd_module.py`, `verify_pure_odd_relations.py` |
+| `pure-octic-full-ring.json` | 純八次全環の32元342最小関係 | `verify_pure_octic_ring.py` |
+| `mixed-linear-free.json` | 混合一次の210自由基底と42最小生成元 | `verify_mixed_linear_free.py` |
+
+## 3. 最小生成族を支える全範囲の検算
+
+復元した証明書に対し、偶数と奇数をそれぞれ再検算する。`--model-workers` は独立した QQ モデルの再構築だけを最大3並列にする。保存語の再評価と整数小行列式の検査は順序を保って行う。
+
+```bash
+OPENBLAS_NUM_THREADS=1 python scripts/verify_fiber_generation.py \
+  --generators build/certified/inputs/generators.json \
+  --module build/certified/inputs/even-module.json \
+  --certificate build/certified/even-direct.json \
+  --model-workers 2 --output build/checks/even-direct.json
+
+OPENBLAS_NUM_THREADS=1 python scripts/verify_fiber_generation.py \
+  --generators build/certified/inputs/generators.json \
+  --module build/certified/inputs/even-module.json \
+  --certificate build/certified/odd-direct.json \
+  --model-workers 2 --output build/checks/odd-direct.json
+```
+
+偶数は定数成分を含めて395成分・次元和87128、奇数の重さ59以上は297成分・次元和80282を検査する。偶数 checker の `certified_target_components=394`・`certified_target_dimension=87127` には別に検査する定数成分を足す。奇数の重さ58以下に保存された1211本は評価像での独立性を保証するもので、七式商の低次数部分1232次元の全基底を意味しない。
+
+checker は元の15変数の源多項式から候補を再構成し、保存された語・pivotを再評価する。QQ モデルの構築部分は生成器と共有するが、その有理認証も再実行する。これらの有限計算に、主稿の局所コホモロジー・有限停止上界と重さ58以下の QQ 非分解性を合わせて、232元の全生成と最小性を得る。checker 単独が周期環との同型や外部構造定理まで証明するわけではない。
+
+## 4. 主要な公式と行列式表示の小さい例
+
+次は保存証明書の展開なしでも実行できる。行列式プログラムは同梱された圧縮生成元表を直接読む。
+
+```bash
+python scripts/verify_borcherds.py
+python scripts/verify_hilbert.py
+python scripts/verify_canonical.py
+python scripts/verify_odd_bounds.py
+python scripts/verify_odd_quotient_dimensions.py --output build/checks/odd-dimensions.json
+python scripts/source_determinants.py --catalog
+python scripts/source_determinants.py --block 4 4 --output build/checks/source-weight28.json
+python scripts/determinant_generators.py --catalog
+```
+
+`verify_borcherds.py` は E8 根の射影、障害形式の係数、重複度比1:27、重さ168などを整数計算する。`verify_hilbert.py` は重さ40までを検算する。局所コホモロジーや Buchsbaum 性の一般論とその適用の証明は主稿を参照する。
+
+`source_determinants.py --catalog` は零式・従属式込みの添字数41,885,662,469を数える。`--block 4 4` は重さ28の28単項式・像の階数27・核の次元1を QQ で確認し、原始化した関係式を出力する。`--verify-through 40` は重さ40以下の全ブロック、`--block 14 2` は選択した混合ブロックを検算する。これらは重さ168までの全式を展開する操作ではない。
+
+全核性の証明は主稿の `inv:source-border-determinants`、`odd:source-module-determinants`、`bor:source-full-cover` にある。全生成、切断の帰納法、関係重さの上界168・166・171・608を使う。行列式は各係数を有限個の整数演算で指定する完全な有限表示であるが、疎な最小関係表の全係数展開は別の計算である。
+
+det部分の `--catalog` は零列込みの219,087,253個の源単項式を数える。`--verify-through 195` は168〜195の2473列について射影公式を検査する。全304以下の源列を生成して検査したという意味ではない。
+
+## 5. 積・特殊化・加群の検算を選ぶ
+
+以下は第2節の復元後に、調べる主張に対応するものを選んで実行する。全メニューを毎回実行する必要はない。異なる checker の成功を他の主張の検証へ読み替えない。
+
+### 全5356奇数積と J の103生成多項式
+
+```bash
+python scripts/verify_odd_products.py \
+  --generators build/certified/inputs/generators.json \
+  --module build/certified/inputs/even-module.json \
+  --certificate build/certified/odd-products.json --max-weight 102 \
+  --output build/checks/odd-products.json
+```
+
+これは元の15変数上の整数多項式恒等式を検査する。J の生成多項式は積表の `F13_1` 行である。J の全最小加群関係を列挙する checker ではない。
+
+### 元23式上の最小214加群生成族
+
+```bash
+python scripts/verify_even_parameter_quotient.py \
+  --generators build/certified/inputs/generators.json \
+  --module build/certified/inputs/even-module.json \
+  --certificate build/certified/even-parameters.json --model-workers 2 \
+  --output build/checks/even-parameters.json
+```
+
+### 純八次全環の32元342最小関係
+
+```bash
+python scripts/verify_pure_octic_algebra.py --generators build/certified/inputs/generators.json --module build/certified/inputs/even-module.json --certificate build/certified/pure-octic-algebra.json --check-minimality --output build/checks/pure-octic-algebra.json
+python scripts/verify_pure_odd_module.py --generators build/certified/inputs/generators.json --parameter-quotient build/certified/even-parameters.json --certificate build/certified/pure-odd-P8-module.json --output build/checks/pure-odd-P8.json
+python scripts/verify_pure_odd_relations.py --generators build/certified/inputs/generators.json --module build/certified/inputs/even-module.json --odd-parameter-certificate build/certified/pure-odd-P8-module.json --certificate build/certified/pure-odd-Ag-relations.json --output build/checks/pure-odd-Ag.json
+python scripts/verify_pure_octic_ring.py --generators build/certified/inputs/generators.json --even-algebra build/certified/pure-octic-algebra.json --odd-relations build/certified/pure-odd-Ag-relations.json --odd-products build/certified/odd-products.json --certificate build/certified/pure-octic-full-ring.json --output build/checks/pure-octic-full-ring.json
+```
+
+`verify_pure_octic_ring.py` は偶数関係・奇数加群関係・奇数積の組立と最小化を検査する。依存する各入力の完全性はそれぞれの checker と主稿の証明を併せて確認する。純八次の結果を混合係数を含む全Rの最小関係表へ転用しない。
+
+### 混合一次の自由基底
+
+```bash
+OPENBLAS_NUM_THREADS=1 python scripts/verify_mixed_linear_free.py \
+  --generators build/certified/inputs/generators.json \
+  --module build/certified/inputs/even-module.json \
+  --pure-octic build/certified/pure-octic-module.json \
+  --certificate build/certified/mixed-linear-free.json \
+  --output build/checks/mixed-linear-free.json
+```
+
+対象は自由基底と生成元の検査である。混合一次の1260自由関係、最小微分行列の全係数、混合二次の735自由基底を計算済みとするものではない。
+
+### 四式・七式・十一式商による別経路
+
+```bash
+python scripts/verify_even_quotient.py --generators build/certified/inputs/generators.json --module build/certified/inputs/even-module.json --certificate build/certified/even-four.json --output build/checks/even-four.json
+python scripts/verify_seven_quotient.py --generators build/certified/inputs/generators.json --module build/certified/inputs/even-module.json --input-four build/certified/even-four.json --certificate build/certified/even-seven.json --output build/checks/even-seven.json
+python scripts/verify_odd_quotient.py --generators build/certified/inputs/generators.json --module build/certified/inputs/even-module.json --certificate build/certified/odd-four.json --output build/checks/odd-four.json
+python scripts/verify_odd_seven_quotient.py --generators build/certified/inputs/generators.json --module build/certified/inputs/even-module.json --input-four build/certified/odd-four.json --certificate build/certified/odd-seven.json --output build/checks/odd-seven.json
+python scripts/verify_odd_eleven_quotient.py --generators build/certified/inputs/generators.json --module build/certified/inputs/even-module.json --input-four build/certified/odd-four.json --input-seven build/certified/odd-seven.json --certificate build/certified/odd-eleven.json --output build/checks/odd-eleven.json
+```
+
+偶数96・奇数87までの実商基底と、第3節の偶数136・奇数135までの直接生成を区別する。有限体上の非零小行列式は QQ 上の独立性を保証するが、有限体での階数不足から標数零での不足は結論しない。
+
+## 6. 証明書を作り直すとき
+
+生成器は候補の選択と計算を行い、checker は保存された語・係数・小行列式を再評価する。入力表の作り直しは binding を変えることがあるため、古い表に対する証明書と混ぜず、`build/generated/` で一組として扱う。現行証明書の再検算だけなら第2〜5節で足りる。
+
+### 低重さの入力表
+
+```bash
+python scripts/compute_invariants.py --max-weight 40 --output build/generated/invariants.json
+python scripts/compute_even_module.py --invariants build/generated/invariants.json --max-weight 58 --extend-even-kernels --extend-odd-kernels --algebra-indecomposables --generators-output build/generated/generators.json --coordinate-output build/generated/kernel-coordinates.json --output build/generated/even-module.json
+python scripts/extend_presentation.py --invariants build/generated/invariants.json --generator-extension build/generated/even-module.json --max-weight 58 --first-syzygies --output build/generated/presentation.json
+```
+
+これらは重い再生成である。`--max-weight 58` の関係・syzygyの計算は、その重さで打ち切った計算であり、全関係の有限表示の証明と同一ではない。
+
+### 直接生成証明書
+
+以下では現行入力表を使い、保存語の提案ファイルなしで直接生成する。
+
+```bash
+OPENBLAS_NUM_THREADS=1 python scripts/compute_even_fiber_generation.py --generators build/certified/inputs/generators.json --module build/certified/inputs/even-module.json --max-weight 136 --max-total 29 --b7 12 --b7-b0-samples 6 --extra-b8 80 --fiber-workers 2 --exact-blas --output build/generated/even-direct.json
+OPENBLAS_NUM_THREADS=1 python scripts/compute_odd_fiber_generation.py --generators build/certified/inputs/generators.json --module build/certified/inputs/even-module.json --max-weight 135 --max-total 28 --b7 12 --b7-b0-samples 6 --extra-b8 64 --fiber-workers 2 --exact-blas --output build/generated/odd-direct.json
+```
+
+生成後は第3節の `--certificate` を `build/generated/` 内の新ファイルへ変更して検算する。`--basis-proposals` は任意であり、旧提案ファイルは再開の必須入力ではない。`--extra-b8` は異なる特殊化を追加し、`--fiber-workers` は QQ モデルの構築だけを並列化する。
+
+### 商・積・純八次・混合一次
+
+次の表は生成器とその必要入力を示す。完全な引数は各プログラムの `--help` で確認できる。証明書を一つ変更したら、その入力 hash に依存する証明書も作り直して検算する。
+
+| 対象 | 生成器 | 追加入力・指定 |
+| --- | --- | --- |
+| 偶数四式→七式→十一式商 | `compute_even_quotient.py` → `compute_seven_quotient.py` → `compute_eleven_quotient.py` | `--generators`, `--module`, `--max-weight 96`。後段は `--input-four`、十一式はさらに `--input-seven` |
+| 奇数四式→七式→十一式商 | `compute_odd_quotient.py` → `compute_odd_seven_quotient.py` → `compute_odd_eleven_quotient.py` | 同じ入力表と `--max-weight 87`。前段の実商を後段に渡す |
+| 全奇数積 | `odd_product_presentation.py` | 入力表と `--max-weight 102 --batch-size 256 --exact-blas` |
+| 元23式上の加群生成族 | `compute_even_parameter_quotient.py` | 入力表、`--basis` に偶数直接生成証明書、`--max-weight 136 --max-total 29 --certify-pure-octic-weights 60 66` |
+| 純八次偶数自由表示 | `compute_pure_octic_relations.py` | `--generators`, `--parameter-quotient`, `--max-degree 20` |
+| 純八次偶数代数表示 | `compute_pure_octic_algebra.py` | `--generators`, `--module` |
+| 純八次奇数 P8 表示 | `compute_pure_odd_module.py` | `--generators`, `--parameter-quotient` |
+| 純八次奇数 Ag 表示 | `compute_pure_odd_relations.py` | 入力表と `--odd-parameter-certificate` |
+| 純八次全環 | `compute_pure_octic_ring.py` | `--generators`, `--even-algebra`, `--odd-relations`, `--odd-products` |
+| 混合一次自由基底 | `compute_mixed_linear_free.py` | 入力表、`--pure-octic`, 任意の `--exact-blas` |
+
+全て `--output` で `build/generated/` 内の新しいファイルを指定する。四式商の `--resume` は既存の候補語・pivotと入力を再検査してから続行する。native経路を使う場合は `verify_source_quotient_kernel.py` で Python 参照実装と照合できる。
+
+## 7. その他の構造計算への入口
+
+| 対象 | 主なプログラム | 検算の範囲 |
+| --- | --- | --- |
+| small cone・局所chart | `verify_small_cone.py`, `verify_charts.py`, `verify_h6_local.py` | 定義した不等式・局所式。一般的な周期比較は原稿 |
+| 全 Hilbert 有理式・体積 | `verify_hilbert_rational.py`, `verify_volume.py` | 有理式・整数係数・体積の一致 |
+| 奇偶被覆・源商 | `verify_parity_completion.py`, `verify_source_quotient.py` | 源恒等式、QQ Gröbner基底、55 S対、上界の算術 |
+| 零錐 | `verify_nullcone.py` | 明示式と消去・有限帰着の計算 |
+| Plücker・scroll・有限基礎環 | `verify_plucker.py`, `verify_scroll.py`, `verify_finite_base.py`, `compute_finite_base_relations.py` | 源式、局所表示、42変数84入力式。飽和の全展開とは区別 |
+| 境界と正規化 | `verify_boundary_fiber.py`, `verify_boundary_models.py`, `verify_normalization_charts.py`, `verify_two_chart_completion.py` | 指定chartと導手の恒等式 |
+| 根基除算・colonの初期段階 | `compute_normalization_steps.py`, `compute_s2_completion.py` | `--max-weight 24` 等で指定した段階・重さ。全反復ではない |
+| 二次座標・境界加群 | `compute_quadratic_coordinates.py`, `compute_boundary_module.py` | 指定した有限重さの構成 |
+
+計算結果を引用する際は、入力証明書、コマンドの切断範囲、checkerの成功、依存する主稿の定理を併記する。生成処理の成功、独立検算、数式による全次数の証明、形式証明器による検証は別々の状態として扱う。本リポジトリの checker は形式証明器ではない。

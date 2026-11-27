@@ -1,0 +1,39 @@
+# 原稿の構成と組版
+
+2026-11-28 / v1.0
+
+主原稿は [e14.tex](e14.tex)。日本語LuaLaTeXの一つの論文として、序論、証明、具体例、残る問題、AI利用声明、参考文献を含む。著者は Kenji Hashimoto、Atsuhira Nagano、Kazushi Ueda。源係数と計算証明書は [certificates/](../certificates/) と [scripts/](../scripts/) に置く。
+
+## 読む順序と証明の所在
+
+序論の三つの主定理は、係数環との同定・有限表示、Borcherds判別式、局所コホモロジーとVeronese部分環である。各主張の完全な証明へ相互参照を付けている。
+
+| 論理上のまとまり | 分割ソース | 内容 |
+| --- | --- | --- |
+| 周期空間と係数模型 | [groups](sections/groups.tex)、[geometry](sections/geometry.tex)、[periods](sections/periods.tex) | 群・Hodge重さ、small cone、Weierstrass模型の回復、H2/H6の局所周期比較 |
+| 係数環の定義 | [invariants](sections/invariants.tex) | 導分、還元群による表示、局所slice、低重さの具体式 |
+| 明示的な部分環 | [plucker_models](sections/plucker_models.tex) | scroll・Plücker環、二次関数体拡大、整閉包 |
+| 境界と正規化 | [boundary_models](sections/boundary_models.tex)、[normalization](sections/normalization.tex)、[two_charts](sections/two_charts.tex) | 有限双有理模型、局所完全表示、導手、根基除算・colonの停止保証 |
+| Hilbert級数と生成判定 | [hilbert_boundary](sections/hilbert_boundary.tex)、[generation](sections/generation.tex)、[quotients](sections/quotients.tex) | 境界極の加群、零錐、有限次数上界、偶数の全生成証明書 |
+| 判別形式 | [borcherds](sections/borcherds.tex) | 入力と積、1:27の障害、係数判別式、determinant部分 |
+| 標準加群と奇偶被覆 | [canonical](sections/canonical.tex)、[parity](sections/parity.tex)、[odd_bounds](sections/odd_bounds.tex)、[odd_products](sections/odd_products.tex)、[odd_quotients](sections/odd_quotients.tex) | 局所コホモロジー、Buchsbaum性、Veronese、奇数の全生成、全奇数積 |
+| 全核の有限表示 | [source_presentation](sections/source_presentation.tex) | 源係数の行列式、全核性の証明、全指標環の表示 |
+| 小さい完全表示と加群 | [pure_octic](sections/pure_octic.tex)、[pure_octic_odd](sections/pure_octic_odd.tex)、[mixed_modules](sections/mixed_modules.tex) | 純八次全環32元342関係、混合一次・二次、三次の非CM障害 |
+
+最小生成元の全生成性は、局所コホモロジーから得る有限停止上界と保存証明書の階数検算を合わせて示す。全関係の行列式表示はその全生成性と関係上界168を入力とする。本文の後方参照はこの依存を明示するもので、計算だけで外部定理や周期比較を検証したことにはしない。
+
+## 編集時の規約
+
+- `R=A(Γ)`、`A=R_even`、`M=R_odd`、`𝒜=R⊕M_det` を共通記法とする。局所的にAやMを別の保型形式環へ再定義しない。
+- 源多項式環B、局所sliceのS・T、表示変数の多項式環Sは、それぞれの節で定義を明示する。
+- 証明は一か所に保持し、序論は中心結果と証明への参照に限る。具体的な障害・未解決の計算は研究ノートと整合させる。
+- 各分割ファイルの `% !TeX root = ../e14.tex` を維持する。文献は [references.bib](references.bib) を一つだけ使う。
+- 行列式で全核を指定したことと、疎な最小関係表を全展開したことを区別する。重さ58以下のsyzygy計算を全次数へ拡張して表現しない。
+
+## 組版
+
+リポジトリ直下から `latexmk` または `latexmk papers/e14.tex` を実行する。`.latexmkrc` がLuaLaTeX、BibTeX、参照の再実行を制御する。TeX内の `input` と文献の相対パスは `papers/` を基準に解決する。
+
+出力は `build/e14.pdf` と `build/e14.synctex.gz`。中間生成物を含めGitでは追跡しない。VS CodeのLaTeX Workshopも同じ設定を明示的に読み込む。主原稿にprogram magic commentを追加してレシピを迂回しない。
+
+数学的点検、計算の実行、TeXの参照解決、PDFの表示確認、VS Code UIでの操作は別々に報告する。現在の検証状態は [研究ノート](../notes/research_notes.md) を参照する。

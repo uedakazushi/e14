@@ -461,7 +461,8 @@ $\Gamma$ に関する整数重み・有限位数指標の非零 meromorphic 保�
 \end{corollary}
 
 \begin{proof}
-Bruinier の converse theorem \cite[Theorem~1.2]{Bruinier2014} は、
+Bruinier の converse theorem
+\cite[Theorem~1.2 and Theorem~4.2(ii)]{Bruinier2014} は、
 符号を反転した格子
 $Q(-1)\simeq(E_8\oplus A_2)\oplus U\oplus U$
 に適用できる。正定値部分の階数は $10\geq1$ であり、
@@ -470,8 +471,9 @@ $Q(-1)\simeq(E_8\oplus A_2)\oplus U\oplus U$
 special divisor である。Lemma~\ref{bor:mirror-orbits} により各々は一つの鏡軌道なので、
 $\Gamma$-保型性から $F$ の各軌道上の位数は一定であり、
 支持の仮定はその因子がこれらの special divisor の線形結合であることを意味する。
-指標を消す正冪 $F^N$ を取り、
-この定理と Theorem~\ref{bor:all-supported-products} を適用すると、
+指標を消す正冪 $F^N$ を取る。
+引用した定理は、整数 principal part を持つ入力を与えるので、
+Theorem~\ref{bor:all-supported-products} を適用すると、
 $F^N=C_1\Phi_{168}^{\,Na}$ を得る。
 $a$ は $F$ の一般の $H_2$ 上の整数位数である。
 重みも比較すると $\operatorname{wt}(F)=168a$ であり、
@@ -493,32 +495,32 @@ $E_8$ と $A_2$ の Coxeter 数はそれぞれ $30$ と $3$ である。
 \label{bor:ring-consequence}
 
 \begin{proposition}\label{bor:normalization}
-$A=A(\Gamma)$、$B=A(\Gamma_0)$ とおき、
-$D_{336}=\Phi_{168}^2\in A_{336}$ とする。
+$R=A(\Gamma)$、$\mathcal A=A(\Gamma_0)$ とおき、
+$D_{336}=\Phi_{168}^2\in R_{336}$ とする。
 次数 $168$ の変数 $T$ を用いると
 \[
- B=\overline{\,A[T]/(T^2-D_{336})\,}
+ \mathcal A=\overline{\,R[T]/(T^2-D_{336})\,}
 \]
 が成り立つ。右辺は
-$\operatorname{Frac}(A)(\Phi_{168})$ 内での整閉包である。
+$\operatorname{Frac}(R)(\Phi_{168})$ 内での整閉包である。
 この主張は右辺の二次超曲面環自体が正規であるとは述べていない。
 \end{proposition}
 
 \begin{proof}
-通常の保型形式環 $B$ は正規である。
+通常の保型形式環 $\mathcal A$ は正規である。
 これは正規な period cone 上で、整関係を満たす有理保型形式に
 余次元一の極がなく、正規性と Koecher の原理で延長すること、
 または Baily--Borel の保型形式環の構成から従う。
-有限群 $\Gamma/\Gamma_0$ は $B$ に作用し、不変部分環は $A$ である。
-従って $B$ は $A$ 上整かつ有限である。
+有限群 $\Gamma/\Gamma_0$ は $\mathcal A$ に作用し、不変部分環は $R$ である。
+従って $\mathcal A$ は $R$ 上整かつ有限である。
 $\Phi_{168}$ はこの群の非自明な指標で変換するので、
 \[
- [\operatorname{Frac}B:\operatorname{Frac}A]=2,\qquad
- \operatorname{Frac}B=\operatorname{Frac}A(\Phi_{168}).
+ [\operatorname{Frac}\mathcal A:\operatorname{Frac}R]=2,\qquad
+ \operatorname{Frac}\mathcal A=\operatorname{Frac}(R)(\Phi_{168}).
 \]
-$A[\Phi_{168}]\subset B$ は $A$ 上整であり、
-$B$ の正規性と整性の推移性から、
-$B$ は $A[\Phi_{168}]$ の上記体内での整閉包と一致する。
+$R[\Phi_{168}]\subset\mathcal A$ は $R$ 上整であり、
+$\mathcal A$ の正規性と整性の推移性から、
+$\mathcal A$ は $R[\Phi_{168}]$ の上記体内での整閉包と一致する。
 \end{proof}
 
 \begin{remark}\label{bor:cone-versus-proj}
@@ -545,7 +547,8 @@ $\Phi_{168}$ はその支持を持つが両成分を同じ重複で定義しな�
 
 以下では、定理\ref{per:ring-comparison}を用いて係数判別式を
 $D_{336}$ と同定し、上の二次正規化を具体的な有限加群として表示する。
-全環の有限生成元・全関係イデアルの列挙は、その後に残る課題である。
+全指標環の有限生成元と関係は第\ref{inv:source-presentation}節で指定する。
+その最小生成族と最小関係の決定、および関係係数の全展開は残る。
 \end{remark}
 
 \subsection{係数判別式の因子と大域式}
@@ -724,7 +727,9 @@ Baily--Borel境界の余次元が少なくとも11であること、
 
 $F\in M_k(\Gamma,\det)$ に対し $n=F/\Phi_{168}$ は重さ $k-168$ の
 自明指標の有理保型形式である．
-命題\ref{bor:normalization}より $n\in\operatorname{Frac}A=\operatorname{Frac}R$ とみなせる．$H_2$ では反射が period cone の点自体を固定するため，
+命題\ref{bor:normalization}より $n\in\operatorname{Frac}R$ とみなせる．
+ここで $A=R_{\mathrm{even}}$ の分数体とは同一視しない．
+$H_2$ では反射が period cone の点自体を固定するため，
 $F$ は全ての重さで少なくとも一次消える．従って比 $n$ は $H_2$ で正則である．
 それ以外の $H_6$ 外の因子でも極を持たないので $n\in T$ となる．
 $H_6$ においては $\Phi_{168}$ の位数が $27$ なので，$n$ の極の位数は高々 $27$，
@@ -785,13 +790,13 @@ $N\to\Phi_{168}N$ の次数168の加群同型で移せば残りの主張を得�
 また、その determinant 部分には重さ $249$ の加群生成元が必ず現れる。
 \end{corollary}
 \begin{proof}
-$A(\Gamma_0)=R\oplus M$、$M=\Phi_{168}N$ と置く。
-非分解商の determinant 部分は $M/R_+M$ なので、
+$\mathcal A=A(\Gamma_0)=R\oplus\Phi_{168}N$ と置く。
+非分解商の determinant 部分は $\Phi_{168}N/R_+(\Phi_{168}N)$ なので、
 命題\ref{inv:boundary-computed-lower-bound}から少なくとも660次元である。
-$M$ の最小重さは168だから、重さ336未満では $M^2$ の寄与はない。
-従って $R$ の重さ56以下の232個の非分解元も
+$\Phi_{168}N$ の最小重さは168だから、重さ336未満ではその平方の寄与はない。
+従って $R$ の重さ51以下の232個の非分解元も
 この非分解商で独立に残り、$660+232=892$ を得る
-（命題\ref{inv:even-module-computation}）。
+（系\ref{odd:minimal-generators-and-relation-bounds}）。
 最後の主張は注意\ref{inv:boundary-det-high-weights}の
 $\Phi_{168}Z^{12}W$ の非分解性による。
 \end{proof}

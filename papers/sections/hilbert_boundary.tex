@@ -1,0 +1,573 @@
+% !TeX root = ../e14.tex
+% 現行稿 2026-11-28 / v0.33
+\section{Hilbert級数と境界極の加群}
+\label{inv:hilbert-boundary}
+\subsection{Hilbert 級数の定数項公式}\label{inv:bounded}
+$B$ の二変数 Hilbert 級数を
+\[
+ \mathcal B(t,u)=
+ \frac{1}{(1-t^3u)
+ \prod_{i=0}^{5}(1-t^4u^{i-4})
+ \prod_{j=0}^{7}(1-t^6u^{j-6})}
+\]
+とする．$u$ に関する定数項を $\operatorname{CT}_u$ と書く．
+\begin{proposition}\label{inv:hilbert}
+$R$ の Hilbert 級数は，形式冪級数として
+\begin{equation}\label{inv:hilbert-formula}
+ \operatorname{Hilb}_R(t)=
+ \operatorname{CT}_u\bigl((1-u^{-1})\mathcal B(t,u)\bigr)+t^3
+\end{equation}
+で与えられる．
+\end{proposition}
+\begin{proof}
+$B=B_0\oplus cB_0$ に分け，$B_0$ を $a$-次数 $a$，$b$-次数 $b$ ごとに見る．
+線形導分 $D$ は
+$\operatorname{Sym}^a(V_5)\otimes\operatorname{Sym}^b(V_8)$
+の $\mathfrak{sl}_2$ 上昇作用素である．
+ここで $V_n$ は最高重さ $n$ の既約表現である．
+通常の $\mathfrak{sl}_2$ 重さと $2\ell$ の差は $3a+4b$ である．
+偶数部分では最高重さ $3a+4b$，奇数部分 $cB_0$ では最高重さ
+$3a+4b-2$ の重複度が $R$ の次元を与える．
+この数が非負なら，最高重さの重複度は当該重さ空間の次元から
+二つ上の重さ空間の次元を引いた値に等しい．
+唯一の例外は奇数部分 $a=b=0$，すなわち $c$ の重さ $3$ であり，
+差分が $-1$ となるので $t^3$ を加えて補正する．
+これが \eqref{inv:hilbert-formula} である．
+\end{proof}
+
+\subsection{Hilbert 級数の有理式と Cohen--Macaulay 性の障害}
+\label{inv:hilbert-rational-section}
+有限個の正整数からなる多重集合 $W$ に対し
+$D_W(t)=\prod_{d\in W}(1-t^d)$ と置き，次の三つの集合を用いる：
+\begin{align*}
+ W_3&=(1,4,6,7,9,10,12,13,15,16,18,21,24),\\
+ W_4&=(1,2,6,8,10,12,14,16,18,20,22,26,30),\\
+ W_6&=(2,3,4,10,12,16,18,22,24,28,30,36,42).
+\end{align*}
+これらは以下の留数の分母を記録するものであり，$R$ の生成元や
+斉次パラメータ系の次数を表すものではない．
+
+\begin{theorem}\label{inv:hilbert-rational}
+係数半不変式環 $R$ の Hilbert 級数は
+\begin{equation}\label{inv:hilbert-rational-formula}
+ H_R(t)=t^3+\frac{1}{D_{W_3}(t)}
+              -\frac{t}{D_{W_4}(t)}
+              +\frac{t^5}{D_{W_6}(t)}
+\end{equation}
+である．特に $\dim R=13$ であり，
+\begin{equation}\label{inv:hilbert-leading-pole}
+ \lim_{t\to1}(1-t)^{13}H_R(t)
+ =\frac{691}{5164940132352000}.
+\end{equation}
+さらに有理関数として $t=\infty$ における多項式部分は $t^3$ である．
+\end{theorem}
+\begin{proof}
+命題~\ref{inv:hilbert} の定数項を計算する．$0<t<1$ を十分小さく取り，
+\[
+ I(t,u)=\frac{(1-u^{-1})\mathcal B(t,u)}{u}
+\]
+を $u$ の有理関数と見る．$|u|=1$ 上で各幾何級数が絶対収束するので，
+この円周上の積分は定数項に一致する．
+$\mathcal B$ における正の $u$ 重さは三変数 $c,a_5,b_7$ の $1$ だけであり，
+円周の外側の有限極は $u=t^{-3},t^{-4},t^{-6}$ の三つの単純極である．
+負の $u$ 重さの絶対値の和は
+$1+2+3+4+1+2+3+4+5+6=31$ だから，$u=0$ では $I(t,u)=O(u^{29})$ である．
+また $u=\infty$ では $I(t,u)=O(u^{-4})$ であり，無限遠の留数は零である．
+従って定数項は，三つの外側の極における留数の和に $-1$ を掛けたものになる．
+
+$E=\{3,4,6\}$ と置くと，$u=t^{-d}$ における寄与は
+\begin{equation}\label{inv:exterior-residue}
+ -\operatorname{Res}_{u=t^{-d}} I(t,u)\,du
+ =\frac{1-t^d}{
+ (1-t^4)(1-t^6)
+ \displaystyle\prod_{e\in E\setminus\{d\}}(1-t^{e-d})
+ \displaystyle\prod_{r=1}^{4}(1-t^{4+rd})
+ \displaystyle\prod_{s=1}^{6}(1-t^{6+sd})}.
+\end{equation}
+負の指数を $1-t^{-n}=-t^{-n}(1-t^n)$ により直し，
+分子の $1-t^d$ を一つの分母因子と約分すると，$d=3,4,6$ の寄与は順に
+$D_{W_3}^{-1},-tD_{W_4}^{-1},t^5D_{W_6}^{-1}$ となる．
+命題~\ref{inv:hilbert} の例外補正 $t^3$ を加えれば
+\eqref{inv:hilbert-rational-formula} を得る．
+これは有限個の係数から補間した式ではなく，全次数の定数項公式の評価である．
+
+三つの集合はいずれも $13$ 個の重さを持つので，$t=1$ における極の次数は
+高々 $13$ である．その最高極の係数は
+\[
+ \frac{1}{5135593881600}
+ -\frac{1}{15941173248000}
+ +\frac{1}{556224321945600}
+ =\frac{691}{5164940132352000}>0
+\]
+であるから，実際に $13$ 位の極を持つ．
+有限生成正次数付き代数の Hilbert 級数の極次数は Krull 次元に等しく，
+命題~\ref{inv:finite} と合わせて $\dim R=13$ が従う．
+最後に $\sum W_3=156$，$\sum W_4=185$，$\sum W_6=247$ なので，
+三つの留数項は無限遠で順に $O(t^{-156}),O(t^{-184}),O(t^{-242})$ である．
+従って $H_R(t)=t^3+O(t^{-156})$ である．
+\end{proof}
+
+\begin{corollary}\label{inv:not-cm}
+$R$ は Cohen--Macaulay 環ではない．従って Gorenstein 環でも完全交叉環でもない．
+また，どの整数 $e$ に対しても
+\begin{equation}\label{inv:no-reciprocity}
+ H_R(t^{-1})=(-1)^{13}t^eH_R(t)
+\end{equation}
+は成立しない．
+\end{corollary}
+\begin{proof}
+もし $R$ が Cohen--Macaulay なら，正次数の斉次パラメータ系
+$h_1,\ldots,h_{13}$ は正則列である．$d_i=\deg h_i>0$ と置くと
+\[
+ H_R(t)=\frac{H_{R/(h_1,\ldots,h_{13})}(t)}
+                   {\prod_{i=1}^{13}(1-t^{d_i})}.
+\]
+分子は有限次元次数付きベクトル空間の Hilbert 多項式であり，その最高係数は正である．
+一方，分母の最高係数は $(-1)^{13}=-1$ であるから，
+右辺の無限遠での最高項の係数は負である．
+これは定理~\ref{inv:hilbert-rational} の最高項 $+t^3$ と矛盾する．
+完全交叉環は Gorenstein，Gorenstein 環は Cohen--Macaulay なので前半が従う．
+後半は $t\to0$ で比較すればよい．左辺は $t^{-3}+O(t^{156})$，
+右辺は $-t^e(1+O(t^8))$ であるため，次数も係数も同時には一致しない．
+\end{proof}
+
+\begin{corollary}\label{inv:even-canonical}
+偶数部分環 $R^{\mathrm{ev}}$ は，現在の $k$-次数で $a$-不変量 $-156$ を持つ．
+その標準加群の Hilbert 級数の最初の項は
+\[
+ H_{\omega_{R^{\mathrm{ev}}}}(t)
+ =t^{156}+t^{158}+2t^{160}+3t^{162}+O(t^{164})
+\]
+である．従って標準加群は少なくとも $7$ 個の斉次生成元を必要とし，
+$R^{\mathrm{ev}}$ も Gorenstein 環ではない．
+\end{corollary}
+\begin{proof}
+$R$ はその偶数 Veronese 部分環上有限だから，$\dim R^{\mathrm{ev}}=13$ である．
+命題~\ref{inv:reductive-realization} の Cohen--Macaulay 性を使い，
+斉次パラメータの多項式環上での有限自由分解を双対化すると
+\[
+ H_{\omega_{R^{\mathrm{ev}}}}(t)
+ =(-1)^{13}H_{R^{\mathrm{ev}}}(t^{-1}),\qquad
+ H_{R^{\mathrm{ev}}}(t)=\frac{H_R(t)+H_R(-t)}{2}
+\]
+を得る．定理~\ref{inv:hilbert-rational} を無限遠で展開すると，
+$t^3$ の項は偶数射影で消え，$D_{W_3}$ の項が
+\[
+ H_{R^{\mathrm{ev}}}(t)
+ =-t^{-156}(1+t^{-2}+2t^{-4}+3t^{-6}+O(t^{-8}))
+\]
+を与える．他の二項はこの範囲に寄与しない．
+標準加群の最小非零次数は $156$ なので $a$-不変量は $-156$ である．
+$R^{\mathrm{ev}}$ の正次数部分は重さ $8$ から始まるため，
+標準加群の重さ $156$ から $162$ までの部分は正次数元との積では生成されない．
+その次元の和は $1+1+2+3=7$ であり，最後の主張が従う．
+\end{proof}
+
+\begin{remark}\label{inv:rational-fraction-check}
+一つの既約分数としての表示も有限の整数多項式演算で再現できる．
+$D(0)=1$ と規格化した
+\[
+ D=\operatorname{lcm}(D_{W_3},D_{W_4},D_{W_6}),\qquad
+ N=t^3D+D/D_{W_3}-tD/D_{W_4}+t^5D/D_{W_6}
+\]
+に対し，$\gcd(N,D)=1$，$\deg D=287$，$\deg N=290$ を
+\texttt{scripts/verify\_hilbert\_rational.py} の厳密多項式計算で確認した．
+同じ実装は三留数の簡約と最高極の係数を確認し，既存の独立な
+$\mathfrak{sl}_2$ 文字展開と重さ $32$ まで一致する．
+この有限比較は留数による全次数の証明とは別の検算であり，
+保型形式環と $R$ の比較を与えるものではない．
+また一つ下の Laurent 係数は
+\[
+ H_R(t)=\frac{691}{5164940132352000}
+ \left((1-t)^{-13}+\frac{460}{7}(1-t)^{-12}\right)
+ +O\bigl((1-t)^{-11}\bigr)
+\]
+となる．
+\end{remark}
+
+\begin{remark}\label{inv:hilbert-completeness-criterion}
+この有理式を全生成性の判定に使う際には，候補生成元が実際に張る部分環の
+Hilbert 級数を知る必要がある．具体的な $f_1,\ldots,f_m\in R$ に対し，
+\[
+ S=\mathbb C[X_1,\ldots,X_m],\qquad
+ I=\ker\bigl(S\longrightarrow B,\ X_i\longmapsto f_i\bigr)
+\]
+とする．消去計算などでこの実際の核 $I$ を求め，
+$H_{S/I}(t)=H_R(t)$ を有理関数として示せれば，
+$S/I\hookrightarrow R$ が各次数で同じ有限次元を持つため $S/I\simeq R$ が従う．
+候補関係式のイデアル $J\subset I$ について
+$H_{S/J}=H_R$ と確認しただけでは，$J=I$ も全生成性も結論できない．
+また本系の非 Cohen--Macaulay 性により，$13$ 個の斉次パラメータからなる
+多項式部分環上の有限自由加群分解を仮定した停止判定は使えない．
+\end{remark}
+
+\subsection{境界極を許す係数加群}\label{inv:boundary-module-section}
+局所環 $S,T$ を共通の次数付き分数体内で考え，$R$-加群
+\begin{equation}\label{inv:boundary-module-definition}
+ N=T\cap z^{-27}S
+\end{equation}
+を定める．$T$ は正次数の多項式環なので $N_k=0$ ($k<0$) である．
+まず係数環内の代数的な加群として扱い，保型形式のdeterminant部分との
+同定はBorcherds節で行う．
+
+\begin{proposition}\label{inv:boundary-module}
+$\mathcal K=\ker(D|_B)$ とし，その $\ell=27$ の部分を $\mathcal K^{(27)}$ と書くと，
+\begin{equation}\label{inv:boundary-module-transfer}
+ N=c^{-27}\mathcal K^{(27)}
+\end{equation}
+である．この等式は $R$-加群の同型を与え，$k$-次数を $-81$ だけずらす．
+特に $N$ は有限生成 $R$-加群である．その Hilbert 級数は
+\begin{equation}\label{inv:boundary-module-hilbert}
+ H_N(t)=\frac{1}{D_{W_3}(t)}
+             -\frac{t^{28}}{D_{W_4}(t)}
+             +\frac{t^{86}}{D_{W_6}(t)}
+\end{equation}
+であり，次の有理関数の恒等式が成立する：
+\begin{equation}\label{inv:boundary-module-reciprocity}
+ t^{156}H_N(t)=-H_R(t^{-1})+t^{-3}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+$n\in N$ に対し $p=c^{27}n$ と置く．$n\in T$ より
+$p\in B[c^{-1}]$ であり，$n=z^{-27}s$ ($s\in S$) より
+$p=a_5^{27}s\in B[a_5^{-1}]$ である．$B$ は多項式環，$(a_5,c)$ の余次元は $2$
+なので，この二つの局所環の交差は $B$ である．従って $p\in B$ であり，
+$D(p)=0$，$\ell(p)=27$ となる．逆に $p\in\mathcal K^{(27)}$ なら
+$c^{-27}p\in T$ で，$z^{27}c^{-27}p=a_5^{-27}p\in S$ だから
+\eqref{inv:boundary-module-transfer} を得る．
+
+有限生成性も代数的に従う．有限生成環 $\mathcal K$ に
+$\ell(w)=-27$ の変数を加えた $\mathcal K[w]$ のトーラス不変式環は有限生成である．
+生成元を $w$-次数に関して斉次に選べば，その $w$-次数 $1$ の部分
+$\mathcal K^{(27)}w$ は $w$-次数 $0$ の部分 $R$ 上有限生成となる．
+
+$B=B_0\oplus cB_0$ を $a$-次数 $a$，$b$-次数 $b$ で分解すると，
+$\ell=27$ の核を数える最高重さはそれぞれ
+$54+3a+4b$ と $52+3a+4b$ である．両者は常に非負なので，
+命題~\ref{inv:hilbert} に現れた例外補正は今回はない．従って
+\[
+ H_N(t)=t^{-81}\operatorname{CT}_u
+ \bigl(u^{-27}(1-u^{-1})\mathcal B(t,u)\bigr).
+\]
+定理~\ref{inv:hilbert-rational} の積分関数に $u^{-27}$ を掛けると，
+$u=0$ では $O(u^2)$，無限遠では $O(u^{-31})$ となる．
+外側の三つの極 $u=t^{-d}$ の留数に掛かる因子は $t^{27d}$ である．
+さらに $t^{-81}$ を掛けると，$d=3,4,6$ の項の指数は順に
+$0,28,86$ となり，\eqref{inv:boundary-module-hilbert} を得る．
+最後に，三分母はいずれも $13$ 個の Euler 因子からなり，
+$D_W(t^{-1})=-t^{-\sum W}D_W(t)$ である．
+$\sum W_3=156$，$\sum W_4=185$，$\sum W_6=247$ を
+\eqref{inv:hilbert-rational-formula} に代入すれば
+\eqref{inv:boundary-module-reciprocity} が従う．
+\end{proof}
+
+\begin{corollary}\label{inv:boundary-module-low-weights}
+$0\leq k\leq27$ で $N_k=T_k$ である．また，$N$ のどの最小斉次 $R$-生成系も
+重さ $0$ から $7$ までだけで $15$ 個の元を必要とする．
+$N/R_+N$ のこの範囲の基底は次の単項式で与えられる：
+\[
+\begin{array}{c|l}
+ \text{重さ}&\text{基底}\\\hline
+ 0\leq k\leq3&t_1^k\\
+ 4&t_1^4,\ t_4\\
+ 5&t_1^5,\ t_1t_4\\
+ 6&t_1^6,\ t_1^2t_4,\ t_6\\
+ 7&t_1^7,\ t_1^3t_4,\ t_1t_6,\ t_7
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+$H_T=D_{W_3}^{-1}$ であり，\eqref{inv:boundary-module-hilbert} の第二項は重さ $28$，
+第三項は重さ $86$ から始まる．従って $N\subset T$ の各次数の次元が
+重さ $27$ までは等しく，$N_k=T_k$ である．
+さらに $R_+$ は重さ $8$ から始まり，$N$ に負次数はないので，
+重さ $7$ 以下では $R_+N$ が零である．表示した $T$ の単項式は
+各重さの基底であり，その総数は $4+2+2+3+4=15$ である．
+\end{proof}
+
+
+\subsection{二次元の退化面と境界加群の生成元数}
+\label{inv:boundary-surface-section}
+以下の評価は $t_1$ 軸への評価を二次元へ拡張するものである。
+元の係数に
+\[
+ a_5=A,\qquad b_7=8B,\qquad c=1,
+ \qquad a_0=\cdots=a_4=b_0=\cdots=b_6=0
+\]
+を代入し、$c$-chart の平行移動 $x\mapsto x-B$ を行う。
+得られる二式は
+\[
+ k_8=A(x-B)^5,\qquad
+ k_{12}=(x-B)^8+8B(x-B)^7
+\]
+であり、これによって次数付き環準同型
+\[
+ \rho:T\longrightarrow\mathbb C[A,B],\qquad
+ \deg A=1,\quad\deg B=3
+\]
+が定まる。
+
+\begin{proposition}\label{inv:boundary-surface-image}
+$\rho(T)=\mathbb C[A,AB,B^2,B^3]$ であり、$\rho(R_+)=0$ である。
+また任意の整数 $m\geq0$ に対して
+\[
+ N^{(m)}=T\cap z^{-m}S
+\]
+と置くと、ベクトル空間として
+\begin{equation}\label{inv:boundary-surface-truncation}
+ \rho(N^{(m)})
+ =\left\langle A^iB^j:
+ i,j\geq0,\ i+j\leq m,\ (i,j)\ne(0,1)\right\rangle_{\mathbb C}
+\end{equation}
+である。特に右辺は $N^{(m)}/R_+N^{(m)}$ の次数付き商である。
+\end{proposition}
+\begin{proof}
+直接展開すると
+\[
+ \rho(t_1)=A,\quad \rho(t_4)=-5AB,\quad
+ \rho(t_6)=-28B^2,\quad\rho(t_9)=112B^3.
+\]
+その他の $T$ 生成元の像も、非零定数倍の $AB^j$ または $B^j$ で、
+後者では $j\geq2$ である。従って $T$ の像は表示した単項式環になる。
+元の係数で代入後に残る $a_5,b_7,c$ は全て $\ell$-重さ $1$ である。
+$R_+$ の元は $\ell$-重さ零で正の $k$-重さを持つから、これら三変数だけの
+単項式を含まず、この代入で零になる。平行移動不変性から $\rho(R_+)=0$ が従う。
+
+$S$ 側で $s_2$ 以外の全ての $s$ 座標を零にする準同型を
+$\sigma:S\to\mathbb C[z,s_2]$ とする。$A\ne0$ で二つの代入は
+\[
+ z=A^{-1},\qquad s_2=B/A
+\]
+によって一致する。従って $n\in N^{(m)}$ に対して
+\[
+ \sigma(z^m n)=z^m\rho(n)(z^{-1},s_2z^{-1}).
+\]
+右辺で $A^iB^j$ は $s_2^jz^{m-i-j}$ に移る。
+異なる $(i,j)$ は異なる Laurent 単項式に移るので、左辺が多項式であることから
+$\rho(n)$ に現れる全ての単項式は $i+j\leq m$ を満たす。
+$\rho(T)$ の単項式には $B$ が含まれないので、右辺への包含を得る。
+
+逆包含のため
+\[
+ X=t_1,\qquad Y=-\frac{t_4}{5},\qquad
+ Z=-\frac{t_6}{28},\qquad W=\frac{t_9}{112}
+\]
+と置く。その $S[z^{-1}]$ における表示は
+\begin{align*}
+ X&=z^{-1},&Y&=s_2z^{-2},\\
+ Z&=s_2^2z^{-2}-\frac{s_6}{28},&
+ W&=s_2^3z^{-3}-\frac{3s_6s_2}{56z}+\frac{s_{10}z}{112}.
+\end{align*}
+従って $z=0$ における極次数の上界は順に $1,2,2,3$ である。
+許された $(i,j)$ に対して
+\begin{equation}\label{inv:boundary-explicit-family}
+ U_{ij}=
+ \begin{cases}
+ X^i Z^{j/2},& j\text{ が偶数},\\
+ X^iZ^{(j-3)/2}W,& j\geq3\text{ が奇数},\\
+ X^{i-1}Y,& j=1,\ i\geq1
+ \end{cases}
+\end{equation}
+と定める。これは $T$ の元で、極次数は高々 $i+j\leq m$ だから
+$N^{(m)}$ に属する。また $\rho(U_{ij})=A^iB^j$ である。
+これで逆包含も得られ、最後の主張は $\rho(R_+)=0$ から従う。
+\end{proof}
+
+\begin{corollary}\label{inv:boundary-surface-lower-bound}
+$N=N^{(27)}$ は $R$-加群として少なくとも $405$ 個の斉次生成元を必要とする。
+式\eqref{inv:boundary-explicit-family} の $405$ 元は
+$N/R_+N$ で線形独立であり、重さは $i+3j$ である。
+また $R^{\mathrm{ev}}$ 上では、$N^{\mathrm{ev}}$ は少なくとも $196$ 個、
+$N^{\mathrm{odd}}$ は少なくとも $209$ 個の斉次生成元を必要とする。
+重さ $78$ の $Z^{13}$ と重さ $81$ の $Z^{12}W$ はそれぞれ非分解である。
+\end{corollary}
+\begin{proof}
+$i+j\leq27$ の非負整数対は $28\cdot29/2=406$ 個あり、$(0,1)$ を除くと $405$ 個となる。
+その像は異なる単項式だから、$R_+N$ を法として線形独立である。
+$i+3j\equiv i+j\pmod2$ なので、偶数重さの個数は
+\[
+ \sum_{r=0}^{13}(2r+1)=196
+\]
+であり、奇数重さの個数は $405-196=209$ である。
+$R^{\mathrm{ev}}_+$ の像も零だから同じ独立性を使える。
+最後の二元の像は $B^{26}$ と $B^{27}$ であり、許された単項式に含まれる。
+\end{proof}
+
+\begin{remark}\label{inv:boundary-det-high-weights}
+周期比較と determinant 加群の同定により、$\Phi_{168}U_{ij}$ は
+重さ $168+i+3j$ の具体的な正則 determinant 形式を与える。
+これら $405$ 元は $R$-加群として非分解であり、$H_6$ の一般点での消失次数は
+$27-i-j$ である。最後の主張は $U_{ij}$ の $z=0$ での最高極係数が
+$s_2^j$ であることから従う。特に重さ $246$ の
+$\Phi_{168}Z^{13}$ と重さ $249$ の $\Phi_{168}Z^{12}W$ は非分解である。
+前者は $H_6$ 上で一次消え、後者は一般点で非零である。
+\end{remark}
+
+\begin{proposition}[有限範囲の厳密計算による改善]
+\label{inv:boundary-computed-lower-bound}
+$g_k=\dim(N/R_+N)_k$、
+$e_k=\dim(N/R^{\mathrm{ev}}_+N)_k$、
+$r_k=\dim\rho(N)_k$ と置く。$0\leq k\leq48$ における厳密な値は次の通りである。
+\begin{center}\small
+\begin{tabular}{c|rrrrrrrrrrrrrr}
+$k$&0&1&2&3&4&5&6&7&8&9&10&11&12&13\\\hline
+$g_k$&1&1&1&1&2&2&3&4&4&5&6&7&7&9\\
+$e_k$&1&1&1&1&2&2&3&4&4&5&6&7&7&10\\
+$r_k$&1&1&1&1&2&2&3&3&3&4&4&4&5&5
+\end{tabular}
+
+\medskip
+\begin{tabular}{c|rrrrrrrrrrrrrr}
+$k$&14&15&16&17&18&19&20&21&22&23&24&25&26&27\\\hline
+$g_k$&8&10&10&10&11&12&12&14&14&14&15&16&16&17\\
+$e_k$&8&10&10&12&11&15&12&15&14&15&15&19&16&19\\
+$r_k$&5&6&6&6&7&7&7&8&8&8&9&9&9&10
+\end{tabular}
+
+\medskip
+\begin{tabular}{c|rrrrrrrrrrrrr}
+$k$&28&29&30&31&32&33&34&35&36&37&38&39&40\\\hline
+$g_k$&17&17&17&18&17&18&17&17&16&17&15&16&15\\
+$e_k$&17&17&17&19&17&19&17&17&16&17&15&16&15\\
+$r_k$&9&9&9&9&8&9&8&8&8&8&7&8&7
+\end{tabular}
+
+\medskip
+\begin{tabular}{c|rrrrrrrr}
+$k$&41&42&43&44&45&46&47&48\\\hline
+$g_k$&15&14&15&13&14&13&13&12\\
+$e_k$&15&14&15&13&14&13&13&12\\
+$r_k$&7&7&7&6&7&6&6&6
+\end{tabular}
+\end{center}
+従って
+\[
+ \mu_R(N)\geq660,\qquad
+ \mu_{R^{\mathrm{ev}}}(N^{\mathrm{ev}})\geq321,\qquad
+ \mu_{R^{\mathrm{ev}}}(N^{\mathrm{odd}})\geq354.
+\]
+これらは下界であり、全生成元数を決定する主張ではない。
+\end{proposition}
+\begin{proof}
+表の計算は \texttt{scripts/compute\_boundary\_module.py} に
+\texttt{--max-weight 48} を指定して再現する。
+入力は既存の核計算コードが与える $R$ の生成元の係数であるが、入力の
+正しさと使用する次数での完全性を次のように再検証する。
+各多項式の二重次数と $D$ による消滅を整数演算で確認し、$T$ へ制限する。
+重さ $k\leq48$ ごとに、入力生成元の全単項式積の像の行列の階数を
+$\mathbb Q$ 上で求め、その値が定理\ref{inv:hilbert-rational}の
+$\dim R_k$ と一致することを確認する。$R\hookrightarrow T$ は単射だから、
+これにより使用範囲の $R_k$ が実際に全て張られている。
+
+$k\leq27$ では $N_k=T_k$ を用いる。
+$28\leq k\leq48$ では式\eqref{inv:boundary-module-transfer}に従って
+\[
+ N_k=c^{-27}\ker\bigl(D:B_{k+81,27}\longrightarrow B_{k+81,28}\bigr)
+\]
+の全核を、五次係数次数ごとの有理行列から直接構成する。
+核基底の各元について二重次数と $D=0$ を再検証し、その $T$ への像の
+独立性と式\eqref{inv:boundary-module-hilbert}の次元への一致も確認する。
+この範囲の $\dim N_k$ は
+\[
+\begin{array}{c|rrrrrrrrrrrrr}
+k&28&29&30&31&32&33&34&35&36&37&38&39&40\\\hline
+\dim N_k&192&219&254&293&337&384&443&502&574&655&742&839&954
+\end{array}
+\]
+\[
+\begin{array}{c|rrrrrrrr}
+k&41&42&43&44&45&46&47&48\\\hline
+\dim N_k&1075&1212&1370&1537&1727&1939&2171&2424
+\end{array}
+\]
+であり、例えば $\dim T_{28}=193$、$\dim T_{44}=1574$ とは異なる。
+この範囲で $T_k$ の全単項式を $N_k$ の基底として代用していない。
+
+$R$ の各生成元に対応する低次の $N$ の全基底を掛け、その積が $N_k$ に
+含まれることを確認する。それらの係数行列の階数を $\dim N_k$ から引けば $g_k$ を得る。
+偶数部分の環は、入力の偶数重さ生成元と、奇数重さ生成元二つの積で
+使用範囲まで生成される。同じ方法により $e_k$ を得る。
+出力は核の源係数、非分解商の代表、各積の階数と所属の検算を含む。
+浮動小数や有限体での階数推定は用いない。
+
+$\sum_{k=0}^{48}g_k=558$、$\sum_{k=0}^{48}r_k=303$ だから、
+系\ref{inv:boundary-surface-lower-bound}の全次数の下界を、この範囲だけ実際の次元に
+置き換えると $405+(558-303)=660$ となる。
+偶数の $k\leq48$ では $\sum e_k=276$、$\sum r_k=151$ であるから
+$196+(276-151)=321$、奇数では対応する和が $297,152$ なので
+$209+(297-152)=354$ となる。
+したがって明示的な405元の非分解族を保持したまま、有限範囲の余分な
+独立元を加えて下界を得ている。
+\end{proof}
+
+\begin{proposition}[境界加群の二十七の明示的な追加類]
+\label{inv:boundary-extra-explicit}
+式\eqref{inv:boundary-explicit-family}の $X,Y,Z,W$ を使い、
+\[
+ V_{10}=YZ-XW,\qquad V_{13}=YW-XZ^2
+\]
+と置く。$k=45,46,47,48$ に対し、次の表の単項式
+$X^aZ^bV_d$ の集合を $\mathcal V_k$ とする。
+\begin{center}
+\begin{tabular}{c|c|c|c|c|c}
+$k$&$d$&$a$&$b$&$r$ の範囲&$H_6$ での消失次数\\\hline
+45&13&$2+6r$&$5-r$&$0\le r\le3$&$12-4r$\\
+45&10&$5+6r$&$5-r$&$0\le r\le2$&$10-4r$\\
+46&10&$6r$&$6-r$&$0\le r\le3$&$13-4r$\\
+46&13&$3+6r$&$5-r$&$0\le r\le2$&$11-4r$\\
+47&10&$1+6r$&$6-r$&$0\le r\le3$&$12-4r$\\
+47&13&$4+6r$&$5-r$&$0\le r\le2$&$10-4r$\\
+48&10&$2+6r$&$6-r$&$0\le r\le2$&$11-4r$\\
+48&13&$5+6r$&$5-r$&$0\le r\le2$&$9-4r$
+\end{tabular}
+\end{center}
+最後の列は $\Phi_{168}X^aZ^bV_d$ の一般点での消失次数である。
+各 $\mathcal V_k$ は $(N/R_+N)_k$ における $\rho$ の核の基底を与え、
+その元数は順に $7,7,7,6$ である。
+従って、これらの二十七の $R$-加群非分解類に $\Phi_{168}$ を掛けると、
+重さ213、214、215の正則 determinant 形式を各七つ、重さ216の形式を六つ得る。
+既存の $U_{ij}$ のうち $i+3j=k$ で、
+\[
+\begin{array}{c|cccc}
+k&45&46&47&48\\\hline
+i&0,3,\ldots,18&1,4,\ldots,16&2,5,\ldots,17&0,3,\ldots,15
+\end{array}
+\]
+を満たすものを $\mathcal V_k$ に加えると、それぞれの非分解商全体の基底になる。
+\end{proposition}
+\begin{proof}
+二次元退化面への評価では $Y=AB,Z=B^2,W=B^3,X=A$ となるから、
+$\rho(V_{10})=\rho(V_{13})=0$ である。
+$S[z^{-1}]$ では、正確に
+\begin{align*}
+ V_{10}&=\frac{s_6s_2}{56z^2}-\frac{s_{10}}{112},\\
+ V_{13}&=\frac{s_6s_2^2}{56z^3}
+       +\frac{7s_{10}s_2-s_6^2}{784z}
+\end{align*}
+となり、$z=0$ での極次数は2と3である。
+$p_{10}=2,p_{13}=3$ と書くと、表の各元の極次数は
+$a+2b+p_d\le27$ なので、各元は $N=T\cap z^{-27}S$ に属する。
+重さは $a+6b+d=k$ である。
+この議論では $V_{10}$ の二項の極次数4が2へ、
+$V_{13}$ の二項の極次数5が3へ下がる相殺を用いている。
+
+前命題の有理数計算が与える非分解商の代表と、ここに記載した族を比較する。
+各重さで、二組の多項式とその合併の係数行列の三つの階数は全て一致し、
+$k=45,46,47,48$ に対して順に $14,13,13,12$ となる。
+従って両者は多項式の線形空間として同じ基底を与え、非分解商でも基底となる。
+この小さな有理数行列による基底変換、重さ、上の Laurent 表示と極次数は
+\texttt{scripts/compute\_boundary\_module.py} が再現する。
+追加した $U_{ij}$ の評価像は異なる単項式 $A^iB^j$ であり、
+順に $7,6,6,6$ 次元の評価像全体を張る。
+残る $7,7,7,6$ 元が評価核の基底を与える。
+最後に determinant 加群との同定を使えば、$\Phi_{168}$ 倍についての主張が従う。
+\end{proof}
+
+\begin{remark}
+各元の最高極係数は非零なので、$\Phi_{168}$ を掛けた後の
+$H_6$ の一般点での消失次数は正確に $27-a-2b-p_d$ であり、表の最後の列を得る。
+特に $\Phi_{168}X^{20}Z^2V_{13}$ と $\Phi_{168}X^{19}Z^3V_{10}$ は、
+それぞれ重さ213と215の非分解形式で、$H_6$ の一般点で非零である。
+これらは評価像を利用した405元とは別の、評価核に属する具体的な追加類である。
+\end{remark}
+
