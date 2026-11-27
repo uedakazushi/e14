@@ -1,0 +1,236 @@
+% !TeX root = ../e14.tex
+\section{源係数の行列式による232変数の有限表示}
+\label{inv:source-presentation}
+源係数表 \path{certificates/inputs/generators.json.gz} に記録した232個の生成元を
+$f_1,\ldots,f_{232}$ と書く。これらを元の15変数の整数多項式とし、
+$S=\Q[X_1,\ldots,X_{232}]$、$\phi(X_i)=f_i$ とおく。
+以下の行列式は、生成元の係数だけで各関係多項式を指定する。
+関係空間の基底の選択や、未知の係数を含む連立方程式は入力に用いない。
+
+源変数の組を $u$ と書く。単項式 $u^m$ に加法的な次数
+$\beta(m)=(d,s)=(\sum_{j=0}^5m_{a_j},2\sum_{j=0}^7m_{b_j}+m_c)$
+を付けると、保型重さは $|\beta|=4d+3s$ であり、
+式\eqref{inv:derivation}の $D$ は $\beta$ を保つ。
+$f_i$ の次数を $b_i$ とし、
+$U_{\beta,h}$ を次数 $\beta$、トーラス重さ $\ell=h$ の源単項式の
+指数の辞書式順のリストとする。$U_\beta=U_{\beta,0}$ と略す。
+$D_\beta$ は $U_\beta$ から $U_{\beta,1}$ への導分行列である。
+$\beta=\alpha+b_i$ のとき $L_i$ を $U_\alpha$ から $U_\beta$ への
+$f_i$ による乗法行列とし、その $(n,m)$ 成分は $[u^{n-m}]f_i$ とする
+（負の指数があるときは零）。
+
+独立な源変数 $u,v$ と表示変数 $X$ を用い、列 $V_\beta(X)$ と
+対称整数行列 $G_\beta$ を次式で与える。$m,n\in U_\beta$ とする。
+\begin{align*}
+ V_{\beta,m}(X)&=[u^m]\frac{1}{1-\sum_i X_i f_i(u)},\\
+ (G_\beta)_{mn}&=[u^mv^n]\frac{1}{1-\sum_i f_i(u)f_i(v)},&
+ H_\beta&=G_\beta+D_\beta^{\mathsf T}D_\beta .
+\end{align*}
+分母はいずれも定数項1で、各係数は有限個の整数積和である。
+例えば $G_0=(1)$、正の次数では
+$G_\beta=\sum_i L_i G_{\beta-b_i}L_i^{\mathsf T}$ となる。
+添字が負の項は除く。$V_\beta$ にも同じ漸化式
+$V_\beta=\sum_i X_iL_iV_{\beta-b_i}$、$V_0=(1)$ がある。
+
+\begin{theorem}\label{inv:source-border-determinants}
+$1\le i\le232$、$\alpha\in\Z_{\ge0}^2$、$|\alpha+b_i|\le168$、
+$m\in U_\alpha$ を全て取り、$\beta=\alpha+b_i$ と置く。
+$e_m$ を標準列とすると、stable 群の自明指標環の有限表示は
+\[
+ A(\Gamma)\simeq\C[X_1,\ldots,X_{232}]/(r_{i,\alpha,m}),\qquad
+ r_{i,\alpha,m}=
+ \det\begin{pmatrix}
+ H_\beta & L_iG_\alpha e_m\\
+ V_\beta(X)^{\mathsf T} & X_i V_{\alpha,m}(X)
+ \end{pmatrix}.
+\]
+各式は重さ $|\beta|$ の整数係数多項式である。零式や従属な式も含める。
+\end{theorem}
+
+\begin{proof}
+次数 $\beta$ の順序付きの語 $w$ 全体について、$p_w$ を源での積の係数列、
+$X_w$ を可換変数での積とする。空語も認める。幾何級数の展開により
+$G_\beta=\sum_w p_wp_w^{\mathsf T}$、$V_\beta=\sum_w p_w X_w$。
+順序を忘れた際の多項係数は両式に同じだけ入る。
+系\ref{odd:minimal-generators-and-relation-bounds}と定義\ref{inv:ring}から
+これらの列は $\ker D_\beta$ を張る。生成元と行列が有理なので、
+複素数上の全生成から有理数上の同じ張り方が従う。
+実数上の通常の内積に関して $G_\beta$ は半正定値であり、
+像は $\ker D_\beta$、核はその直交補空間である。
+$D_\beta^{\mathsf T}D_\beta$ はこの直交補空間で正定値で
+$\ker D_\beta$ を消す。ゆえに $H_\beta$ は正定値で、
+$G_\beta H_\beta^{-1}$ は $\ker D_\beta$ への直交射影である。
+空行列の行列式は1とする。
+
+$v\in\ker D_\beta$ に
+$s_\beta(v)=V_\beta(X)^{\mathsf T}H_\beta^{-1}v$ を対応させる。
+$\phi(V_{\beta,m})$ の係数列は $G_\beta e_m$ なので
+$\phi(s_\beta(v))=v$（右辺を源多項式と同一視する）。
+表示した行列式を非零の定数 $\det H_\beta$ で割ると
+$X_iV_{\alpha,m}-s_\beta(L_iG_\alpha e_m)$ である。
+従って全式は元の15変数の多項式恒等式になる。
+
+これらの式が生成するイデアルを $J$ とする。添字 $m$ について
+$H_\alpha^{-1}v$ の各成分を係数に線形結合すると
+\[
+ X_i s_\alpha(v)\equiv s_\beta(L_i v)\pmod J
+ \quad(v\in\ker D_\alpha,\ |\beta|\le168).
+\]
+$s_0(1)=1$ から単項式の長さについて帰納すれば、重さ168以下の
+各斉次多項式 $F$（二重次数ごとに分解する）について
+$F\equiv s_\beta(\phi F)\pmod J$ となる。従ってこの範囲で
+$J_\beta=(\ker\phi)_\beta$。系\ref{odd:minimal-generators-and-relation-bounds}の
+232変数に対する関係上界168より、全次数で $J=\ker\phi$ である。
+最後に複素数へ係数を拡大し、定理\ref{per:ring-comparison}を用いる。
+\end{proof}
+
+この有限表示は行列式のまま各係数を指定する。重さ168までの関係を全て展開し、
+最小関係を選んだ一覧は別の計算となる。
+
+例えば重さ28、$(d,s)=(4,4)$ において、$X_{k,j}$ を源係数表の
+$F_{k,j}$ に対応させると、原始化によって
+\[
+ 7X_{13,1}X_{15,1}-3X_{14,1}X_{14,3}
+     +X_{14,2}X_{14,3}-5X_{14,3}^2=0
+\]
+を得る。このブロックの28単項式の像の階数は27である。
+一般の式数も生成元の係数を展開せずに数えられる。
+$B_{k,0}$ を定義\ref{inv:ring}の源成分とすると、添字の総数は
+\[
+ \sum_{i=1}^{232}\sum_{k=0}^{168-|b_i|}\dim B_{k,0}
+   =41\,885\,662\,469
+\]
+である。各源変数について幾何級数を掛け、各 $k$ のトーラス重さ零の
+係数を取れば右辺を再現できる。零式と重複を含む添字数である。
+
+\begin{corollary}\label{odd:source-module-determinants}
+同じ源の係数抽出で $A$ の153元の全関係と、$M$ の103元の全 $A$ 加群関係にも
+それぞれ重さ166、171以下の行列式表示が得られる。
+\end{corollary}
+\begin{proof}
+$A$ では $f_i$ を153個の偶数生成語に置換し、$s$ が偶数のブロックに限る。
+各ブロックで不変部分は依然 $\ker D_\beta$ に等しい。
+$M$ では同じ153元を係数環の変数に使い、奇数生成元を $g_j$、対応する自由加群の
+記号を $E_j$ とする。$s$ が奇数のブロックについて、$V$ の分子を
+$\sum_j E_jg_j(u)$、$G$ の分子を $\sum_j g_j(u)g_j(v)$ に置き換える。
+語に一つの末尾 $g_j$ を付けた列が $M_\beta=\ker D_\beta$ を張るので、
+前定理の正定値性と切断の証明が適用できる。前定理と同じ乗法の行列式に加え、
+$\gamma=\deg g_j$ で
+\[
+ \det\begin{pmatrix} H_\gamma & [g_j]\\ V_\gamma^{\mathsf T} & E_j\end{pmatrix}
+\]
+を加える。$[g_j]$ は源係数列である。各行列式の最終行は自由加群値で、
+その行で展開する。追加式が $E_j\equiv s_\gamma([g_j])$ を与えるため、
+帰納法が各加群生成元から始まる。系\ref{odd:minimal-generators-and-relation-bounds}の
+証明にある $t_1^{S_A}(M)\le171$ を使えば多項式環 $S_A$ 上の全核が得られ、
+係数を $A$ に移せば全 $A$ 加群関係を得る。また $J=q_5M\simeq M(-13)$ へ
+この表示を移すと、$J$ の103元に対する重さ184以下の全関係が得られる。
+\end{proof}
+
+\subsection{determinant 部分の重さ上界と全指標環の表示}
+
+以下では $\Phi_{168}^2=\Delta_t$ と規格化し、
+$L=\Phi_{168}N$、$\mathcal A=R\oplus L$ と置く。
+この選択は Fourier 展開に関する絶対比例定数を決定しない。
+$Q_0=Q(f,g)$ を命題\ref{bor:global-coefficient-discriminant}の源多項式とし、
+$\eta^2=Q_0$、$\deg_{k,\ell}\eta=(87,-27)$ とする。
+系\ref{bor:full-relations-effective}の係数模型では
+$L_k$ は $\eta\,\ker(D:B_{k-87,27}\to B_{k-87,28})$ である。
+
+\begin{proposition}\label{bor:short-cover-tor}
+元の23式の多項式環 $\mathcal P$ 上で
+$t_0^{\mathcal P}(L)\le304$、$t_1^{\mathcal P}(L)\le334$。
+232変数の多項式環 $S$ 上では $t_1^S(L)\le355$ である。
+\end{proposition}
+\begin{proof}
+局所コホモロジーの台は正の次数の極大イデアルとし、
+$a_j(E)=\sup\{n:H^j(E)_n\ne0\}$ と書く。$L$ は $\mathcal A$ の
+$\mathcal P$ 加群としての直和因子であり、$\mathcal A$ は $\mathcal P$ 上有限なので、
+$\mathcal P_+$ が生成するイデアルの根基で台を計算できる。
+定理\ref{can:det-cover}と次数付き局所双対性により
+$a_{13}(\mathcal A)=-\operatorname{indeg}\omega_{\mathcal A}=12$。
+式\eqref{can:det-cover-local-cohomology}より中間項の最高重さは3と9である。
+従って全ての $j$ について $a_j(L)\le12$ となる。
+
+$L=\omega_R(-12)$ であり、$\omega_R$ は $A$ 加群として
+$\omega_A\oplus\operatorname{Hom}_A(M,\omega_A)$ である。
+前者は最大 Cohen--Macaulay、後者は頂点外で最大 Cohen--Macaulay かつ
+頂点の深さ12である（系\ref{odd:effective-module-bound}の証明）。
+従って系\ref{inv:even-generation-bound}で用いた八つの部分パラメータは
+$L$ 上の正則列になる。そこでの可逆な重さ18の変数変換を用い、八変数で
+割った $\overline{\mathcal P}$ 上の $\overline L$ を取る。
+正則性から最小自由分解のシフトは保たれ、$\dim\overline L=5$ である。
+重さ $w$ の正則元で割る完全列は
+$a_j(E/yE)\le\max(a_j(E),a_{j+1}(E)+w)$ を与える。
+八つの重さの和が112なので、$a_j(\overline L)\le124$ である。
+
+残る15変数の大きい方から $r$ 個の重さの和を $s_r$ とする。
+Koszul 複体とこれらの変数の \v{C}ech 複体の二重複体を用いると
+\[
+ t_i^{\overline{\mathcal P}}(\overline L)
+ \le\max_{0\le j\le5}\{a_j(\overline L)+s_{i+j}\}\qquad (i=0,1)
+\]
+となる。実際、Koszul ホモロジーを先に取ると剰余体上の有限次元空間なので、
+\v{C}ech 側は次数零だけ残る。逆順では局所コホモロジーの次数 $j$、
+Koszul 次数 $i+j$ の項が全次数 $i$ に寄与し得る。
+外積の最大重さが $s_{i+j}$ を与える。残った重さの上位六個は
+$42,42,36,30,30,30$ なので $s_5=180,\ s_6=210$、
+従って $124+180=304,\ 124+210=334$ を得る。
+最後に補題\ref{odd:polynomial-presentation-change}を $L$ と232元に適用する。
+23式は $S$ の斉次多項式として作用し、最大変数重さは51であるから、
+$t_1^S(L)\le\max(334,304+51)=355$ となる。
+\end{proof}
+
+\begin{theorem}\label{bor:source-full-cover}
+$\mathcal A$ の生成元を重さ304以下、全関係を重さ608以下の次の有理係数の
+多項式で与えられる。ここで行列の逆を取る際の分母は有理定数である。
+\end{theorem}
+\begin{proof}
+$168\le k\le304$ について $B_{k-87,27}$ の各源単項式を
+$c^\epsilon m$ と書く。ただし $b_8=c^2$ を独立変数として $m$ に移し、
+$\epsilon\in\{0,1\}$ とする。$m$ の五次・八次係数次数を $d,e$、
+$h=2(27-\epsilon)+3d+4e$ とし、$D,F$ を二つの係数列上の上昇・下降作用素とする
+（\S\ref{inv:reductive-section}の $F=L$）。有理源多項式を
+\[
+ v_j=c^\epsilon\left.
+ \sum_{r\ge0}\frac{(-1)^r F^rD^r m}
+ {r!\,(h+2)(h+3)\cdots(h+r+1)}\right|_{b_8=c^2}
+\]
+と置く。$r=0$ の分母は1であり、$D$ の局所冪零性から和は有限である。
+$DF^rD^rm=F^rD^{r+1}m+r(h+r+1)F^{r-1}D^rm$ により隣接項が相殺し、
+$Dv_j=0$ となる。$D$ の核ではこの線形写像が恒等写像なので、その列は
+$\ker(D:B_{k-87,27}\to B_{k-87,28})$ を張る。
+生成元を232個の $X_i$ と $Y_j\mapsto\eta v_j$ とし、対応する重さを $k_j=k$ とする。
+零列も残してよい。$L$ の最低重さは168であり、
+命題\ref{bor:short-cover-tor}からこの族は $L$ を $\mathcal P$ 上、
+従って $R$ 上生成する。
+
+関係の第一族は定理\ref{inv:source-border-determinants}の $r_{i,\alpha,m}$。
+第二族は $Y_j$ に線形な加群関係であり、系\ref{odd:source-module-determinants}の
+加群公式で、係数生成元を232個の $f_i$、末尾を $v_j$、形式記号を $Y_j$、
+源の行を各重さ $k$ の $B_{k-87,27}$ の単項式、導分を
+$D:B_{k-87,27}\to B_{k-87,28}$ とする。
+種となる行列式も全て加える。ここでは重さ $k\le355$ を取る。
+$V,G$ の分子はそれぞれ $\sum_j Y_jv_j(u)$ と
+$\sum_jv_j(u)v_j(v)$ であり、源重さに87を加えて表示重さとする。
+この族は冗長でもよい。実際、$L/S_+L$ の基底をなす部分族を選ぶと、
+余分な生成元はそれぞれ同じ重さの最小生成元の $S$ 線形結合との差によって
+消去できる。これらの関係の重さは304以下で、残る最小表示の関係上界は355である。
+よって表記の停止値で前の帰納法がそのまま適用できる。
+
+第三族は全ての非順序対（平方を含む）について
+\[
+ Y_jY_l-s^R_{k_j+k_l}(Q_0v_jv_l)
+\]
+とする。$s^R$ は定理\ref{inv:source-border-determinants}の証明にある
+有理係数の切断を各二重次数に適用して足す写像である。その定義と切断性は
+任意の重さで成り立つ。右の引数は $\ell=0$ の $D$ 不変多項式であり、
+重さは $k_j+k_l\le608$。第三族によって任意の語を $Y$ に関し一次以下に
+できる。像で零なら $R\oplus L$ の直和性から定数部分と一次部分が各々消え、
+第一族と第二族で還元できる。これで全関係であることが従う。
+\end{proof}
+$L$ の必要生成元数660以上、重さ249の非分解元という
+系\ref{bor:det-generators-lower-bound}、\ref{bor:full-generator-lower-bound}
+の下界は引き続き成立する。ここで得たのは全指標環の冗長な行列式表示であり、
+$Y_j$ の添字は零列込みで219,087,253個ある。これは源の $\ell=27$ の
+単項式を数えた値である。$Y_j$ の最小族や積の全項展開、Fourier 規格化は求めていない。

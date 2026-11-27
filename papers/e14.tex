@@ -1,4 +1,4 @@
-% 日本語LuaLaTeX現行稿。2026-11-28 / v0.31
+% 日本語LuaLaTeX現行稿。2026-11-28 / v0.32
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -40,7 +40,7 @@
 \newcommand{\GammaO}{\mathrm O^{+}(Q)}
 \title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の保型形式環と判別形式}
 \author{Kenji Hashimoto \and Atsuhira Nagano \and Kazushi Ueda}
-\date{2026年11月28日\quad v0.31（研究草稿）}
+\date{2026年11月28日\quad v0.32（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -53,6 +53,7 @@ $U\perp E_6(-1)$ 偏極K3曲面に付随する保型形式環の具体的な有�
 元23零錐式上での $A$ の最小加群生成元数は214、最大重さは66である。
 指定した生成族に対する全関係の生成重さは、$R$ で168、$A$ で166、
 $M$ の $A$ 加群関係で171以下である。
+指定した232元に対し、元の15変数の係数で定まる有限個の整数行列式が全関係を生成することを証明する。
 全5356個の奇数生成元積の係数を決定する。純八次部分全体を、
 32最小生成元・342最小関係で完全表示し、最大関係重さ102を得る。
 五次係数次数一の偶数加群について、純八次の七元パラメータ環上の
@@ -107,7 +108,8 @@ determinant 部分を境界極を許す有限加群で記述し、
 偶数・奇数の全証明書は、別実装による独立整数検算でも確認した。
 二chart中間環からの根基除算には58段、固定イデアル商には89段の停止保証を得る。
 元の23零錐式も含む場合は、具体的な全体導手の冪も決定する。
-全関係イデアルの具体的な展開、determinant部分の全表示、絶対規格化は残る課題である。
+determinant 部分にも重さ304以下の生成元と重さ355以下の加群関係を与え、
+全指標環を重さ608以下の関係で表示する。全関係の最小化と絶対規格化は残る。
 \end{abstract}
 \tableofcontents
 
@@ -121,12 +123,16 @@ $P^\perp\cong Q=2U\perp E_8(-1)\perp A_2(-1)$ とおく。
 保型形式環 $A(\Gamma)$ を有限個の具体的生成元と全関係式で表示することである。
 第二の目標は、幾何学的判別因子とBorcherds積の対応を、重複度まで含めて決定することである。
 
-\subsection{主結果と有限表示に残る課題}
+\subsection{主結果と有限表示}
 格子・群については、$\mathrm O^{+}(Q)=\Gamma\times\{\pm1\}$、
 $(-6)$-鏡のdivisibility条件、determinant被覆の分岐を直接調べる。
 Borcherdsの一般理論を入力として、$\Phi_{168}$ の零因子を $H_2+27H_6$ と求める。
 さらに $A_2$ theta級数のSerre微分により $b=27a$ という主部の障害を明示する。
 これらは係数環と周期領域の比較から独立に導出する。
+
+定理\ref{inv:source-border-determinants}は自明指標環について、
+232変数の整数係数行列式で全関係を与える。源での恒等式と、
+表示多項式を源係数からの一定の代表へ順次移す合同式により完全性を証明する。
 
 Weierstrass係数については、局所冪零微分の核の対角部分環 $R$ を代数的に定める。
 定理\ref{per:ring-comparison}で $R\cong A(\Gamma)$ を証明する。
@@ -354,7 +360,9 @@ $H^{12}=\mathbb C(-9)$ の二つに決まる。
 全指標環にも生成重さ27750と全関係の停止上界を与える
 （補題\ref{bor:boundary-effective}、系\ref{bor:full-relations-effective}）。
 標準加群の双対性を用いると、偶数全指標環では生成重さ304・関係重さ608まで縮められる
-（命題\ref{can:even-effective}）。
+（命題\ref{can:even-effective}）。命題\ref{bor:short-cover-tor}と
+定理\ref{bor:source-full-cover}では八つの正則元と局所コホモロジーを用い、
+奇数重さも含む全指標環に同じ304・608の上界を証明し、有限表示を与える。
 主結果の新規性については、下記の一次資料との比較を進めている段階である。
 
 \subsection{先行研究との関係}
@@ -424,15 +432,16 @@ Buchsbaumのパラメータ欠損による特徴付けは既知であり
 \input{sections/pure_octic}
 \input{sections/pure_octic_odd}
 \input{sections/mixed_modules}
+\input{sections/source_presentation}
 
-\section{有限表示に向けて}
+\section{有限表示の展開と残る課題}
 \label{sec:remaining}
 定理\ref{per:ring-comparison}により、保型形式環の有限表示は
 具体的な係数半不変式環 $R$ の有限表示へ帰着した。
 既知232元の生成環は全 $R$ に等しく、その生成族は最小で最大重さ51である。
-主たる残存問題は、この生成族に対する全関係イデアルの有限生成系を具体化することである。
-周期比較、判別式、全Hilbert級数、標準加群・深さ・因子類群、
-奇偶被覆と導手の構造結果は、この全表示の未完成とは区別される。
+定理\ref{inv:source-border-determinants}はこの232元について、源の係数から
+全関係を行列式で与える。各式の展開や最小化には、以下の偶奇分解と
+小さい自由加群による計算も利用できる。
 
 偶数環 $A$ については、命題\ref{inv:compressed-even-generation}が
 既知153元の全生成性を有限の商空間で判定する条件を与える。
@@ -448,7 +457,7 @@ Buchsbaumのパラメータ欠損による特徴付けは既知であり
 低奇数の保存像1211次元は、実際の $N_7$ の重さ58以下の1232次元の全基底ではない。
 全生成の証明は、この低像の忠実性を仮定せず、既知58以下の生成性を用いる。
 系\ref{odd:minimal-generators-and-relation-bounds}により最小数232・153・103と
-全関係の上界168・166・171・184を得るが、全関係式自体は未構成である。
+全関係の上界168・166・171・184を得る。系\ref{odd:source-module-determinants}は偶奇別の関係式も与える。
 
 $A$ の全表示を入力にすると、命題\ref{can:odd-colon-reconstruction}と
 系\ref{can:odd-colon-presentation}により、奇数部分は
@@ -458,7 +467,7 @@ $A$ の153変数による全関係を重さ166以下、$M$ の103元による全
 奇数元の5356個の非順序対の積表示を組み合わせる。
 命題\ref{odd:all-products-certified}で全5356個の有理表示を構成・独立検算し、
 系\ref{odd:J-generator-polynomials}では $J$ の全103生成多項式を得た。
-残る二種類の全関係が揃えば、$A\oplus M$ の256変数表示を得る。
+系\ref{odd:source-module-determinants}の二種類の関係を使えば、$A\oplus M$ の256変数表示を得る。
 偶数側の追加24元は奇数対の積なので消去でき、232変数表示へ降りる。
 この構成経路の初期関係上界171と、抽象的な上界168は区別する。
 完全な斉次表示を得た後には、168を越える関係を省いても全イデアルを生成する。
@@ -503,10 +512,11 @@ $S/I'$ と $R$ のHilbert級数の一致から $I'=I$ が従う。
 さらに $I$ は重さ168以下で生成されるため、全ての $k\le168$ で
 $I'_k=I_k$ と示せば十分である。
 源での消失だけでは $I'\subset I$ しか保証しないので、
-関係の完全性にはこの追加の認証が必要である。
+定理\ref{inv:source-border-determinants}では切断による合同式から逆包含を示した。
 
-自明指標環の表示の後には、determinant部分の有限加群表示と
-積 $\Delta_tN\cdot N\subset R$ を具体的に決定する課題が残る。
+定理\ref{bor:source-full-cover}の最後の二族は determinant 部分の
+全加群関係と全積を、源の多項式 $Q_0$ と有理係数の切断で指定する。
+これらの最小化と係数の全展開はさらに計算を要する。
 局所二次式の判別式と、Borcherds積の二乗に等しい $\Delta_t$ は別の対象である。
 重さ8、10、13の係数式とGritsenko liftの非零比例定数は、
 残差二形式とcusp座標を固定したFourier--Jacobi展開で比較する。
