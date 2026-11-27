@@ -186,7 +186,7 @@ def verify(args):
         assert answer >= 0
         return answer
 
-    @lru_cache(None)
+    @lru_cache(8192)
     def evaluate(odd_index, even_word):
         if not even_word:
             return odd[odd_index]['poly']
@@ -256,6 +256,7 @@ def verify(args):
         'new_nonzero_blocks_above_58': sum(r['weight'] > 58 and r['rank'] > 0 for r in audited),
         'new_columns_above_58': sum(r['rank'] for r in audited if r['weight'] > 58),
         'max_weight': cert['max_weight'], 'max_total': cert['max_total'],
+        'certificate_sha256': hashlib.sha256(cp.read_bytes()).hexdigest(),
         'global_odd_generation_proved': global_proved,
         'minor_determinants': audited, 'seconds': monotonic()-started,
     }

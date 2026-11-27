@@ -1,13 +1,13 @@
 {
   "schema": "e14-current-certificates-v1",
   "date": "2026-11-27",
-  "version": "v0.23",
+  "version": "v0.24",
   "generator_table_binding": {
     "schema": "e14-exact-named-generators-v1",
     "count": 232,
     "sha256": "856036687d6da83579ba091a50f8dddfaf5cf0bf0a80351480a0dbe3e13308de"
   },
-  "provenance_note": "dependencies / replayed_input_sha256 は実行に不要な生成由来情報で、現行検証は同梱の入力と証明書、およびリポジトリの検証コードだけで完結する。",
+  "provenance_note": "dependencies / replayed_input_sha256 / basis_provenance_sha256 は実行に不要な生成由来情報で、現行検証は同梱の入力と証明書、およびリポジトリの検証コードだけで完結する。",
   "artifacts": [
     {
       "file": "inputs/generators.json",
@@ -53,15 +53,15 @@
     {
       "file": "even-four.json",
       "archive": "even-four.json.gz",
-      "compressed_sha256": "b2c44fb2a782868fd74ebdcf14354a97e9162ffde7900877cdd43ac8d3b57ac8",
-      "sha256": "f4af495bc2bdf5550c4dd3118263d88b1ed08cac09538b4794a82c3c0322cb77",
-      "compressed_bytes": 301884,
-      "bytes": 8703055,
+      "compressed_sha256": "422d0ef5dc0365fe00de24c6586a04caf2af7dbaa491848280b657d864437eaf",
+      "sha256": "105470ecd1af01e25749d7c605943f965a3cd7e0d9a03de9daf75131ab88e1e9",
+      "compressed_bytes": 516772,
+      "bytes": 15182774,
       "scope": {
-        "max_weight": 88,
-        "max_total": 29,
-        "blocks_excluding_unit": 183,
-        "basis_dimension_including_unit": 30167
+        "max_weight": 96,
+        "max_total": 34,
+        "blocks_excluding_unit": 216,
+        "basis_dimension_including_unit": 51895
       },
       "independent_verification": {
         "status": "PASS",
@@ -75,16 +75,16 @@
     {
       "file": "even-seven.json",
       "archive": "even-seven.json.gz",
-      "compressed_sha256": "cd679d2c41e4a0ac47d29101be5033357d85f2e60c4f726751636a5c8f59ddac",
-      "sha256": "1c46989c4c8987d9846f58b67b19cece389333201c0656763e0b82b84efe9f8d",
-      "compressed_bytes": 323074,
-      "bytes": 10225747,
+      "compressed_sha256": "1dc8a87f28ab2752a38751f4e04fdef5d4e745d19495e8e360180f80bb15b94b",
+      "sha256": "8462c0d9b6dc01e98baa51a0e3c006f37935ff99fabb1c98ef58db21da461d4c",
+      "compressed_bytes": 550310,
+      "bytes": 17961255,
       "scope": {
-        "max_weight": 88,
-        "max_total": 29,
-        "blocks_excluding_unit": 183,
-        "basis_dimension_including_unit": 10149,
-        "ideal_dimension": 20018
+        "max_weight": 96,
+        "max_total": 34,
+        "blocks_excluding_unit": 216,
+        "basis_dimension_including_unit": 15507,
+        "ideal_dimension": 36388
       },
       "independent_verification": {
         "status": "PASS",
@@ -99,18 +99,19 @@
     {
       "file": "even-eleven.json",
       "archive": "even-eleven.json.gz",
-      "compressed_sha256": "6ad8ed12f60c5fa33b256a177bdc7bbe09d16e951451f8c8a9b85abdf8385cbe",
-      "sha256": "4f192612f560717ce843a0f27561445e519a9bb46ae3cd2212a7261f90d1424a",
-      "compressed_bytes": 99870,
-      "bytes": 2314678,
+      "compressed_sha256": "2cfd54c1ea267bbb1139a0c91a1743929d9f4374342d55f6ba495ecaa1eb3b27",
+      "sha256": "b8aabebe229d6a4dc3eef8b26ff48709f3fb6381f90dc89284fb60abc69866d8",
+      "compressed_bytes": 136765,
+      "bytes": 3157731,
       "scope": {
-        "max_weight": 88,
-        "weight_blocks_including_unit": 45,
-        "basis_dimension_including_unit": 4633
+        "max_weight": 96,
+        "weight_blocks_including_unit": 49,
+        "basis_dimension_including_unit": 6107,
+        "replayed_source_blocks": 216
       },
       "independent_verification": {
         "status": "NOT_PERFORMED",
-        "scope": "producer内の七式基底再生と厳密座標計算は実施済み。独立checkerによる十一式商の検算は未実施。"
+        "scope": "producer内の七式基底216ブロックの再生と厳密座標計算は実施済み。独立checkerによる十一式商の検算は未実施。"
       },
       "input_sha256_fields": {
         "input_four_sha256": "even-four.json",
@@ -120,21 +121,21 @@
     {
       "file": "odd-four.json",
       "archive": "odd-four.json.gz",
-      "compressed_sha256": "35bac5244bc333c0598fb3bc3bbcb4942111b81b331c2d46163b4bbb95e12612",
-      "sha256": "9e1e012b48630427835d5bb09fc65e330849f7a34c127c2a501b8d88a4bf4225",
-      "compressed_bytes": 153832,
-      "bytes": 4761178,
+      "compressed_sha256": "25d5cf656512f1f29c224248d2f7903c4f6f17c76ac7ef5a5b22d5df3f9f263d",
+      "sha256": "7a86719a6048057b8493766c2b2d1d5de3ccc16bdc14f73990043fbe7a3647ae",
+      "compressed_bytes": 276835,
+      "bytes": 8744946,
       "scope": {
-        "max_weight": 79,
+        "max_weight": 87,
         "max_total": 28,
-        "blocks": 140,
-        "source_image_basis_dimension": 14432,
+        "blocks": 169,
+        "source_image_basis_dimension": 26170,
         "new_generation_weights": [
           59,
-          79
+          87
         ],
-        "new_generation_blocks": 65,
-        "new_quotient_basis_dimension": 12305,
+        "new_generation_blocks": 94,
+        "new_quotient_basis_dimension": 24043,
         "low_weight_scope": "重さ27以下では実際の商全体ではなく源への像の基底。"
       },
       "independent_verification": {
@@ -149,17 +150,17 @@
     {
       "file": "odd-seven.json",
       "archive": "odd-seven.json.gz",
-      "compressed_sha256": "2c86788a60eab6e0dba289ebe3795d8315fbe16b18ecd544aff425cc2592a14b",
-      "sha256": "ebad4d574c7830c3a1499cd81ec691ca53ef00f2ca7b2078c35763e1e25aeaa1",
-      "compressed_bytes": 140751,
-      "bytes": 4669946,
+      "compressed_sha256": "37dde945a1dc299aa22048246a5642c5cb710f4e9a191566cb8508e4563707ff",
+      "sha256": "2b3efe23ec300d3fb94cfb602efab15174253345d7e144a4ae37ce0625fcd08e",
+      "compressed_bytes": 269038,
+      "bytes": 9292189,
       "scope": {
         "min_weight": 59,
-        "max_weight": 79,
+        "max_weight": 87,
         "max_total": 28,
-        "blocks": 65,
-        "basis_dimension": 4510,
-        "ideal_dimension": 7795
+        "blocks": 94,
+        "basis_dimension": 7939,
+        "ideal_dimension": 16104
       },
       "independent_verification": {
         "status": "PASS",
@@ -169,6 +170,63 @@
         "input_files.generators": "inputs/generators.json",
         "input_files.module": "inputs/even-module.json",
         "input_four_sha256": "odd-four.json"
+      }
+    },
+    {
+      "file": "even-seven-fibers.json",
+      "archive": "even-seven-fibers.json.gz",
+      "compressed_sha256": "3843a02ac00df1645944e29d501ad7e5411bc1b28e99b073ba675ded37897bf7",
+      "sha256": "ca86dc75faff91f5b4e4ff84c406d856b89adee3eed10b2aaec312f0c951cf05",
+      "compressed_bytes": 78535,
+      "bytes": 493977,
+      "scope": {
+        "max_weight": 96,
+        "blocks_excluding_unit": 216,
+        "basis_dimension_including_unit": 15507,
+        "finite_algebras": {
+          "a5": 64,
+          "b8": 64,
+          "b7_base": 3,
+          "b7_b0_values": 15
+        }
+      },
+      "independent_verification": {
+        "status": "MINOR_DETERMINANTS_CHECKED",
+        "scope": "207個の非空小行列式をFLINTで独立再計算。9個の零次元成分は空小行列式=1。QQ代数と評価の認証はproducer内。別checkerによる全96の再構築は未実施。",
+        "checker": "scripts/compute_fiber_quotient.py"
+      },
+      "input_sha256_fields": {
+        "input_files.generators": "inputs/generators.json",
+        "input_files.module": "inputs/even-module.json"
+      }
+    },
+    {
+      "file": "odd-eleven.json",
+      "archive": "odd-eleven.json.gz",
+      "compressed_sha256": "ae81dc254edc54cabf3176775dc770a167168b357099cb25438e1c41f3ecaf1e",
+      "sha256": "a106cab371a612156ddca4ddcdce9c142d72135ca4e67ba564d3630763d416df",
+      "compressed_bytes": 85146,
+      "bytes": 2240438,
+      "scope": {
+        "min_weight": 59,
+        "max_weight": 87,
+        "max_total": 28,
+        "weight_blocks": 15,
+        "seven_dimension": 7939,
+        "basis_dimension": 3433,
+        "ideal_dimension": 4506,
+        "stage_rank_checks": 60,
+        "replayed_source_blocks": 94
+      },
+      "independent_verification": {
+        "status": "NOT_PERFORMED",
+        "scope": "producerの全60段階の理論rankと94源ブロック再生は完了。重さ67以下897乗法列・選択語・pivotはPython/nativeで一致したが、87の独立checkerは未実施。"
+      },
+      "input_sha256_fields": {
+        "input_files.generators": "inputs/generators.json",
+        "input_files.module": "inputs/even-module.json",
+        "input_four_sha256": "odd-four.json",
+        "input_seven_sha256": "odd-seven.json"
       }
     }
   ]

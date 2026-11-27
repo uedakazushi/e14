@@ -5,6 +5,11 @@ input candidate tables.  The four-equation QQ Groebner basis is certified by
 ideal membership in both directions and all Buchberger S-pairs.  A good-prime
 comparison and samples of the explicit raising-operator right inverse are
 additional checks.  The general proofs are in papers/sections/quotients.tex.
+For the odd four-form quotient, variable covers of the certified leading
+monomials give height four.  The six tau representatives are checked for
+D-closedness, grading, and zero source normal form.  Their nonzero and
+independent classes in N4 are proved by the two connecting maps in
+odd:four-source-kernel, not by these source-polynomial checks.
 
 Print a short summary by default; --output writes the summary and the small
 explicit Groebner membership certificates to a caller-chosen JSON path.
@@ -205,6 +210,54 @@ def verify(prime=32003):
     assert [{m: residue(c) for m, c in poly.terms()} for poly in groebner.polys] == [
         {m: int(c) % prime for m, c in poly.terms()} for poly in modular.polys]
 
+    leading_monomials = {leading(poly)[0] for poly in groebner.polys}
+    required = (a[4]**2, b[6]**2, a[5]*b[5], a[3]**2*a[5]**2, a[3]**4*b[7]**2)
+    assert all(sp.Poly(m, *variables).monoms()[0] in leading_monomials for m in required)
+    supports = [frozenset(i for i, power in enumerate(m) if power)
+                for m in leading_monomials]
+    active = sorted(set().union(*supports))
+    for height in range(len(active)+1):
+        covers = [subset for subset in combinations(active, height)
+                  if all(set(subset).intersection(support) for support in supports)]
+        if covers:
+            break
+    assert height == 4
+
+    denominators = [3*d+4*e for d, e in SOURCE_DEGREES[:4]]
+    assert denominators == [6, 7, 9, 8]
+    preimages = [sp.expand(lowering(f)/m) for f, m in zip(equations[:4], denominators)]
+    assert all(raising(g) == f for f, g in zip(equations[:4], preimages))
+    tau_checks = []
+    for i, j in combinations(range(4), 2):
+        # This is tau_ij/c in B0, with c**2 represented by b8.
+        tau_source = sp.expand(equations[i]*preimages[j]-equations[j]*preimages[i])
+        d, e = (sum(SOURCE_DEGREES[index][axis] for index in (i, j)) for axis in (0, 1))
+        polynomial = sp.Poly(tau_source, *variables, domain=sp.QQ)
+        assert raising(tau_source) == 0
+        for monomial in polynomial.monoms():
+            assert (sum(monomial[:6]), sum(monomial[6:])) == (d, e)
+            assert sum((index-4)*monomial[index] for index in range(6)) + sum(
+                (index-6)*monomial[6+index] for index in range(9)) == -1
+        assert groebner.reduce(tau_source)[1] == 0
+        tau_checks.append({
+            'pair': [i+1, j+1], 'coefficient_bidegree': [d, e],
+            'weight_including_c': 4*d+6*e+3,
+            'tau_divided_by_c_source_terms': len(polynomial.terms()),
+            'D_zero': True, 'source_ell': -1, 'source_normal_form_zero': True,
+        })
+    assert [row['weight_including_c'] for row in tau_checks] == [21, 23, 23, 25, 25, 27]
+    four_kernel_checks = {
+        'paper_result': 'odd:four-source-kernel',
+        'required_leading_monomials': [str(m) for m in required],
+        'initial_ideal_height': height,
+        'minimum_variable_covers': [[str(variables[i]) for i in cover] for cover in covers],
+        'preimage_denominators': denominators,
+        'tau_representatives': tau_checks,
+        'N4_nonzero_and_independent_checked_by_this_script': False,
+        'N4_basis_proof': 'The two Koszul connecting maps in odd:four-source-kernel.',
+        'source_zero_scope': 'Ideal membership in B0 only; this is not a zero, nonzero, or independence test in N4.',
+    }
+
     samples = ((a[5], 1, 0), (b[7], 0, 1), (a[4]*b[7], 1, 1),
                (a[5]*b[6], 1, 1), (a[3]*b[8], 1, 1), (a[5]**2*b[5], 2, 1))
     for y, d, e in samples:
@@ -224,6 +277,7 @@ def verify(prime=32003):
         'groebner_membership_in_original_four': len(certificates),
         'membership_certificate_terms': sum(c['certificate_terms'] for c in certificates),
         'S_pairs_reduce_to_zero': pairs, 'modular_groebner_matches_QQ_reduction': prime,
+        'four_source_kernel_checks': four_kernel_checks,
         'explicit_right_inverse_samples': len(samples), 'seconds': round(monotonic()-start, 3),
     }
     return summary, certificates
