@@ -34,7 +34,7 @@
 | Hilbert級数 | sl2定数項を三留数で評価した全次数の有理式 | `inv:hilbert`, `inv:hilbert-rational` |
 | 深さ・標準加群 | `ω_R=N(-156)`、`ω_A=N_even(-156)`、Rのi<13ではH²=C(-3)だけ、depth R=2。K=Hom_A(M,ωA)とωRはdepth12。AはCM、a=−156、type≥321 | `can:modules`, `can:depth`, `odd:full-local-cohomology`, `can:type-transfer` |
 | 因子類・det被覆の双対性 | `Cl(R)=Cl(A)=Z`、標準類−27・−26、頂点で非Q-Gorenstein。全指標環𝒜は `ω_𝒜=𝒜(12)`、深さ2。i<13ではH²=C(−3),H¹²=C(−9)だけ。次数付き欠損複体が分裂し、頂点でBuchsbaum・不変量67 | `can:class-groups`, `can:det-cover`, `can:det-cover-buchsbaum` |
-| 全VeroneseのCM性 | R^(r)はr=1,3だけ非CMで深さ2・Buchsbaum不変量66。他の正整数rではCM。Proj RはCM。𝒜^(r)はすべてBuchsbaumで、不変量はr=1,3で67、r=9で1、他は0。quasi-Gorensteinはr|12、Gorensteinはr∈{2,4,6,12}とそれぞれ同値 | `odd:veronese-cm`, `can:det-cover-buchsbaum` |
+| 全VeroneseのCM性 | R^(r)はr=1,3だけ非CMで深さ2・Buchsbaum不変量66。他の正整数rではCM。Proj RはCM。𝒜^(r)はすべてBuchsbaumで、不変量はr=1,3で67、r=9で1、他は0。quasi-Gorensteinはr∣12、Gorensteinはr∈{2,4,6,12}とそれぞれ同値 | `odd:veronese-cm`, `can:det-cover-buchsbaum` |
 | 全Rと奇数加群の短い停止上界 | Rは代数生成136・全関係272。Mの元23式上の生成135・一次関係165、全A関係271。Jは148・178・284。M0の総次数は28・33、Jは31・36。全表示の実計算は未完了 | `odd:effective-module-bound` |
 | 明示的な共変式生成族 | 既知の五次・八次共変式とGordanの定理から重さ27750以下の冗長な明示有限生成族。係数を指定する構成として保持し、短い停止保証は136/272を使う | `inv:effective-bound`, `odd:effective-module-bound` |
 | 保型次元の主要項 | GHS2007の局所密度・体積を独立計算し、係数環の主要項と一致。環の同定とは別 | `grp:hm-volume` |
@@ -231,7 +231,7 @@ Aの生成136・全関係272、Mの全A関係271、奇数生成元二個の積�
 
 全Veroneseの判定は主稿 `odd:veronese-cm`。R^(r)=⊕R_(rj) を次数jに付け直すと、斉次生成元のr乗によるČech複体と次数の剰余類分解から局所コホモロジーが可換する。中間局所コホモロジーはr=1,3のH2=C(−3/r)だけなので、この二つの場合に限り非CM・Buchsbaum不変量66となる。他のrではCMであり、Proj R≅Proj R^(2)=Proj AもCMである。重み付き次数の欠落を含め、一般のrについて別担当でも論理点検した。
 
-同じČechの議論を全指標環𝒜のH2=C(−3),H12=C(−9)（主稿 `can:det-cover-local-cohomology`）へ適用すると、𝒜^(r)がCMとなるのはr∉{1,3,9}のときに限る。r=1,3では深さ2、r=9では唯一の中間局所コホモロジーがH12=C(−1)となり、深さ12・Buchsbaum不変量1を得る。r=1,3では、内部次数3<9（Veroneseでは1<3）から欠損複体が加群の導来圏で分裂し、Buchsbaum不変量67となる（主稿 `can:graded-deficiency-splitting`, `can:det-cover-buchsbaum`）。接続射のある次数0の Ext^11_Gr𝒜(C(−9),C(−3)) は最小次数付き自由分解の次数から消える。次数を忘れて頂点で局所化した後もこの分裂を保ち、任意の非斉次パラメータ系へ適用する。通常の非次数付きExt全体の消滅や、中間局所コホモロジーを極大イデアルが零にすることだけからBuchsbaum性を結論したものではない。一般補題の新規性は主張しない。 さらに最高局所コホモロジーの次数付き双対とVeronese抽出が可換なので、ω_(𝒜^(r))=(ω_𝒜)^(r)を得る。r|12なら𝒜^(r)(12/r)となり、既にCMであるr=2,4,6,12はGorensteinとなる。逆にr∤12では、Nの負次数消滅と𝒜の12以下のHilbert係数から標準加群の最小次数0部分が2次元となり、頂点で少なくとも2生成元を要する。従ってquasi-Gorensteinはr|12、Gorensteinはr∈{2,4,6,12}とそれぞれ同値である。
+同じČechの議論を全指標環𝒜のH2=C(−3),H12=C(−9)（主稿 `can:det-cover-local-cohomology`）へ適用すると、𝒜^(r)がCMとなるのはr∉{1,3,9}のときに限る。r=1,3では深さ2、r=9では唯一の中間局所コホモロジーがH12=C(−1)となり、深さ12・Buchsbaum不変量1を得る。r=1,3では、内部次数3<9（Veroneseでは1<3）から欠損複体が加群の導来圏で分裂し、Buchsbaum不変量67となる（主稿 `can:graded-deficiency-splitting`, `can:det-cover-buchsbaum`）。接続射のある次数0の Ext^11_Gr𝒜(C(−9),C(−3)) は最小次数付き自由分解の次数から消える。次数を忘れて頂点で局所化した後もこの分裂を保ち、任意の非斉次パラメータ系へ適用する。通常の非次数付きExt全体の消滅や、中間局所コホモロジーを極大イデアルが零にすることだけからBuchsbaum性を結論したものではない。一般補題の新規性は主張しない。 さらに最高局所コホモロジーの次数付き双対とVeronese抽出が可換なので、ω_(𝒜^(r))=(ω_𝒜)^(r)を得る。r∣12なら𝒜^(r)(12/r)となり、既にCMであるr=2,4,6,12はGorensteinとなる。逆にr∤12では、Nの負次数消滅と𝒜の12以下のHilbert係数から標準加群の最小次数0部分が2次元となり、頂点で少なくとも2生成元を要する。従ってquasi-Gorensteinはr∣12、Gorensteinはr∈{2,4,6,12}とそれぞれ同値である。
 
 源の商のell=−1のD核（重さ3を戻す）をK_Iとすると、0→T_I→M/IM→K_I→⊕C(−3−w_i)→0で、T_I⊂H0(M/IM)である。T_I=H0全体とは仮定しない。核の包含は半不変Reynolds射影と二つのSL2 chart、余核はDが定数以外のell=0成分へ全射であることと蛇補題による。源でのf_iの最小性は偶数商の忠実性に帰着する。
 

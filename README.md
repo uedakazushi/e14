@@ -19,7 +19,7 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 | 周期比較・群 | `R≅A(Γ)`。適合small cone、相対Weierstrass回復、H2/H6の同変比較とHartogs延長による証明。`O⁺(Q)=Γ×{±1}`、full自明指標環は偶数部分A。 |
 | 判別形式 | Θ_(E8⊕E6)/ΔのBorcherds積Φ168は重さ168、零因子H2+27H6。H6はnorm−6・divisibility3。明示的障害により比1:27が必要。係数判別式Δtは非零定数倍でΦ168²。 |
 | 全体の構造 | 全Hilbert有理式と体積の独立検算、標準加群、Cl(A)=Cl(R)=Zと標準類−26/−27を得る。AはCM、a=−156、type≥321。RとMの中間局所コホモロジーはH²=C(−3)だけで、深さ2。頂点でRとMはBuchsbaum、不変量66。K=Hom_A(M,ωA)とωRは深さ12のBuchsbaum加群、不変量1。任意の非斉次局所パラメータ系でも成立する。det被覆𝒜はquasi-Gorenstein・深さ2でH²=C(−3),H¹²=C(−9)を持つ。内部次数の順序による欠損複体の分裂から、頂点でBuchsbaum・不変量67を得る。 |
-| 全Veronese部分環のCM性 | R^(r)=⊕R_(rj) はr=1,3の場合だけ非CMで、その場合は深さ2・Buchsbaum不変量66。r≠1,3ではCMで、Proj R自体もCM。重さ3だけの局所コホモロジーから証明した。全指標環𝒜^(r)もすべてBuchsbaumで、不変量はr=1,3で67、r=9で1、それ以外では0（CM）。quasi-Gorensteinであることはr|12と同値、Gorensteinであることはr∈{2,4,6,12}と同値。r|12では標準加群は𝒜^(r)(12/r)。 |
+| 全Veronese部分環のCM性 | R^(r)=⊕R_(rj) はr=1,3の場合だけ非CMで、その場合は深さ2・Buchsbaum不変量66。r≠1,3ではCMで、Proj R自体もCM。重さ3だけの局所コホモロジーから証明した。全指標環𝒜^(r)もすべてBuchsbaumで、不変量はr=1,3で67、r=9で1、それ以外では0（CM）。quasi-Gorensteinであることはr∣12と同値、Gorensteinであることはr∈{2,4,6,12}と同値。r∣12では標準加群は𝒜^(r)(12/r)。 |
 | 奇数部分の回収 | q=q5、δ=q²、V=V14に対し `J=√(δA)=qR_odd=(δA:V)`、`R=A⊕q^{-1}J`。Aの全表示から一つの通常のcolonと加群関係・積でRを復元できる。Jの全表示は未計算。 |
 | 奇偶被覆・導手 | 高さ一分岐はBcのみ、頂点では非平坦。A[q]のRへの導手は `c=IH⊕qA`、`IH=(VA:n)`。A[q]・c・M*はCM、正規化Rは深さ2。通常のM²は反射的平方Icより真に小さい。 |
 | 二chartと全生成判定 | 指定50元・最大重さ48のC*で `R=C*_n∩C*_q5`。C*以後のBでは `B=R ⇔ (nB:q5)=nB`。元23零錐式も含めば `n^45R,q5^58R,((n,q5)B)^89R⊂B`。根基除算58段・固定colon89段はC*単独でも保証されるが、C*への同じ導手包含は主張しない。全反復は未実行。 |
