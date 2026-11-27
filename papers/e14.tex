@@ -1,4 +1,4 @@
-% 日本語LuaLaTeX現行稿。2026-11-27 / v0.22
+% 日本語LuaLaTeX現行稿。2026-11-27 / v0.23
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -40,7 +40,7 @@
 \newcommand{\GammaO}{\mathrm O^{+}(Q)}
 \title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の保型形式環と判別形式}
 \author{Kenji Hashimoto \and Atsuhira Nagano \and Kazushi Ueda}
-\date{2026年11月27日\quad v0.22（研究草稿）}
+\date{2026年11月27日\quad v0.23（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -73,7 +73,11 @@ $R$ の頂点の深さは2、標準加群の深さは12となる。
 パラメータ欠損がそれぞれ66と1であることも従う。
 $r$ 次Veronese部分環は、$r=1,3$ の場合だけCohen--Macaulayでない。
 偶数部分は Cohen--Macaulay で非 Gorenstein、
-determinant 被覆は quasi-Gorenstein だが Cohen--Macaulay ではない。
+determinant 被覆は quasi-Gorenstein かつBuchsbaumで、不変量67を持つが、
+Cohen--Macaulayではない。その全Veronese部分環もBuchsbaumであり、
+Cohen--Macaulayでないのは $r=1,3,9$ に限られる。
+quasi-Gorensteinとなるのは $r\mid12$ の場合、
+Gorensteinとなるのは $r=2,4,6,12$ の場合に限られる。
 奇偶被覆では、奇数部分を一つの通常のイデアル商で回復し、
 分岐因子・反射的平方・頂点での非平坦性を決定する。
 全環を正規化に持つ有限二次環は Cohen--Macaulay であり、
@@ -305,6 +309,9 @@ $\omega_{\mathcal A}\simeq\mathcal A(12)$ を満たすが、深さは同じく2�
 （定理\ref{can:det-cover}）。
 その中間局所コホモロジーも $H^2=\mathbb C(-3)$ と
 $H^{12}=\mathbb C(-9)$ の二つに決まる。
+この内部次数の順序から欠損複体の接続射が消え、頂点でBuchsbaum不変量67を得る。
+全Veronese部分環もBuchsbaumで、その不変量は $r=1,3$ で67、$r=9$ で1、
+その他で0である（補題\ref{can:graded-deficiency-splitting}、系\ref{can:det-cover-buchsbaum}）。
 さらに全 $N$ の有限生成族を因子数739以下の単項式で指定し、
 全指標環にも生成重さ27750と全関係の停止上界を与える
 （補題\ref{bor:boundary-effective}、系\ref{bor:full-relations-effective}）。
@@ -351,6 +358,12 @@ neatな算術群に対し、境界の次元と階数の条件からBaily--Borel�
 \cite[Section 7, p.~380]{Tsuyumine1988II}では種数3 Siegelの場合に全Veroneseの非CM性と深さ5を得ている。
 本件では欠損が重さ3だけにあるため、系\ref{odd:veronese-cm}により
 $R^{(r)}$ が非CMとなるのは $r=1,3$ に限られ、$\operatorname{Proj}R$ 自体はCMである。
+全指標環では二つの欠損の内部次数が順序付けられるため、
+系\ref{can:det-cover-buchsbaum}により全VeroneseがBuchsbaumとなり、
+非CMの場合も $r=1,3,9$ に限られる。
+Buchsbaumのパラメータ欠損による特徴付けは既知であり
+（\cite[Definition 2.1]{GotoYoshida2007Buchsbaum}）、本稿では欠損複体の分裂と
+任意の局所パラメータ系のKoszulホモロジーを直接証明して適用する。
 本稿では非CM現象自体の新規性を主張せず、本格子の係数表示に即した標準加群、深さ2、
 局所コホモロジーとVeroneseの具体的な同定を扱う。
 比較する群・格子と文献の適用範囲は後節で詳述する。

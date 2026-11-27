@@ -1,5 +1,5 @@
 % !TeX root = ../e14.tex
-% 2026-11-27 / v0.20
+% 2026-11-27 / v0.23
 \section{標準加群と determinant 二次被覆}\label{can:section}
 本節では $A=R^{\mathrm{ev}}$ と置き，標準加群を
 Hilbert 級数だけでなく加群として決定する．
@@ -452,4 +452,249 @@ $H^2=\mathbb C(-3)$ だけであり、$\omega_R$ では
 $H^{12}=\mathbb C(3)$ だけである。
 直和と次数移動から式\eqref{can:det-cover-local-cohomology}を得る。
 最初の非零次数は2なので、頂点の深さは正確に2となる。
+\end{proof}
+
+二つの中間局所コホモロジーが剰余体であることだけからは、
+それらの間の導来的な拡張は消えない。ここでは内部次数の順序が
+その拡張を消す。以下の補題は、この点と任意の局所パラメータ系への適用を
+まとめたものであり、一般的なBuchsbaum理論の新規性を主張するものではない。
+
+\begin{lemma}[内部次数の順序による欠損複体の分裂]
+\label{can:graded-deficiency-splitting}
+$B=\bigoplus_{n\ge0}B_n$ を $B_0=k$ である有限生成次数付き $k$ 代数、
+$\mathfrak n=B_+$ とし、$L$ を次元 $d\ge1$ の有限次数付き $B$ 加群とする。
+$0\le i<d$ について
+\[
+ H^i_{\mathfrak n}(L)
+   \simeq\bigoplus_{\alpha=1}^{h_i}k(-a_{i,\alpha})
+\]
+と仮定する。ここで右辺の $B_+$ 作用は零であり、$h_i=0$ も許す。
+さらに $i<j<d$ のとき、存在する全ての $\alpha,\beta$ について
+$a_{i,\alpha}\le a_{j,\beta}$ と仮定する。
+このとき次数0の射を持つ次数付き $B$ 加群の導来圏において
+\begin{equation}\label{eq:can-deficiency-splitting}
+ \tau_{<d}R\Gamma_{\mathfrak n}(L)
+   \simeq\bigoplus_{i=0}^{d-1}H^i_{\mathfrak n}(L)[-i]
+\end{equation}
+となる。ただしこの分裂は標準的であるとは主張しない。
+
+$S=B_{\mathfrak n}$、$L'=L_{\mathfrak n}$ と置く。
+任意の、斉次元から来るとは限らない $L'$ の局所パラメータ系
+$z_1,\ldots,z_d\in\mathfrak nS$ に対し
+\begin{equation}\label{eq:can-deficiency-koszul}
+ H_p(z_1,\ldots,z_d;L')
+   \simeq\bigoplus_{i=0}^{d-1}
+       k^{\,h_i\binom{d}{p+i}}\qquad(p\ge1).
+\end{equation}
+範囲外の二項係数は零と読む。従って $L'$ はBuchsbaum加群であり、
+$\mathfrak q=(z_1,\ldots,z_d)S$ に対して
+\begin{equation}\label{eq:can-deficiency-buchsbaum}
+ \operatorname{length}_S(L'/\mathfrak qL')-e_{\mathfrak q}(L')
+   =\sum_{i=0}^{d-1}\binom{d-1}{i}h_i
+\end{equation}
+となる。
+\end{lemma}
+\begin{proof}
+まず $a\le b$、$n\ge1$ なら
+\begin{equation}\label{eq:can-graded-ext-vanishing}
+ \operatorname{Ext}^{n}_{\operatorname{Gr}B}(k(-b),k(-a))=0
+\end{equation}
+である。実際、$k(-b)$ の極小次数付き自由分解では、次数 $n$ の自由加群の
+生成元の内部次数は少なくとも $b+n$ である。
+これは分解の微分の成分が $B_+$ に属し、$B_+$ の非零斉次元が
+正次数を持つことから帰納的に従う。
+次数 $a\le b$ だけにある $k(-a)$ への次数0の射は存在しないので、
+式\eqref{eq:can-graded-ext-vanishing}を得る。
+ここで消えているのは次数付き圏のExt、すなわち内部次数0の部分であって、
+次数付けを忘れたExt全体の消滅は使わない。
+
+$C=R\Gamma_{\mathfrak n}(L)$ と置く。
+切断の三角
+\[
+ \tau_{<j}C\longrightarrow\tau_{\le j}C
+ \longrightarrow H^j_{\mathfrak n}(L)[-j]
+ \longrightarrow(\tau_{<j}C)[1]
+\]
+を $j<d$ について順に考える。
+$\tau_{<j}C$ が既に分裂していれば、最後の射の各成分は
+\[
+ \operatorname{Ext}^{j-i+1}_{\operatorname{Gr}B}
+   \bigl(k(-a_{j,\beta}),k(-a_{i,\alpha})\bigr),\qquad i<j,
+\]
+に属する。内部次数の仮定と式\eqref{eq:can-graded-ext-vanishing}により
+これらは全て零である。従って三角は分裂し、帰納法で
+式\eqref{eq:can-deficiency-splitting}を得る。
+
+次数付けを忘れ、$\mathfrak n$ で局所化する。
+この二つの完全関手は上の分裂を保ち、拡大\v{C}ech複体の表示により
+局所コホモロジーとも可換である。
+$K=K(z_1,\ldots,z_d;S)$ をコホモロジー次数 $-d,\ldots,0$ の
+有限自由Koszul複体とする。
+$z_1,\ldots,z_d$ は $L'$ のパラメータ系なので、
+$K\otimes_SL'$ の全コホモロジーは有限長である。
+従って局所コホモロジーの自然な射と\v{C}ech表示
+\cite[Tag 0952, Lemma 47.9.1]{StacksProject}から
+\begin{equation}\label{eq:can-koszul-cech-comparison}
+ K\otimes_S^{\mathbf L}R\Gamma_{\mathfrak nS}(L')
+ \simeq R\Gamma_{\mathfrak nS}(K\otimes_SL')
+ \simeq K\otimes_SL'
+\end{equation}
+となる。最後の同型は、有限長加群では第0局所コホモロジーが元の加群であり、
+正次数の局所コホモロジーが消えることによる。
+
+次元消滅により、$R\Gamma_{\mathfrak nS}(L')$ の最高項は
+$H^d_{\mathfrak nS}(L')[-d]$ だけである。
+これと $K$ のテンソル積は全コホモロジー次数が0以上の複体なので、
+負次数では切断 $\tau_{<d}R\Gamma_{\mathfrak nS}(L')$ からの写像が同型となる。
+従って最高局所コホモロジーから負次数への干渉はない。
+分裂した各 $H^i_{\mathfrak nS}(L')$ は $\mathfrak nS$ で零になるので、
+その上のKoszul微分も零である。
+全次数 $-p<0$ を取れば式\eqref{eq:can-deficiency-koszul}となる。
+この段階で $z_i$ の斉次性は全く仮定していない。
+
+SerreのKoszul Euler重複度公式
+\cite[Tag 0AZZ, Theorem 43.15.5]{StacksProject}により
+\[
+ e_{\mathfrak q}(L')=
+   \sum_{p=0}^d(-1)^p\operatorname{length}_S H_p(z;L').
+\]
+必要なら $S/\operatorname{Ann}_S(L')$ 上でこの公式を適用すればよい。
+従って
+\[
+ \begin{aligned}
+ \operatorname{length}_S(L'/\mathfrak qL')-e_{\mathfrak q}(L')
+  &=\sum_{i=0}^{d-1}h_i
+      \sum_{p=1}^{d-i}(-1)^{p+1}\binom{d}{p+i}\\
+  &=\sum_{i=0}^{d-1}\binom{d-1}{i}h_i.
+ \end{aligned}
+\]
+これは全ての局所パラメータ系について一定である。
+Buchsbaum性の標準的な特徴付け
+\cite[Definition 2.1(1)]{GotoYoshida2007Buchsbaum}から結論を得る。
+\end{proof}
+
+\begin{corollary}[determinant被覆と全Veronese部分環のBuchsbaum性]
+\label{can:det-cover-buchsbaum}
+$\mathcal A=A(\Gamma_0)$ とし、正整数 $r$ に対して
+$\mathcal A^{(r)}=\bigoplus_{j\ge0}\mathcal A_{rj}$ を次数 $j$ に付け直す。
+$\mathfrak n_r=\mathcal A^{(r)}_+$ と置くと、
+$\mathcal A^{(r)}_{\mathfrak n_r}$ は全てBuchsbaum局所環であり、
+その不変量と深さは
+\[
+\begin{array}{c|c|c|c}
+ r&\text{非零な中間局所コホモロジー}&I&\operatorname{depth}\\\hline
+ 1,3&H^2=\mathbb C(-3/r),\quad H^{12}=\mathbb C(-9/r)&67&2\\
+ 9&H^{12}=\mathbb C(-1)&1&12\\
+ r\notin\{1,3,9\}&0&0&13
+\end{array}
+\]
+である。従って $\mathcal A^{(r)}$ がCohen--Macaulayであるための
+必要十分条件は $r\notin\{1,3,9\}$ である。
+特に、$\mathcal A_{\mathfrak n_1}$ の任意の局所パラメータイデアル
+$\mathfrak q$ について
+\begin{equation}\label{eq:can-det-cover-buchsbaum-defect}
+ \operatorname{length}
+   (\mathcal A_{\mathfrak n_1}/\mathfrak q)
+   -e_{\mathfrak q}(\mathcal A_{\mathfrak n_1})=67.
+\end{equation}
+さらに $\mathcal A^{(r)}$ がquasi-Gorensteinであるための必要十分条件は
+$r\mid12$ であり、この場合
+\begin{equation}\label{eq:can-det-cover-gorenstein-veronese}
+ \omega_{\mathcal A^{(r)}}\simeq\mathcal A^{(r)}(12/r).
+\end{equation}
+$\mathcal A^{(r)}$ がGorensteinであるための必要十分条件は
+$r\in\{2,4,6,12\}$ である。
+\end{corollary}
+\begin{proof}
+式\eqref{can:det-cover-local-cohomology}の二つの非零加群は、
+それぞれ内部次数3、9だけにある。従って正次数の全ての $\mathcal A$ の元は
+これらに零として作用し、$\mathcal A$ 加群としても剰余体の次数移動である。
+補題\ref{can:graded-deficiency-splitting}の内部次数の条件を満たす。
+この場合の唯一の分裂障害は
+\[
+ \operatorname{Ext}^{11}_{\operatorname{Gr}\mathcal A}
+      (\mathbb C(-9),\mathbb C(-3))=0
+\]
+であり、特に
+\[
+ \tau_{<13}R\Gamma_{\mathcal A_+}(\mathcal A)
+   \simeq\mathbb C(-3)[-2]\oplus\mathbb C(-9)[-12].
+\]
+任意の非斉次局所パラメータ系 $z_1,\ldots,z_{13}$ にも
+式\eqref{eq:can-deficiency-koszul}を適用でき、
+\[
+ H_p(z;\mathcal A_{\mathfrak n_1})
+   \simeq\mathbb C^{\binom{13}{p+2}+\binom{13}{p+12}}
+       \qquad(p\ge1)
+\]
+となる。そのEuler式から
+\[
+ I(\mathcal A_{\mathfrak n_1})
+   =\binom{12}{2}+\binom{12}{12}=66+1=67
+\]
+を得る。
+
+系\ref{odd:veronese-cm}と同じ\v{C}ech複体の議論は
+$\mathcal A$ にも適用できる。
+すなわち斉次代数生成元の $r$ 乗を使い、次数が $r$ の倍数である成分を取る
+完全関手を適用すると
+\begin{equation}\label{eq:can-det-veronese-local-cohomology}
+ H^i_{\mathfrak n_r}(\mathcal A^{(r)})
+   \simeq\bigoplus_{j\in\mathbb Z}
+       H^i_{\mathcal A_+}(\mathcal A)_{rj}
+\end{equation}
+となる。$\mathcal A$ は各 $\mathcal A^{(r)}$ 上有限整なので、
+これらの次元は全て13である。
+二つの欠損はそれぞれ $r\mid3$、$r\mid9$ の場合だけ残る。
+$r=1,3$ では内部次数 $3/r\le9/r$、$r=9$ では一つの欠損だけなので、
+補題\ref{can:graded-deficiency-splitting}から表のBuchsbaum不変量を得る。
+深さも最初の非零局所コホモロジーから従う。
+
+中間局所コホモロジーが消える場合、頂点でのCM性は環全体のCM性も与える。
+実際、正次数の斉次パラメータ系を取ると、その正次数Koszulホモロジーは
+頂点で消える有限次数付き加群であり、従って全体でも消える。
+このパラメータ系は正則列となり、環はその生成する多項式部分環上の
+有限次数付き自由加群である。従って全ての局所環がCMである。
+
+最後に次数付き双対を $E^\vee_j=\operatorname{Hom}_{\mathbb C}(E_{-j},\mathbb C)$
+と書く。\v{C}ech複体による次数付き局所双対性
+（局所形は\cite[Tag 0AAK]{StacksProject}）と
+式\eqref{eq:can-det-veronese-local-cohomology}を
+最高次数13に適用すれば
+\[
+ \omega_{\mathcal A^{(r)}}
+   \simeq\bigl(H^{13}_{\mathcal A_+}(\mathcal A)^{(r)}\bigr)^\vee
+   \simeq(\omega_{\mathcal A})^{(r)}
+   \simeq\bigl(\mathcal A(12)\bigr)^{(r)}.
+\]
+ここで次数付き双対とVeronese成分の抽出は可換であり、
+全ての同型は $\mathcal A^{(r)}$ 線形である。
+$r\mid12$ なら最後の加群は $\mathcal A^{(r)}(12/r)$ となる。
+$r=2,4,6,12$ ではCM性も既に得たので、双対化複体は階数1の自由な標準加群の
+コホモロジー次数移動である。従ってGorensteinとなる
+\cite[Tag 0DW6, Lemma 47.21.4]{StacksProject}。
+
+逆に、式\eqref{inv:boundary-module-definition}で $N\subset T$ であり、
+$T$ は正次数の多項式環だから $N_k=0$ ($k<0$) である。
+従って $\mathcal A=R\oplus N(-168)$ と
+定理\ref{inv:hilbert-rational}の低次数部分から
+\[
+ \sum_{k=0}^{12}(\dim_{\mathbb C}\mathcal A_k)t^k
+   =1+t^8+t^{10}+2t^{12}
+\]
+を得る。$r\nmid12$ とする。
+$j<0$ で $\mathcal A_{rj+12}\ne0$ なら、上の表示から
+$rj+12\in\{0,8,10\}$、従って
+$-rj\in\{12,4,2\}$ となる。しかしこれらはいずれも12の約数なので、
+$r\mid12$ となり矛盾する。よって
+\[
+ (\omega_{\mathcal A^{(r)}})_j=0\quad(j<0),\qquad
+ \dim_{\mathbb C}(\omega_{\mathcal A^{(r)}})_0
+   =\dim_{\mathbb C}\mathcal A_{12}=2.
+\]
+この次数0部分は $\mathfrak n_r\omega_{\mathcal A^{(r)}}$ と交わらないので、
+頂点での標準加群は少なくとも2個の生成元を必要とし、自由な階数1加群ではない。
+従って $r\nmid12$ の場合はquasi-Gorensteinではなく、特にGorensteinでもない。
+$r\mid12$ で残る $r=1,3$ も既に示した非CM性からGorensteinではなく、
+必要十分条件が従う。
 \end{proof}

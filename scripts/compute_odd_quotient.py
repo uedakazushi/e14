@@ -65,16 +65,49 @@ def run(args):
     assert sp.isprime(args.prime) and 59 <= args.max_weight <= 135
     assert args.max_weight % 2 == 1 and 1 <= args.max_total < 64
     start = monotonic()
+    old = json.loads(Path(args.resume).read_text()) if args.resume else None
+    input_files = {key: hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                   for key, path in [('generators', args.generators), ('module', args.module)]}
+    if old is not None:
+        assert old['schema'] == 'e14-odd-four-source-quotient-v1'
+        assert old['prefix'] == 4 and old['complete']
+        assert old['field_prime'] == args.prime
+        assert old['previously_certified_R_bound'] == 58
+        assert old['source_comparison_injective_above_weight'] == 27
+        assert 59 <= old['max_weight'] <= args.max_weight and old['max_weight'] % 2 == 1
+        assert 1 <= old['max_total'] <= args.max_total
+        assert old['input_files'] == input_files
     groebner, serialized = build_gb(4, args.prime)
+    if old is not None:
+        assert old['QQ_groebner'] == serialized
     quotient_class, rank_class = Quotient, Rank
     if args.native:
         from source_quotient_kernel import NativeQuotient, NativeRank
         quotient_class, rank_class = NativeQuotient, NativeRank
-    ring = quotient_class(groebner, args.prime)
+    assert not args.compact or args.native
+    ring = (quotient_class(groebner, args.prime, compact=True) if args.compact
+            else quotient_class(groebner, args.prime))
     # This validates all even and odd source inputs over ZZ before reduction.
     even, binding = source_generators(args.generators, args.module, ring)
     odd = odd_source_generators(args.generators, ring)
     assert len(even) == 153 and len(odd) == 103
+    old_rows = {}
+    if old is not None:
+        assert old['input_binding'] == binding
+        assert old['even_candidate_words'] == [g['word'] for g in even]
+        assert old['odd_candidate_names'] == [g['name'] for g in odd]
+        old_rows = {(row['d'], row['e']): row for row in old['rows']}
+        old_points = {(d, e) for d in range(old['max_weight']//4+1)
+                      for e in range(old['max_weight']//6+1)
+                      if 4*d+6*e+3 <= old['max_weight'] and d+e <= old['max_total']}
+        assert set(old_rows) == old_points and len(old_rows) == len(old['rows'])
+
+    @lru_cache(None)
+    def word_value(odd_index, word):
+        if not word:
+            return odd[odd_index]['poly']
+        return ring.mul(even[word[0]]['poly'], word_value(odd_index, word[1:]))
+
     points = sorted(((d, e) for d in range(args.max_weight//4+1)
                      for e in range(args.max_weight//6+1)
                      if 4*d+6*e+3 <= args.max_weight and d+e <= args.max_total),
@@ -86,13 +119,16 @@ def run(args):
         'previously_certified_R_bound': 58,
         'source_comparison_injective_above_weight': 27,
         'input_binding': binding,
-        'input_files': {key: hashlib.sha256(Path(path).read_bytes()).hexdigest()
-                        for key, path in [('generators', args.generators), ('module', args.module)]},
+        'input_files': input_files,
         'even_candidate_words': [g['word'] for g in even],
         'odd_candidate_names': [g['name'] for g in odd],
         'QQ_groebner': serialized, 'rows': [],
         'complete': False, 'global_odd_generation_proved': False,
+        'arithmetic_backend': 'native-exact' if args.native else 'python-reference',
+        'compact_storage': args.compact,
     }
+    if old is not None:
+        output['replayed_input_sha256'] = hashlib.sha256(Path(args.resume).read_bytes()).hexdigest()
     bases = {}
     deficit = False
     for d, e in points:
@@ -111,7 +147,27 @@ def run(args):
                 pivots.append(pivot)
                 assert len(selected) <= target, ('exceeds quotient upper bound', d, e, len(selected), target)
 
-        if target:
+        replay = old_rows.get((d, e))
+        if replay is not None:
+            assert replay['weight'] == k
+            assert replay['quotient_dimension'] == target
+            assert replay['high_degree_comparison_applies'] == (k > 27)
+            assert replay['new_generation_test'] == (k > 58)
+            expected_rank = replay['source_image_rank']
+            assert 0 <= expected_rank <= target
+            if k > 58:
+                assert expected_rank == target
+            assert len(replay['basis_words']) == len(replay['pivot_monomials']) == expected_rank
+            for record, expected_pivot in zip(replay['basis_words'], replay['pivot_monomials']):
+                oi, word = record['odd'], tuple(record['even'])
+                assert isinstance(oi, int) and 0 <= oi < len(odd)
+                assert all(isinstance(i, int) and 0 <= i < len(even) for i in word)
+                assert (odd[oi]['d']+sum(even[i]['d'] for i in word),
+                        odd[oi]['e']+sum(even[i]['e'] for i in word)) == (d, e)
+                insert(word_value(oi, word), oi, word)
+                assert len(selected) == tested
+                assert pivots[-1] == enc(tuple(expected_pivot))
+        elif target:
             for index, generator in enumerate(odd):
                 if (generator['d'], generator['e']) == (d, e):
                     insert(generator['poly'], index, ())
@@ -133,6 +189,8 @@ def run(args):
                'new_generation_test': k > 58,
                'basis_words': [{'odd': oi, 'even': list(word)} for _, oi, word in selected],
                'pivot_monomials': [list(dec(pivot)) for pivot in pivots],
+               'source_terms': sum(len(value) for value, _, _ in selected),
+               'replayed': replay is not None,
                'seconds': round(monotonic()-started, 3)}
         output['rows'].append(row)
         print({key: row[key] for key in ('d', 'e', 'weight', 'quotient_dimension',
@@ -166,4 +224,8 @@ if __name__ == '__main__':
     parser.add_argument('--max-weight', type=int, default=71)
     parser.add_argument('--max-total', type=int, default=28)
     parser.add_argument('--native', action='store_true')
+    parser.add_argument('--compact', action='store_true',
+                        help='compact native polynomial storage; requires --native')
+    parser.add_argument('--resume',
+                        help='complete earlier certificate; every saved word and pivot is replayed')
     run(parser.parse_args())

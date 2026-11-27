@@ -4,7 +4,8 @@
 The mathematical input is odd:parameter-koszul and
 odd:source-quotient-high-degree in papers/sections/odd_quotients.tex.
 This script does not prove these local-cohomology or source-comparison
-theorems.  It checks their finite degree arithmetic using two independent
+theorems or the graded deficiency splitting in canonical.tex.  It checks
+their finite degree arithmetic using two independent
 integer character constructions and the existing rational Hilbert series.
 
 No prior computation output or coefficient JSON is required.
@@ -194,6 +195,17 @@ def verify():
         }
     assert parameter_defects[2]['length_minus_multiplicity'] == 66
     assert parameter_defects[12]['length_minus_multiplicity'] == 1
+    cover_ranks = {p: sum(entry['positive_Koszul_ranks'].get(p, 0)
+                           for entry in parameter_defects.values())
+                   for p in range(1, 12)}
+    cover_defect = sum((-1)**(p+1)*rank for p, rank in cover_ranks.items())
+    assert cover_defect == comb(12, 2)+comb(12, 12) == 67
+    parameter_defects['determinant_cover'] = {
+        'deficiency_internal_degrees': {2: 3, 12: 9},
+        'positive_Koszul_ranks': cover_ranks,
+        'length_minus_multiplicity': cover_defect,
+        'Buchsbaum_proof_is_in_manuscript': True,
+    }
     return {'independent_character_counts_verified': True,
             'odd_rational_Hilbert_coefficients_through_135_verified': True,
             'seven': seven, 'eleven': eleven,

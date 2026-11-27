@@ -4,6 +4,9 @@ All polynomial arithmetic is the reduction of the monic QQ source Groebner
 basis.  Modular ranks are lower bounds for rational ranks.  The Hilbert
 dimensions of A4, A7, and their kernel provide independent upper bounds.
 No seven-equation source Groebner basis is used.
+All columns are projected onto the already certified A4 pivot coordinates.
+Replaying every A4 word proves that this projection is faithful on each
+bidegree.  The saved augmented minors remain source-coordinate minors.
 """
 from pathlib import Path
 from functools import lru_cache
@@ -84,17 +87,22 @@ def run(args):
         'candidate_words':cert['candidate_words'],'rows':rows,
         'complete':False,'global_generation_proved':False,
         'arithmetic_backend':'native-exact' if getattr(args,'native',False) else 'python-reference',
+        'source_coordinates':'certified-four-pivots',
     }
     for d,e in points:
         block_start=time.monotonic()
         dim4,dim7=h4(d,e),h7(d,e)
         dim_ideal=dim4-dim7
         assert 0<=dim_ideal<=dim4
+        projection=frozenset(four_pivots[d,e])
+        assert len(projection)==dim4
+        def project(poly):
+            return {m:c for m,c in poly.items() if m in projection}
         # Replay every retained four-equation column, independently of the
         # input's claimed rank.  The actual QQ-liftable word values are used.
         four_rank=rank_class(prime)
         for word,pivot in zip(four[d,e],four_pivots[d,e]):
-            assert four_rank.insert(word_value(word))==pivot
+            assert four_rank.insert(project(word_value(word)))==pivot
         assert len(four_rank.rows)==dim4
         del four_rank
         rank=rank_class(prime)
@@ -105,7 +113,7 @@ def run(args):
             for word in four.get(lower,[]):
                 column=ring.mul(f['poly'],word_value(word))
                 ideal_tested+=1
-                pivot=rank.insert(column)
+                pivot=rank.insert(project(column))
                 if pivot is not None:
                     ideal_basis.append({'source_equation_index':f['index'],'coefficient_word':list(word)})
                     ideal_pivots.append(dec(pivot))
@@ -117,7 +125,7 @@ def run(args):
             if len(selected)==dim7:break
             column=word_value(word)
             tested+=1
-            pivot=rank.insert(column)
+            pivot=rank.insert(project(column))
             if pivot is not None:
                 selected.append(list(word));pivots.append(dec(pivot));source_terms+=len(column)
         assert len(selected)==dim7,('quotient rank deficit',d,e,len(selected),dim7)

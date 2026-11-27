@@ -2,7 +2,7 @@
 
 Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 
-2026-11-27 / v1.20。研究草稿・計算資産。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
+2026-11-27 / v1.21。研究草稿・計算資産。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
 
 **最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読む。**
 対象は `P=U⊕E6(-1)` 偏極K3曲面と、直交補格子 `Q=2U⊕E8(-1)⊕A2(-1)` の保型形式環。
@@ -18,8 +18,8 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 | --- | --- |
 | 周期比較・群 | `R≅A(Γ)`。適合small cone、相対Weierstrass回復、H2/H6の同変比較とHartogs延長による証明。`O⁺(Q)=Γ×{±1}`、full自明指標環は偶数部分A。 |
 | 判別形式 | Θ_(E8⊕E6)/ΔのBorcherds積Φ168は重さ168、零因子H2+27H6。H6はnorm−6・divisibility3。明示的障害により比1:27が必要。係数判別式Δtは非零定数倍でΦ168²。 |
-| 全体の構造 | 全Hilbert有理式と体積の独立検算、標準加群、Cl(A)=Cl(R)=Zと標準類−26/−27を得る。AはCM、a=−156、type≥321。RとMの中間局所コホモロジーはH²=C(−3)だけで、深さ2。頂点でRとMはBuchsbaum、不変量66。K=Hom_A(M,ωA)とωRは深さ12のBuchsbaum加群、不変量1。任意の非斉次局所パラメータ系でも成立する。det被覆はquasi-Gorenstein・深さ2でH²=C(−3),H¹²=C(−9)を持ち、そのBuchsbaum性は未判定。 |
-| 全Veronese部分環のCM性 | R^(r)=⊕R_(rj) はr=1,3の場合だけ非CMで、その場合は深さ2・Buchsbaum不変量66。r≠1,3ではCMで、Proj R自体もCM。重さ3だけの局所コホモロジーから証明した。 |
+| 全体の構造 | 全Hilbert有理式と体積の独立検算、標準加群、Cl(A)=Cl(R)=Zと標準類−26/−27を得る。AはCM、a=−156、type≥321。RとMの中間局所コホモロジーはH²=C(−3)だけで、深さ2。頂点でRとMはBuchsbaum、不変量66。K=Hom_A(M,ωA)とωRは深さ12のBuchsbaum加群、不変量1。任意の非斉次局所パラメータ系でも成立する。det被覆𝒜はquasi-Gorenstein・深さ2でH²=C(−3),H¹²=C(−9)を持つ。内部次数の順序による欠損複体の分裂から、頂点でBuchsbaum・不変量67を得る。 |
+| 全Veronese部分環のCM性 | R^(r)=⊕R_(rj) はr=1,3の場合だけ非CMで、その場合は深さ2・Buchsbaum不変量66。r≠1,3ではCMで、Proj R自体もCM。重さ3だけの局所コホモロジーから証明した。全指標環𝒜^(r)もすべてBuchsbaumで、不変量はr=1,3で67、r=9で1、それ以外では0（CM）。quasi-Gorensteinであることはr|12と同値、Gorensteinであることはr∈{2,4,6,12}と同値。r|12では標準加群は𝒜^(r)(12/r)。 |
 | 奇数部分の回収 | q=q5、δ=q²、V=V14に対し `J=√(δA)=qR_odd=(δA:V)`、`R=A⊕q^{-1}J`。Aの全表示から一つの通常のcolonと加群関係・積でRを復元できる。Jの全表示は未計算。 |
 | 奇偶被覆・導手 | 高さ一分岐はBcのみ、頂点では非平坦。A[q]のRへの導手は `c=IH⊕qA`、`IH=(VA:n)`。A[q]・c・M*はCM、正規化Rは深さ2。通常のM²は反射的平方Icより真に小さい。 |
 | 二chartと全生成判定 | 指定50元・最大重さ48のC*で `R=C*_n∩C*_q5`。C*以後のBでは `B=R ⇔ (nB:q5)=nB`。元23零錐式も含めば `n^45R,q5^58R,((n,q5)B)^89R⊂B`。根基除算58段・固定colon89段はC*単独でも保証されるが、C*への同じ導手包含は主張しない。全反復は未実行。 |
@@ -40,7 +40,7 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 
 偶数環Aについては既知153元による生成を重さ88まで証明し、七正則元商の基底は重さ88まで構成した。十一式商の実装は、七式商の座標でL18,L30,M36,F48の乗法を計算し、88以下の4633次元まで検算した。次は証明書を再検査しながら次数を延ばし、十一式商のk≤136・総次元16958の全生成判定を完成する。この経路では七式商をt≤29で切らず、k≤136の全成分を用いる。商代表を実不変式へ持ち上げる明示式も保持する。 源の七式は正則列でなく、完全交叉や平坦性を仮定しない。四式の大きな源展開を避ける候補として、研究ノートの三chartの非被約有限QQ代数への評価を、既知88以下との比較から試す。切片族の忠実性・全階数達成は未証明であり、現在の証明書を置き換えるのは検証後とする。
 
-奇数部分は、Mの生成135・総次数28を七式商の297ブロック・80282次元の有限判定へ具体化した。四式商を使う計算と独立検算により、Mの生成を79まで確定した。次は81以上の証明書を延ばし、七式商へ圧縮する。Mは深さ2であり、商のHilbert級数には明示したKoszul補正を入れる。四式では源の核との同型がk>27、補正の最高重さが45なので、既知58以下を入力とする59以上の計算には同じQQ Gröbner基底を使える。十一式商へ移る場合は、59〜87に現れる有限長部分を別途扱う。
+奇数部分は、Mの生成135・総次数28を七式商の297ブロック・80282次元の有限判定へ具体化した。四式商を使う計算と独立検算により、Mの生成を79まで確定した。七式商も59〜79の65ブロック・4510次元まで構成し、独立な小行列式検算を済ませた。次は81以上の証明書を延ばす。Mは深さ2であり、商のHilbert級数には明示したKoszul補正を入れる。四式では源の核との同型がk>27、補正の最高重さが45なので、既知58以下を入力とする59以上の計算には同じQQ Gröbner基底を使える。十一式商へ移る場合は、59〜87に現れる有限長部分を別途扱う。
 
 Aの全表示が得られれば、一つのcolon `J=(q5²A:V14)`、Jの全加群関係と積 `j_i j_j/q5²` によりRを復元する経路も保つ。Mを直接表示する場合の全A関係は271以下、奇数積は270以下で足りる。既知232元の環B58の全colon判定も保持する。q5根基除算58段・固定colon89段はB58とC*単独の双方で成立するが、B58=R自体は未証明である。導手包含にはE23を含むという追加仮定が要る。
 
@@ -99,6 +99,8 @@ python scripts/verify_seven_quotient.py --generators /tmp/e14-generators.json --
 python scripts/compute_eleven_quotient.py --generators /tmp/e14-generators.json --module /tmp/e14-even-module.json --input-four /tmp/e14-quotient4.json --input-seven /tmp/e14-quotient7.json --max-weight 88 --native --output /tmp/e14-quotient11.json
 python scripts/compute_odd_quotient.py --generators /tmp/e14-generators.json --module /tmp/e14-even-module.json --max-weight 79 --native --output /tmp/e14-odd-quotient4.json
 python scripts/verify_odd_quotient.py --generators /tmp/e14-generators.json --module /tmp/e14-even-module.json --certificate /tmp/e14-odd-quotient4.json --output /tmp/e14-odd-quotient4-check.json
+python scripts/compute_odd_seven_quotient.py --generators /tmp/e14-generators.json --module /tmp/e14-even-module.json --input-four /tmp/e14-odd-quotient4.json --max-weight 79 --native --compact --output /tmp/e14-odd-quotient7.json
+python scripts/verify_odd_seven_quotient.py --generators /tmp/e14-generators.json --module /tmp/e14-even-module.json --input-four /tmp/e14-odd-quotient4.json --certificate /tmp/e14-odd-quotient7.json --output /tmp/e14-odd-quotient7-check.json
 python scripts/compute_quadratic_coordinates.py --generators /tmp/e14-generators.json --max-weight 58 --output /tmp/e14-quadratic.json --summary /tmp/e14-quadratic-summary.md
 python scripts/compute_boundary_module.py --invariants /tmp/e14-generators.json --max-weight 48
 python scripts/extend_presentation.py --invariants /tmp/e14-invariants.json --generator-extension /tmp/e14-even-module.json --max-weight 58 --first-syzygies --output /tmp/e14-presentation.json
@@ -108,11 +110,21 @@ Plücker部分環・局所二次表示・整閉包C・同一関数体のS4の構
 
 有限基礎環の再現には `verify_finite_base.py` と `compute_finite_base_relations.py` を使う。後者は重い核JSONを必要とせず、42/46最小性、二次座標、42変数の全84入力を源式から再生成する。全係数出力は約3.6 MB、通し計算は本環境で約96秒。`--minimal-only --integrality14 5` は整次数の下界を約142秒、`--minimal-only --module14 5` は二元拡大の加群商と還元係数を約136秒で再現する。`verify_boundary_models.py` は全P-chartの復元式と導手を確認する。`verify_normalization_charts.py` は二境界の全座標復元・残余二族・F15の短式を約2秒で、`compute_normalization_steps.py` は第一根基除算環の重さ24までを約4秒、`--second-step --max-weight 24` で第二段階・重さ16拡張を約36秒で再現する。`verify_two_chart_completion.py` は二つの完全なchart・新残余族を、`compute_s2_completion.py --max-weight 24 --output /tmp/s2.json` は固定colonの初回を約4秒で再現する。全反復は未実行である。
 
-`verify_parity_completion.py` は源恒等式・23式の二重次数・導手上界の算術、七式商の395ブロックと十一式商のHilbert次元を再計算する。`verify_source_quotient.py` は入力JSONなしで七式の全微分transvectant、四式のQQ Gröbner基底の全所属証明書と55 S対、右逆の例を検算する。`verify_odd_bounds.py` は1PSの16符号型の整数計算、局所コホモロジー候補と奇数加群の次数評価を検算する。`verify_odd_quotient_dimensions.py` は奇数商のKoszul補正、七式の297ブロック、十一式商、13元パラメータ系の不変量66・1の算術を検算する。外部スペクトル系列の適用、補助次数・指数の追跡、双対性、Buchsbaum性、一般の同型の証明は主原稿にあり、数値検算や形式証明と区別する。
+`verify_parity_completion.py` は源恒等式・23式の二重次数・導手上界の算術、七式商の395ブロックと十一式商のHilbert次元を再計算する。`verify_source_quotient.py` は入力JSONなしで七式の全微分transvectant、四式のQQ Gröbner基底の全所属証明書と55 S対、右逆の例を検算する。`verify_odd_bounds.py` は1PSの16符号型の整数計算、局所コホモロジー候補と奇数加群の次数評価を検算する。`verify_odd_quotient_dimensions.py` は奇数商のKoszul補正、七式の297ブロック、十一式商、13元パラメータ系の不変量66・1・67の算術を検算する。外部スペクトル系列の適用、補助次数・指数の追跡、双対性、Buchsbaum性、一般の同型の証明は主原稿にあり、数値検算や形式証明と区別する。
 
 `compute_even_quotient.py` は153候補の源を再検査し、QQ Gröbner正規形をmod32003へ還元して階数証明書を作る。88以下では183非定数ブロック・定数込み30167次元に到達した。`verify_even_quotient.py` は指数tupleを使う別の正規形とNumPy消去で全選択語・小行列式を独立に検査する。`compute_seven_quotient.py` は残る三式の積空間20018次元を除き、88以下の七式商10149次元を得る。 `verify_seven_quotient.py` は理想基底と商代表を合わせた全183個の小行列式を、Python正規形とNumPy消去で独立に確認する。`compute_eleven_quotient.py` は検証済み小行列式への忠実な射影で七式商の座標を作り、追加四式を順に割って、88以下の4633次元を構成した。各段階で理論Hilbert次元と照合する。成功した非零小行列式は有理数上の独立性を保証し、階数不足は標数零での不足の証明とは解釈しない。
 
-`compute_odd_quotient.py` は同じ入力の103奇数元と153偶数候補の積を四式商へ写す。低次数の源の核と実際の商の差を保持し、重さ59以上で忠実性とHilbert次元を使って生成性を判定する。`verify_odd_quotient.py` は全候補を独立に再構成し、別の正規形と階数計算で証明書を検査する。上記コマンドの指定次数は再生成・延長の入力であり、実際に完了・独立検算した範囲は下の検証状態と研究ノートで確認する。再生成可能な出力JSONはGitでは追跡しない。
+`compute_odd_quotient.py` は同じ入力の103奇数元と153偶数候補の積を四式商へ写す。低次数の源の核と実際の商の差を保持し、重さ59以上で忠実性とHilbert次元を使って生成性を判定する。`verify_odd_quotient.py` は全候補を独立に再構成し、別の正規形と階数計算で証明書を検査する。上記コマンドの指定次数は再生成・延長の入力であり、実際に完了・独立検算した範囲は下の検証状態と研究ノートで確認する。検証に必要な現行の入力・基底語・pivotの証明書は `certificates/` にgzip圧縮して保持する。それ以外の大量の再生成可能出力は追跡しない。
+
+現在の証明書だけを再検算する場合は、低重さの生成元選別からやり直す必要はない。次のコマンドで入力2件と商の証明書5件を展開できる。圧縮前後のSHA256と現行入力の参照を全て検査し、異なる内容の既存ファイルは上書きしない。完全な再生成には上記のコマンドを使う。
+
+```bash
+python scripts/restore_certificates.py --output-dir /tmp/e14-certified
+python scripts/verify_even_quotient.py --generators /tmp/e14-certified/inputs/generators.json --module /tmp/e14-certified/inputs/even-module.json --certificate /tmp/e14-certified/even-four.json --output /tmp/e14-certified/even-four-check.json
+python scripts/verify_odd_seven_quotient.py --generators /tmp/e14-certified/inputs/generators.json --module /tmp/e14-certified/inputs/even-module.json --input-four /tmp/e14-certified/odd-four.json --certificate /tmp/e14-certified/odd-seven.json --output /tmp/e14-certified/odd-seven-check.json
+```
+
+各証明書の次数範囲と独立検算の状態は `certificates/manifest.json` に記載する。七式商の検証には同梱の四式商を使い、十一式商の入力hashも同梱資料と一致する。圧縮ファイルの整合性確認、数学的な階数の独立再検算、生成処理内での検算は区別する。
 
 四式商の `--resume` は保存された全候補語・pivotを再計算し、入力の同一性も検査してから先へ進む。`--native` を指定すると、`source_quotient_kernel.py` が同名のC++17ソースを使い、有限体上の正確な演算を行う。C++17コンパイラ（環境変数 `CXX`、未指定なら `g++`）はこの任意の高速化だけに必要で、共有ライブラリは `build/native/` に生成される。`--compact` はnative実装での多項式の圧縮格納を選ぶ。参照実装との照合と保存済み証明書の再検査の例は次のとおり。
 

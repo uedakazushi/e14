@@ -1,0 +1,175 @@
+{
+  "schema": "e14-current-certificates-v1",
+  "date": "2026-11-27",
+  "version": "v0.23",
+  "generator_table_binding": {
+    "schema": "e14-exact-named-generators-v1",
+    "count": 232,
+    "sha256": "856036687d6da83579ba091a50f8dddfaf5cf0bf0a80351480a0dbe3e13308de"
+  },
+  "provenance_note": "dependencies / replayed_input_sha256 は実行に不要な生成由来情報で、現行検証は同梱の入力と証明書、およびリポジトリの検証コードだけで完結する。",
+  "artifacts": [
+    {
+      "file": "inputs/generators.json",
+      "archive": "inputs/generators.json.gz",
+      "compressed_sha256": "42d9f34f837306d778f4fdd8a36e69d5e74cf9d49ba1cd08652d6c4e69089604",
+      "sha256": "430c374bc8bfda5d0b48cf6e504b3fb5299c31bee53f1590b1bce32c13e4bf6a",
+      "compressed_bytes": 44184,
+      "bytes": 1726892,
+      "scope": {
+        "max_weight": 58,
+        "named_generators": 232
+      },
+      "independent_verification": {
+        "status": "INPUTS_ONLY",
+        "checkers": [
+          "scripts/verify_even_quotient.py",
+          "scripts/verify_odd_quotient.py"
+        ],
+        "scope": "係数多項式と候補の正規形を検査。重さ58以下の全生成階数の再計算は含まない。"
+      }
+    },
+    {
+      "file": "inputs/even-module.json",
+      "archive": "inputs/even-module.json.gz",
+      "compressed_sha256": "7af4c5ecd19f4d6e1064615abc3f74cf8e51047d304d34b86dc56bb19391ce43",
+      "sha256": "f2972883190f9be25b99cbb99364d2f9ac141e956079c38c60206201d7fed793",
+      "compressed_bytes": 103354,
+      "bytes": 2591232,
+      "scope": {
+        "max_weight": 58,
+        "even_candidate_words": 153,
+        "nullcone_module_generators_in_range": 210
+      },
+      "independent_verification": {
+        "status": "INPUTS_ONLY",
+        "checkers": [
+          "scripts/verify_even_quotient.py",
+          "scripts/verify_odd_quotient.py"
+        ],
+        "scope": "153個の偶数候補語を再構成。零錐加群210元の全階数の再計算は含まない。"
+      }
+    },
+    {
+      "file": "even-four.json",
+      "archive": "even-four.json.gz",
+      "compressed_sha256": "b2c44fb2a782868fd74ebdcf14354a97e9162ffde7900877cdd43ac8d3b57ac8",
+      "sha256": "f4af495bc2bdf5550c4dd3118263d88b1ed08cac09538b4794a82c3c0322cb77",
+      "compressed_bytes": 301884,
+      "bytes": 8703055,
+      "scope": {
+        "max_weight": 88,
+        "max_total": 29,
+        "blocks_excluding_unit": 183,
+        "basis_dimension_including_unit": 30167
+      },
+      "independent_verification": {
+        "status": "PASS",
+        "checker": "scripts/verify_even_quotient.py"
+      },
+      "input_sha256_fields": {
+        "input_files.generators": "inputs/generators.json",
+        "input_files.module": "inputs/even-module.json"
+      }
+    },
+    {
+      "file": "even-seven.json",
+      "archive": "even-seven.json.gz",
+      "compressed_sha256": "cd679d2c41e4a0ac47d29101be5033357d85f2e60c4f726751636a5c8f59ddac",
+      "sha256": "1c46989c4c8987d9846f58b67b19cece389333201c0656763e0b82b84efe9f8d",
+      "compressed_bytes": 323074,
+      "bytes": 10225747,
+      "scope": {
+        "max_weight": 88,
+        "max_total": 29,
+        "blocks_excluding_unit": 183,
+        "basis_dimension_including_unit": 10149,
+        "ideal_dimension": 20018
+      },
+      "independent_verification": {
+        "status": "PASS",
+        "checker": "scripts/verify_seven_quotient.py"
+      },
+      "input_sha256_fields": {
+        "input_files.generators": "inputs/generators.json",
+        "input_files.module": "inputs/even-module.json",
+        "input_four_sha256": "even-four.json"
+      }
+    },
+    {
+      "file": "even-eleven.json",
+      "archive": "even-eleven.json.gz",
+      "compressed_sha256": "6ad8ed12f60c5fa33b256a177bdc7bbe09d16e951451f8c8a9b85abdf8385cbe",
+      "sha256": "4f192612f560717ce843a0f27561445e519a9bb46ae3cd2212a7261f90d1424a",
+      "compressed_bytes": 99870,
+      "bytes": 2314678,
+      "scope": {
+        "max_weight": 88,
+        "weight_blocks_including_unit": 45,
+        "basis_dimension_including_unit": 4633
+      },
+      "independent_verification": {
+        "status": "NOT_PERFORMED",
+        "scope": "producer内の七式基底再生と厳密座標計算は実施済み。独立checkerによる十一式商の検算は未実施。"
+      },
+      "input_sha256_fields": {
+        "input_four_sha256": "even-four.json",
+        "input_seven_sha256": "even-seven.json"
+      }
+    },
+    {
+      "file": "odd-four.json",
+      "archive": "odd-four.json.gz",
+      "compressed_sha256": "35bac5244bc333c0598fb3bc3bbcb4942111b81b331c2d46163b4bbb95e12612",
+      "sha256": "9e1e012b48630427835d5bb09fc65e330849f7a34c127c2a501b8d88a4bf4225",
+      "compressed_bytes": 153832,
+      "bytes": 4761178,
+      "scope": {
+        "max_weight": 79,
+        "max_total": 28,
+        "blocks": 140,
+        "source_image_basis_dimension": 14432,
+        "new_generation_weights": [
+          59,
+          79
+        ],
+        "new_generation_blocks": 65,
+        "new_quotient_basis_dimension": 12305,
+        "low_weight_scope": "重さ27以下では実際の商全体ではなく源への像の基底。"
+      },
+      "independent_verification": {
+        "status": "PASS",
+        "checker": "scripts/verify_odd_quotient.py"
+      },
+      "input_sha256_fields": {
+        "input_files.generators": "inputs/generators.json",
+        "input_files.module": "inputs/even-module.json"
+      }
+    },
+    {
+      "file": "odd-seven.json",
+      "archive": "odd-seven.json.gz",
+      "compressed_sha256": "2c86788a60eab6e0dba289ebe3795d8315fbe16b18ecd544aff425cc2592a14b",
+      "sha256": "ebad4d574c7830c3a1499cd81ec691ca53ef00f2ca7b2078c35763e1e25aeaa1",
+      "compressed_bytes": 140751,
+      "bytes": 4669946,
+      "scope": {
+        "min_weight": 59,
+        "max_weight": 79,
+        "max_total": 28,
+        "blocks": 65,
+        "basis_dimension": 4510,
+        "ideal_dimension": 7795
+      },
+      "independent_verification": {
+        "status": "PASS",
+        "checker": "scripts/verify_odd_seven_quotient.py"
+      },
+      "input_sha256_fields": {
+        "input_files.generators": "inputs/generators.json",
+        "input_files.module": "inputs/even-module.json",
+        "input_four_sha256": "odd-four.json"
+      }
+    }
+  ]
+}
