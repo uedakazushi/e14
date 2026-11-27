@@ -31,7 +31,7 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 | 基礎環の全関係の指定 | Bredの42変数に対し、70Plücker式、13一次式、1二次式の計84式を二次座標から構成し、q1q5Pnで飽和すると全核を得る。全84式を多項式として出力しQQで検算済み。最大重さ580。84式は飽和前の入力数で、飽和のGröbner基底と正規化の全展開は未実行。 |
 | 余次元一の正規化 | C14=Bred[U14,V14]はq1q5上とnq1G22上で全Rに一致し、P上の一致と合わせ全高さ一素点を覆う。G22=42q1E14−260q1V14+7q4q2。C14はR1を満たすがS2を満たさず、全Rはこの三局所環の交叉。全座標復元と有限加群の証明を独立点検済み。 |
 | 根基除算と二段目の具体元 | PRは被約。有限中間環BについてB=RとB/PBの被約性は同値。B^[i+1]=B^[i][rad(PB^[i])/P]は有限停止する。第一段階を重さ24まで厳密計算し、F15は正確に第二段階へ現れる。N≥2だが上界・全反復は未計算。最初のU14,V14はEnd(rad(PBred))には属さず、二算法を区別する。 |
-| 低重さの整関係と残余族 | C14はBred[U14]、Bred[E14]上で1,V14,V14²の正確に三加群元で生成される。Bred上の加群生成元は最低13個。R14のBred14にない全形式のモニック整次数は6以上。F15はC14上正確に二次。q5上に二つの不足の族を構成し、A20の追加後にもF32で回収される尖点パラメータが残る。 |
+| 低重さの整関係と残余族 | C14はBred[U14]、Bred[E14]上で1,V14,V14²の正確に三加群元で生成される。Bred上の加群生成元は最低13個。R14のBred14にない全形式のモニック整次数は6以上。F15はC14上正確に二次。C15=C14[F15]はBred[E14]上で1,V14,F15の最小三加群元と短い乗法表を持つが、重さ16の次元3<5によりC15⊊R。q5上に二つの不足の族を構成し、A20の追加後にもF32で回収される尖点パラメータが残る。 |
 | 二次座標と境界の分母 | 既知の源生成元を1,Bと1,Z54の二次基底へ変換する厳密算法を実装。q5付値を局所冪零微分deltaの次数で正確に求める補題を証明。既知232元すべてをQQで表示し、K=Frac S3内18元、両係数共通分母の最大指数はB基底で(12,6,14)、Z54基底で(11,6,15)。69元の全係数・276付値を別実装で照合。二次共役はRを保たない。 |
 | 全Hilbert級数・深さ | 三つの外側留数から全次数の有理式を決定。Krull次元13、`H²_(R_+)(R)=C(-3)`、頂点での深さは正確に2。偶数部分AはCohen–Macaulayだが非Gorensteinで、a不変量は−156、typeは少なくとも321。 |
 | 標準加群・因子類群 | `ω_R=N(-156)`、`ω_A=N_even(-156)` を加群として証明。`Cl(R)=Cl(A)=Z`、標準類は生成元の−27倍・−26倍。両環は頂点で非Q-Gorenstein。 |
@@ -102,7 +102,8 @@ python scripts/verify_normalization_charts.py --output /tmp/e14-normalization-ch
 python scripts/compute_normalization_steps.py --output /tmp/e14-normalization-steps.json
 python scripts/verify_finite_base.py
 python scripts/compute_finite_base_relations.py --output /tmp/e14-finite-base.json --summary /tmp/e14-finite-base-summary.json
-python scripts/compute_finite_base_relations.py --minimal-only --integrality14 5 --module14 5 --output /tmp/e14-integrality14.json
+python scripts/compute_finite_base_relations.py --minimal-only --integrality14 5 --output /tmp/e14-integrality14.json
+python scripts/compute_finite_base_relations.py --minimal-only --module14 5 --output /tmp/e14-module14.json
 python scripts/compute_even_module.py --invariants /tmp/e14-invariants.json --max-weight 58 --extend-even-kernels --extend-odd-kernels --algebra-indecomposables --generators-output /tmp/e14-generators.json --coordinate-output /tmp/e14-kernel-coordinates.json --output /tmp/e14-even-module.json
 python scripts/compute_quadratic_coordinates.py --generators /tmp/e14-generators.json --max-weight 58 --output /tmp/e14-quadratic.json --summary /tmp/e14-quadratic-summary.md
 python scripts/compute_boundary_module.py --invariants /tmp/e14-generators.json --max-weight 48
@@ -111,7 +112,7 @@ python scripts/extend_presentation.py --invariants /tmp/e14-invariants.json --ge
 
 Plücker部分環・局所二次表示・整閉包C・同一関数体のS4の構造だけを再現する場合は、`python scripts/verify_plucker.py` を単独で実行できる。全源式をコード内に持ち、重い生成元表は不要である。`--invariants` は既存の最小生成元・低次関係との照合を追加する。
 
-有限基礎環の再現には `verify_finite_base.py` と `compute_finite_base_relations.py` を使う。後者は重い核JSONを必要とせず、42/46最小性、二次座標、42変数の全84入力を源式から再生成する。全係数出力は約3.6 MB、通し計算は本環境で約96秒。`--minimal-only --integrality14 5 --module14 5` は整次数の下界と二元拡大の加群商を再現する。`verify_boundary_models.py` は全P-chartの復元式と導手を確認する。`verify_normalization_charts.py` は二境界の全座標復元・残余二族・F15の短式を約2秒で、`compute_normalization_steps.py` は第一根基除算環の重さ24までと各非所属・証明書を約4秒で再現する。全正規化の反復は未実行である。
+有限基礎環の再現には `verify_finite_base.py` と `compute_finite_base_relations.py` を使う。後者は重い核JSONを必要とせず、42/46最小性、二次座標、42変数の全84入力を源式から再生成する。全係数出力は約3.6 MB、通し計算は本環境で約96秒。`--minimal-only --integrality14 5` は整次数の下界を約142秒、`--minimal-only --module14 5` は二元拡大の加群商と還元係数を約136秒で再現する。`verify_boundary_models.py` は全P-chartの復元式と導手を確認する。`verify_normalization_charts.py` は二境界の全座標復元・残余二族・F15の短式を約2秒で、`compute_normalization_steps.py` は第一根基除算環の重さ24までと各非所属・証明書を約4秒で再現する。全正規化の反復は未実行である。
 
 最初の二つと `verify_hilbert.py` は標準ライブラリのみ。他の検算と核計算はSymPyが必要。
 核計算は各次数の導分行列、既得生成元の全積、関係空間を有理数上で計算する。
@@ -151,6 +152,6 @@ Luna、Stacks、CayleyのTable87、OliveのTheorem5.7とTable10を一次資料�
 Gr(2,8)部分環の全生成式、28個の小行列式、70関係、13関数のJacobian、二次方程式と全slice座標の復元、非有限性を示すA¹族を検算した。q5を逆にしたRとslice環の一致により分数体の比較を正当化し、二次判別式の非平方性、h上の局所完全表示、整閉包との比較を独立に論理点検した。さらにS3のUFD性、G134の既約性と平方類、Y67の源恒等式、二次整閉包補題、CとS4の完全表示を独立に点検した。これらの具体的構成の新規性は未確認である。
 境界の源恒等式・重さ・scroll核・L26の全局所二式・Theta58の整関係・非有限A¹族とJ14係数を独立検算した。有限基礎環、flat base change、局所表示、正規化と導手の証明も独立点検した。二次座標は全232元についてQQで計算し、全13座標の復元、重さ、基底変更を確認。源Dと二重次数を別に確認し、同じ算術本体の再現コードと69元の全係数を比較した。全232元の処理は約18.3分、係数出力は約18 MBで、再生成できるため追跡しない。大きな関係・syzygy計算は今回追加で繰り返していない。
 縮小零錐、42/46最小性、84入力の全QQ恒等式を検証した。最小性は全候補を用いる別行列と逆順消去でも照合し、書き出した84多項式は別実装の源の二点で有限体評価して出力形式も検査した。全P-chartの自由加群表示・導手・S2障害、四形式による生成、Pのみを使う正規化停止判定を論理点検した。Upsilon42の大域復元式と重さ14の整次数下界は源の全係数で検算した。これらの新規性は未確認である。
-外部解析・不変式理論の定理を計算や形式証明器で証明したとは扱わない。
-現行稿v0.15のLuaLaTeX/latexmkによる全体組版を実行し、追加部分の改行を調整している。最終版の頁数・ラベル数・画像確認は確定後に記載する。PDF・SyncTeXの出力先はbuild/。VS Code UIからのビルド・前方逆方検索は未実施。
+二つの新しい局所正規化の全座標復元、F15とC15の短い乗法式、二反例族の像をQQで検算し、有限加群・高さ保存・三局所化交叉の証明を独立レビューした。第一根基除算環の重さ24までの全表・47除法基底・P倍証明書は別の15源変数D行列でも照合。C14加群商の総次数5までとモニック次数下界も全再現・逆順消去で確認。外部解析・不変式理論の定理を計算や形式証明器で証明したとは扱わない。
+現行稿v0.15をLuaLaTeX/latexmkで全体組版し、130頁、274ラベル、文献27件を確認した。未定義参照・引用、TeXエラー、Overfullはない。追加証明と要約・結論・文献を含む1〜7、59〜71、128〜130頁の計23頁を画像で確認した。全130頁を今回改めて画像確認したものではない。PDF・SyncTeXの出力先はbuild/。VS Code UIからのビルド・前方逆方検索は未実施。
 形式証明器およびVS Code UIからの操作は未実施。TeX環境と残る非致命的な診断は研究ノートに記す。

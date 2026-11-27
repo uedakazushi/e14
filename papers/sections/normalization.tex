@@ -527,7 +527,74 @@ $1,F_{15}$ は $\mathcal C_{14}$ 上の最小加群生成系である。
 全核は既存の44変数・86入力へ変数 $F$ と
 $5PF-nW_{14}$ を加え、同じ $\Delta_0$ で飽和して指定できる。
 従って45変数・87個の飽和前入力を得るが、
-飽和イデアルの最小生成系と $\mathcal C_{15}=R$ は主張しない。
+飽和イデアルの最小生成系は未計算である。次命題で $\mathcal C_{15}\subsetneq R$ を確認する。
+
+\begin{proposition}\label{inv:c15-small-module}
+$I=3a_3^2-8a_2a_4+20a_1a_5$、$F=F_{15}=ca_5I$、
+$\mathcal C_{15}=\mathcal C_{14}[F]$、
+$e=E_{14}-J_{14}/10080$、
+$A=A_{16}=500Q_4+3q_1^2$ と置く。
+$\mathcal C_{15}$ では
+\begin{equation}\label{eq:c15-multiplication-table}
+ V_{14}^2=-eV_{14}+\frac{q_5F}{560},\qquad
+ V_{14}F=\frac{q_5A}{14000},\qquad
+ F^2=\frac{A(e+V_{14})}{25}
+\end{equation}
+が成立する。従って $\mathcal C_{15}$ は
+$\mathcal B_{\mathrm{red}}[E_{14}]$ 上で $1,V_{14},F$ を
+最小加群生成系に持つ。
+また $\mathcal B_{\mathrm{red}}[E_{14},F]$ 上での
+$V_{14}$ のモニック整次数は正確に2であり、
+$1,V_{14}$ が最小加群生成系になる。
+いずれも自由基底という主張ではない。
+
+この中間環は真に $R$ より小さく、
+\[
+ \mathcal C_{14}\subsetneq\mathcal C_{15}\subsetneq R
+\]
+である。
+\end{proposition}
+\begin{proof}
+$W_{14}=c^2I$ とすると、源の式から
+\[
+ W_{14}=e+V_{14},\qquad
+ 25F^2=AW_{14},\qquad
+ q_5F=560V_{14}W_{14},\qquad
+ q_5A=14000V_{14}F
+\]
+を得る。最後の恒等式は
+$q_5=560cH$, $A=25a_5^2I$, $V_{14}=a_5H$, $F=ca_5I$
+の直接の積である。これらを整理すると
+式\eqref{eq:c15-multiplication-table}になる。
+特に
+$\mathcal B_{\mathrm{red}}[E_{14}]\langle1,V_{14},F\rangle$
+は $V_{14}$ と $F$ の乗算で保たれるので、
+$\mathcal C_{15}$ 全体に等しい。
+
+重さ14では
+$\mathcal B_{\mathrm{red}}[E_{14}]_{14}
+=\langle J_{14},E_{14}\rangle$ であり、
+$V_{14}$ はこの空間に入らない。
+また42生成元の重さに15はなく、基礎環の正重さは8以上なので、
+$\mathcal B_{\mathrm{red}}[E_{14}]$ に重さ15の元はない。
+$F$ は非零なので、重さ15で新しい加群生成元が必要である。
+重さ0の単位元と合わせて、上の3生成元は最小となる。
+$F$ を基礎環へ移しても重さ14の部分は変わらないため、
+$V_{14}$ は $\mathcal B_{\mathrm{red}}[E_{14},F]$ に属さない。
+式\eqref{eq:c15-multiplication-table}の第一式がモニック二次式を与えるので、
+整次数と2個の加群生成元の最小性も従う。
+
+$\mathcal C_{14}$ の重さ15の部分は零なので $F$ は新しい元であり、
+最初の包含は真である。一方、重さ14と15の元の追加は重さ16の部分を変えない。
+実際、重さ1と2の元が存在しないため、
+\[
+ (\mathcal C_{15})_{16}
+ =(\mathcal B_{\mathrm{red}})_{16}
+ =\langle q_1^2,Q_4,(\mathfrak f,\mathfrak g^2)_5(1,0)\rangle
+\]
+は3次元である。既知の $\dim R_{16}=5$ と比較すれば
+$\mathcal C_{15}\ne R$ が従う。
+\end{proof}
 
 \begin{corollary}[余次元二以上に残る境界の非被約部分]
 \label{inv:first-division-boundary-nilpotent}
