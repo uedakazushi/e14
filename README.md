@@ -2,7 +2,7 @@
 
 Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 
-2026-11-28 / v1.31。主原稿は **公表準備稿 v0.33**。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
+2026-11-28 / v1.32。主原稿は **公表準備稿 v0.34**。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
 
 **研究を再開するときは [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を最初に読む。** 論文の読者は [主原稿](papers/e14.tex) の序論から入れる。
 
@@ -57,5 +57,7 @@ python scripts/restore_certificates.py --output-dir build/certified
 1. 三つの主定理と一次文献の適用を共著者が確認し、具体的構成の先行性と公表範囲を確定する。
 2. 混合一次の210自由基底から1260自由関係の係数をQQで復元し、A_g上で最小化する。既存の全奇数積と純八次表示を利用する。
 3. determinant部分の最小表示と、残差二形式・cusp座標を固定したFourier–Jacobi規格化を進める。
+
+主原稿末尾のAI statementに、数学的主張・証明・計算結果および引用文献の人間による最終チェックが未実施である旨を明記する。v0.34は声明の改訂のみであり、v0.33の組版・計算確認を今回の再実行とはしない。
 
 本リポジトリはprivateであり、編集・保存を共著者の公表承認や投稿として扱わない。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。証明・詳細todo・計算の正本は本repoに置く。
