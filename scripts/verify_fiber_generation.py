@@ -15,19 +15,24 @@ for a component to count as certified.  Partial certificates can be replayed
 without upgrading their final deficient component to a basis.
 
 QQ model construction is shared and its rational certification is rerun.
+The optional --model-workers (1 by default, at most 3) parallelizes only
+distinct QQ model reconstruction, using spawned processes and ordered,
+bounded results.  All word evaluation and integer minors remain sequential.
 The character counts use the independent variable-by-variable integer DP.
 The local-cohomology, finite-bound, and known generation<=58 theorems remain
 mathematical inputs, as stated in the manuscript.
 """
 
 import argparse
-from collections import Counter
+from collections import Counter, deque
+from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction
 from functools import lru_cache
 import gzip
 import hashlib
 from itertools import combinations
 import json
+from multiprocessing import get_context
 from pathlib import Path
 import time
 
@@ -185,8 +190,53 @@ def independent_hilbert(maximum, odd):
     return quotient
 
 
-def rebuild_models(saved_models, prime):
-    """Rerun rational certification once per algebra; b0 is a free parameter."""
+def model_key(saved):
+    """Canonical base-algebra key; b0 alone may vary without rebuilding QQ."""
+    chart, parameters = saved['chart'], saved['parameters']
+    assert chart in B0_PARAMETER and len(parameters) == 6
+    normalized = [str(sp.Rational(q)) for q in parameters]
+    assert normalized == parameters
+    normalized[B0_PARAMETER[chart]] = None
+    return chart, saved['jet_power'], tuple(normalized)
+
+
+def rebuild_model_worker(specification):
+    """Spawn-safe worker: certify one base and return only serializable data."""
+    key, parameters, prime = specification
+    chart, jet_power, _ = key
+    fiber = make_fiber(chart, parameters, prime, jet_power)
+    return key, fiber
+
+
+def parallel_model_bases(specifications, workers):
+    """Return bases in first-occurrence order with at most workers pending."""
+    pending = deque()
+    specifications = iter(specifications)
+    with ProcessPoolExecutor(max_workers=workers,
+                             mp_context=get_context('spawn')) as executor:
+        def submit_next():
+            specification = next(specifications, None)
+            if specification is not None:
+                pending.append((specification[0],
+                                executor.submit(rebuild_model_worker, specification)))
+
+        for _ in range(workers):
+            submit_next()
+        try:
+            while pending:
+                expected_key, future = pending.popleft()
+                key, fiber = future.result()
+                assert key == expected_key
+                submit_next()
+                yield key, fiber
+        finally:
+            for _, future in pending:
+                future.cancel()
+
+
+def rebuild_models(saved_models, prime, model_workers=1):
+    """Rerun QQ once per base; preserve saved order and recheck every b0 image."""
+    assert isinstance(model_workers, int) and 1 <= model_workers <= 3
     cache = {}
     proof_fields = (
         'chart', 'jet_power', 'parameters', 'dimension', 'variables',
@@ -195,26 +245,39 @@ def rebuild_models(saved_models, prime):
         'QQ_basis_polynomials', 'QQ_basis_terms', 'QQ_S_pairs',
         'QQ_S_pairs_reduced', 'QQ_S_pairs_product_criterion',
     )
-    for saved in saved_models:
-        chart, parameters = saved['chart'], saved['parameters']
-        assert chart in B0_PARAMETER and len(parameters) == 6
-        slot = B0_PARAMETER[chart]
-        normalized = list(map(lambda q: str(sp.Rational(q)), parameters))
-        assert normalized == parameters
-        key_parameters = normalized[:]
-        key_parameters[slot] = None
-        key = chart, saved['jet_power'], tuple(key_parameters)
-        if key not in cache:
-            cache[key] = make_fiber(chart, parameters, prime, saved['jet_power'])
-        fiber = specialize_b0(cache[key], sp.Rational(parameters[slot]), prime)
-        info, _, _, unit = fiber
-        for field in proof_fields:
-            assert info[field] == saved[field], (chart, field, info[field], saved[field])
-        if saved['QQ_certificate'] == 'commuting_multiplication_matrices':
-            for field in ('QQ_commutators', 'QQ_cyclic_basis'):
-                assert info[field] == saved[field]
-        assert len(unit) == saved['dimension'] and unit[0] == 1 and not np.any(unit[1:])
-        yield fiber, len(cache)
+    bases = None
+    if model_workers > 1:
+        specifications, seen = [], set()
+        for saved in saved_models:
+            key = model_key(saved)
+            if key not in seen:
+                seen.add(key)
+                specifications.append((key, saved['parameters'], prime))
+        bases = parallel_model_bases(specifications, model_workers)
+    try:
+        for saved in saved_models:
+            chart, parameters = saved['chart'], saved['parameters']
+            key = model_key(saved)
+            if key not in cache:
+                if bases is None:
+                    cache[key] = make_fiber(chart, parameters, prime, saved['jet_power'])
+                else:
+                    returned_key, cache[key] = next(bases)
+                    assert returned_key == key
+            fiber = specialize_b0(cache[key], sp.Rational(parameters[B0_PARAMETER[chart]]), prime)
+            info, _, _, unit = fiber
+            for field in proof_fields:
+                assert info[field] == saved[field], (chart, field, info[field], saved[field])
+            if saved['QQ_certificate'] == 'commuting_multiplication_matrices':
+                for field in ('QQ_commutators', 'QQ_cyclic_basis'):
+                    assert info[field] == saved[field]
+            assert len(unit) == saved['dimension'] and unit[0] == 1 and not np.any(unit[1:])
+            yield fiber, len(cache)
+        if bases is not None:
+            assert next(bases, None) is None
+    finally:
+        if bases is not None:
+            bases.close()
 
 
 def word_evaluator(even, odd, fiber, prime):
@@ -258,6 +321,8 @@ def word_evaluator(even, odd, fiber, prime):
 
 def verify(args):
     started = time.monotonic()
+    model_workers = getattr(args, 'model_workers', 1)
+    assert isinstance(model_workers, int) and 1 <= model_workers <= 3
     data, generators_hash = read_json(args.generators)
     module, module_hash = read_json(args.module)
     certificate, certificate_hash = read_json(args.certificate)
@@ -351,7 +416,7 @@ def verify(args):
            'seconds': round(time.monotonic()-started, 3)}, flush=True)
 
     offset, unique_algebras = 0, 0
-    for number, (fiber, unique_algebras) in enumerate(rebuild_models(models, prime), 1):
+    for number, (fiber, unique_algebras) in enumerate(rebuild_models(models, prime, model_workers), 1):
         dimension = fiber[0]['dimension']
         evaluate, clear = word_evaluator(even, odd, fiber, prime)
         entries = 0
@@ -421,4 +486,6 @@ if __name__ == '__main__':
     parser.add_argument('--module', required=True)
     parser.add_argument('--certificate', required=True)
     parser.add_argument('--output', required=True)
+    parser.add_argument('--model-workers', type=int, choices=(1, 2, 3), default=1,
+                        help='spawn workers for QQ model rebuild only (default: 1)')
     verify(parser.parse_args())

@@ -2,7 +2,7 @@
 
 Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 
-2026-11-27 / v1.24。研究草稿・計算資産。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
+2026-11-27 / v1.25。研究草稿・計算資産。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
 
 **最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読む。**
 対象は `P=U⊕E6(-1)` 偏極K3曲面と、直交補格子 `Q=2U⊕E8(-1)⊕A2(-1)` の保型形式環。
@@ -27,7 +27,7 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 | 四式・七式・十一式の実基底 | 正深さの商と源のD核の同型・明示右逆を証明。別経路のQQ Gröbner正規形計算では、偶数四式商は96以下の216非定数ブロック・定数込み51895次元、七式商は15507次元（理想部分36388次元）。四式・七式の小行列式は独立検算済み。十一式商は96以下で6107次元を構成し、生成処理内で全段階の階数を確認した。 |
 | 奇数商の補正・有限判定 | s≤13の正則A部分パラメータ列で、Mの正のKoszulホモロジーはC(−3)⊗Λ^(p+2)V。Hilbert補正はt³(e3−e4+…)。s≤11ではH0=C(−3)⊗Λ²V、H1=C(−3)⊗V。源のD核との比較を証明し、四式・七式・十一式で各k>27・41・87なら実際の商と同型。七式商の奇数59〜135・総次数28以下は297ブロック80282次元。十一式商は135以下16487次元、59〜135の39重さ15516次元。四式商内の実イデアル商として構成すれば、58超のH0の12次元も保持できる。 |
 | 奇数商の実基底 | 四式商87以下の169ブロック・26170本の源像の独立列を別実装で確認し、奇数59〜87の94ブロック・24043次元で理論階数に到達した。七式商は同範囲7939次元、十一式商は15重さ・3433次元の実基底を構成し、いずれも独立検算済み。直接生成の到達範囲とは区別する。 |
-| 有限QQモデルの直接生成 | a5/b8各64モデルとb7の6代数×b0の6点、計164モデル・4344座標でAの重さ114以下（299非定数成分・定数込み36507次元）、Mの59〜111（196成分・29646次元）の生成を確認し、B58はRの112以下を生成する。M111は独立checkerでPASS（326.748秒）、A114の独立checkerもPASS（341.446秒）。低奇数は1211次元の評価像で、N7≤58の1232次元と区別する。全136/135は未確定。 |
+| 有限QQモデルの直接生成 | a5/b8各64モデルとb7の12代数×b0の6点、計200モデル・7152座標でAの重さ122以下（338非定数成分・定数込み51433次元）、Mの59〜125（260成分・55196次元）の生成を確認し、B58はRの123以下を生成する。M125は独立checkerでPASS（310.270秒）、A122の独立checkerもPASS（302.998秒）。低奇数は1211次元の評価像で、N7≤58の1232次元と区別する。全136/135は未確定。 |
 | 有限範囲の計算 | Rの重さ58以下の非分解元232個、最小関係11973個。一次syzygyは全核14585・最小13884、二次syzygyは58で初めて一次元。Aの非分解元は153個、元23式上の加群商は58以下で210次元。全生成元数とは未確定。 |
 | 全R・奇数部分の停止上界 | 全Rは代数生成136・全関係272。Mは元23式上で生成135・一次関係165、全A関係271、Jは148・178・284。M0=c^{-1}Mの係数総次数は28・33、Jは31・36。非CMなMの局所コホモロジーとcanonical dualから証明した。23変数上のF11〜F21はKoszul尾部、F21=P(−521)。全表示の算出は未完了。 |
 | 偶数・CM加群の上界 | Aは元23式上で生成136・一次関係166、係数総次数29・34。CM加群L=(ker D)_(ell=1)は138・168、IHは148・178。各上界の仮定と証明は主稿で区別する。 |
@@ -40,9 +40,9 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 
 ## 残る核心と次の一手
 
-有限QQモデルによる直接生成はAの重さ114以下、Mの111以下へ到達し、既知232元の環B58はRの112以下を生成する。A114は299非定数成分・定数込み36507次元、Mの59〜111は196成分・29646次元であり、いずれも164モデル・4344座標を使う。M111の保存語・QQモデル・整数minorは別checkerでもPASS（326.748秒）。A114の独立checkerもPASS（341.446秒）である。低奇数の保存像1211次元は、実際のN7≤58の1232次元の全基底とはしない。主稿 `inv:direct-even-generation-certified`, `odd:direct-generation-certified` が現在の到達点を述べる。一般の `inv:finite-fiber-generation`, `odd:finite-fiber-generation` の判定は、実際の候補語の非零minorと理論次元から生成を結論し、有限モデル全体の忠実性を仮定しない。
+有限QQモデルによる直接生成はAの重さ122以下、Mの125以下へ到達し、既知232元の環B58はRの123以下を生成する。A122は338非定数成分・定数込み51433次元、Mの59〜125は260成分・55196次元であり、いずれも200モデル・7152座標を使う。M125の保存語・QQモデル・整数minorは別checkerでもPASS（310.270秒）。A122の独立checkerもPASS（302.998秒）である。低奇数の保存像1211次元は、実際のN7≤58の1232次元の全基底とはしない。主稿 `inv:direct-even-generation-certified`, `odd:direct-generation-certified` が現在の到達点を述べる。一般の `inv:finite-fiber-generation`, `odd:finite-fiber-generation` の判定は、実際の候補語の非零minorと理論次元から生成を結論し、有限モデル全体の忠実性を仮定しない。
 
-現在の6-base族の最初の不足は偶数116の(d,e)=(5,16)で616/617、奇数113の(5,15)で575/576である。3-base族の旧不足（偶数98・奇数95）は解消したが、有限QQ評価族の情報欠落とmod32003での階数低下、候補の非生成性は別の問題である。同一b7代数でのb0次数は旧不足では高々3、現在の不足では高々4なので、既存6点へのb0点追加では階数を上げられない。b7の異なる代数を12個へ増やし、偶数136・総次数29の395成分87128次元、奇数135・総次数28の297成分80282次元の全判定を実行中である。全域の完了と独立検査は未確定で、最初の不足を標数零の非生成性とは解釈しない。
+200モデルの最初の不足は偶数124の(d,e)=(4,18)で1122/1124、奇数127の同じ二重次数で1205/1213である。この二重次数のb0次数は高々5なので、同じb7代数の6点へb0点を追加しても階数は上がらない。異なる特殊化による評価モデルを追加し、偶数136・総次数29の395成分87128次元と、奇数135・総次数28の297成分80282次元を判定する。有限QQ評価族の階数不足、この素数での追加の階数低下、候補の標数零での非生成性は区別する。追加モデルの試算と独立検算の状態は研究ノートを参照する。
 
 奇数十一式商は59〜87の15重さ・3433次元まで独立検算を完了した。`verify_odd_eleven_quotient.py` は元c多項式から候補を再構成し、全積を独立tuple正規形で計算、94個のN4 minorと15個のN7 minorをNumPy整数消去で確認した。全60段階のKoszul補正済み次元と一致し、実行は827.158秒。67以下の全897乗法列も別runで照合した。四式の比較核は明示τijで代表されるH0の6次元であり、実イデアル商の計算はN11の59〜87にある12次元の有限長部分も保持する。残る89〜135は24重さ・12083次元。全135の四式入力には総次数33までの全二重次数を含める。
 
@@ -133,17 +133,17 @@ python scripts/verify_odd_seven_quotient.py --generators /tmp/e14-certified/inpu
 ```bash
 python -m pip install python-flint==0.9.0
 python scripts/compute_fiber_quotient.py --generators /tmp/e14-certified/inputs/generators.json --module /tmp/e14-certified/inputs/even-module.json --seven /tmp/e14-certified/even-seven.json --max-weight 96 --a5 64 --b8 64 --b7 3 --b7-b0-samples 15 --output /tmp/e14-fiber-check.json
-python scripts/compute_even_fiber_generation.py --generators /tmp/e14-certified/inputs/generators.json --module /tmp/e14-certified/inputs/even-module.json --max-weight 114 --max-total 29 --b7 6 --b7-b0-samples 6 --output /tmp/e14-even-direct.json
-python scripts/compute_odd_fiber_generation.py --generators /tmp/e14-certified/inputs/generators.json --module /tmp/e14-certified/inputs/even-module.json --max-weight 111 --max-total 28 --b7 6 --b7-b0-samples 6 --output /tmp/e14-odd-direct.json
+python scripts/compute_even_fiber_generation.py --generators /tmp/e14-certified/inputs/generators.json --module /tmp/e14-certified/inputs/even-module.json --max-weight 122 --max-total 29 --b7 12 --b7-b0-samples 6 --output /tmp/e14-even-direct.json
+python scripts/compute_odd_fiber_generation.py --generators /tmp/e14-certified/inputs/generators.json --module /tmp/e14-certified/inputs/even-module.json --max-weight 125 --max-total 28 --b7 12 --b7-b0-samples 6 --output /tmp/e14-odd-direct.json
 python scripts/verify_fiber_generation.py --generators /tmp/e14-certified/inputs/generators.json --module /tmp/e14-certified/inputs/even-module.json --certificate /tmp/e14-even-direct.json --output /tmp/e14-even-direct-check.json
 python scripts/verify_fiber_generation.py --generators /tmp/e14-certified/inputs/generators.json --module /tmp/e14-certified/inputs/even-module.json --certificate /tmp/e14-odd-direct.json --output /tmp/e14-odd-direct-check.json
 python scripts/compute_odd_eleven_quotient.py --generators /tmp/e14-certified/inputs/generators.json --module /tmp/e14-certified/inputs/even-module.json --input-four /tmp/e14-certified/odd-four.json --input-seven /tmp/e14-certified/odd-seven.json --max-weight 87 --native --output /tmp/e14-odd-eleven.json
 python scripts/verify_odd_eleven_quotient.py --generators /tmp/e14-certified/inputs/generators.json --module /tmp/e14-certified/inputs/even-module.json --input-four /tmp/e14-certified/odd-four.json --input-seven /tmp/e14-certified/odd-seven.json --certificate /tmp/e14-odd-eleven.json --output /tmp/e14-odd-eleven-check.json
 ```
 
-全域の実行には直接生成器の重さを偶数136・奇数135へ変更し、現在は `--b7 12 --b7-b0-samples 6` を使う。これは実行中の設定で、成功済みの再現範囲を示すものではない。`compute_fiber_quotient.py` の既知語再評価は同梱の `even-seven.json` から再生成でき、専用の旧評価証明書を必須入力としない。
+全域の実行には直接生成器の重さを偶数136・奇数135へ変更する。上の200モデルだけでは全域の階数に達しないため、`--extra-b8` で異なる特殊化を追加し、各成分の非零小行列式を改めて確認する。任意の `--basis-proposals` は保存語を提案として読み、現在の表現族での像と小行列式を再計算する。奇数58以下は旧像のspanningを仮定せず、全種と積から再構成する。`compute_fiber_quotient.py` の既知語再評価は同梱の `even-seven.json` から再生成でき、専用の旧評価証明書を必須入力としない。
 
-各証明書の次数範囲と独立検算の状態は `certificates/manifest.json` に記載する。現行10アーカイブの圧縮合計は2,317,793 bytes。`even-direct.json` は114以下、`odd-direct.json` は135を目標として113で不足したpartialであり、後者の独立PASSが保証する重さ範囲は111以下である。保存証明書の検査には上のcheckerの `--certificate` をそれぞれ `/tmp/e14-certified/even-direct.json` と `/tmp/e14-certified/odd-direct.json` へ変更する。七式商の検証には同梱の四式商を使い、十一式商の入力hashも同梱資料と一致する。圧縮ファイルの整合性確認、数学的な階数の独立再検算、生成処理内での検算は区別する。
+各証明書の次数範囲と独立検算の状態は `certificates/manifest.json` に記載する。`even-direct.json` は122以下、`odd-direct.json` は125以下の完全な切断範囲を持ち、両方とも保存語と小行列式の独立検算済みである。圧縮サイズとSHA256はmanifestを正本とする。保存証明書の検査には上のcheckerの `--certificate` をそれぞれ `/tmp/e14-certified/even-direct.json` と `/tmp/e14-certified/odd-direct.json` へ変更する。七式商の検証には同梱の四式商を使い、十一式商の入力hashも同梱資料と一致する。圧縮ファイルの整合性確認、数学的な階数の独立再検算、生成処理内での検算は区別する。
 
 四式商の `--resume` は保存された全候補語・pivotを再計算し、入力の同一性も検査してから先へ進む。`--native` を指定すると、`source_quotient_kernel.py` が同名のC++17ソースを使い、有限体上の正確な演算を行う。C++17コンパイラ（環境変数 `CXX`、未指定なら `g++`）はこの任意の高速化だけに必要で、共有ライブラリは `build/native/` に生成される。`--compact` はnative実装での多項式の圧縮格納を選ぶ。参照実装との照合と保存済み証明書の再検査の例は次のとおり。
 
@@ -181,8 +181,8 @@ GitHub認証を伴う保存は接続済みコネクタからも行える。CLI�
 
 全中間局所コホモロジーを決める1PS論証について、外部原文のスペクトル系列、補助次数の保存、コホモロジー指数、16符号型の整数計算を点検した。canonical dualの深さ12、二重双対三角、hyper-Tor、135/165/271と全Rの136/272、導手45/58/89と反復58/89は独立に論理点検した。奇数商の二つのスペクトル系列、源の有限個の例外次数、任意の局所パラメータ系でのBuchsbaum不変量66・1、全指標環の欠損複体の分裂・不変量67と全Veroneseの分類も独立点検した。形式証明器による確認ではない。
 
-商の実計算では、四式QQ Gröbner基底の所属・全S対、七式の独立全微分式、偶数96以下の全216非定数ブロックの非零小行列式を検算した。七式商では理想部分と商代表の階数を独立検算し、十一式商は96以下で生成処理内の全段階の次元を確認した。奇数四式87以下の169ブロック・26170列と七式59〜87の94ブロック・7939次元も独立検算済み。奇数十一式59〜87の3433次元は、独立tuple正規形とNumPy座標変換・消去で全94 source minor・15 quotient minor・60段階を検査しPASS（827.158秒）。有限QQモデルの直接生成はA114・M111へ到達し、M111の保存語全体を別実装で確認した（326.748秒）。A114の独立checkerもPASS（341.446秒）である。
+商の実計算では、四式QQ Gröbner基底の所属・全S対、七式の独立全微分式、偶数96以下の全216非定数ブロックの非零小行列式を検算した。七式商では理想部分と商代表の階数を独立検算し、十一式商は96以下で生成処理内の全段階の次元を確認した。奇数四式87以下の169ブロック・26170列と七式59〜87の94ブロック・7939次元も独立検算済み。奇数十一式59〜87の3433次元は、独立tuple正規形とNumPy座標変換・消去で全94 source minor・15 quotient minor・60段階を検査しPASS（827.158秒）。有限QQモデルの直接生成はA122・M125へ到達し、M125の保存語全体を別実装で確認した（310.270秒）。A122の独立checkerもPASS（302.998秒）である。
 
 重さ58までの生成元・関係・syzygy、局所chart、零錐、境界加群などの既存QQ計算と再現コードを保持する。今回、大規模な全関係・全syzygy計算を再実行したわけではない。個別の検証範囲、独立照合と環境上の制約は研究ノートを参照する。
 
-偶数環の136までの全判定、奇数加群の135までの全判定、B58の全colon、Jの全加群表示、正規化の全反復は未完成。生成処理の証明書が到達したA114とM111について、M111は独立検算済み、A114も独立検算済み（341.446秒）である。58を越える全関係・syzygyは未計算。最新の組版結果、非致命的なTeX環境の診断、未実施の画像・形式検証は研究ノートに記す。PDF・SyncTeXはbuild/に生成し、Gitでは追跡しない。
+偶数環の136までの全判定、奇数加群の135までの全判定、B58の全colon、Jの全加群表示、正規化の全反復は未完成。生成処理の証明書が到達したA122とM125について、M125は独立検算済み、A122も独立検算済み（302.998秒）である。58を越える全関係・syzygyは未計算。最新の組版結果、非致命的なTeX環境の診断、未実施の画像・形式検証は研究ノートに記す。PDF・SyncTeXはbuild/に生成し、Gitでは追跡しない。
