@@ -1,5 +1,5 @@
 % !TeX root = ../e14.tex
-% 2026-11-27 / v0.18
+% 2026-11-27 / v0.20
 \section{標準加群と determinant 二次被覆}\label{can:section}
 本節では $A=R^{\mathrm{ev}}$ と置き，標準加群を
 Hilbert 級数だけでなく加群として決定する．
@@ -401,6 +401,16 @@ $\mathcal A=A(\Gamma_0)=R\oplus\Phi_{168}N$ とすると
 また $\operatorname{depth}\mathcal A_{\mathcal A_+}=2$ である．
 従って $\mathcal A$ は quasi-Gorenstein であるが，
 Cohen--Macaulay ではなく，Gorenstein でもない．
+より正確には、$0\le i<13$ で
+\begin{equation}\label{can:det-cover-local-cohomology}
+ H^i_{\mathcal A_+}(\mathcal A)=
+ \begin{cases}
+  \mathbb C(-3)&i=2,\\
+  \mathbb C(-9)&i=12,\\
+  0&i\ne2,12
+ \end{cases}
+\end{equation}
+となる。
 \end{theorem}
 \begin{proof}
 $\mathcal A$ は $R$ 上有限で同じ次元13を持つ．有限射に対する双対化複体の公式
@@ -436,11 +446,10 @@ $\operatorname{Hom}_R(N,N)=R$ からこの写像は同型である．
 
 最後に $\mathfrak m=R_+$ とすると，有限性と正次数付けから
 $\sqrt{\mathfrak m\mathcal A}=\mathcal A_+$ である．
-もし $\mathcal A$ が頂点で Cohen--Macaulay ならば，
-$H^i_{\mathfrak m}(\mathcal A)=0$ が $i<13$ で成り立つ．
-$R$ は $\mathcal A$ の $R$ 加群直和因子なので，
-$H^i_{\mathfrak m}(R)=0$ も全ての $i<13$ で成り立つことになる．
-これは定理\ref{can:depth}と矛盾する．
-より正確には $H^2_{\mathfrak m}(R)$ は $H^2_{\mathfrak m}(\mathcal A)$ の直和因子なので，
-後者も非零である．$\mathcal A$ の正規性と合わせ，頂点の深さは正確に2となる．
+$\mathcal A=R\oplus N(-168)=R\oplus\omega_R(-12)$ である。
+定理\ref{odd:full-local-cohomology}より、$R$ の中間局所コホモロジーは
+$H^2=\mathbb C(-3)$ だけであり、$\omega_R$ では
+$H^{12}=\mathbb C(3)$ だけである。
+直和と次数移動から式\eqref{can:det-cover-local-cohomology}を得る。
+最初の非零次数は2なので、頂点の深さは正確に2となる。
 \end{proof}

@@ -1,4 +1,4 @@
-% 日本語LuaLaTeX現行稿。2026-11-27 / v0.19
+% 日本語LuaLaTeX現行稿。2026-11-27 / v0.20
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -40,7 +40,7 @@
 \newcommand{\GammaO}{\mathrm O^{+}(Q)}
 \title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の保型形式環と判別形式}
 \author{Kenji Hashimoto \and Atsuhira Nagano \and Kazushi Ueda}
-\date{2026年11月27日\quad v0.19（研究草稿）}
+\date{2026年11月27日\quad v0.20（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -66,7 +66,9 @@ $P$ による根基除算は第二段階まで重さ24以下を決定し、
 
 全 Hilbert 級数を三つの留数の有理式として求め、
 Hirzebruch--Mumford 体積から得る次元漸近との一致を確認する。
-標準加群と因子類群を同定し、$R$ の頂点の深さが2であることを証明する。
+標準加群と因子類群を同定し、$R$ の中間局所コホモロジーが
+$H^2=\mathbb C(-3)$ 以外で消えることを証明する。
+$R$ の頂点の深さは2、標準加群の深さは12となる。
 偶数部分は Cohen--Macaulay で非 Gorenstein、
 determinant 被覆は quasi-Gorenstein だが Cohen--Macaulay ではない。
 奇偶被覆では、奇数部分を一つの通常のイデアル商で回復し、
@@ -78,13 +80,14 @@ determinant 部分を境界極を許す有限加群で記述し、
 
 有理数上の厳密計算により、重さ58以下の $R$ の非分解元232個と最小関係11973個を得る。
 低重さの小行列式部分環、最初の一次・二次 syzygy、追加形式の transvectant 表示を与える。
-古典的共変式理論から重さ27750以下の明示有限生成族を指定し、
-偶数部分では零錐式と最小自由分解の双対性により生成136・関係272という停止上界を得る。
+古典的共変式理論による明示有限生成族を保持し、
+偶数部分のCM性と奇数部分の局所コホモロジー・双対複体から、
+全環 $R$ の生成136・関係272という有効上界を得る。
 係数二重次数と七正則元を用いて全生成判定を総次元87128の商へ帰着し、
 十一正則元では総次元16958まで縮める。源の商と微分作用素の核の交換を証明し、
 有理数上の正規形と有限体階数の証明書から、既知153個の偶数候補による生成を重さ72まで確認する。
-また元の23零錐式を含む二chart中間環では、具体的な全体導手から
-根基除算59段・固定イデアル商90段の停止保証を得る。
+二chart中間環からの根基除算には58段、固定イデアル商には89段の停止保証を得る。
+元の23零錐式も含む場合は、具体的な全体導手の冪も決定する。
 実用的な全生成元の選別と全関係イデアルの展開、絶対規格化は残る課題である。
 \end{abstract}
 \tableofcontents
@@ -192,14 +195,16 @@ $R=(\mathcal C_*)_n\cap(\mathcal C_*)_{q_5}$ となる。
 残る差は $V(n,q_5)$ に支持され、定理\ref{inv:fixed-colon-completion}は
 $(nB:q_5)=nB$ を停止判定とする固定イデアル商の有限反復を与える。
 二重次数に応じた明示分母上界から、系\ref{inv:fixed-colon-effective-steps}の
-理論上の十分な停止段数18499を得る。これは既存の大域生成上界を入力とする粗い保証である。
+停止段数89を得る。ここでは全環の生成重さ136という上界を用いる。
 元の23零錐式を含む中間環、特に既知232元の生成環 $B_{58}$ では、
 定理\ref{inv:explicit-two-conductor-elements}により
 \[
- n^{45}R\subset B_{58},\qquad q_5^{59}R\subset B_{58},\qquad
- (n,q_5)^{90}R\subset B_{58}
+ n^{45}R\subset B_{58},\qquad q_5^{58}R\subset B_{58},\qquad
+ (n,q_5)^{89}R\subset B_{58}
 \]
-という全体の導手を得る。これにより根基除算は59段、固定colonは90段で十分である。
+という全体の導手を得る。これにより根基除算は58段、固定colonは89段で十分である。
+両停止段数は $\mathcal C_*$ 単独からも各代数生成元の回収により得られるが、
+全体導手の包含では元23式を含むという仮定を保持する。
 これらは理論上界であり、反復の全実行や $B_{58}=R$ の証明ではない。
 初回は重さ24まで $\mathcal C_*[F_{15}]$ に一致するが、重さ16で全環と異なる。
 飽和の Gr\"obner 基底と正規化の全展開は未実行であり、
@@ -248,7 +253,14 @@ $A=R^{\mathrm{ev}}$、$N=T\cap z^{-27}S$ とすると、定理\ref{can:modules}�
 \]
 を与える。偶数環はCohen--Macaulayであり、その頂点のtypeは少なくとも321である。
 全環については $H^2_{R_+}(R)=\mathbb C(-3)$、従って深さは2である
-（定理\ref{can:depth}）。両環の因子類群は無限巡回群で、
+（定理\ref{can:depth}）。定理\ref{odd:full-local-cohomology}では、
+さらに $H^i_{R_+}(R)=0$（$0\le i<13$, $i\ne2$）を証明し、
+$\operatorname{depth}\omega_R=12$ を得る。
+Van den Berghの不安定層の局所コホモロジーに関する方法
+\cite[Corollary 6.8 and Lemmas 6.1--6.7]{VanDenBergh1991Covariants}を入力とし、
+本件の16個の1PS符号型、補助次数の保存とコホモロジー指数を追って導く。
+残る $H^3$ は標準加群のHilbert相反式とEuler式で消える。
+両環の因子類群は無限巡回群で、
 標準類はそれぞれ $-26$ 倍、$-27$ 倍の生成元であり、頂点で
 $\mathbb Q$-Gorensteinではない（定理\ref{can:class-groups}）。
 奇数部分を $M$、$q=q_5$、$\delta=q^2$ とすると、
@@ -265,11 +277,18 @@ $\mathbb Q$-Gorensteinではない（定理\ref{can:class-groups}）。
 系\ref{can:cm-order-noncm-normalization}は、Cohen--Macaulayな二次環 $A[q]$ の
 導手を $I_H\oplus qA$ と同定する。その正規化 $R$ は深さ2であるが、
 導手と $M^*$ は maximal Cohen--Macaulay である。
-さらに命題\ref{odd:last-nullcone-syzygy}は、23変数の零錐多項式環上での
-$M$ の最小自由分解の長さ21と最終項 $\mathcal P(-521)$ を決定する。
+系\ref{odd:effective-module-bound}はcanonical dual
+$K=\operatorname{Hom}_A(M,\omega_A)$ の深さ12とhyper-Torを使い、
+$M$ の加群生成135・最初の $\mathcal P$-関係165・全 $A$-関係271を与える。
+従って全 $R$ の代数生成136・全関係272が従う。
+これは非CMな $M$ に偶数環のCM上界を移したものではない。
+命題\ref{odd:last-nullcone-syzygy}では、23変数上の最小分解の長さ21と
+末尾 $F_{11},\ldots,F_{21}$ の全シフトをKoszul分解から決定する。
 一方、全指標環 $\mathcal A=A(\Gamma_0)$ は
 $\omega_{\mathcal A}\simeq\mathcal A(12)$ を満たすが、深さは同じく2である
 （定理\ref{can:det-cover}）。
+その中間局所コホモロジーも $H^2=\mathbb C(-3)$ と
+$H^{12}=\mathbb C(-9)$ の二つに決まる。
 さらに全 $N$ の有限生成族を因子数739以下の単項式で指定し、
 全指標環にも生成重さ27750と全関係の停止上界を与える
 （補題\ref{bor:boundary-effective}、系\ref{bor:full-relations-effective}）。
@@ -344,17 +363,20 @@ $A$ の全表示を入力にすると、命題\ref{can:odd-colon-reconstruction}
 系\ref{can:odd-colon-presentation}により、奇数部分は
 一つの通常のイデアル商 $J=(q_5^2A:V_{14})$ から回復できる。
 必要なのは $J$ の全加群関係と $J\cdot J/q_5^2$ の乗法である。
-$M$ は深さ2なので、偶数環やCMな導手の次数上界を自動的には移せない。
+新たな局所コホモロジーの消失から、系\ref{odd:effective-module-bound}により
+$M$ の生成135・全 $A$-関係271、$J$ の生成148・全 $A$-関係284の有限範囲が使える。
+$M$ は深さ2のままであり、canonical dualの深さ12を使った別の証明による保証である。
 通常の平方と反射的平方の違いも、乗法の計算で保持しなければならない。
 
 他方、$B_{58}$ は二つの完全なchartを持ち、
 定理\ref{inv:explicit-two-conductor-elements}の全体導手を満たす。
 従って全次数の $(nB_{58}:q_5)=nB_{58}$、または $B_{58}/q_5B_{58}$ の
 被約性を証明して全生成を確定する経路もある。
-根基除算59段・固定colon90段という上界は不足元を有限に回収する保証であり、
+根基除算58段・固定colon89段という上界は不足元を有限に回収する保証であり、
 実用的な反復の全実行を意味しない。
-$\mathcal C_*$ 単独の18499段、$P$ による第二根基除算の重さ24まで、
-固定colon初回の重さ24までという結果は、それぞれ異なる入力・検証範囲を持つ。
+$\mathcal C_*$ 単独でも同じ58・89段で停止するが、全体導手の包含とは区別する。
+$P$ による第二根基除算と固定colon初回の実計算は重さ24までであり、
+これらは異なる入力・反復に対する有限範囲の結果である。
 境界模型、42元基礎環の飽和による全核、低次の不足元と整次数の障害は、
 これらの完成計算を検査する具体例として保持する。
 

@@ -1,5 +1,5 @@
 % !TeX root = ../e14.tex
-% 2026-11-27 / v0.19
+% 2026-11-27 / v0.20
 \subsection{奇数部分、通常のイデアル商、偶奇二次被覆}
 ここでは $A=R^{\mathrm{ev}}$、$M=R^{\mathrm{odd}}$ とし、
 $R=A\oplus M$ を次数付き $A$ 加群として考える。
@@ -388,6 +388,8 @@ $\mathfrak c=I_H\oplus qA$ の各直和因子は最大CMである。
 命題\ref{can:odd-class-depth}と次数移動から従う。
 \end{proof}
 
+\input{sections/odd_bounds}
+
 \begin{proposition}\label{odd:last-nullcone-syzygy}
 元の23零錐式に対応する多項式環を $\mathcal P$ とし、その変数の重さを
 $d_1,\ldots,d_{23}$ とする。奇数部分 $M=R^{\mathrm{odd}}$ の
@@ -395,11 +397,13 @@ $d_1,\ldots,d_{23}$ とする。奇数部分 $M=R^{\mathrm{odd}}$ の
 \[
  F_{21}=\mathcal P(-521)
 \]
-である。また一つ前の項 $F_{20}$ は、各重さの重複度を含めて
+である。さらに末尾全体は、$11\le i\le21$ に対して
 \[
- \bigoplus_{i=1}^{23}\mathcal P(-(521-d_i))
+ F_i=\bigoplus_{\substack{I\subset\{1,\ldots,23\}\\|I|=21-i}}
+ \mathcal P\left(-\left(521-\sum_{j\in I}d_j\right)\right)
 \]
-を直和因子として持つ。
+と決まる。特に $F_{20}$ は23個の表示した次数の直和因子だけからなり、
+$\operatorname{rank}F_{11}=\binom{23}{10}=1144066$ である。
 \end{proposition}
 \begin{proof}
 $A$ はCMで $R=A\oplus M$ だから、定理\ref{can:depth}から
@@ -425,8 +429,15 @@ $\operatorname{Hom}_{\mathcal P}(F_{20},\mathcal P(-518))\to\mathcal P(3)$ の�
 $\mathcal P_+\mathcal P(3)$ に等しい。
 これを $\mathcal P_+^2$ で割ると、各変数の一次項を張る必要があるため、
 $F_{20}$ は重さ $521-d_i$ の基底を各 $i$ について必要とする。
+
+定理\ref{odd:full-local-cohomology}により、双対複体の非零コホモロジーは
+$\operatorname{Ext}^{10}=K$ と $\operatorname{Ext}^{21}=\mathbb C(3)$ だけである。
+従って双対複体の最後から11項は $\mathbb C(3)$ の自由分解の初めの11項をなす。
+各微分は最小であり、最小自由分解の一意性から、これは変数によるKoszul分解の
+対応する項と一致する。双対を戻すと表示した $F_i$ の完全な式を得る。
+ここでは単に $F_{20}$ の一部を下から評価するのではなく、余分な直和因子も排除している。
 \end{proof}
 
 
 これは23零錐式上の加群分解についての結果であり、232変数の環表示の関係次数とは異なる。
-$H^i(M)$、$3\le i\le12$ の消失を仮定せず、また主張しない。
+末尾の多数のsyzygyと、代数の生成136・関係272という上界は異なる対象の主張である。

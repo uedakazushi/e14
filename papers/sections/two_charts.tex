@@ -1,5 +1,5 @@
 % !TeX root = ../e14.tex
-% 2026-11-27 / v0.19
+% 2026-11-27 / v0.20
 \subsection{二つの大きい開集合の完全表示}
 \label{sec:two-chart-completion}
 
@@ -357,13 +357,13 @@ $R_{k,d}\subset\mathcal C_*$ であり、$r>0$ なら
 \begin{equation}\label{eq:fixed-colon-component-steps}
  R_{k,d}\subset\mathcal C^{\langle 2r+2d-1\rangle}.
 \end{equation}
-従って、定理\ref{inv:effective-bound}を入力とすると
+従って、系\ref{odd:effective-module-bound}を入力とすると
 \begin{equation}\label{eq:fixed-colon-global-steps}
- \mathcal C^{\langle18499\rangle}=R
+ \mathcal C^{\langle89\rangle}=R
 \end{equation}
 である。重さ58以下の全空間は高々37段で回収される。
 これらは理論上の十分な段数で、当該段階まで実計算したという主張ではない。
-また $I^{18499}R\subset\mathcal C_*$ という全体の導手指数の主張ではない。
+また $I^{89}R\subset\mathcal C_*$ という全体の導手指数の主張ではない。
 \end{corollary}
 \begin{proof}
 $r=0$ は $n^0R_{k,d}\subset\mathcal C_*$ による。
@@ -377,8 +377,8 @@ $I^{s-1}(nF),I^{s-1}(q_5F)\subset\mathcal C_*$ と帰納法から
 $nF,q_5F\in\mathcal C^{\langle s-1\rangle}$、従って次段で $F$ を得る。
 
 段数は $2r+2d-1=2(k-d)/3-1\le2\lfloor k/3\rfloor-1$ である。
-定理\ref{inv:effective-bound}の重さ27750以下の全斉次生成元は、
-高々 $2\cdot9250-1=18499$ 段で全て入る。
+系\ref{odd:effective-module-bound}の重さ136以下の二重斉次な代数生成元は、
+高々 $2\lfloor136/3\rfloor-1=89$ 段で全て入る。
 各段階が環であるため、その段階は全 $R$ に一致する。
 重さ58以下についても $2\lfloor58/3\rfloor-1=37$ を得る。
 \end{proof}
@@ -566,73 +566,77 @@ $(2,0),(1,1),(3,0),(0,2),(2,1),(1,2),(1,3)$ だから、
 \begin{theorem}[二つの導手元と全体の導手冪]
 \label{inv:explicit-two-conductor-elements}
 $\mathcal C_*\subset B\subset R$ を有限中間環とし、$E_{23}\subset B$ と仮定する。
-$q=q_5$、$P=p_{14}$、$n=n_{24}$、$I=(n,q)B$ と置く。
-このとき
+$M=R^{\mathrm{odd}}$、$q=q_5$、$n=n_{24}$、$I=(n,q)B$ と置く。このとき
 \[
- n^{44}A\subset B,\qquad q^{58}A\subset B,
+ n^{44}A\subset B,\qquad q^{58}A\subset B,\qquad
+ n^{45}M\subset B,\qquad q^{57}M\subset B.
 \]
-さらに
+従って
 \[
- n^{45}R\subset B,\qquad q^{59}R\subset B,
- \qquad I^{90}R\subset B.
+ n^{45}R\subset B,\qquad q^{58}R\subset B,\qquad I^{89}R\subset B.
 \]
-すなわち $n^{45},q^{59}$ は全 $R/B$ を零にする具体的な導手元である。
-この主張は、特に既知232元の生成環 $B_{58}$ と
-$\mathcal C_*[E_{23}]$ に適用できる。
+とくに $n^{45},q^{58}$ は $R/B$ を零にする導手元である。
+この主張は既知232元の生成環 $B_{58}$ と $\mathcal C_*[E_{23}]$ に適用できる。
 \end{theorem}
 \begin{proof}
-命題\ref{inv:coefficient-total-module-bound}により、
-$A$ の $E_{23}$-加群生成元 $h_j$ を二重斉次に選び、
-その次数を $(d_j,e_j)$ とすれば
+命題\ref{inv:coefficient-total-module-bound}と
+系\ref{odd:effective-module-bound}により、$A$ および $M$ の
+$E_{23}$-加群生成元を二重斉次に選ぶことができる。
+偶数生成元 $h$ の係数二重次数を $(d,e)$、
+奇数生成元 $m=cg$ の源式 $g\in\ker D$、$\ell(g)=-1$ の二重次数を $(d,e)$ とすれば、
+それぞれ
 \[
- 4d_j+6e_j\le136,\qquad d_j+e_j\le29
+ \begin{array}{c|c|c|c}
+ &\text{保型重さ }k&\text{係数総次数}&r=(k-4d)/3\\ \hline
+ h\in A&4d+6e\le136&d+e\le29&2e\\
+ m=cg\in M&4d+6e+3\le135&d+e\le28&2e+1
+ \end{array}
 \]
-となる。
-命題\ref{inv:two-chart-denominator-bounds}では偶数部分で $r=2e_j$ だから、
-\[
- n^{2e_j}h_j\in\mathcal C_*,\qquad
- q^{2(d_j+e_j)}h_j\in\mathcal C_*.
-\]
-$e_j\le22$ と $d_j+e_j\le29$ により、$n^{44}h_j,q^{58}h_j\in B$。
-$E_{23}\subset B$ と加群生成性から最初の二包含を得る。
+を満たす。ここで $\mathcal P$-加群生成と $E_{23}$-加群生成は、
+$\mathcal P\to E_{23}$ が全射であるため同じである。
 
-奇数部分を $M=R^{\mathrm{odd}}=cC_{\ell=-1}$ と書く。
-偶奇から $qM\subset A$ である。また源の既存恒等式
+命題\ref{inv:two-chart-denominator-bounds}を各生成元に適用すると、偶数部分では
 \[
- nc=5a_5P
+ n^{2e}h\in\mathcal C_*,\qquad q^{2(d+e)}h\in\mathcal C_*;
 \]
-と $D a_5=0$, $\ell(a_5)=1$ から、$m=cg\in M$ に対して
+奇数部分では
 \[
- nm=P(5a_5g)\in PA
+ n^{2e+1}m\in\mathcal C_*,\qquad q^{2(d+e)+1}m\in\mathcal C_*.
 \]
-となる。
-従って $q^{59}M=q^{58}(qM)\subset B$、
-$n^{45}M\subset Pn^{44}A\subset B$ である。
-偶数部分も $q,n\in B$ を使って同じ冪で $B$ に入る。
-これで全 $R$ に対する二つの導手元を得た。
-最後の導手冪には各加群生成元の二重次数を保持する。
-$e_j=0$ なら既に $h_j\in\mathcal C_*$ である。
-$e_j>0$ なら既存の成分別分母上界から
-\[
- I^{2d_j+4e_j-1}h_j\subset B.
-\]
-$4d_j+6e_j\le136$ の整数点では
-$2d_j+4e_j-1\le89$ である。
-実際、$e_j\le22$ で、$e_j=22$ なら $d_j\le1$、
-$e_j\le21$ なら $2d_j+4e_j\le68+e_j\le89$ となる。
-よって $I^{89}A\subset B$。
-$nM\subset PA$, $qM\subset A$ から $IM\subset B(PA+A)$ となる。
-$I^{89}$ は $B$ のイデアルであり、$P\in B$ だから
-$I^{90}M\subset I^{89}B(PA+A)=I^{89}(PA+A)\subset B$ であり、
-偶数部分についても $I^{90}A\subset B$。
-これで $I^{90}R\subset B$ を得た。
+両方で $e\le22$ であるから、指数を共通にして
+$n^{44}h,q^{58}h,n^{45}m,q^{57}m\in B$ を得る。
+任意の $A$ または $M$ の元はこれらの生成元の $E_{23}$-線形結合であり、
+$E_{23}\subset B$ だから最初の四包含が従う。
+$n,q\in B$ と $R=A\oplus M$ により、全 $R$ に対する二つの導手元も得る。
 
-$B_{58}$ は $\mathcal C_*$ と重さ42以下の23式を全て含むので、
-仮定を満たす。$\mathcal C_*[E_{23}]$ については定義から明らかである。
-$\mathcal C_*$ 自体が $E_{23}$ を含むとは仮定していない。
+イデアルの冪については、偶奇をまとめて生成元 $F\in R_{k,d}$ を考える。
+$r=0$ なら既に $F\in\mathcal C_*\subset B$ である。
+$r>0$ なら $s=2r+2d-1$ と置く。
+$u+v=s$ を満たす任意の非負整数対 $(u,v)$ について、
+$u\ge r$ または $v\ge r+2d$ である。
+従って二つの分母上界により
+\[
+ n^uq^vF\in B.
+\]
+$I^s$ の各元はこれらの単項式の $B$-線形結合であるから、
+$I^sF\subset B$ となる。この段で追加の $B$ 係数は $B$ 内へ吸収され、
+$\mathcal C_*$ が $B$ 加群であることは仮定していない。
+また、上の全生成元は $k\le136$ を満たすので
+\[
+ s=2\frac{k-d}{3}-1
+   \le2\left\lfloor\frac{k}{3}\right\rfloor-1
+   \le89.
+\]
+ここで $(k-d)/3=d+r$ は整数である。
+従って $I^{89}F\subset B$ であり、再び $E_{23}\subset B$ を使って
+全 $E_{23}$-線形結合を取ると $I^{89}R\subset B$ を得る。
+
+$B_{58}$ は $\mathcal C_*$ と重さ42以下の23零錐式を含み、
+$\mathcal C_*[E_{23}]$ も定義から両者を含む。
+$\mathcal C_*$ 単独が $E_{23}$ を含むとは仮定していない。
 \end{proof}
 
-\begin{corollary}[一つの根基除算による59段の保証]
+\begin{corollary}[一つの根基除算による58段の保証]
 \label{inv:q-radical-effective-completion}
 前定理の仮定のもとで、$qR$ は根基イデアルであり、
 \[
@@ -645,11 +649,11 @@ $\mathcal C_*$ 自体が $E_{23}$ を含むとは仮定していない。
 \]
 と置くと、全ての段階は $B$ と $R$ の有限中間環であり、
 \[
- q^{59-i}R\subset B_q^{[i]}\quad(0\le i\le59),
- \qquad B_q^{[59]}=R.
+ q^{58-i}R\subset B_q^{[i]}\quad(0\le i\le58),
+ \qquad B_q^{[58]}=R.
 \]
 また固定colon反復\eqref{eq:fixed-colon-iteration}を $B$ から始めれば、
-高々90段で $R$ に達する。
+高々89段で $R$ に達する。
 \end{corollary}
 \begin{proof}
 源の多項式環
@@ -670,27 +674,47 @@ $R$ は各有限中間環 $B'$ 上整なので
  \frac{\sqrt{qB'}}q=\{x\in R:qx\in B'\}.
 \]
 右辺は有限 $B'$-加群であり、これが生成する環は $R$ の部分環である。
-前定理の $q^{59}R\subset B$ を初期値として、上式から帰納的に
-$q^{59-i}R\subset B_q^{[i]}$ を得る。
+前定理の $q^{58}R\subset B$ を初期値として、上式から帰納的に
+$q^{58-i}R\subset B_q^{[i]}$ を得る。
 また $B/qB$ が被約なら初回は変化しないので、この反復の停止保証により
 $B=R$ となる。逆方向は $qR$ の根基性から従う。
-最後に $I^{90}R\subset B$ と定理\ref{inv:fixed-colon-completion}を適用する。
+最後に $I^{89}R\subset B$ と定理\ref{inv:fixed-colon-completion}を適用する。
 \end{proof}
 
-この結果は全体の導手冪と実行段数の上界を与えるが、
-59段または90段の計算を実行したという意味ではない。
+\begin{remark}[全体の導手包含を仮定しない停止保証]
+\label{inv:two-chart-completion-without-E23}
+新しい生成上界から、$\mathcal C_*$ 単独を初期環とする固定colon反復にも
+89段の停止保証が従う。実際、重さ136以下の二重斉次な代数生成元を選び、
+各元に式\eqref{eq:fixed-colon-component-steps}を適用すれば、
+全ての生成元が第89段階に入る。
+この論証は $((n,q)\mathcal C_*)^{89}R\subset\mathcal C_*$ を意味せず、
+前定理の全体導手包含では $E_{23}\subset B$ という仮定を保持する。
+
+同様に、$\mathcal C_*$ 単独からの $q$ 根基除算も58段で停止する。
+この反復の第 $i$ 段階を $\mathcal C_{*,q}^{[i]}$ と書く。
+上で選んだ偶奇の加群生成元と、元の23零錐式を合わせれば $R$ の代数生成系になる。
+その全てに $q^{58}$ を掛けた元が $\mathcal C_*$ に属する。
+実際、23式の係数総次数は高々7なので、その分母指数は高々14であり、
+他の元には上の58および57の評価を使える。
+各生成元 $v$ に対して $q^{58-i}v\in\mathcal C_{*,q}^{[i]}$ を帰納的に示すと、
+第58段階が全代数生成元を含む。
+ここでも $q^{58}R\subset\mathcal C_*$ という導手包含は主張していない。
+同じ停止保証は $\mathcal C_*\subset B\subset R$ の任意の有限中間環からの反復にも成立する。
+一方、全体の導手包含では引き続き $E_{23}\subset B$ を仮定する。
+\end{remark}
+
+58段または89段の全反復を実計算したという意味ではない。
 各段階の根基・全関係・有限加群表示を実用的に求める課題は残る。
-既存の18499段の結果と異なり、ここでは既知の偶数加群生成上界と
-奇偶間の二つの積だけから、全 $R$ に対する一様な導手を得ている。
 
 \paragraph{検証と残る課題}
 \texttt{verify\_two\_chart\_completion.py} は新形式の源での不変性と二重次数、
 二つの開集合の全十三座標の復元、残余族の評価を有理数上で確認する。
 二局所化交叉、分母上界、固定イデアル商の停止の証明は本文を正本とする。
-元の23零錐式を含む入力では、$n^{45},q_5^{59},(n,q_5)^{90}$ という全体の導手を得た。
+元の23零錐式を含む入力では、$n^{45},q_5^{58},(n,q_5)^{89}$ という全体の導手を得た。
 \texttt{verify\_parity\_completion.py}は源の奇偶恒等式、23式の二重次数、
 上界の算術と命題\ref{inv:compressed-even-generation}の全395ブロックの次元を検算する。
 商の次元は独立な重み単項式の動的計画法でも一致し、
 偶数重さ136以下の全次元は既存の一変数Hilbert有理式とも一致した。
-根基除算59段と固定colon90段は理論保証であり、全反復・実用的な全生成系・全関係の展開は未実行である。
-$\mathcal C_*$ 単独に対する18499段の保証も保持し、異なる入力と反復を区別する。
+根基除算58段と固定colon89段は理論保証であり、全反復・実用的な全生成系・全関係の展開は未実行である。
+$\mathcal C_*$ 単独からも根基除算58段・固定colon89段で停止するが、
+全体の導手包含には元の23零錐式を含むという仮定を使う。

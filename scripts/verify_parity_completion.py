@@ -129,6 +129,19 @@ def coefficient_bounds():
     q_even=max(2*(d+e) for d,e in admissible)
     I_even=max(2*d+4*e-1 for d,e in admissible if e>0)
     assert (n_even,q_even,I_even)==(44,58,89)
+    # The odd bounds follow from the separately proved local-cohomology
+    # and hyper-Tor theorem, not by assuming M is Cohen--Macaulay.
+    odd_admissible=[(d,e) for d in range(34) for e in range(23)
+                    if 4*d+6*e+3<=135 and d+e<=28]
+    n_odd=max(2*e+1 for d,e in odd_admissible)
+    q_odd=max(2*(d+e)+1 for d,e in odd_admissible)
+    I_odd=max(2*d+4*e+1 for d,e in odd_admissible)
+    assert (n_odd,q_odd,I_odd)==(45,57,89)
+    component_steps=max(2*r+2*d-1 for k in range(137)
+                        for d in range(k//4+1)
+                        if (k-4*d)%3==0
+                        for r in [(k-4*d)//3] if r>0)
+    assert component_steps==89
     # All admissible points are a superset of the actual module degrees;
     # these are sufficient uniform exponents, not claimed optimal ones.
     return {'nullcone_bidegrees':rows,'remaining_t_weights':t_remaining,
@@ -143,7 +156,15 @@ def coefficient_bounds():
                                  'k_A_relations':A_k+L_k+10,
                                  't_generators':A_t+2,
                                  't_P_relations':A_t_relation+2},
-            'conductor_exponents':{'n':n_even+1,'q5':q_even+1,'I':I_even+1},
+            'M_module_bounds':{'k_generators':135,'k_P_relations':165,
+                               'k_A_relations':271,'t_M0_generators':28,
+                               't_M0_P_relations':33},
+            'J_module_bounds':{'k_generators':148,'k_P_relations':178,
+                               'k_A_relations':284,'t_generators':31,
+                               't_P_relations':36},
+            'conductor_exponents':{'n':max(n_even,n_odd),
+                                  'q5':max(q_even,q_odd),'I':max(I_even,I_odd)},
+            'C_star_completion_steps':{'fixed_colon':component_steps,'q_radical':58},
             'critical_weights':[[-1,-2],[-2,-1],[-3,0],[0,-3]]}
 
 

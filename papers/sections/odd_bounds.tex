@@ -1,0 +1,267 @@
+% !TeX root = ../e14.tex
+% 現行稿 2026-11-27 / v0.20
+\subsection{奇数加群の全中間局所コホモロジーと有効表示}
+
+$M_0=(C_0)_{\ell=-1}$、$M=cM_0=M_0(-3)$ と置く。
+命題\ref{inv:reductive-realization}の
+$\mathcal S=\mathbb C[V_5\oplus V_8\oplus V_1]$、$G=\mathrm{GL}_2$ を使うと、
+$M_0$ は $\mathcal S$ の指標 $\det^{-1}$ の半不変部分である。
+変数のトーラス重みと保型重さは
+\[
+ \begin{array}{c|c|c}
+ a_i&(1-i,i-4)&4\\
+ b_j&(2-j,j-6)&6\\
+ u&(1,0)&0\\ v&(0,1)&0
+ \end{array}
+ \qquad 0\le i\le5,\quad 0\le j\le8.
+\]
+$\mathfrak a=A_+$ とし、$\mathcal N$ を $\operatorname{Spec}\mathcal S$ の
+$G$-nullcone とする。不変式関手の完全性を $\mathfrak a$ の斉次生成元による
+\v{C}ech複体へ適用すれば、$H^i_{\mathfrak a}(M_0)$ は
+$H^i_{\mathcal N}(\mathcal S)$ の $\det^{-1}$ 成分である。
+
+\begin{lemma}\label{odd:small-deficiency-support}
+$i<13$ のとき、$H^i_{\mathfrak a}(M)$ の非零成分は
+$i\le3$、保型重さ $1,3$ に限られる。
+$M_0$ の係数総次数 $t=d+e$ では、それらの成分の次数は0である。
+\end{lemma}
+\begin{proof}
+補題\ref{can:principal-locus}により源は閉軌道と有限安定化群を持つ点を含む。
+従って Van den Bergh \cite[Corollary 6.8 and its proof, pp.~21--24 of the author-hosted version]{VanDenBergh1991Covariants}
+を適用できる。以下の次数と指数の追跡は、その証明を本件で精密化するものである。五次・八次の係数を独立にスカラー倍する二次元トーラスは $G$ と可換であり、
+$X_\lambda$、$X_P$、各層と全ての射を保つ。
+$G/Q$ には自明に作用するので、そこでの相対微分形式も追加次数0を持つ。
+従って同論文の局所コホモロジー、trace写像、フィルトレーション、スペクトル系列は
+保型重さおよび係数二重次数を保つ。根による指標の移動とWeyl作用もこれらの次数を保つ。
+その証明から、指標 $\chi=\det^{-1}$ が現れるには、ある1PS $\lambda$ に対して
+\[
+ \chi'\in\{(-1,-1),(-2,0),(0,-2)\}
+\]
+が $H^{d_\lambda}_{X_\lambda}(\mathcal S)$ に現れることが必要である。
+重みを $\beta_z$ と書き、
+\[
+ I_\lambda=\{z:\langle\lambda,\beta_z\rangle\ge0\},
+ \qquad d_\lambda=|I_\lambda|
+\]
+とすると、その単項式は
+\[
+ \prod_z z^{e_z},\qquad
+ e_z\le-1\ (z\in I_\lambda),\quad
+ e_z\ge0\ (z\notin I_\lambda),\quad
+ \sum_z e_z\beta_z=\chi'
+ \tag{*}
+\]
+である。
+
+本件ではさらに、証明の中で選ばれるこの単項式について
+\[
+ i\le d_\lambda
+ \tag{**}
+\]
+とできる。指数を確認しておく。
+同論文 Lemma 6.6 の $s$ 次元集合に対するフィルトレーションでは、
+$\widetilde H^{\epsilon+s-d_\lambda-1}(\Phi^{(U)}_\lambda)$ が現れる。
+$\Phi^{(U)}_\lambda=\overline{U_\lambda}\setminus U_\lambda$ は、
+有限個の弱・強線形不等式で切った凸セルの相対境界に含まれる。
+従って高々 $s-1$ 次元であり、$\epsilon\le d_\lambda$ である。
+Lemma 6.4 では $\delta=\epsilon+\epsilon'$、Lemma 6.2 では
+$\gamma=\delta+\delta'-2\dim(G/Q)$ である。
+$Q=B$ なら $G/B=\mathbb P^1$ で $0\le\epsilon',\delta'\le1$ だから
+$\gamma\le\epsilon$。
+$Q=G$ なら $P=G$ で、$H^\epsilon_{X_P}(\mathcal S)$ は $G$ 加群であるため
+$G/B$ 上の対応束は自明であり、$\epsilon'=\delta'=0$、従って
+$\gamma=\epsilon$ である。
+Theorem 5.2.1 の式(16)の第二象限スペクトル系列では $i=\gamma-p$、$p\ge0$ だから
+式 $(**)$ を得る。この説明は各追加次数を固定した成分にも適用できる。
+
+式 $(*)$ は有限個の符号の場合分けで完全に調べられる。
+以下の全符号型・整数解・次数の算術は \texttt{verify\_odd\_bounds.py} でも再生成できる。
+$e_z=-1-n_z$ または $n_z$、$n_z\ge0$ と置けば必要条件は
+\[
+ \left\langle\lambda,\chi'+\sum_{z\in I_\lambda}\beta_z\right\rangle\le0.
+ \tag{***}
+\]
+Weyl対称 $a_i\leftrightarrow a_{5-i}$、$b_j\leftrightarrow b_{8-j}$、
+$u\leftrightarrow v$ までの非零符号型は次の16個で尽くされる。
+表の三つの数は式 $(***)$ の左辺を上記の順に並べたものである。
+\[
+\begin{array}{c|r|rrr}
+ \lambda&d_\lambda&(-1,-1)&(-2,0)&(0,-2)\\ \hline
+ (-1,-5)&13&173&169&177\\
+ (-1,-4)&14&142&139&145\\
+ (-1,-3)&15&112&110&114\\
+ (-1,-6)&12&205&200&210\\
+ (0,-1)&13&32&31&33\\
+ (1,-4)&11&123&118&128\\
+ (2,-5)&10&151&144&158\\
+ (2,-3)&9&90&85&95\\
+ (3,-2)&8&62&57&67\\
+ (5,-2)&7&67&60&74\\
+ (4,-1)&6&39&34&44\\
+ (1,0)&7&4&3&5\\
+ (6,1)&5&9&4&14\\
+ (9,2)&4&7&0&14\\
+ (7,2)&3&2&-3&7\\
+ (1,1)&2&0&0&0
+\end{array}
+\]
+有限型の完全性は、17個の $\beta_z$ に垂直な26本の半直線と、
+隣接する二本の間の開扇形を調べれば確認できる。
+零重みを含む境界では $I_\lambda$ に零重みの変数も含めている。
+従って境界を開扇形で代用してはいない。
+
+表の最初の13行は式 $(***)$ と矛盾する。
+$(9,2)$ の行で残る場合は、全ての変数の $\lambda$ 重みが非零であり、
+左辺が0なので全ての $n_z$ は0でなければならない。
+しかし $\chi'+\sum_{I_\lambda}\beta_z=(2,-9)\ne0$ であり不可能である。
+$(7,2)$ の場合は $I_\lambda=\{b_0,u,v\}$ であり、残る指標は $(-2,0)$ だけである。
+目標ベクトルは $(1,-5)$、その $\lambda$ 重みは $-3$ である。
+重みの絶対値が3以下の許される変数方向は
+\[
+ a_0:(1,-4),\quad b_1:(1,-5),\quad
+ b_0^{-1}:(-2,6),\quad v^{-1}:(0,-1)
+\]
+だけで、そのコストは順に1,3,2,2である。
+ベクトル等式を満たすのは $b_1$ または $a_0v^{-1}$ だけだから、
+単項式は $b_1/(b_0uv)$、$a_0/(b_0uv^2)$ である。
+$(1,1)$ の場合もコスト0から全ての $n_z=0$ となり、$1/(uv)$ だけを得る。
+従って非零 $\lambda$ からの全候補は
+\[
+ \frac1{uv},\quad \frac{b_1}{b_0uv},\quad\frac{a_0}{b_0uv^2},\quad
+ \frac{b_7}{b_8uv},\quad\frac{a_5}{b_8u^2v}.
+\]
+それらの保型重さは0または $-2$、係数総次数は0であり、
+対応する $d_\lambda$ は2または3である。
+
+一方 $\lambda=0$ では全17変数が分母に現れるので、保型重さは $-78$ 以下である。
+Corollary 6.8 の後半を次数ごとに用いると、非零 $\lambda$ の候補がない成分は
+$i<\dim A=13$ では現れない。従って $i<13$ の非零成分の重さは0または $-2$ である。
+これらの重さでは $\lambda=0$ は候補にならないので、同じ指数を追う証明で
+選ばれる単項式は必ず上の五個のいずれかであり、式 $(**)$ より $i\le3$。
+$M=M_0(-3)$ の重さ移動を加えて結論を得る。
+\end{proof}
+
+\begin{theorem}\label{odd:full-local-cohomology}
+$R$ と $M$ の頂点における中間局所コホモロジーは
+\[
+ H^i_{\mathfrak a}(M)=H^i_{R_+}(R)=
+ \begin{cases}\mathbb C(-3)&i=2,\\0&0\le i<13,\ i\ne2\end{cases}
+\]
+である。さらに $K=\operatorname{Hom}_A(M,\omega_A)$ について
+\[
+ K\simeq(C_0)_{\ell=27}(-75),\qquad
+ \operatorname{depth}K=12,\qquad
+ H^{12}_{\mathfrak a}(K)=\mathbb C(3),
+ \qquad H^i_{\mathfrak a}(K)=0\quad(i<12).
+\]
+従って $\omega_R$ の深さも12である。
+\end{theorem}
+\begin{proof}
+正規性と既知の定理\ref{can:depth}により $H^0=H^1=0$、$H^2=\mathbb C(-3)$ である。
+補題\ref{odd:small-deficiency-support}により、まだ残るのは有限長の $H^3$ だけである。
+23変数環 $\mathcal P$ 上の最小自由分解を双対化し、そのHilbert級数のEuler式を取ると
+\[
+ H_{\omega_R}(t)+H_{H^3(R)^\vee}(t)-t^{-3}=-H_R(t^{-1}).
+\]
+ここで $\dim\mathcal P=23$、$\dim R=13$ だから標準加群は $\operatorname{Ext}^{10}$、
+$H^3$ と $H^2$ の双対はそれぞれ $\operatorname{Ext}^{20}$、$\operatorname{Ext}^{21}$ である。
+定理\ref{can:modules}と式\eqref{inv:boundary-module-reciprocity}は
+$H_{\omega_R}(t)=-H_R(t^{-1})+t^{-3}$ を与えるので、$H_{H^3(R)^\vee}=0$。
+従って $H^3=0$ である。
+
+$K$ の同定は主束上の指標と反射的延長から、$\omega_A=(C_0)_{\ell=26}(-78)$ と
+$M=(C_0)_{\ell=-1}(-3)$ により従う。
+$D=R\operatorname{Hom}_{\mathcal P}(-,\omega_{\mathcal P})$ と書くと、いま示した消失により
+\[
+ K[-10]\longrightarrow D(M)\longrightarrow\mathbb C(3)[-21]\longrightarrow
+\]
+は区別三角である。もう一度 $D$ を適用し、$D^2(M)=M$ と
+$D(\mathbb C(3))=\mathbb C(-3)[-23]$ を使うと
+\[
+ \mathbb C(-3)[-2]\longrightarrow M\longrightarrow D(K)[10]\longrightarrow
+\]
+を得る。従って
+\[
+ \operatorname{Ext}^{10}_{\mathcal P}(K,\omega_{\mathcal P})=M,
+ \quad\operatorname{Ext}^{11}_{\mathcal P}(K,\omega_{\mathcal P})=\mathbb C(-3),
+ \quad\operatorname{Ext}^{j}_{\mathcal P}(K,\omega_{\mathcal P})=0\ (j\ne10,11).
+\]
+局所双対性より $\operatorname{depth}K=12$ と表示した局所コホモロジーを得る。
+$\omega_R=\omega_A\oplus K$ であるから最後の主張も従う。
+\end{proof}
+
+\begin{corollary}\label{odd:effective-module-bound}
+$M$ の23零錐式上の加群生成重さは135以下、最初の $\mathcal P$-線形関係の重さは165以下である。
+全ての $A$-線形関係は重さ271以下で生成される。
+従って $J=qM$ の対応する上界は148、178、284である。
+$M_0=c^{-1}M$ の係数総次数の生成・最初の $\mathcal P$-関係の上界は28、33、
+$J$ では31、36である。保型重さとの両条件を同時に満たせる。
+従って全環 $R$ は保型重さ136以下で生成され、全関係イデアルは重さ272以下で生成される。
+これらは有限次数保証であり、生成元・全関係の実際の算出完了を主張しない。
+\end{corollary}
+\begin{proof}
+$K$ は頂点を除いて最大CMであり、頂点の深さは12である。
+実際、上記の $\operatorname{Ext}^{11}(K,\omega_{\mathcal P})$ は頂点だけを台とする。
+このため $A$ の任意の部分パラメータ系の最初の12個は $K$ 上正則である。
+これは帰納的に確認できる。頂点外ではCM性から次のパラメータは正則であり、
+頂点では各段階の深さが正なので頂点は随伴素イデアルにならない。
+特に命題\ref{inv:regular-nullcone-eight}の八元を使える。
+
+$\operatorname{indeg}_k K=157$ である。実際 $\ell=27$ は $d+2e\ge27$ を要し、
+$4d+6e\ge82$、$a_5b_8^{13}$ が達成するので、シフト75を加えて157となる。
+$M$ の最小分解を $F_i=\bigoplus_j\mathcal P(-b_{ij})$ とする。
+双対複体に $\mathbb C\otimes_{\mathcal P}^{L}-$ を適用するスペクトル系列は
+\[
+ E_2^{-p,q}=\operatorname{Tor}^{\mathcal P}_p
+ (\mathbb C,\operatorname{Ext}^q_{\mathcal P}(M,\omega_{\mathcal P}))
+ \Longrightarrow
+ \operatorname{Hom}_{\mathcal P}(F_{q-p},\omega_{\mathcal P})\otimes\mathbb C
+\]
+である。右辺は最小性により微分が零で、基底重さは $518-b_{ij}$ である。
+非零行は $q=10$ の $K$ と $q=21$ の $\mathbb C(3)$ だけである。
+八正則元を除いた15変数の小さい重さの和を $\sigma'_s$、
+元の23変数についての同じ和を $\sigma_s$ とすると、$i=0,1$ の寄与の最小重さは
+\[
+ \min\{157+\sigma'_{10-i},\,-3+\sigma_{21-i}\}.
+\]
+第一項では $K$ を八正則元で割ってもTorのシフトが変わらないことを用いた。
+従って
+\[
+ b_{0j}\le\max\{518-157-226,\ 521-434\}=135,
+\]
+\[
+ b_{1j}\le\max\{518-157-196,\ 521-398\}=165.
+\]
+$A$ の $\mathcal P$-加群生成元 $a_j$ と $M$ の $\mathcal P$-加群生成元 $m_l$ を取る。
+各 $a_jm_l$ を $M$ の $\mathcal P$-線形結合で表示した関係を加えると、
+任意の $A$-係数の関係は $\mathcal P$-係数の関係へ還元される。
+この追加関係の重さは高々 $136+135=271$、元の $\mathcal P$-関係の上界は165なので、
+全 $A$-関係は重さ271以下で生成される。
+$J=M(-13)$ の上界は13だけ加える。
+
+総次数については $M_0$ とそのcanonical dual
+$K_0=(C_0)_{\ell=27}(-78)$ を使う。
+$K_0$ の最小総次数は $15+14=29$、低次局所コホモロジーの総次数は0である。
+$Q_2,J_{10},Q_3,G_{12},J_{14},J_{16},T_{22}$ の七正則元を除いた
+16変数の $\sigma'_{10}=43$、$\sigma'_9=38$ と
+$\sum t_i=100$ から、同じスペクトル系列で
+\[
+ \deg_t\operatorname{Tor}_0(M_0,\mathbb C)\le\max\{100-29-43,14\}=28,
+\]
+\[
+ \deg_t\operatorname{Tor}_1(M_0,\mathbb C)\le\max\{100-29-38,21\}=33.
+\]
+$J=560b_8H M_0$ の総次数移動は3である。
+両次数付けは同じ最小生成商・最小関係商に作用するため、両上界を同時に満たせる。
+
+最後に $A$ の生成元・全関係へ $M$ の加群生成元を加え、上記の $A$ 線形関係と
+奇数元二個の積を $A$ へ還元する関係を課す。
+それぞれの重さ上界は272、271、$2\cdot135=270$ であり、
+$A\oplus M$ の直和によりこれらが全関係を与える。
+\end{proof}
+
+\begin{remark}
+この証明は $M$ をCMとせず、$\operatorname{Hom}_A(M,A)$ のCM性を二重双対へ移してもいない。
+使用したのは全中間局所コホモロジーの決定と、canonical dual $K$ の深さ12である。
+全中間局所コホモロジーの消失は、次の命題で最小自由分解の末尾も決定する。
+\end{remark}
