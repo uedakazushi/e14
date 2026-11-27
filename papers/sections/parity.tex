@@ -1,0 +1,432 @@
+% !TeX root = ../e14.tex
+% 2026-11-27 / v0.18
+\subsection{奇数部分、通常のイデアル商、偶奇二次被覆}
+ここでは $A=R^{\mathrm{ev}}$、$M=R^{\mathrm{odd}}$ とし、
+$R=A\oplus M$ を次数付き $A$ 加群として考える。
+$q=q_5\in R_{13}$、$P=p_{14}\in R_{23}$、$n=n_{24}\in A_{24}$、
+$V=V_{14}\in A_{14}$、$W=W_{22}\in A_{22}$、$\delta=q^2\in A_{26}$ と置く。
+この節の偶奇分解は determinant 指標による分解とは異なる。
+
+\begin{proposition}[奇数部分を回収する一回のイデアル商]
+\label{can:odd-colon-reconstruction}
+次の通常のイデアル商による等式が成立する：
+\begin{equation}\label{eq:odd-radical-single-colon}
+ J:=\sqrt{\delta A}
+   =qM=(\delta A:V)=(qP A:n).
+\end{equation}
+特に $J$ は階数一の反射的 $A$ 加群であり、
+\begin{equation}\label{eq:parity-radical-reconstruction}
+ M\simeq J(13),\qquad R=A\oplus q^{-1}J,\qquad J^2\subset\delta A.
+\end{equation}
+ここで $q^{-1}J$ は $\operatorname{Frac}(R)$ の中に置く。
+さらに、源の多項式環 $B_0=\mathbb C[a_0,\ldots,a_5,b_0,\ldots,b_8]$ において
+\begin{equation}\label{eq:two-source-contraction-colons}
+ I_H:=A\cap HB_0=(VA:n),\qquad
+ I_c:=A\cap b_8B_0=(\delta A:V^2)
+\end{equation}
+となる。両者は高さ一の素イデアルである。
+\end{proposition}
+\begin{proof}
+$C_0=\ker(D|_{B_0})$ と置く。これは本段落で用いる記号であり、
+Pl\"ucker 部分環の整閉包の記号とは区別する。
+既存の源表示により
+\[
+ A=(C_0)_{\ell=0},\qquad M=c(C_0)_{\ell=-1},\qquad c^2=b_8.
+\]
+以下の源恒等式を用いる：
+\begin{gather}
+ H=2a_5b_4-2a_4b_5+3a_3b_6-7a_2b_7+28a_1b_8,
+ \qquad q=560cH,\label{eq:parity-source-H}\\
+ V=a_5H,\qquad W=b_8D_{16},\qquad
+ P=5ca_5D_{16},\qquad n=25a_5^2D_{16},\label{eq:parity-source-identities}\\
+ qn=2800PV,\qquad qP=2800VW,\qquad P^2=nW.\label{eq:parity-even-relations}
+\end{gather}
+命題\ref{inv:four-boundary-divisors}により、
+$a_5,b_8,H,D_{16}$ のここで必要な組は互いに素である。
+特に $H$ は既約で $b_8$ と互いに素であり、$DH=0$、$\ell(H)=-1$ である。
+
+$f\in\sqrt{\delta A}$ なら、ある $m$ について $f^m\in\delta A$ である。
+$\delta=560^2b_8H^2$ と $B_0$ の一意分解性から $b_8H\mid f$ となる。
+$f=b_8Hg$ と書くと、$Dg=0$、$\ell(g)=-1$ なので $f\in qM$ である。
+逆に、この形の $f$ について
+\[
+ f^2/\delta=b_8g^2/560^2\in A
+\]
+であるから $f\in\sqrt{\delta A}$ である。
+
+$fV\in\delta A$ のとき $fV=\delta g$、$g\in A$ と書くと、
+源で $a_5f=560^2b_8Hg$ が成立する。
+$\gcd(a_5,b_8H)=1$ より $b_8H\mid f$ であり、上の議論から $f\in J$ である。
+逆に $f=b_8Hg$、$g\in(C_0)_{\ell=-1}$ なら
+$fV/\delta=a_5g/560^2\in A$ である。
+これで $J=(\delta A:V)$ を得る。
+恒等式 $qn=2800PV$ から
+\[
+ \frac{\delta}{V}=2800\frac{qP}{n}
+\]
+が分数体内で成り立つので、$J=(qPA:n)$ も従う。
+ここで principal fractional ideal と $A$ の交叉は、
+正規環の高さ一局所化の交叉表示により反射的である。
+従って $J$ は反射的である。式\eqref{eq:parity-radical-reconstruction}は
+奇偶分解、$\deg q=13$、および $M\cdot M\subset A$ から従う。
+
+同様に $nf\in VA$ は、源において
+$25a_5D_{16}f=Hg$、$g\in A$ と同値である。
+$H$ と $a_5D_{16}$ は互いに素なので $H\mid f$ である。
+逆に $f=Hg$、$g\in(C_0)_{\ell=1}$ なら
+$nf/V=25a_5D_{16}g\in A$ となる。
+従って $I_H=(VA:n)$ である。
+また $fV^2\in\delta A$ は $a_5^2f=560^2b_8g$ と書けるので $b_8\mid f$ である。
+逆に $f=b_8g$、$g\in(C_0)_{\ell=-2}$ なら
+$fV^2/\delta=a_5^2g/560^2\in A$ である。
+これで $I_c=(\delta A:V^2)$ を得る。
+源の素イデアルの収縮だから $I_H,I_c$ は素である。
+高さ一であることは、下記の $n$-chart に現れる二つの因子、または
+命題\ref{inv:four-boundary-divisors}と有限射 $\operatorname{Spec}R\to\operatorname{Spec}A$
+における高さ保存から従う。
+\end{proof}
+
+\begin{corollary}[全表示に対する有限の演算]
+\label{can:odd-colon-presentation}
+$A=\mathcal P/K$ を全表示とし、$\widetilde\delta,\widetilde V$ を斉次な持ち上げとする。
+$J$ の $\mathcal P$ への逆像は
+\[
+ (K+(\widetilde\delta)):\widetilde V
+\]
+である。従って、奇数部分の回収のために根基計算を行う必要はなく、
+この一回の通常のイデアル商と加群 syzygy の計算で十分である。
+$J$ の生成元 $j_i$、全 $A$ 加群関係 $\sum_i a_i j_i=0$、
+および $p_{ij}=j_i j_j/\delta\in A$ が得られれば、
+\[
+ R\simeq A[Z_i]/\bigl(\textstyle\sum_i a_iZ_i,\ Z_iZ_j-p_{ij}\bigr),
+ \qquad \deg Z_i=\deg j_i-13
+\]
+となる。
+\end{corollary}
+\begin{proof}
+イデアル商の逆像の表示は商環の定義から従う。
+積の関係で任意の式を $Z_i$ について一次以下へ還元し、
+$A\oplus q^{-1}J$ と比較すれば、残る核は表示した全加群関係に等しい。
+この主張は $A$ の全表示が入力として得られた後の有限手順であり、
+既知の低重さの候補表示だけから全関係の完全性を結論するものではない。
+\end{proof}
+
+\begin{proposition}[偶奇被覆の局所自由性と分岐因子]
+\label{can:parity-cover-local}
+$R$ は $A[q]=A[T]/(T^2-\delta)$ の有限正規化である。
+$\pi:\operatorname{Spec}R\to\operatorname{Spec}A$ と置くと、
+\[
+ M_n=P A_n,\qquad M_\delta=qA_\delta,\qquad
+ M=(AP+Aq)^{**},\qquad J=(\delta A+qPA)^{**}.
+\]
+従って $\pi$ は $D(n)\cup D(\delta)$ 上で階数二の有限平坦射であり、
+この開集合は $\operatorname{Spec}A$ の全高さ一素点を含む。
+さらに $D(\delta)$ 上ではエタールである。
+
+$B_c=\pi(D_c)$、$B_H=\pi(D_H)$ と置くと、
+$\pi$ の高さ一の分岐因子は $B_c$ だけであり、分岐指数は2である。
+\begin{equation}\label{eq:parity-branch-divisors}
+ \operatorname{div}_A(\delta)=B_c+2B_H,\qquad
+ J=\mathcal O_A(-B_c-B_H),\qquad
+ M^{[2]}=I_c=\mathcal O_A(-B_c).
+\end{equation}
+最後の同一視は $M\otimes_A M\to A$ の反射的延長による。
+\end{proposition}
+\begin{proof}
+$R=A\oplus M$ の任意の奇数元の平方は $A$ に属するので、$R$ は $A$ 上整である。
+既知の有限生成性からこれは有限拡大である。
+$qM\subset A$ より $\operatorname{Frac}(R)=\operatorname{Frac}(A)(q)$ である。
+$\delta=560^2b_8H^2$ は $\operatorname{Frac}(B_0)$ で平方でないから、
+この拡大は正確に二次である。$R$ の正規性から正規化の主張を得る。
+
+命題\ref{inv:n-two-form-chart}の十三の独立座標のうち、奇数重さの座標は $P$ だけである。
+従って残り十二の座標からなる多項式環を $E_0$ とすれば、
+\[
+ R_n=E_0[P,n^{-1}],\qquad A_n=E_0[P^2,n^{-1}],\qquad M_n=PA_n.
+\]
+また $q$ は $R_\delta$ で可逆であり、任意の奇数元を $q$ で割ると偶数元になるので
+$M_\delta=qA_\delta$ である。両生成元の遷移は $q/P=2800V/n$ で与えられる。
+既知の $n,q$ の因子表と有限射での高さ保存から、$V(n,\delta)$ の余次元は二以上である。
+反射的加群はこの補集合を越えて一意に延長するので、反射的包の二式を得る。
+
+$n$-chart で被覆は $P^2=t$ という一変数の二次被覆であり、
+分岐は $t=0$ だけである。源の $P=5ca_5D_{16}$ と
+$n=25a_5^2D_{16}$ より、この因子は $D_c$ に等しい。
+$\delta$-chart では $2q$ が可逆なので被覆はエタールである。
+これらは全高さ一素点を覆うので、他の高さ一分岐はない。
+$q$ の $R$ における因子は $D_c+D_H$ である。
+$D_c$ 上では分岐指数2、$D_H$ 上では1だから、
+$\delta=q^2$ の $A$ における因子は $B_c+2B_H$ となる。
+$J$ はその根基なので $\mathcal O_A(-B_c-B_H)$ に一致する。
+$M^2$ の乗法像は、$B_c$ の一般点では $P^2A$、その他の高さ一素点では $A$ となる。
+従って反射的包は $I_c$ に等しい。
+\end{proof}
+
+\begin{remark}[通常の平方と反射的平方の差]
+$W_{22}=b_8D_{16}$ は $I_c$ の非零な重さ22の元である。
+一方、$M$ の最小重さは13なので $(M\cdot M)_{22}=0$ である。
+従って $M\cdot M\subsetneq M^{[2]}=I_c$ である。
+同様に $J$ の最小重さは26であるから
+\[
+ \delta W_{22}\in(J^2)^{**}=\delta I_c,
+ \qquad \delta W_{22}\notin J^2
+\]
+となる。後者の重さは48であり、$J^2$ の最小重さ52より小さい。
+従って全表示を組む際の通常の積を、反射的平方で置き換えてはならない。
+\end{remark}
+
+\begin{proposition}[奇数部分の因子類と深さ]
+\label{can:odd-class-depth}
+定理\ref{can:class-groups}の生成元に関して
+\[
+ [M]=[J]=\xi_A,\qquad [B_c]=-2\xi_A,\qquad[B_H]=\xi_A.
+\]
+特に $M,J$ は頂点で可逆加群ではない。
+より正確には、$\mathfrak a=A_+$ とすると
+\[
+ H^2_{\mathfrak a}(M)\simeq\mathbb C(-3),\qquad
+ H^2_{\mathfrak a}(J)\simeq\mathbb C(-16),\qquad
+ H^1_{\mathfrak a}(A/J)\simeq\mathbb C(-16),
+\]
+および
+\[
+ \operatorname{depth}_{\mathfrak a}M
+ =\operatorname{depth}_{\mathfrak a}J=2,\qquad
+ \operatorname{depth}(A/J)_{\mathfrak a}=1
+\]
+が成立する。
+従って $\pi$ は頂点で平坦でなく、被約な因子 $\operatorname{Spec}(A/J)$ は頂点で $S_2$ を満たさない。
+\end{proposition}
+\begin{proof}
+還元群表示の $\mathcal T=\mathcal S\oplus c\mathcal S$ において、
+$c\mathcal S$ は $\mathcal S$ 上自由な $G$ 同変加群であり、その基底 $c$ の指標は $\det$ である。
+大きな主束上へ降下させ、反射的に延長すると $M=(c\mathcal S)^G$ が得られる。
+従って $[M]=\xi_A$ であり、$J\simeq M(-13)$ より $[J]=\xi_A$ でもある。
+$M^{[2]}=\mathcal O_A(-B_c)$ と $\operatorname{div}(\delta)=B_c+2B_H$ から
+二つの因子類の式が従う。
+
+有限性と正次数付けから $\sqrt{\mathfrak aR}=R_+$ である。
+局所コホモロジーは $R=A\oplus M$ の直和を保ち、$A$ は次元13の Cohen--Macaulay 環なので、
+定理\ref{can:depth}から $H^2_{\mathfrak a}(M)=\mathbb C(-3)$ を得る。
+$M$ は反射的なので深さは二以上であり、従って正確に二である。
+$J\simeq M(-13)$ より $H^2_{\mathfrak a}(J)=\mathbb C(-16)$ となる。
+完全列 $0\to J\to A\to A/J\to0$ と $H^i_{\mathfrak a}(A)=0$ ($i<13$) から
+$H^0_{\mathfrak a}(A/J)=0$ と表示した $H^1$ の同型が従う。
+最後に、もし有限 $A_{\mathfrak a}$ 加群 $R_{\mathfrak a}$ が平坦なら自由であり、
+直和因子 $M_{\mathfrak a}$ も自由になる。これは深さ二と矛盾する。
+\end{proof}
+
+\begin{proposition}[単一二次方程式の正規化の導手]
+\label{can:quadratic-order-conductor}
+$A[q]\subset R$ の導手は
+\begin{equation}\label{eq:quadratic-order-conductor}
+ \mathfrak c=\{x\in A[q]:xR\subset A[q]\}
+ =I_H\oplus qA=(I_H,q)\subset A[q]
+\end{equation}
+である。ここで $I_H=(VA:n)$ は通常のイデアル商で計算できる。
+また
+\[
+ \operatorname{Hom}_A(M,A)\simeq I_H(13),\qquad
+ \operatorname{End}_{A[q]}(\mathfrak c)=R.
+\]
+\end{proposition}
+\begin{proof}
+$x=a+qb\in A[q]$ に対し、$xR\subset A[q]$ の必要十分条件は
+$aM\subset qA$ である。実際、$qbM=bJ\subset A$ は常に成立する。
+従って偶数部分の導手は $(\delta A:J)$ である。
+
+$f=Hh\in I_H$ と $j=b_8Hg\in J$ に対して
+$fj/\delta=hg/560^2\in A$ だから $I_H\subset(\delta A:J)$ である。
+逆包含には
+\[
+ g_0=a_5(20a_1a_5-8a_2a_4+3a_3^2)\in(C_0)_{\ell=-1}
+\]
+を用いる。直接微分により $Dg_0=0$ であり、$g_0$ は $b_j$ を含まないので既約な $H$ と互いに素である。
+$j_0=b_8Hg_0\in J$ に対し $fj_0\in\delta A$ なら $H\mid fg_0$、従って $H\mid f$ である。
+これで $(\delta A:J)=I_H$ と式\eqref{eq:quadratic-order-conductor}を得る。
+$M=q^{-1}J$ から、斉次 $A$ 線形写像 $M\to A$ は
+分数体内での $q^{-1}I_H$ の元による乗法として表される。
+従って次数を含め $\operatorname{Hom}_A(M,A)\simeq I_H(13)$ である。
+
+最後に、$\mathfrak c$ は非零な $R$ イデアルなので $R\subset\operatorname{End}_{A[q]}(\mathfrak c)$ である。
+任意の $A[q]$ 線形自己準同型は分数体に移すと一つのスカラーによる乗法となる。
+各高さ一の $R$ 局所化で $\mathfrak c$ は非零の主イデアルだから、そのスカラーは $R$ の全高さ一局所環に属する。
+$R$ の正規性からそれは $R$ に属し、逆包含を得る。
+\end{proof}
+
+\subsection{導手の偶数部分のCohen--Macaulay性}
+
+以下では $C_0=\ker(D|_{B_0})$ と書き、
+$L=(C_0)_{\ell=1}$、$I_H=A\cap HB_0=H(C_0)_{\ell=1}$ と置く。
+乗法 $L\xrightarrow{\ H\ }I_H$ は次数10なので、
+$I_H\simeq L(-10)$ である。
+
+\begin{proposition}\label{odd:conductor-cm}
+$L$ と $I_H$ は13次元の最大Cohen--Macaulay $A$ 加群であり、
+$A/I_H$ は12次元のCohen--Macaulay整域である。
+さらに
+\[
+ \operatorname{Hom}_A(L,\omega_A)
+ \simeq (C_0)_{\ell=25}(-78),\qquad a_k(L)=-154.
+\]
+23個の零錐方程式に対応する多項式環を $\mathcal P$ とすると、
+$L$ の $\mathcal P$ 加群生成重さは138以下、最初の加群関係の重さは168以下である。
+従って $I_H$ ではそれぞれ148、178となる。
+$A$ 加群としての全関係生成重さは、$L$ で274、$I_H$ で284以下とできる。
+さらに係数総次数 $t=d+e$ では、$L$ の加群生成と最初の $\mathcal P$-関係は
+それぞれ30、35以下、$I_H$ では32、37以下である。
+\end{proposition}
+\begin{proof}
+命題\ref{inv:reductive-realization}の源
+$\mathcal S=\mathbb C[V_5\oplus V_8\oplus V_1]$ と
+$G=\mathrm{GL}_2$ の表示を用いる。
+Roberts同型によって $L$ は $\mathcal S$ の指標 $\chi=\det$
+の半不変部分である。
+
+ここでVan den Berghのstrongly critical criterion
+\cite[Theorem 1.3(1), author-hosted version]{VanDenBergh1991Covariants}
+を適用する。同定した最大トーラスの座標を用いると
+$\chi=(1,1)$、根は $\pm(1,-1)$ であり、
+$\chi-\sum_{\rho\in S}\rho$、$S\subset\{(1,-1),(-1,1)\}$ は
+$(1,1),(2,0),(0,2)$ の三つに限られる。
+源の $a_i$ の重みは $\beta_i=(1-i,i-4)$ だから
+\[
+ (1,1)=-\tfrac13\beta_2-\tfrac13\beta_3,
+ \qquad (2,0)=-\tfrac23\beta_4,
+ \qquad (0,2)=-\tfrac23\beta_1.
+\]
+各係数は $(-1,0]$ に入り、使わない重みの係数を0とすれば
+strongly criticalの条件を全て満たす。
+補題\ref{can:principal-locus}は $\operatorname{Spec}\mathcal S$ の
+$G$-stable point（閉軌道かつ有限安定化群）の存在も与える。
+従って引用した定理から $L$ はCohen--Macaulayである。
+$L$ は有限かつ階数1の $A$ 加群なので、その次元は13である。
+同じことは次数移動した $I_H$ にも従う。
+
+$H$ は $B_0$ の素元なので $I_H$ は $A$ の素イデアルであり、
+$a_5H\in I_H\setminus\{0\}$ と $1\notin I_H$ から非零かつ真である。
+$0\to I_H\to A\to A/I_H\to0$ の深さ補題は
+$\operatorname{depth}(A/I_H)\ge12$ を与える。
+非零素イデアルによる商であるため次元は高々12であり、
+従って次元も深さも12となる。
+
+主束上で $L$ は指標 $\det^{-1}$ に対応する直線束であり、
+$\omega_A$ は $\det^{-26}$ と重さ移動 $-78$ に対応する。
+従ってHomは $\det^{-25}$ と重さ移動 $-78$ に対応する。
+両辺の反射性と補集合の余次元二以上により
+\[
+ \operatorname{Hom}_A(L,\omega_A)
+   \simeq (C_0)_{\ell=25}(-78)
+\]
+が大域的に成立する。
+$a$ 個の五次係数と $b$ 個の八次係数を含む斉次元について
+$\ell\le a+2b$ だから、$\ell=25$ なら
+$k=4a+6b\ge 76$ である。
+実際 $k\ge3(a+2b)\ge75$ で $k$ は偶数である。
+$a_5b_8^{12}$ が $(k,\ell)=(76,25)$ を持つため、この下界は達成される。
+よってcanonical dualの最小重さは154であり $a_k(L)=-154$ となる。
+
+最後に $\mathcal P$ の重さ総和は518、$L$ の最小自由分解の長さは10である。
+命題\ref{inv:regular-nullcone-eight}の八元正則列は $A$ の部分パラメータ系であり、
+全体を台とする最大CM加群 $L$ およびそのcanonical dual上でも正則である。
+対応する八変数を除いた15変数の
+小さい方から10個・9個の重さの和はそれぞれ226、196である。
+$L$ の分解のシフトを $b_{ij}$ とすると、双対分解とKoszul複体の次数下界から
+\[
+ 518-b_{0j}\ge154+226,
+ \qquad 518-b_{1j}\ge154+196.
+\]
+従って $b_{0j}\le138$、$b_{1j}\le168$ である。
+$A$ 自身の $\mathcal P$ 加群生成重さは136以下なので、
+この生成元と $L$ の生成元の積を $\mathcal P$ 線形結合で表す関係は
+重さ $136+138=274$ 以下である。
+既存の $\mathcal P$ 線形関係とこれらの乗法関係により全 $A$ 加群関係を生成できる。
+$I_H$ については重さを10だけ移せばよい。
+
+係数総次数については命題\ref{inv:coefficient-total-module-bound}と同じ六正則元を用いる。
+$(C_0)_{\ell=25}$ の最小係数総次数は13であり、$a_5b_8^{12}$ が達成する。
+標準加群の次数移動 $(6,9)$ を合わせるとcanonical dualの最小総次数は28である。
+従って $100-28-42=30$、$100-28-37=35$ が $L$ の上界となる。
+$H$ の総次数は2なので $I_H$ の上界は32、37である。
+元の23式は二重斉次であり、同じ最小加群生成商と最小関係商への制約だから、
+保型重さと係数総次数の上界は同時に満たせる。
+\end{proof}
+
+\begin{remark}
+この結果は奇数加群 $M$ のCohen--Macaulay性を主張しない。
+$L=(C_0)_{\ell=1}$ と $c^{-1}M=(C_0)_{\ell=-1}$ は異なる加群である。
+前者から後者への $A$-双対化は、$A$ が非Gorensteinであるため
+Cohen--Macaulay性を保つとは限らない。
+従って138・168などの上界を $M$ へそのまま移してはならない。
+\end{remark}
+
+
+\begin{corollary}[CMな二次orderと非CMな正規化]
+\label{can:cm-order-noncm-normalization}
+$\mathcal O_q=A[q]=A[T]/(T^2-\delta)$ とその導手
+$\mathfrak c=I_H\oplus qA$ は、ともに13次元のCohen--Macaulay $A$ 加群である。
+$\mathcal O_q$ はCohen--Macaulay環で、$\mathfrak c$ はその最大CM加群でもある。
+非正規 locusは高さ一素イデアル $\mathfrak c$ で定まり、
+\[
+ \mathcal O_q/\mathfrak c\simeq A/I_H
+\]
+は12次元CM整域である。一方、その有限正規化は
+\[
+ R=\operatorname{End}_{\mathcal O_q}(\mathfrak c)
+\]
+であり、頂点の深さは2である。また $M$ 自身の深さは2だが
+$M^*=\operatorname{Hom}_A(M,A)\simeq I_H(13)$ は最大CMである。
+\end{corollary}
+\begin{proof}
+$\mathcal O_q=A\oplus qA$ は $A$ 上自由であり、
+$\mathfrak c=I_H\oplus qA$ の各直和因子は最大CMである。
+有限整拡大に沿ってパラメータ系を比較すれば、$\mathcal O_q$ 上でも同じ深さを持つ。
+商の表示は命題\ref{can:quadratic-order-conductor}から従い、
+その整域性と次元は命題\ref{odd:conductor-cm}による。
+有限正規化の導手の零点集合は非正規 locusに等しい。
+残りの主張は命題\ref{can:quadratic-order-conductor}、
+命題\ref{can:odd-class-depth}と次数移動から従う。
+\end{proof}
+
+\begin{proposition}\label{odd:last-nullcone-syzygy}
+元の23零錐式に対応する多項式環を $\mathcal P$ とし、その変数の重さを
+$d_1,\ldots,d_{23}$ とする。奇数部分 $M=R^{\mathrm{odd}}$ の
+最小 $\mathcal P$ 自由分解は長さ21であり、最終項は正確に
+\[
+ F_{21}=\mathcal P(-521)
+\]
+である。また一つ前の項 $F_{20}$ は、各重さの重複度を含めて
+\[
+ \bigoplus_{i=1}^{23}\mathcal P(-(521-d_i))
+\]
+を直和因子として持つ。
+\end{proposition}
+\begin{proof}
+$A$ はCMで $R=A\oplus M$ だから、定理\ref{can:depth}から
+$H^2_{\mathcal P_+}(M)=\mathbb C(-3)$、$\operatorname{depth}_{\mathcal P}M=2$
+となる。ここでは零錐式から $A$ が $\mathcal P$ 上有限であることと、
+$\sqrt{\mathcal P_+A}=A_+$ を用いた。
+Auslander--Buchsbaum公式\cite[Tag 090V]{StacksProject}により
+分解の長さは $23-2=21$ である。
+次数付き双対を $(U^\vee)_k=\operatorname{Hom}_{\mathbb C}(U_{-k},\mathbb C)$ とする。
+\v{C}ech複体による次数付き局所双対性では
+$H^{23}_{\mathcal P_+}(\mathcal P)^\vee=\mathcal P(-518)$ である
+（局所形は\cite[Tag 0AAK]{StacksProject}）。
+従って $\sum_i d_i=518$ と $\mathbb C(-3)^\vee=\mathbb C(3)$ により
+\[
+ \operatorname{Ext}^{21}_{\mathcal P}(M,\mathcal P(-518))
+ \simeq \mathbb C(3).
+\]
+双対分解の最後の余核を $\mathcal P_+$ で割ると、最小性により微分は零なので、
+$F_{21}$ の階数は1であり、シフト $b$ は $b-518=3$ を満たす。
+従って $b=521$ である。
+さらに双対微分
+$\operatorname{Hom}_{\mathcal P}(F_{20},\mathcal P(-518))\to\mathcal P(3)$ の像は
+$\mathcal P_+\mathcal P(3)$ に等しい。
+これを $\mathcal P_+^2$ で割ると、各変数の一次項を張る必要があるため、
+$F_{20}$ は重さ $521-d_i$ の基底を各 $i$ について必要とする。
+\end{proof}
+
+
+これは23零錐式上の加群分解についての結果であり、232変数の環表示の関係次数とは異なる。
+$H^i(M)$、$3\le i\le12$ の消失を仮定せず、また主張しない。

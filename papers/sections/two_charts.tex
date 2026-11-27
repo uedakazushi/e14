@@ -1,5 +1,5 @@
 % !TeX root = ../e14.tex
-% 2026-11-27 / v0.16
+% 2026-11-27 / v0.18
 \subsection{二つの大きい開集合の完全表示}
 \label{sec:two-chart-completion}
 
@@ -417,10 +417,271 @@ $\mathcal C_*$ との差が非零なのは重さ15と23で、いずれも一次�
 再現コードは \texttt{compute\_s2\_completion.py} である。
 \end{proof}
 
+\subsection{係数総次数による加群上界と具体的な導手}
+
+偶数環 $A=R^{\mathrm{ev}}$ では、$b_8=c^2$ と置いた源の
+五次係数次数 $d$ と八次係数次数 $e$ を用いる。
+保型重さは $k=4d+6e$ である。
+以下の補助次数 $t=d+e$ は、保型重さを変更するためではなく、
+有限加群生成元の二重次数を制限するために用いる。
+補題\ref{inv:nullcone-equations}の元の23式が生成する環を
+$E_{23}\subset A$ と書き、$\mathcal P=\mathbb C[Y_1,\ldots,Y_{23}]\to E_{23}$
+をその指定された表示写像とする。
+
+重さ58以下の全空間が生成する環を
+\[
+ B_{58}:=\mathbb C\left[\bigoplus_{0\le k\le58}R_k\right]
+\]
+とする。既存の有界計算により、これは既知232個の非分解元の生成環に等しい。
+以下の定理は $B_{58}=R$ を主張せず、全生成を判定するための一様な保証を与える。
+
+\begin{proposition}[係数総次数の上界]
+\label{inv:coefficient-total-module-bound}
+$A$ の $\mathcal P$-加群生成元は、$t\le30$、最初の
+$\mathcal P$-線形関係式は $t\le35$ で選べる。
+とくに $A$ の加群生成元は二重斉次に選べ、同時に
+\[
+ 4d+6e\le136,\qquad d+e\le30
+\]
+を満たす。
+\end{proposition}
+\begin{proof}
+定理\ref{can:modules}の標準加群の源表示は、係数次数も保つ。
+$C=\ker(D|_{\mathbb C[a_0,\ldots,a_5,b_0,\ldots,b_8]})$
+とすれば、$\omega_A$ は $C_{\ell=26}$ の各元に
+係数二重次数 $(6,9)$ を加えた加群である。
+これは源の最高次微分形式に六つの五次係数と九つの八次係数が現れ、
+補助ベクトルの次数と作用の基本ベクトル場の次数が0であることによる。
+二重次数 $(d,e)$ の源単項式の第二次数は高々 $d+2e$ である。
+従って $C_{\ell=26}$ の非零元は $d+2e\ge26$、従って
+$d+e\ge13$ を満たす。一方 $b_8^{13}\in C_{\ell=26}$ であり、
+この下界を達成する。
+よって補助次数で $\operatorname{indeg}_t\omega_A=6+9+13=28$、
+$a_t(A)=-28$ である。
+
+元の23式の $t$ 次数は、四つの純五次式が $2,3,4,5$、
+八つの純八次式が $2,3,4,5,5,6,7,7$、十一の混合式が
+\[
+ 2,3,4,5,6,7,3,5,5,4,3
+\]
+で、総和は100である。
+命題\ref{inv:regular-nullcone-eight}の最初の六式
+\[
+ Q_2,J_{10},Q_3,G_{12},J_{14},J_{16}
+\]
+はこの次数でも斉次正則列であり、その次数は $2,2,3,2,3,3$ である。
+これらで割っても最小自由分解のシフトは変わらない。
+残る17変数の次数は昇順に
+\[
+ 3,3,4,4,4,4,5,5,5,5,5,5,6,6,7,7,7.
+\]
+商の次元は7、余次元は $17-7=10$ である。
+小さい10次数の和は42、小さい9次数の和は37だから、
+補題\ref{inv:weighted-cm-shifts}により
+\[
+ \max b_{0j}\le100-28-42=30,\qquad
+ \max b_{1j}\le100-28-37=35.
+\]
+元の23式は二重斉次なので $A/E_{23,+}A$ も二重次数を持つ。
+その斉次基底を持ち上げて最小加群生成元を選べばよい。
+既存の重さ136の上界も同じ商の非零次数を制限するため、
+二つの上界を同時に満たすことができる。
+重さ18の $L_{18}=K_{3,1}+J_{18}$ は $t$ 斉次ではないので、
+補助次数による議論では最初の六式だけを用いたことに注意する。
+\end{proof}
+
+\begin{proposition}[六正則元による全生成判定の圧縮]
+\label{inv:compressed-even-generation}
+\[
+ \mathcal E_{58}=\mathbb C\left[\bigoplus_{0\le k\le58}A_k\right],\qquad
+ I_6=(Q_2,J_{10},Q_3,G_{12},J_{14},J_{16})A,\qquad
+ \overline A=A/I_6
+\]
+と置く。また
+\[
+ \mathcal D=\{(d,e)\in\mathbb Z_{\ge0}^2:
+                 4d+6e\le136,\ d+e\le30\}
+\]
+とする。このとき $\mathcal E_{58}=A$ は、全ての $(d,e)\in\mathcal D$ で
+$\mathcal E_{58}$ の像が $\overline A_{d,e}$ を張ることと同値である。
+この判定に用いる空間の次元は、次の有限な整数計算で求まる。
+\[
+\begin{split}
+ G_{d,m}(z)&=\genfrac{[}{]}{0pt}{}{d+m}{m}_z,\\
+ \dim A_{d,e}&=[z^{d+2e}](1-z)G_{d,5}(z)G_{e,8}(z),\\
+ H_{\overline A}(s,t)&=H_A(s,t)
+ (1-s^2)(1-st)(1-s^3)(1-t^2)(1-s^2t)(1-st^2).
+\end{split}
+\]
+ここで $\genfrac{[}{]}{0pt}{}{d+m}{m}_z$ は Gaussian 二項係数である。
+領域 $\mathcal D$ は404格子点を持ち、
+\[
+ \sum_{\mathcal D}\dim A_{d,e}=10037176,\qquad
+ \sum_{\mathcal D}\dim\overline A_{d,e}=141614.
+\]
+最大の商ブロックは $(d,e)=(4,20)$、保型重さ136で、次元3340である。
+\end{proposition}
+\begin{proof}
+前命題により、$A$ の $E_{23}$-加群生成元 $h_j$ は
+$\mathcal D$ 内に選べる。仮定から各 $\overline h_j$ は
+$\mathcal E_{58}$ の像に属する。
+$E_{23}\subset\mathcal E_{58}$ なので、$\overline A$ 全体がその像となり、
+$A=\mathcal E_{58}+I_6$ を得る。
+六式は全て $\mathcal E_{58}$ の正次数元である。
+従って $A/\mathcal E_{58}$ に対する次数付きNakayamaの補題、
+または保型重さの帰納法から $A=\mathcal E_{58}$ が従う。逆は明らかである。
+
+$\operatorname{Sym}^d(V_5)\otimes\operatorname{Sym}^e(V_8)$ の重みを、
+最大重み $5d+8e$ からの下降量の半分で数える。
+その指標は $G_{d,5}(z)G_{e,8}(z)$ であり、
+対角条件で必要な最高重み $3d+4e$ の重複度は、
+下降量 $d+2e$ と $d+2e-1$ の重み空間次元の差である。
+これで $\dim A_{d,e}$ の式を得る。
+六正則元の二重次数は順に
+$(2,0),(1,1),(3,0),(0,2),(2,1),(1,2)$ だから、
+正則列のHilbert級数公式から最後の式が従う。
+数値はこの二式の整数係数演算で求められる。
+\end{proof}
+
+\begin{remark}
+既存の有界計算は $\mathcal E_{58}$ に153個の代数生成元を与える。
+これは $R$ の232生成候補のうち偶数のものだけで作る環とは異なり、
+奇数形式同士の積に由来する偶数非分解元も含む。
+上の141614次元は全生成を判定するための有限空間の次元であり、
+その基底・乗法表の構築や全ての生成候補の像の階数計算を
+実行したことを意味しない。
+特に源の非還元群不変式では、六式による商と $D$ の核を取る操作を
+無条件に交換できない。商の計算には $A$ 内の六式の積空間を用いるか、
+還元群表示でReynolds作用素の完全性を適用する必要がある。
+\end{remark}
+
+\begin{theorem}[二つの導手元と全体の導手冪]
+\label{inv:explicit-two-conductor-elements}
+$\mathcal C_*\subset B\subset R$ を有限中間環とし、$E_{23}\subset B$ と仮定する。
+$q=q_5$、$P=p_{14}$、$n=n_{24}$、$I=(n,q)B$ と置く。
+このとき
+\[
+ n^{44}A\subset B,\qquad q^{60}A\subset B,
+\]
+さらに
+\[
+ n^{45}R\subset B,\qquad q^{61}R\subset B,
+ \qquad I^{90}R\subset B.
+\]
+すなわち $n^{45},q^{61}$ は全 $R/B$ を零にする具体的な導手元である。
+この主張は、特に既知232元の生成環 $B_{58}$ と
+$\mathcal C_*[E_{23}]$ に適用できる。
+\end{theorem}
+\begin{proof}
+前命題により、$A$ の $E_{23}$-加群生成元 $h_j$ を二重斉次に選び、
+その次数を $(d_j,e_j)$ とすれば
+\[
+ 4d_j+6e_j\le136,\qquad d_j+e_j\le30
+\]
+となる。
+命題\ref{inv:two-chart-denominator-bounds}では偶数部分で $r=2e_j$ だから、
+\[
+ n^{2e_j}h_j\in\mathcal C_*,\qquad
+ q^{2(d_j+e_j)}h_j\in\mathcal C_*.
+\]
+$e_j\le22$ と $d_j+e_j\le30$ により、$n^{44}h_j,q^{60}h_j\in B$。
+$E_{23}\subset B$ と加群生成性から最初の二包含を得る。
+
+奇数部分を $M=R^{\mathrm{odd}}=cC_{\ell=-1}$ と書く。
+偶奇から $qM\subset A$ である。また源の既存恒等式
+\[
+ nc=5a_5P
+\]
+と $D a_5=0$, $\ell(a_5)=1$ から、$m=cg\in M$ に対して
+\[
+ nm=P(5a_5g)\in PA
+\]
+となる。
+従って $q^{61}M=q^{60}(qM)\subset B$、
+$n^{45}M\subset Pn^{44}A\subset B$ である。
+偶数部分も $q,n\in B$ を使って同じ冪で $B$ に入る。
+これで全 $R$ に対する二つの導手元を得た。
+最後の導手冪には各加群生成元の二重次数を保持する。
+$e_j=0$ なら既に $h_j\in\mathcal C_*$ である。
+$e_j>0$ なら既存の成分別分母上界から
+\[
+ I^{2d_j+4e_j-1}h_j\subset B.
+\]
+$4d_j+6e_j\le136$ の整数点では
+$2d_j+4e_j-1\le89$ である。
+実際、$e_j\le22$ で、$e_j=22$ なら $d_j\le1$、
+$e_j\le21$ なら $2d_j+4e_j\le68+e_j\le89$ となる。
+よって $I^{89}A\subset B$。
+$nM\subset PA$, $qM\subset A$ から $IM\subset B(PA+A)$ となる。
+$I^{89}$ は $B$ のイデアルであり、$P\in B$ だから
+$I^{90}M\subset I^{89}B(PA+A)=I^{89}(PA+A)\subset B$ であり、
+偶数部分についても $I^{90}A\subset B$。
+これで $I^{90}R\subset B$ を得た。
+
+$B_{58}$ は $\mathcal C_*$ と重さ42以下の23式を全て含むので、
+仮定を満たす。$\mathcal C_*[E_{23}]$ については定義から明らかである。
+$\mathcal C_*$ 自体が $E_{23}$ を含むとは仮定していない。
+\end{proof}
+
+\begin{corollary}[一つの根基除算による61段の保証]
+\label{inv:q-radical-effective-completion}
+前定理の仮定のもとで、$qR$ は根基イデアルであり、
+\[
+ B=R\quad\Longleftrightarrow\quad B/qB\text{ が被約}
+\]
+が成立する。
+\[
+ B_q^{[0]}=B,\qquad
+ B_q^{[i+1]}=B_q^{[i]}\left[\frac{\sqrt{qB_q^{[i]}}}{q}\right]
+\]
+と置くと、全ての段階は $B$ と $R$ の有限中間環であり、
+\[
+ q^{61-i}R\subset B_q^{[i]}\quad(0\le i\le61),
+ \qquad B_q^{[61]}=R.
+\]
+また固定colon反復\eqref{eq:fixed-colon-iteration}を $B$ から始めれば、
+高々90段で $R$ に達する。
+\end{corollary}
+\begin{proof}
+源の多項式環
+$S_0=\mathbb C[a_0,\ldots,a_5,b_0,\ldots,b_7,c]$ で
+\[
+ q=560cH,
+ \quad H=2a_5b_4-2a_4b_5+3a_3b_6-7a_2b_7+28a_1c^2
+\]
+である。$H$ は $a_1,\ldots,a_5$ に関する原始な一次式なので既約であり、
+$c$ と互いに素である。従って $qS_0$ は根基である。
+$x^m\in qR$ なら源で $q\mid x$ であり、$x/q\in S_0$ は
+$D$ 不変かつ $\ell=0$ なので $x/q\in R$。
+これにより $qR$ は根基となる。
+
+$R$ は各有限中間環 $B'$ 上整なので
+\[
+ \sqrt{qB'}=qR\cap B',\qquad
+ \frac{\sqrt{qB'}}q=\{x\in R:qx\in B'\}.
+\]
+右辺は有限 $B'$-加群であり、これが生成する環は $R$ の部分環である。
+前定理の $q^{61}R\subset B$ を初期値として、上式から帰納的に
+$q^{61-i}R\subset B_q^{[i]}$ を得る。
+また $B/qB$ が被約なら初回は変化しないので、この反復の停止保証により
+$B=R$ となる。逆方向は $qR$ の根基性から従う。
+最後に $I^{90}R\subset B$ と定理\ref{inv:fixed-colon-completion}を適用する。
+\end{proof}
+
+この結果は全体の導手冪と実行段数の上界を与えるが、
+61段または90段の計算を実行したという意味ではない。
+各段階の根基・全関係・有限加群表示を実用的に求める課題は残る。
+既存の18499段の結果と異なり、ここでは既知の偶数加群生成上界と
+奇偶間の二つの積だけから、全 $R$ に対する一様な導手を得ている。
+
 \paragraph{検証と残る課題}
 \texttt{verify\_two\_chart\_completion.py} は新形式の源での不変性と二重次数、
 二つの開集合の全十三座標の復元、残余族の評価を有理数上で確認する。
 二局所化交叉、分母上界、固定イデアル商の停止の証明は本文を正本とする。
-反復の全展開、全体の導手指数の上界、全 $R$ の実用的な最小生成系と全関係式は未決定である。
-有効な段数18499は既存の大域生成上界に依存する粗い保証であり、
-実用的な計算範囲がその大きさになると予測しているわけではない。
+元の23零錐式を含む入力では、$n^{45},q_5^{61},(n,q_5)^{90}$ という全体の導手を得た。
+\texttt{verify\_parity\_completion.py}は源の奇偶恒等式、23式の二重次数、
+上界の算術と命題\ref{inv:compressed-even-generation}の全404ブロックの次元を検算する。
+商の次元は独立な重み単項式の動的計画法でも一致し、
+偶数重さ136以下の全次元は既存の一変数Hilbert有理式とも一致した。
+根基除算61段と固定colon90段は理論保証であり、全反復・実用的な全生成系・全関係の展開は未実行である。
+$\mathcal C_*$ 単独に対する18499段の保証も保持し、異なる入力と反復を区別する。
