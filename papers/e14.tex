@@ -1,4 +1,4 @@
-% 日本語LuaLaTeX現行稿。2026-11-27 / v0.12
+% 日本語LuaLaTeX現行稿。2026-11-27 / v0.13
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -40,7 +40,7 @@
 \newcommand{\GammaO}{\mathrm O^{+}(Q)}
 \title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の保型形式環と判別形式}
 \author{Kenji Hashimoto \and Atsuhira Nagano \and Kazushi Ueda}
-\date{2026年11月27日\quad v0.12（研究草稿）}
+\date{2026年11月27日\quad v0.13（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -56,9 +56,11 @@ $\operatorname{Frac}R/\operatorname{Frac}S_3$が正確に二次であること�
 重さ60の明示形$h$を逆にすると、重さ32の具体的形式一つと
 一つのモニック二次式による全環の表示を得る。
 整閉包を二十九元・七十一式で完全表示し、同一関数体を持つ
-二十九元部分環$S_4$も構成する。頂点上の一次元ファイバーにより、
-$R$はこれらの部分環上で有限ではない。
-二つの局所表示と低重さの具体的元・関係式も得る。
+二十九元部分環$S_4,S_5$も構成する。
+境界に重さ26の具体的形式を加えることで、より広い開集合での全表示、
+有限正規化と導手を決定し、その開集合を広げたときの非有限ファイバーも構成する。
+さらに零錐方程式を加えた高々47元・最大重さ42の部分環について、
+その正規化が全環$R$に一致することを証明する。
 そのHilbert級数を三つの留数から有理式として決定し、環全体はCohen--Macaulayでないが
 偶数部分はCohen--Macaulayであることを示す。
 保型形式のHirzebruch--Mumford体積から得る次元漸近は、この係数環の主要項と一致する。
@@ -131,8 +133,23 @@ $Y_{67}$も源係数の多項式として明示する。
 \]
 を得る。命題\ref{inv:plucker-birational-model}は$S_4$を
 二十九元・七十一式で完全表示する。
-この具体的な部分環と局所表示により、全環の生成元と関係式の問題を
-$h=0$上に局在させる。
+命題\ref{inv:boundary-S5}では、$Z_{54}=30n_{24}T_{30}$ と分解して
+より低重さの一元を加えた $S_5=S_3[T_{30}]$ を完全表示する。
+源の因数分解から $h=0$ は四つの素因子に分かれる。
+定理\ref{inv:boundary-normalization-chart}は、$P=p_{14}$ を逆にした全環を
+$S_3[(Pn_{24})^{-1}]$ 上の重さ26、54の二元と二式で完全表示する。
+さらに $q_1$ を逆にすると、$S_4,S_5$ の有限正規化と
+導手 $(q_5,d_{40})$ を決定できる。
+この局所化条件の必要性は、命題\ref{inv:normalization-open-obstruction}の
+一次元ファイバーで確認する。
+分母を持つ元を加える操作は、Kaliman--Zaidenberg が整理した
+$A[I/f]$ 型の affine modification \cite[Definition 1.1]{KalimanZaidenberg1999}である。
+本件では $S_4=C[Y_{67}/q_5]$、$S_5=S_4[Z_{54}/n_{24}]$ に当たり、
+具体的な源形式、全関係、正規化の成立範囲を計算する。
+定理\ref{inv:finite-birational-base}では零錐を切る23式も使い、
+最大重さ42の高々47元からなる部分環の正規化として全 $R$ を回収する。
+この基礎環の全関係と正規化の展開は未計算であり、
+全 $R$ の実用的な有限表示の完成とは区別する。
 定理\ref{inv:effective-bound}では、古典的な共変式の生成定理から
 重さ27750以下の有界なtransvectantと最高重み射影による有限生成族を与える。
 この族の全係数は有限の微分公式で指定されるが、極めて冗長であり、

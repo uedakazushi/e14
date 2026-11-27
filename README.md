@@ -2,7 +2,7 @@
 
 Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 
-2026-11-27 / v1.10。研究草稿・計算資産。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
+2026-11-27 / v1.11。研究草稿・計算資産。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
 
 **最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読む。**
 対象は `P=U⊕E6(-1)` 偏極K3曲面と、直交補格子 `Q=2U⊕E8(-1)⊕A2(-1)` の保型形式環。
@@ -24,6 +24,10 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 | 周期比較と係数環 `R` | 適合small cone、相対Weierstrass回復、H2/H6でのHodge同次函数の比較とHartogs延長により `R≅A(Γ)` を証明。Rは有限生成正規環で、二つの局所多項式環の交差とreductive不変式による表示を持つ。 |
 | 十三次元のPlücker部分環 | 具体的な28形式で生成されるS3を70個のPlücker関係で完全表示し、次数を忘れるとGr(2,8)のアフィン錐となる。Frac R/Frac S3は正確に二次。重さ60の明示形hを逆にするとR_hはS3_h上の明示形F32一元・一つのモニック二次式で表示される。一方、頂点上に閉じたA¹を含むためRはS3上有限でない。源の式・Jacobian・復元式をQQで検算し、論理も独立点検した。 |
 | 整閉包と同一関数体の部分環 | S3のFrac R内整閉包Cを、重さ67の源多項式Y67を加えた29元・71式、Y67²=15G134で完全表示。G134を明示して既約性を証明した。Z54=Y67/q5∈Rを加えたS4も29元・71式で完全表示され、Frac S4=Frac R、C⊊S4⊊R。S4_h=R_hだがRはS4上も有限でない。 |
+| 境界の追加元と完全表示 | 源で h=70000c²a5³H D16² と因数分解し、Rの四つの境界素因子と付値を決定。Z54=30n24 T30 と分解し、S5=S3[T30]を29元・71式で完全表示した。C⊊S4⊊S5⊊Rで、RはS5上も非有限。S3[V14,W22]は30元・73式で完全表示されるが非正規である。 |
+| 広い開集合での全表示と正規化 | L26=D16(8c²a4−5a5b7)を明示し、R_P=S4_(Pn)[L26]をS3_(Pn)上の二元・二式で完全表示。q1Pn上では有限正規化と導手(q5,d40)=q5Rを決定。q1を逆にしない範囲では実際のA¹ファイバーがあり非有限。S4,S5の非正規性を重さ58の積分元Theta58で示した。 |
+| 全環を回収する有限な基礎環 | Bfin=S3[元の23零錐形式]は重複を除いて高々47元・最大重さ42。RはBfin上有限で、Frac Bfin=Frac RなのでRはその正規化。J14=2880q1 B+rhoにより分数体の等式を証明した。Bfinの全関係と正規化の実計算は未完成であり、Rの生成元数上界47を意味しない。 |
+| 二次座標と境界の分母 | 既知の源生成元を1,Bと1,Z54の二次基底へ変換する厳密算法を実装。q5付値を局所冪零微分deltaの次数で正確に求める補題を証明。重さ24以下69元の復元・重さ・両基底表示と全276係数のq5付値をQQで照合した。 |
 | 全Hilbert級数・深さ | 三つの外側留数から全次数の有理式を決定。Krull次元13、`H²_(R_+)(R)=C(-3)`、頂点での深さは正確に2。偶数部分AはCohen–Macaulayだが非Gorensteinで、a不変量は−156、typeは少なくとも321。 |
 | 標準加群・因子類群 | `ω_R=N(-156)`、`ω_A=N_even(-156)` を加群として証明。`Cl(R)=Cl(A)=Z`、標準類は生成元の−27倍・−26倍。両環は頂点で非Q-Gorenstein。 |
 | 全指標環の標準加群 | `𝒜=A(Γ₀)` は `ω_𝒜≅𝒜(12)` を満たすquasi-Gorenstein環で、頂点の深さは2。Cohen–MacaulayでもGorensteinでもない。 |
@@ -51,7 +55,7 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 Cohen–Macaulayな偶数部分と奇数部分の有限加群を分けて計算する。
 偶数部分では23個の零錐方程式を使い、生成136・関係272という証明付きの範囲内で探索する。
 重さ58までの232元を確定し、重さ41〜46・51の追加元を八次核とtransvectantで指定した。
-優先するのは、28元・70関係の部分環S3上の二次表示の大域化である。h=q5 p14(2q1³−q4²)を逆にすると全Rの表示が得られるので、明示した整閉包Cと同一関数体の部分環S4について、C⊊S4⊊R⊂C_h、C_h=S4_h=R_hの差をh=0上で調べる。Z54=Y67/q5は最初の境界の追加元として既に得ている。hの各因子に沿う極と追加生成元を既存二chartの交差表示から決める。重さ59・60以降の核・積・最小関係は、この境界解析と生成系の完全性を検証するために用いる。
+優先するのは、有限な基礎環Bfinの関係を具体化し、その正規化として全Rを回収することである。既知のS5と重さ26のL26はPを逆にした全表示を与える。q1Pn上の導手は既に決定したが、q1=0には非有限ファイバーが残り、源のh=0は四つの素因子に分かれる。二次座標と境界付値を使い、既知232元の中から正規化に必要な元を選別する。Bfinを使う有限な正規化と、S4/S5に対する非有限な境界追加を区別し、23式上の有限加群・全Hilbert級数を完全性の判定に用いる。重さ59・60以降の大きな核計算は、残る具体的な不足の検証に必要な場合に行う。
 first syzygyは非分解商で最小性を判定する。固定した前段の後の九元目・十元目の最小重さは30・36であり、その追加だけでは停止上界は改善しない。十一元目の最小重さ48を証明し、三項の固定式F48=J22 J26+J24²+K_(4,3)²で構成した。固定十元列を含むパラメータ系の自由基底をそのまま代数生成族に使う方法には、主原稿の重さ和の障害がある。有限加群と関係の整理を優先する。
 候補生成元が実際に張る部分環のHilbert級数を、決定済みの全有理式と比較する。
 det部分の有限加群表示と、lift・判別式の比例定数の決定も残る。
@@ -88,7 +92,9 @@ python scripts/verify_canonical.py
 python scripts/verify_nullcone.py
 python scripts/verify_scroll.py
 python scripts/verify_plucker.py --invariants /tmp/e14-invariants.json
+python scripts/verify_boundary_models.py
 python scripts/compute_even_module.py --invariants /tmp/e14-invariants.json --max-weight 58 --extend-even-kernels --extend-odd-kernels --algebra-indecomposables --generators-output /tmp/e14-generators.json --coordinate-output /tmp/e14-kernel-coordinates.json --output /tmp/e14-even-module.json
+python scripts/compute_quadratic_coordinates.py --invariants /tmp/e14-generators.json --max-weight 24 --output /tmp/e14-quadratic.json --summary /tmp/e14-quadratic-summary.md
 python scripts/compute_boundary_module.py --invariants /tmp/e14-generators.json --max-weight 48
 python scripts/extend_presentation.py --invariants /tmp/e14-invariants.json --generator-extension /tmp/e14-even-module.json --max-weight 58 --first-syzygies --output /tmp/e14-presentation.json
 ```
@@ -132,5 +138,5 @@ Luna、Stacks、CayleyのTable87、OliveのTheorem5.7とTable10を一次資料�
 重さ0〜56の核・積と全偶数重さのA・加群商を再開なしで通し計算し、全232生成元の係数・各商の全行の一致を確認した。57・58は同じ生成元表に結び付けて再開し、別列挙・独立実装D・逆順QQ核で全10ブロックを照合した。q58=5の全T係数による独立検算と五代表のA内での分解も確認した。関係は40以下の入力を全て再検証した上で41〜58を再計算し、全47339本・最小11973個を得た。57・58の下位関係の階数は6129・7983、最小関係は926・912である。一次syzygyの標準順での全係数基底・下位像・最小商は58まで直接再生成し、全係数の恒等式と復元を確認した。58の核4275次元は、12258列と像の階数7983の差からも確定する。独立な下位倍の係数行列184列・339列の階数184・338から、57・58の最小一次syzygyは2942・3937個、二次syzygyは57以下で零・58で一次元と分かる。重さ56までの標準順・逆順の全核比較に加え、今回の58までの通し出力と既存56までの係数表について、全生成元・全関係・最小関係・全一次syzygy・最小代表の係数と順序が一致した。核の自由座標補題と小範囲の実装同値性、明示transvectant、低次Plücker関係の最小性も点検済みである。
 Gr(2,8)部分環の全生成式、28個の小行列式、70関係、13関数のJacobian、二次方程式と全slice座標の復元、非有限性を示すA¹族を検算した。q5を逆にしたRとslice環の一致により分数体の比較を正当化し、二次判別式の非平方性、h上の局所完全表示、整閉包との比較を独立に論理点検した。さらにS3のUFD性、G134の既約性と平方類、Y67の源恒等式、二次整閉包補題、CとS4の完全表示を独立に点検した。これらの具体的構成の新規性は未確認である。
 外部解析・不変式理論の定理を計算や形式証明器で証明したとは扱わない。
-現行稿v0.12をLuaLaTeX/latexmkで99頁に組版し、全99頁を画像として目視確認した。201ラベル・25文献について重複ラベル、参照切れ、未解決の引用はない。数式・表のはみ出しを認めない。PDFとSyncTeXの出力先はbuild/である。VS Code UIからのビルド・前方逆方検索は未実施。
+現行稿v0.13の追加箇所を組版確認中。直近の組版済み稿では99頁・201ラベル・25文献を確認した。PDFとSyncTeXの出力先はbuild/である。VS Code UIからのビルド・前方逆方検索は未実施。
 形式証明器およびVS Code UIからの操作は未実施。TeX環境と残る非致命的な診断は研究ノートに記す。

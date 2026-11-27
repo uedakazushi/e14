@@ -331,14 +331,8 @@ def verify_six_columns(a, b, c, q, v, deriv):
     return result, (forms, symbols, relations), (qs, vs)
 
 
-def verify_eight_columns(a, b, c, q, v, deriv, six_result):
-    """Add two columns; verify dimension 13, the quadratic field, and its open model.
-
-    Generic straightening proves primeness of the 70 Pluecker relations in
-    the manuscript; a large Groebner calculation is unnecessary here.
-    The old six-column certificate and Koszul identities remain unchanged.
-    """
-    source = a+b+(c,)
+def construct_extra_columns(a, b, c):
+    """Return the last two q/v columns and their four source factors."""
     h14 = a[5]*(5*a[5]*b[3]-4*a[4]*b[4]+5*a[3]*b[5]-10*a[2]*b[6]
                  +35*a[1]*b[7]-280*a[0]*c**2)
     s20 = a[5]**2*(5*b[5]**2-12*b[4]*b[6]+21*b[3]*b[7]-56*b[2]*c**2)
@@ -347,8 +341,19 @@ def verify_eight_columns(a, b, c, q, v, deriv, six_result):
     s24 = (6*b[6]**4-28*b[5]*b[6]**2*b[7]-49*b[5]**2*b[7]**2+112*b[5]**2*b[6]*c**2
            +196*b[4]*b[6]*b[7]**2-224*b[4]*b[6]**2*c**2-343*b[3]*b[7]**3
            +2744*b[2]*b[7]**2*c**2-21952*b[1]*b[7]*c**4+175616*b[0]*c**6)
-    qs = q+[4*c*h14, 4*c*h18]
-    vs = v+[-b[7]*h14+s20, -b[7]*h18+s24]
+    return [4*c*h14, 4*c*h18], [-b[7]*h14+s20, -b[7]*h18+s24], (h14,s20,h18,s24)
+
+
+def verify_eight_columns(a, b, c, q, v, deriv, six_result):
+    """Add two columns; verify dimension 13, the quadratic field, and its open model.
+
+    Generic straightening proves primeness of the 70 Pluecker relations in
+    the manuscript; a large Groebner calculation is unnecessary here.
+    The old six-column certificate and Koszul identities remain unchanged.
+    """
+    source = a+b+(c,)
+    extra_q,extra_v,(h14,s20,h18,s24)=construct_extra_columns(a,b,c)
+    qs=q+extra_q; vs=v+extra_v
     q_weights = [8, 10, 12, 12, 13, 17, 21]
     assert all(deriv(f) == 0 for f in [h14, s20, h18, s24]+qs)
     assert all(sp.expand(deriv(g)+2*c*f) == 0 for f, g in zip(qs, vs))
@@ -576,11 +581,12 @@ def verify_global_normalization(a, b, c, qs, forms, deriv):
                                 'proof_dependency':'Primitivity from gcd(q5,G134)=1 and Gauss lemma over the factorial S3.'},
         'scope':'This is the integral closure of the Pluecker subring in Frac(R), not a global presentation of R or an identification of its branch divisor with a Borcherds discriminant.'}
 
-def main():
- parser=argparse.ArgumentParser(description=__doc__)
- parser.add_argument('--invariants',type=Path,help='Preverified compute_invariants.py --max-weight 40 JSON.')
- args=parser.parse_args()
- a=sp.symbols('a0:6');b=sp.symbols('b0:8');c=sp.Symbol('c');src=a+b+(c,)
+def construct_source():
+ """Return a, b, c, the first four q/v columns, and the source derivation.
+
+ Reused by the independent boundary-model audit; no verification runs on import.
+ """
+ a=sp.symbols('a0:6');b=sp.symbols('b0:8');c=sp.Symbol('c')
  q=[2*a[4]**2-5*a[3]*a[5],
     -56*a[2]*c**2+21*a[3]*b[7]-12*a[4]*b[6]+10*a[5]*b[5],
     4*(56*b[4]*c**2-35*b[5]*b[7]+15*b[6]**2),
@@ -592,6 +598,15 @@ def main():
  def deriv(f):
   return sp.expand(sum((i+1)*a[i+1]*sp.diff(f,a[i]) for i in range(5))+
    sum((j+1)*b[j+1]*sp.diff(f,b[j]) for j in range(7))+8*c**2*sp.diff(f,b[7]))
+ return a,b,c,q,v,deriv
+
+
+def main():
+ parser=argparse.ArgumentParser(description=__doc__)
+ parser.add_argument('--invariants',type=Path,help='Preverified compute_invariants.py --max-weight 40 JSON.')
+ args=parser.parse_args()
+ a,b,c,q,v,deriv=construct_source()
+ src=a+b+(c,)
  assert all(deriv(f)==0 for f in q)
  assert all(sp.expand(deriv(f)+2*c*g)==0 for f,g in zip(v,q))
  matrix=sp.Matrix([[0]+q,[-1]+v])
