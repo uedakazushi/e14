@@ -2,7 +2,7 @@
 
 Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 
-2026-11-27 / v1.19。研究草稿・計算資産。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
+2026-11-27 / v1.20。研究草稿・計算資産。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
 
 **最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読む。**
 対象は `P=U⊕E6(-1)` 偏極K3曲面と、直交補格子 `Q=2U⊕E8(-1)⊕A2(-1)` の保型形式環。
@@ -19,13 +19,14 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 | 周期比較・群 | `R≅A(Γ)`。適合small cone、相対Weierstrass回復、H2/H6の同変比較とHartogs延長による証明。`O⁺(Q)=Γ×{±1}`、full自明指標環は偶数部分A。 |
 | 判別形式 | Θ_(E8⊕E6)/ΔのBorcherds積Φ168は重さ168、零因子H2+27H6。H6はnorm−6・divisibility3。明示的障害により比1:27が必要。係数判別式Δtは非零定数倍でΦ168²。 |
 | 全体の構造 | 全Hilbert有理式と体積の独立検算、標準加群、Cl(A)=Cl(R)=Zと標準類−26/−27を得る。AはCM、a=−156、type≥321。RとMの中間局所コホモロジーはH²=C(−3)だけで、深さ2。頂点でRとMはBuchsbaum、不変量66。K=Hom_A(M,ωA)とωRは深さ12のBuchsbaum加群、不変量1。任意の非斉次局所パラメータ系でも成立する。det被覆はquasi-Gorenstein・深さ2でH²=C(−3),H¹²=C(−9)を持ち、そのBuchsbaum性は未判定。 |
+| 全Veronese部分環のCM性 | R^(r)=⊕R_(rj) はr=1,3の場合だけ非CMで、その場合は深さ2・Buchsbaum不変量66。r≠1,3ではCMで、Proj R自体もCM。重さ3だけの局所コホモロジーから証明した。 |
 | 奇数部分の回収 | q=q5、δ=q²、V=V14に対し `J=√(δA)=qR_odd=(δA:V)`、`R=A⊕q^{-1}J`。Aの全表示から一つの通常のcolonと加群関係・積でRを復元できる。Jの全表示は未計算。 |
 | 奇偶被覆・導手 | 高さ一分岐はBcのみ、頂点では非平坦。A[q]のRへの導手は `c=IH⊕qA`、`IH=(VA:n)`。A[q]・c・M*はCM、正規化Rは深さ2。通常のM²は反射的平方Icより真に小さい。 |
 | 二chartと全生成判定 | 指定50元・最大重さ48のC*で `R=C*_n∩C*_q5`。C*以後のBでは `B=R ⇔ (nB:q5)=nB`。元23零錐式も含めば `n^45R,q5^58R,((n,q5)B)^89R⊂B`。根基除算58段・固定colon89段はC*単独でも保証されるが、C*への同じ導手包含は主張しない。全反復は未実行。 |
 | 偶数環の圧縮した有限判定 | 七正則元商の `4d+6e≤136,d+e≤29` の395次数（総次元87128、最大2094）、または十一正則元商の重さ136以下（総次元16958、最大680）で全生成を判定できる。全領域の階数は未計算。 |
-| 商の実計算と生成80 | 正深さの商と源のD核の同型・明示右逆を証明。四式のQQ Gröbner基底とmod32003の階数証明書により、既知153偶数元がAの重さ80以下を生成する。四式商は153非定数ブロック・定数込み16878次元、七式商は同範囲で6404次元（理想部分10474次元）。十一式商も80以下で3370次元の実基底を構成・検算した。 |
+| 商の実計算と生成88 | 正深さの商と源のD核の同型・明示右逆を証明。四式のQQ Gröbner基底とmod32003の階数証明書により、既知153偶数元がAの重さ88以下を生成する。四式商は183非定数ブロック・定数込み30167次元、七式商は88以下で10149次元（理想部分20018次元）。十一式商も88以下で4633次元の実基底を構成・検算した。 |
 | 奇数商の補正・有限判定 | s≤13の正則A部分パラメータ列で、Mの正のKoszulホモロジーはC(−3)⊗Λ^(p+2)V。Hilbert補正はt³(e3−e4+…)。s≤11ではH0=C(−3)⊗Λ²V、H1=C(−3)⊗V。源のD核との比較を証明し、四式・七式・十一式で各k>27・41・87なら実際の商と同型。七式商の奇数59〜135・総次数28以下は297ブロック80282次元。十一式商は135以下16487次元、59以上15516次元だが、58超のH0が12次元ある。 |
-| 奇数生成71・全Rの生成72 | 103個の既知奇数元と153個の偶数候補の積による四式商の証明書を独立検算した。114ブロック・7585本の源商内の独立列を確認し、新しい奇数59〜71の39ブロック・5458次元で理論階数に到達。Mの生成は71まで、Aと合わせたB58によるRの生成は72まで確定した。全関係・syzygyの算出は58まで。 |
+| 奇数生成79・全Rの生成80 | 103個の既知奇数元と153個の偶数候補の積による四式商の証明書を独立検算した。140ブロック・14432本の源商内の独立列を確認し、新しい奇数59〜79の65ブロック・12305次元で理論階数に到達。Mの生成は79まで、Aと合わせたB58によるRの生成は80まで確定した。全関係・syzygyの算出は58まで。 |
 | 有限範囲の計算 | Rの重さ58以下の非分解元232個、最小関係11973個。一次syzygyは全核14585・最小13884、二次syzygyは58で初めて一次元。Aの非分解元は153個、元23式上の加群商は58以下で210次元。全生成元数とは未確定。 |
 | 全R・奇数部分の停止上界 | 全Rは代数生成136・全関係272。Mは元23式上で生成135・一次関係165、全A関係271、Jは148・178・284。M0=c^{-1}Mの係数総次数は28・33、Jは31・36。非CMなMの局所コホモロジーとcanonical dualから証明した。23変数上のF11〜F21はKoszul尾部、F21=P(−521)。全表示の算出は未完了。 |
 | 偶数・CM加群の上界 | Aは元23式上で生成136・一次関係166、係数総次数29・34。CM加群L=(ker D)_(ell=1)は138・168、IHは148・178。各上界の仮定と証明は主稿で区別する。 |
@@ -33,17 +34,17 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 | 保持する障害・具体例 | C14はR1だが非S2。P根基除算第二段階≤24にも重さ16の不足が残る。固定十元を含むHSOPの和≥1204で、全自由基底を使う方法は生成136を改善しない。二次共役はRを保たない。 |
 | det部分と規格化 | det部分はΦ168N、N=T∩z^−27S。全Hilbert級数、660生成元下界、退化面の405元を得る。全指標環の代数生成元は最低892個。全加群表示とliftの絶対規格化は未完成。 |
 
-証明と仮定の正本は主原稿。具体的構成の新規性は未確認である。非多項式性はWangの分類、非CM現象とVeroneseの対照はTsuyumine、共変式加群のCM判定・1PSスペクトル系列はVan den Berghの既知結果と区別する。全中間局所コホモロジーから本件の次数上界・商の補正・Buchsbaum不変量を導く。Buchsbaumの特徴付けはGoto–Yoshida、Koszul Euler重複度公式はSerreの既知結果として引用する。
+証明と仮定の正本は主原稿。具体的構成の新規性は未確認である。非多項式性はWangの分類、neat群の一般定理とSiegelの全Veronese非CM例はTsuyumine、共変式加群のCM判定・1PSスペクトル系列はVan den Berghの既知結果と区別する。全中間局所コホモロジーから本件の次数上界・商の補正・Buchsbaum不変量を導く。Buchsbaumの特徴付けと不変量公式はGoto–Yoshida §2にも再録された標準結果、Koszul Euler重複度公式はSerreの既知結果として引用する。
 
 ## 残る核心と次の一手
 
-偶数環Aについては既知153元による生成を重さ80まで証明し、七正則元商の基底も同じ範囲で構成した。十一式商の実装は、七式商の座標でL18,L30,M36,F48の乗法を計算し、80以下の3370次元まで検算した。次は証明書を再検査しながら次数を延ばし、十一式商のk≤136・総次元16958の全生成判定を完成する。この経路では七式商をt≤29で切らず、k≤136の全成分を用いる。商代表を実不変式へ持ち上げる明示式も保持する。
+偶数環Aについては既知153元による生成を重さ88まで証明し、七正則元商の基底は重さ88まで構成した。十一式商の実装は、七式商の座標でL18,L30,M36,F48の乗法を計算し、88以下の4633次元まで検算した。次は証明書を再検査しながら次数を延ばし、十一式商のk≤136・総次元16958の全生成判定を完成する。この経路では七式商をt≤29で切らず、k≤136の全成分を用いる。商代表を実不変式へ持ち上げる明示式も保持する。 源の七式は正則列でなく、完全交叉や平坦性を仮定しない。四式の大きな源展開を避ける候補として、研究ノートの三chartの非被約有限QQ代数への評価を、既知88以下との比較から試す。切片族の忠実性・全階数達成は未証明であり、現在の証明書を置き換えるのは検証後とする。
 
-奇数部分は、Mの生成135・総次数28を七式商の297ブロック・80282次元の有限判定へ具体化した。四式商を使う計算と独立検算により、Mの生成を71まで確定した。次は73以上の証明書を延ばし、七式商へ圧縮する。Mは深さ2であり、商のHilbert級数には明示したKoszul補正を入れる。四式では源の核との同型がk>27、補正の最高重さが45なので、既知58以下を入力とする59以上の計算には同じQQ Gröbner基底を使える。十一式商へ移る場合は、59〜87に現れる有限長部分を別途扱う。
+奇数部分は、Mの生成135・総次数28を七式商の297ブロック・80282次元の有限判定へ具体化した。四式商を使う計算と独立検算により、Mの生成を79まで確定した。次は81以上の証明書を延ばし、七式商へ圧縮する。Mは深さ2であり、商のHilbert級数には明示したKoszul補正を入れる。四式では源の核との同型がk>27、補正の最高重さが45なので、既知58以下を入力とする59以上の計算には同じQQ Gröbner基底を使える。十一式商へ移る場合は、59〜87に現れる有限長部分を別途扱う。
 
 Aの全表示が得られれば、一つのcolon `J=(q5²A:V14)`、Jの全加群関係と積 `j_i j_j/q5²` によりRを復元する経路も保つ。Mを直接表示する場合の全A関係は271以下、奇数積は270以下で足りる。既知232元の環B58の全colon判定も保持する。q5根基除算58段・固定colon89段はB58とC*単独の双方で成立するが、B58=R自体は未証明である。導手包含にはE23を含むという追加仮定が要る。
 
-全Rの生成136・関係272は理論保証で、実計算ではAの生成80、Mの生成71、従ってB58によるRの生成72を確定した。十一式商の基底は80までである。Rの全核・積・関係・syzygyは58までで、商による生成性の証明と区別する。Gordanの共変式から得る重さ27750の冗長な明示有限族も保持する。現在は偶奇の短い停止範囲の階数証明書を完成することを優先する。
+全Rの生成136・関係272は理論保証で、実計算ではAの生成88、Mの生成79、従ってB58によるRの生成80を確定した。十一式商の基底は88までである。Rの全核・積・関係・syzygyは58までで、商による生成性の証明と区別する。Gordanの共変式から得る重さ27750の冗長な明示有限族も保持する。現在は偶奇の短い停止範囲の階数証明書を完成することを優先する。
 
 構造結果の公表準備は全表示の完成と並行する。著者確認・公表・論文の物理的な分割は未実行。det全表示と絶対規格化は、基礎となる自明指標環の表示方法を確定してから進める。
 
@@ -91,11 +92,12 @@ python scripts/compute_finite_base_relations.py --output /tmp/e14-finite-base.js
 python scripts/compute_finite_base_relations.py --minimal-only --integrality14 5 --output /tmp/e14-integrality14.json
 python scripts/compute_finite_base_relations.py --minimal-only --module14 5 --output /tmp/e14-module14.json
 python scripts/compute_even_module.py --invariants /tmp/e14-invariants.json --max-weight 58 --extend-even-kernels --extend-odd-kernels --algebra-indecomposables --generators-output /tmp/e14-generators.json --coordinate-output /tmp/e14-kernel-coordinates.json --output /tmp/e14-even-module.json
-python scripts/compute_even_quotient.py --generators /tmp/e14-generators.json --module /tmp/e14-even-module.json --max-weight 80 --output /tmp/e14-quotient4.json
+python scripts/compute_even_quotient.py --generators /tmp/e14-generators.json --module /tmp/e14-even-module.json --max-weight 88 --native --compact --output /tmp/e14-quotient4.json
 python scripts/verify_even_quotient.py --generators /tmp/e14-generators.json --module /tmp/e14-even-module.json --certificate /tmp/e14-quotient4.json --output /tmp/e14-quotient4-check.json
-python scripts/compute_seven_quotient.py --generators /tmp/e14-generators.json --module /tmp/e14-even-module.json --input-four /tmp/e14-quotient4.json --max-weight 80 --output /tmp/e14-quotient7.json
-python scripts/compute_eleven_quotient.py --generators /tmp/e14-generators.json --module /tmp/e14-even-module.json --input-four /tmp/e14-quotient4.json --input-seven /tmp/e14-quotient7.json --max-weight 80 --output /tmp/e14-quotient11.json
-python scripts/compute_odd_quotient.py --generators /tmp/e14-generators.json --module /tmp/e14-even-module.json --max-weight 71 --output /tmp/e14-odd-quotient4.json
+python scripts/compute_seven_quotient.py --generators /tmp/e14-generators.json --module /tmp/e14-even-module.json --input-four /tmp/e14-quotient4.json --max-weight 88 --native --compact --output /tmp/e14-quotient7.json
+python scripts/verify_seven_quotient.py --generators /tmp/e14-generators.json --module /tmp/e14-even-module.json --input-four /tmp/e14-quotient4.json --certificate /tmp/e14-quotient7.json --output /tmp/e14-quotient7-check.json
+python scripts/compute_eleven_quotient.py --generators /tmp/e14-generators.json --module /tmp/e14-even-module.json --input-four /tmp/e14-quotient4.json --input-seven /tmp/e14-quotient7.json --max-weight 88 --native --output /tmp/e14-quotient11.json
+python scripts/compute_odd_quotient.py --generators /tmp/e14-generators.json --module /tmp/e14-even-module.json --max-weight 79 --native --output /tmp/e14-odd-quotient4.json
 python scripts/verify_odd_quotient.py --generators /tmp/e14-generators.json --module /tmp/e14-even-module.json --certificate /tmp/e14-odd-quotient4.json --output /tmp/e14-odd-quotient4-check.json
 python scripts/compute_quadratic_coordinates.py --generators /tmp/e14-generators.json --max-weight 58 --output /tmp/e14-quadratic.json --summary /tmp/e14-quadratic-summary.md
 python scripts/compute_boundary_module.py --invariants /tmp/e14-generators.json --max-weight 48
@@ -108,11 +110,11 @@ Plücker部分環・局所二次表示・整閉包C・同一関数体のS4の構
 
 `verify_parity_completion.py` は源恒等式・23式の二重次数・導手上界の算術、七式商の395ブロックと十一式商のHilbert次元を再計算する。`verify_source_quotient.py` は入力JSONなしで七式の全微分transvectant、四式のQQ Gröbner基底の全所属証明書と55 S対、右逆の例を検算する。`verify_odd_bounds.py` は1PSの16符号型の整数計算、局所コホモロジー候補と奇数加群の次数評価を検算する。`verify_odd_quotient_dimensions.py` は奇数商のKoszul補正、七式の297ブロック、十一式商、13元パラメータ系の不変量66・1の算術を検算する。外部スペクトル系列の適用、補助次数・指数の追跡、双対性、Buchsbaum性、一般の同型の証明は主原稿にあり、数値検算や形式証明と区別する。
 
-`compute_even_quotient.py` は153候補の源を再検査し、QQ Gröbner正規形をmod32003へ還元して階数証明書を作る。80以下では153非定数ブロック・定数込み16878次元に到達した。`verify_even_quotient.py` は指数tupleを使う別の正規形とNumPy消去で全選択語・小行列式を独立に検査する。`compute_seven_quotient.py` は残る三式の積空間10474次元を除き、80以下の七式商6404次元を得る。`compute_eleven_quotient.py` は七式商の座標で追加四式を順に割り、80以下の3370次元を構成した。各段階で理論Hilbert次元と照合する。成功した非零小行列式は有理数上の独立性を保証し、階数不足は標数零での不足の証明とは解釈しない。
+`compute_even_quotient.py` は153候補の源を再検査し、QQ Gröbner正規形をmod32003へ還元して階数証明書を作る。88以下では183非定数ブロック・定数込み30167次元に到達した。`verify_even_quotient.py` は指数tupleを使う別の正規形とNumPy消去で全選択語・小行列式を独立に検査する。`compute_seven_quotient.py` は残る三式の積空間20018次元を除き、88以下の七式商10149次元を得る。 `verify_seven_quotient.py` は理想基底と商代表を合わせた全183個の小行列式を、Python正規形とNumPy消去で独立に確認する。`compute_eleven_quotient.py` は検証済み小行列式への忠実な射影で七式商の座標を作り、追加四式を順に割って、88以下の4633次元を構成した。各段階で理論Hilbert次元と照合する。成功した非零小行列式は有理数上の独立性を保証し、階数不足は標数零での不足の証明とは解釈しない。
 
 `compute_odd_quotient.py` は同じ入力の103奇数元と153偶数候補の積を四式商へ写す。低次数の源の核と実際の商の差を保持し、重さ59以上で忠実性とHilbert次元を使って生成性を判定する。`verify_odd_quotient.py` は全候補を独立に再構成し、別の正規形と階数計算で証明書を検査する。上記コマンドの指定次数は再生成・延長の入力であり、実際に完了・独立検算した範囲は下の検証状態と研究ノートで確認する。再生成可能な出力JSONはGitでは追跡しない。
 
-四式商の `--resume` は保存された全候補語・pivotを再計算し、入力の同一性も検査してから先へ進む。`--native` を指定すると、`source_quotient_kernel.py` が同名のC++17ソースを使い、有限体上の正確な演算を行う。C++17コンパイラ（環境変数 `CXX`、未指定なら `g++`）はこの任意の高速化だけに必要で、共有ライブラリは `build/native/` に生成される。`--compact` はnative実装での多項式の圧縮格納を選ぶ。参照実装との照合と再開の例は次のとおり。
+四式商の `--resume` は保存された全候補語・pivotを再計算し、入力の同一性も検査してから先へ進む。`--native` を指定すると、`source_quotient_kernel.py` が同名のC++17ソースを使い、有限体上の正確な演算を行う。C++17コンパイラ（環境変数 `CXX`、未指定なら `g++`）はこの任意の高速化だけに必要で、共有ライブラリは `build/native/` に生成される。`--compact` はnative実装での多項式の圧縮格納を選ぶ。参照実装との照合と保存済み証明書の再検査の例は次のとおり。
 
 ```bash
 python scripts/verify_source_quotient_kernel.py --input /tmp/e14-quotient4.json --generators /tmp/e14-generators.json --module /tmp/e14-even-module.json --compact --output /tmp/e14-native-check.json
@@ -148,8 +150,8 @@ GitHub認証を伴う保存は接続済みコネクタからも行える。CLI�
 
 全中間局所コホモロジーを決める1PS論証について、外部原文のスペクトル系列、補助次数の保存、コホモロジー指数、16符号型の整数計算を点検した。canonical dualの深さ12、二重双対三角、hyper-Tor、135/165/271と全Rの136/272、導手45/58/89と反復58/89は独立に論理点検した。奇数商の二つのスペクトル系列、源の有限個の例外次数、任意の局所パラメータ系でのBuchsbaum不変量66・1も独立点検した。形式証明器による確認ではない。
 
-商の実計算では、四式QQ Gröbner基底の所属・全S対、七式の独立全微分式、80以下の全153非定数ブロックの非零小行列式を検算した。七式商では80以下で理想部分と商代表の双方の階数が理論値へ到達し、十一式商は80以下で全段階の次元を確認した。奇数商は71以下の114ブロック・7585列を独立に再検査し、59〜71の39ブロックで全階数を確認した。奇数商の補正次元も、独立な単項式DPと既知の有理Hilbert級数に一致した。
+商の実計算では、四式QQ Gröbner基底の所属・全S対、七式の独立全微分式、88以下の全183非定数ブロックの非零小行列式を検算した。七式商では88以下で理想部分と商代表の双方の階数が理論値へ到達し、十一式商は88以下で全段階の次元を確認した。奇数商は79以下の140ブロック・14432列を独立に再検査し、59〜79の65ブロックで全階数を確認した。奇数商の補正次元も、独立な単項式DPと既知の有理Hilbert級数に一致した。
 
 重さ58までの生成元・関係・syzygy、局所chart、零錐、境界加群などの既存QQ計算と再現コードを保持する。今回、大規模な全関係・全syzygy計算を再実行したわけではない。個別の検証範囲、独立照合と環境上の制約は研究ノートを参照する。
 
-偶数環の136までの全判定、奇数加群の135までの全判定、B58の全colon、Jの全加群表示、正規化の全反復は未完成。確定した偶数80・奇数71を越える生成性は、独立検算を完了した証明書によって順次確認する。58を越える全関係・syzygyは未計算。最新の組版結果、非致命的なTeX環境の診断、未実施の画像・形式検証は研究ノートに記す。PDF・SyncTeXはbuild/に生成し、Gitでは追跡しない。
+偶数環の136までの全判定、奇数加群の135までの全判定、B58の全colon、Jの全加群表示、正規化の全反復は未完成。確定した偶数88・奇数79を越える生成性は、独立検算を完了した証明書によって順次確認する。58を越える全関係・syzygyは未計算。最新の組版結果、非致命的なTeX環境の診断、未実施の画像・形式検証は研究ノートに記す。PDF・SyncTeXはbuild/に生成し、Gitでは追跡しない。

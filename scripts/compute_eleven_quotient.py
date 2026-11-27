@@ -138,7 +138,8 @@ class SevenCoordinates:
             from source_quotient_kernel import NativeQuotient, NativeCoordinateEchelon
             quotient_class = NativeQuotient
             self.coordinate_class = NativeCoordinateEchelon
-        self.ring = quotient_class(groebner, self.prime)
+        self.ring = (quotient_class(groebner, self.prime, compact=True)
+                     if native else quotient_class(groebner, self.prime))
         for key, path in [('generators', generators_path), ('module', module_path)]:
             digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
             assert digest == four['input_files'][key] == seven['input_files'][key]
@@ -164,6 +165,27 @@ class SevenCoordinates:
         return self.ring.mul(self.generators[word[0]]['poly'], self.word_value(word[1:]))
 
     @lru_cache(None)
+    def projection_keys(self, d, e):
+        """Coordinates of the certified augmented minor of the seven quotient.
+
+        Its columns are actual A4 elements, and its size is dim(A4).  Replaying
+        every column below proves this projection is injective on that space.
+        All original echelon pivots are retained, so their exact values must
+        remain unchanged after projection.
+        """
+        if (d, e) == (0, 0):
+            return frozenset({0})
+        row = self.rows[d, e]
+        pivots = row['ideal_pivot_monomials']+row['quotient_pivot_monomials']
+        keys = frozenset(enc(tuple(m)) for m in pivots)
+        assert len(keys) == len(pivots) == self.h4(d, e)
+        return keys
+
+    def project(self, d, e, polynomial):
+        keys = self.projection_keys(d, e)
+        return {m: c for m, c in polynomial.items() if m in keys}
+
+    @lru_cache(None)
     def block(self, d, e):
         echelon = self.coordinate_class(self.prime)
         if (d, e) == (0, 0):
@@ -184,20 +206,21 @@ class SevenCoordinates:
             assert fd+sum(self.generators[i]['d'] for i in word) == d
             assert fe+sum(self.generators[i]['e'] for i in word) == e
             product = self.ring.mul(equation, self.word_value(word))
-            assert echelon.insert(product, {}) == enc(tuple(expected))
+            assert echelon.insert(self.project(d, e, product), {}) == enc(tuple(expected))
         for index, (word, expected) in enumerate(zip(
                 row['basis_words'], row['quotient_pivot_monomials'])):
             word = tuple(word)
             assert all(isinstance(i, int) and 0 <= i < len(self.generators) for i in word)
             assert sum(self.generators[i]['d'] for i in word) == d
             assert sum(self.generators[i]['e'] for i in word) == e
-            assert echelon.insert(self.word_value(word), {index: 1}) == enc(tuple(expected))
+            assert echelon.insert(self.project(d, e, self.word_value(word)),
+                                  {index: 1}) == enc(tuple(expected))
         assert len(echelon.rows) == dimension
         self.replayed_blocks.add((d, e))
         return echelon
 
     def coordinates(self, d, e, polynomial):
-        return self.block(d, e).coordinates(polynomial)
+        return self.block(d, e).coordinates(self.project(d, e, polynomial))
 
 
 def run(args):
@@ -245,6 +268,7 @@ def run(args):
         'input_seven_sha256': hashlib.sha256(seven_path.read_bytes()).hexdigest(),
         'input_binding': four['input_binding'], 'max_weight': args.max_weight,
         'four_exact_forms': form_serial, 'rows': [], 'complete': False,
+        'source_coordinates': 'certified-seven-augmented-pivots',
         'global_even_generation_proved': False,
     }
     for k in range(0, args.max_weight+1, 2):
