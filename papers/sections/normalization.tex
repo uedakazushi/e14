@@ -1,5 +1,5 @@
 % !TeX root = ../e14.tex
-% 2026-11-27 / v0.15
+% 2026-11-27 / v0.16
 \subsection{根基除算と余次元二に残る正規化}
 \label{sec:radical-division}
 
@@ -138,6 +138,163 @@ $P R_{k,d}$ との交叉を有理数の行消去で計算する。
 再現コードは \texttt{compute\_normalization\_steps.py} である。
 最後の $N\ge2$ は $PU_{14}^2\notin\mathcal B_{\mathrm{red}}$ からも従う。
 \end{proof}
+
+
+\begin{lemma}[第二根基除算の小さい次数への帰着]
+\label{inv:second-division-reduction}
+$B=\mathcal B_{\mathrm{red}}$ とし、
+\[
+ M=(B:_{R}P)=\{f\in R:Pf\in B\},\qquad
+ M'=(\mathcal B^{[1]}:_{R}P)
+\]
+と置く。$M$ は $B$-加群であり、$(M/B)_k=0$ ($k<14$) である。
+$N\le47$ に対して
+\[
+ Q_N=\sum_{r=2}^{3}\ \sum_{\substack{i_1,\ldots,i_r\ge14\\
+                                      i_1+\cdots+i_r=N}}
+ M_{i_1}\cdots M_{i_r}
+\]
+と置けば、
+\begin{equation}\label{eq:first-ring-from-small-module}
+ \mathcal B^{[1]}_N=M_N+Q_N.
+\end{equation}
+従って $w\le24$ と $f\in R_w$ に対して
+\begin{equation}\label{eq:second-division-small-test}
+ f\in M'_w
+ \quad\Longleftrightarrow\quad
+ P^2f\in B_{w+46}+P Q_{w+23}.
+\end{equation}
+右辺に必要な $M$ の次数は高々 $w+9\le33$ である。
+さらに
+\begin{equation}\label{eq:second-ring-equals-module-low}
+ \mathcal B^{[2]}_w=M'_w\qquad(w<30)
+\end{equation}
+が成立する。
+\end{lemma}
+\begin{proof}
+命題\ref{inv:radical-division-first-step}より、$B$ と $R$ は重さ13以下で一致し、
+最初の除算で新たに現れる重さは14である。
+$M$ の斉次元の積で、重さ14未満の因子は $B$ に属する。
+$M$ は $B$-加群なので、それらの積を他の一因子へ吸収できる。
+残る因子がなければ元は $B\subset M$ に属する。
+残る因子が一つなら $M_N$ に属し、二つ以上なら全因子の重さを14以上にできる。
+$N\le47$ ではその個数は高々三つだから、
+式\eqref{eq:first-ring-from-small-module}を得る。
+
+$Pf=m+q$、$m\in M_{w+23}$、$q\in Q_{w+23}$ なら
+$P^2f=Pm+Pq$ で $Pm\in B_{w+46}$ である。
+逆に $P^2f=b+Pq$、$b\in B_{w+46}$ と書ければ、
+$b=P(Pf-q)$ であり、$Pf-q\in R_{w+23}$ だから
+$Pf-q\in M_{w+23}$ となる。
+従って式\eqref{eq:second-division-small-test}は同値である。
+特に、右辺の $B_{w+46}$ を $PR_{w+23}$ とあらかじめ交叉させる必要はない。
+二因子積の各因子は高々 $w+23-14=w+9$、
+三因子積では高々 $w-5$ の重さしか持たない。
+
+最後に、$M'$ は $\mathcal B^{[1]}$-加群であり、
+$\mathcal B^{[1]}$ は重さ14以下で $R$ と一致するので、
+$M'/\mathcal B^{[1]}$ の新元は重さ15以上である。
+既存環の因子は $M'$ の一因子へ吸収でき、新元を二つ以上含む積の重さは30以上である。
+これが式\eqref{eq:second-ring-equals-module-low}を与える。
+\end{proof}
+
+\begin{proposition}[第二根基除算の重さ24までの決定]
+\label{inv:radical-division-second-step}
+重さ14以下では $\mathcal B^{[1]}$、$\mathcal B^{[2]}$、$R$ は一致する。
+重さ15から24までの各斉次部分の次元は次のとおりである。
+\[
+\begin{array}{c|rrr}
+ w&\dim\mathcal B^{[1]}_w&\dim\mathcal B^{[2]}_w&\dim R_w\\\hline
+15&0&1&1\\
+16&4&4&5\\
+17&1&2&3\\
+18&4&4&7\\
+19&0&0&4\\
+20&4&4&11\\
+21&3&3&7\\
+22&8&8&15\\
+23&3&4&10\\
+24&12&12&22
+\end{array}
+\]
+従って $\mathcal B^{[2]}\ne R$ であり、根基除算の反復には少なくとも三段階が必要である。
+特に $P^NR\subset\mathcal B_{\mathrm{red}}$ を満たす全体の導手指数は $N\ge3$ である。
+\end{proposition}
+\begin{proof}
+まず重さ33までの $R$ の $D$ 核から $M_w$ を求める。
+五次形式の係数次数を $d$ とすると、$P$ の二重次数は $(23,5)$ なので、
+\[
+ PM_{w,d}=PR_{w,d}\cap B_{w+23,d+5}
+\]
+を計算すればよい。
+右辺の $B$ の空間には、指定された42生成元の該当二重次数の全積を用いる。
+全ての基底元について源の $D$ 不変性と次数を調べ、$P$ 倍がその全積の線形結合になる
+有理数係数の証明書を構成する。
+
+次に補題\ref{inv:second-division-reduction}を用い、
+$B_{w+46,d+10}$ の全積、$PQ_{w+23,d+5}$ の全二・三因子積、
+$P^2R_{w,d}$ の全核基底を列とする行列を有理数上で簡約する。
+前二種類の列空間の階数を $r_0$、全行列の階数を $r_1$ とすれば、
+\[
+ \dim\mathcal B^{[2]}_{w,d}=\dim R_{w,d}+r_0-r_1
+\]
+となる。
+非ピボット列から得られる全ての所属には
+\[
+ P^2f=b+P\sum_j c_jm_{j,1}\cdots m_{j,r_j},\qquad
+ b\in B,\quad m_{j,i}\in M,\quad r_j\in\{2,3\}
+\]
+という係数付き証明書を保存し、忠実な $T$ スライスの全係数で恒等式を確認する。
+これで表示した次元表を得る。
+重さ24以下の第一段階の表だけから推測した値ではなく、
+分子側の重さ47までの第一段階に必要な空間を上の同値式によって全て扱っている。
+
+重さ16で次元が不足するため $\mathcal B^{[2]}\ne R$ である。
+系\ref{inv:radical-division-termination}より、もし $P^2R\subset B$ なら
+高々二段で停止するので、$N\ge3$ が従う。
+\end{proof}
+
+\paragraph{第二段階で増える二つの低重さ形式}
+$\operatorname{src}$ を二変数共変式の $(u,v)=(1,0)$ における値とし、
+\[
+ X_{16}=F_{16,1}
+   =\frac1{5760}\operatorname{src}\bigl(f,(g,g)_4\bigr)_1,
+ \qquad
+ G_{17}=\frac{c}{3600}\operatorname{src}\bigl(f,(f,g)_4\bigr)_1
+\]
+と置く。既存の全核基底の規格化では $G_{17}=F_{17,2}-q_6/4$ である。
+$K_{39}=2q_1^2p_{13}+q_4p_{34}$ と置けば
+\begin{align}
+ PX_{16}&=-\frac{K_{39}}4,\label{eq:P-X16-short}\\
+ PG_{17}
+ &=\frac{nX_{16}}{260}-\frac{nM_{16}}{299520}
+   +\frac{-2q_1^2p_{15}+q_4p_{45}}{560}
+   +\frac{11}{16}q_6P.\label{eq:P-G17-short}
+\end{align}
+従って $X_{16}\in\mathcal B^{[1]}$、$G_{17}\in\mathcal B^{[2]}$ であり、
+\begin{equation}\label{eq:P2-G17-short}
+ P^2G_{17}
+ =-\frac{nK_{39}}{1040}-\frac{nPM_{16}}{299520}
+   +\frac{P(-2q_1^2p_{15}+q_4p_{45})}{560}
+   +\frac{11}{16}q_6P^2
+ \in\mathcal B_{\mathrm{red}}.
+\end{equation}
+これらは全十五源変数の多項式恒等式である。
+$\mathcal B^{[1]}_{17}=\mathbb Cq_6$ で、$G_{17}$ はこれと独立なので、
+$PG_{17}\notin\mathcal B_{\mathrm{red}}$ である。
+従って $G_{17}$ についても $\min\{j:P^jG_{17}\in\mathcal B_{\mathrm{red}}\}=2$ となる。
+
+上の表と係数空間の比較から、全ての $w\le24$ について
+\begin{equation}\label{eq:second-division-two-forms-low}
+ \mathcal B^{[2]}_w
+   =\bigl(\mathcal B^{[1]}[F_{15},G_{17}]\bigr)_w
+\end{equation}
+が成立する。
+新しい方向は重さ15の $F_{15}$、重さ17の $G_{17}$、
+重さ23の $q_1F_{15}$ だけであり、最後の元は既存元との積である。
+式\eqref{eq:second-division-two-forms-low}は重さ24までの主張であって、
+第二段階の全次数の生成系を決定したという意味ではない。
+重さ16で残る一次元の不足は $F_{16,2}$ を代表に取れる。
 
 \begin{proposition}[二つの重さ14形式による $q_1q_5$-chart の正規化]
 \label{inv:boundary-q5-normalization}
@@ -617,3 +774,87 @@ $F_{15}$ の短恒等式を有理数上で検算する。
 有限加群を用いる局所化の貼り合わせ、$R_1$ と交叉表示の証明は上の本文を正本とする。
 最初の根基除算環の全表示、第二段階以降の全生成元、$N$ の上界、
 余次元二以上の不足の消滅は未解決である。
+
+\begin{proposition}[重さ16の二つの不足元]\label{inv:weight16-extension}
+ $H_g=(g,g)_2$ とし、従来の非正規化transvectantの規約で
+ \[
+ X_{16}=\frac{(f,(g,g)_4)_1(w)}{5760},\qquad
+ Y_{16}=\frac6{11}X_{16}-\frac{(f,H_g)_3(w)}{15840}
+ \]
+ と置く。これらは固定した最小生成系の $F_{16,1},F_{16,2}$ に等しい。
+ $M_{16}=(f,g^2)_5(w)$ とすると
+ \[
+ (\mathcal C_{15})_{16}=\langle q_1^2,Q_4,M_{16}\rangle,\qquad
+ R_{16}=(\mathcal C_{15})_{16}\oplus\mathbb C X_{16}\oplus\mathbb C Y_{16}.
+ \]
+ 従って省略した零錐形式 $(f,H_g)_3(w)$ は
+ $X_{16}$ を加えた後の第二の不足元として採用できる。
+ さらに
+ \[
+ 4PX_{16}+K_{39}=0,\qquad K_{39}=2q_1^2p_{13}+q_4p_{34}.
+ \]
+ 一方、$PY_{16},P^2Y_{16}\notin \mathcal C_{15}$ であり、
+ $PY_{16}\notin \mathcal C_{15}[X_{16}]$ でもある。
+ 
+ $\mathcal C_{16}=\mathcal C_{15}[X_{16},Y_{16}]$ は $\mathcal C_{15}$ 上有限であるが、
+ 少なくとも10個の加群生成元を必要とする。
+ $R_{16}\setminus(\mathcal C_{15})_{16}$ の任意の元は
+ $\mathcal C_{15}$ 上、次数3以下のモニック整関係を持たない。
+\end{proposition}
+\begin{proof}
+ 源式を全15変数で展開すると
+ \begin{align*}
+ X_{16}={}&25a_5b_5b_6-105a_5b_4b_7+350a_5b_3c^2\\
+           &-30a_4b_6^2+70a_4b_5b_7-112a_4b_4c^2,\\
+ Y_{16}={}&20a_5b_5b_6-70a_5b_4b_7+140a_5b_3c^2
+            -24a_4b_6^2+42a_4b_5b_7\\
+           &+21a_3b_6b_7-84a_3b_5c^2-49a_2b_7^2+112a_2b_6c^2.
+ \end{align*}
+ $D$ による消滅と二重次数 $(16,0)$、上のtransvectant表示、
+ $4PX_{16}=-K_{39}$ は直接の多項式恒等式である。
+ また
+ \[
+ 7M_{16}=4320X_{16}-65520Y_{16}+140400F_{16,4}.
+ \]
+ 重さ16の $D$-核は5次元であり、表示した5元の階数は5、
+ $\mathcal C_{15}$ の積空間の階数は3である。
+
+ 加群商の計算では $a_i$ の総次数も保持する。
+ $m=1,2,3$ に対し、重さ $16m$、$a$-次数 $m$ で
+ $C_{15,+}\mathcal C_{16}$ の全列を列挙し、
+ $X_{16}^iY_{16}^{m-i}\ (0\leq i\leq m)$ を追加すると、
+ 有理数体上の階数は次のとおりとなる。
+ \[
+ \begin{array}{c|rr|r}
+ m&\text{下位倍の階数}&\text{追加後の階数}&
+       \dim(\mathcal C_{16}/C_{15,+}\mathcal C_{16})_{16m,m}\\ \hline
+ 1&1&3&2\\
+ 2&12&15&3\\
+ 3&74&78&4
+ \end{array}
+ \]
+ 定数を含め $1+2+3+4=10$ なので、次数付きNakayamaの補題から
+ 加群生成元数の下界を得る。各表の階数は逆列順の独立な
+ 有理数消去でも一致する。
+ $Y\in R_{16}\setminus(\mathcal C_{15})_{16}$ は、
+ $\mathcal C_{15}$ の元を引けば $aX_{16}+bY_{16}$、$(a,b)\ne(0,0)$
+ となる。次数3以下のモニック式を重さと $a$-次数に関して斉次化すると、
+ 表で独立な二変数の斉次単項式の非自明な関係を与え、矛盾する。
+ 有理数体上の階数は $\mathbb C$ への拡大で変わらない。
+
+ $PY_{16}$ と $P^2Y_{16}$ の所属行列はそれぞれ重さ39と62、
+ $a$-次数6と11であり、$\mathcal C_{15}$ の列の階数と目標追加後の階数は
+ $25<26$ と $293<294$ となる。
+ 重さ39で $\mathcal C_{15}X_{16}$ の全列を加えても $25<26$ である。
+ これが最後の非所属を含む主張を証明する。
+\end{proof}
+
+第二根基除法の計算においても
+\[
+ (\mathcal B^{[2]})_{16}=\langle q_1^2,Q_4,M_{16},X_{16}\rangle
+ \quad\text{かつ}\quad Y_{16}\notin \mathcal B^{[2]}
+\]
+である。従って $\mathcal B^{[2]}\ne R$ であり、根基除法の停止には
+少なくとも三段階を要する。また $P^2Y_{16}\notin \mathcal C_{15}\supset \mathcal B_{\mathrm{red}}$
+なので、$P^NR\subset \mathcal B_{\mathrm{red}}$ を満たす指数は $N\geq3$ である。
+ここで第三段階での全停止を主張してはいない。

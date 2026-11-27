@@ -1,0 +1,426 @@
+% !TeX root = ../e14.tex
+% 2026-11-27 / v0.16
+\subsection{二つの大きい開集合の完全表示}
+\label{sec:two-chart-completion}
+
+\begin{proposition}[四つの極払い形式と全 $q_5$-chart]
+\label{inv:q5-four-cleared-generators}
+源係数で $q_5=560cH$ に現れる既存の $H$ を使い、
+\begin{align}
+ X_{30}&=H^2(8c^2a_4-5a_5b_7),\notag\\
+ X_{46}&=H^3(32c^4a_3-16c^2a_4b_7+5a_5b_7^2),\notag\\
+ Y_{48}&=H^3(32c^4b_5-24c^2b_6b_7+7b_7^3)
+ \label{eq:q5-three-cleared-forms}
+\end{align}
+と置く。これらは添字の重さを持つ $R$ の大域的な形式である。
+既存の $F_{32}=H^2(16c^2b_6-7b_7^2)$ と合わせて
+\begin{equation}\label{eq:q5-full-four-form-chart}
+ \bigl(\mathcal C_{14}[F_{32},X_{30},X_{46},Y_{48}]\bigr)_{q_5}
+ =R_{q_5}
+\end{equation}
+が成立する。さらに、全 $q_5$-chart は十三形式による Laurent 多項式環
+\begin{equation}\label{eq:q5-thirteen-Laurent-coordinates}
+ R_{q_5}
+ =\mathbb C[q_5^{\pm1},q_2,q_3,q_7,V_{14},M_{16},
+ K_{3,1},K_{4,3},p_{35},F_{32},X_{30},X_{46},Y_{48}]
+\end{equation}
+である。右辺の十三形式は代数的に独立である。
+従って $q_5$ を逆にした表示には追加の関係式はなく、最大生成重さは48である。
+これは局所化前の全 $R$ の生成系の主張とは区別する。
+\end{proposition}
+\begin{proof}
+括弧内の三つの多項式は、それぞれ $D$ で消え、$\ell$ 次数は $2,3,3$ である。
+既知の $DH=0$, $\ell(H)=-1$ により三形式は $D$ 不変かつ $\ell=0$ となる。
+保型重さは源の係数重さから直接分かる。
+
+$c=1,b_7=0$ に正規化した $T$ の十三座標を
+$A_0,\ldots,A_5,B_0,\ldots,B_6$ とする。
+未正規化の源係数 $a_i,b_j$ とは区別し、このスライスで
+\[
+ h=H|_T=q_5/560
+   =28A_1+3A_3B_6-2A_4B_5+2A_5B_4
+\]
+と書く。式\eqref{eq:q5-three-cleared-forms}と既存の二形式の制限は
+\[
+ V_{14}=hA_5,\quad X_{30}=8h^2A_4,\quad
+ X_{46}=32h^3A_3,\quad Y_{48}=32h^3B_5,\quad F_{32}=16h^2B_6
+\]
+である。従って $q_5$ を逆にすると、まずこの五座標が復元できる。
+次に以下の順序で、残る八座標を復元する：
+\begin{align*}
+ A_2&=\frac{10A_5B_5-12A_4B_6-q_2}{56},&
+ B_4&=\frac{q_3-60B_6^2}{224},\\
+ B_3&=\frac{p_{35}/q_5-20B_5B_6}{280},&
+ A_1&=\frac{h-3A_3B_6+2A_4B_5-2A_5B_4}{28}.
+\end{align*}
+ここで $p_{35}=-q_5u_3$ を使った。
+また固定形式 $M_{16}=(\mathfrak f,\mathfrak g^2)_5(1,0)$ は $T$ 上で
+\begin{align*}
+ M_{16}={}&14400A_5(2B_3+2B_5B_6)
+       -34560A_4(2B_4+B_6^2)\\
+       &+224640A_3B_5-1048320A_2B_6-62899200A_0
+\end{align*}
+だから、既に得た座標を使って $A_0$ を復元できる。
+最後に
+\begin{align*}
+ B_2&=K_{3,1}-\frac{5B_5^2}{112}-\frac{15B_6^3}{784},\\
+ B_1&=\frac{q_7/4+8B_4B_5-36B_3B_6}{784},\\
+ B_0&=K_{4,3}
+      -\frac{6B_6^4+112B_5^2B_6-224B_4B_6^2}{175616}
+\end{align*}
+を使う。最後の式では $u_7=175616K_{4,3}$ を用いた。
+全ての分母は非零定数と $q_5$ の冪だけである。
+既知の $R_{q_5}=T_{q_5}$ より、全十三座標の復元は
+式\eqref{eq:q5-thirteen-Laurent-coordinates}を与える。
+その十三形式が $\operatorname{Frac}R$ を生成し、この体の超越次数が13なので、
+これらは代数的に独立である。
+四つの極払い形式を除いた九形式は $\mathcal C_{14}$ に属するから、
+式\eqref{eq:q5-full-four-form-chart}も従う。
+\end{proof}
+
+\begin{proposition}[$A_{20},F_{32}$ の二形式では残る識別不足]
+\label{inv:q5-A20-F32-obstruction}
+既存の $A_{20}=(\mathfrak f^2,\mathfrak g^2)_6(1,0)$ に対しても
+\[
+ (\mathcal C_{14}[A_{20},F_{32}])_{q_5}\subsetneq R_{q_5}
+\]
+である。重さ22の大域形式
+\[
+ B_{22}=((\mathfrak f,\mathfrak g)_5,\mathfrak g^2)_2(1,0)\in R_{22}
+\]
+がこの真包含を具体的に検出する。
+\end{proposition}
+\begin{proof}
+$\tau=289/1080$, $\kappa=(8\tau+18/7)/784$ とし、
+$c=1,b_7=0$ の一変数族
+\begin{align*}
+ \mathfrak f_\lambda
+ &=x^3y^2+\frac1{84}xy^4+\frac{\lambda}{280}y^5,\\
+ \mathfrak g_\lambda
+ &=x^8+x^6y^2+\lambda x^5y^3+\tau x^4y^4
+   -\frac{\lambda}{14}x^3y^5+\kappa\lambda xy^7
+\end{align*}
+を取る。この族では
+\[
+ (q_1,\ldots,q_7)
+ =(0,0,16192/135,0,5600/3,0,0)
+\]
+であり、特に $q_5\ne0$ である。
+$(v_1,\ldots,v_7)$ の非零成分は
+\[
+ v_2=-12,\qquad v_7=112\lambda^2-7282/135
+\]
+だけなので、全 Pl\"ucker 生成元の制限は $\lambda$ の偶関数となる。
+
+縮約した十五追加形式のうち、混合形式については
+\[
+ Q_4=Q_5=J_{18}=J_{22}=J_{26}=J_{30}
+ =M_{16}=(\mathfrak f,\mathfrak g\mathcal H)_5
+ = (\mathfrak f,\mathcal H^2)_5=0,
+ \qquad J_{14}=40320
+\]
+である。ここで $\mathcal H=(\mathfrak g,\mathfrak g)_2$ とし、
+式は全て $(1,0)$ での評価を表す。
+残る五つの純八次形式も偶関数である。
+実際、$\mathfrak g_{-\lambda}(x,y)=\mathfrak g_\lambda(-x,y)$ であり、
+それらの重さは全て偶数だから、$T$ の次数からこの偶性が従う。
+また
+\[
+ E_{14}=7,\quad U_{14}=V_{14}=0,\quad
+ A_{20}=1136678400,\quad F_{32}=1600/9.
+\]
+従って $(\mathcal C_{14}[A_{20},F_{32}])_{q_5}$ の評価像は
+$\mathbb C[\lambda^2]$ に含まれる。
+一方
+\[
+ K_{3,1}=\frac{5\lambda^2}{112}+\frac{15}{784}
+\]
+なので、像は正確に $\mathbb C[\lambda^2]$ である。
+
+残る形式の制限を直接計算すると
+\[
+ B_{22}=-1105920\lambda
+\]
+を得る。これは $\mathbb C[\lambda^2]$ に属さないため、真包含が従う。
+これは剰余上での二対一の識別不足であり、
+$\mathbb C[\lambda^2]$ の同一分数体内での正規化についての主張ではない。
+$B_{22}$ 一元をさらに加えれば全 $q_5$-chart が回復するとは主張しない。
+\end{proof}
+
+\begin{proposition}[既存二形式による全 $n$-chart]
+\label{inv:n-two-form-chart}
+既存の $L_{26},T_{30}$ を加えると
+\begin{equation}\label{eq:n-full-two-form-chart}
+ R_n=(\mathcal B_{\mathrm{red}}[L_{26},T_{30}])_n
+\end{equation}
+となる。より小さい表示は
+\begin{equation}\label{eq:n-thirteen-polynomial-coordinates}
+ R_n=\mathbb C[q_1,q_4,Q_4,Q_5,P,L_{26},T_{30},
+ q_2,J_{14},J_{18},J_{22},J_{26},J_{30},n^{-1}],
+ \qquad n=2q_1^3-q_4^2
+\end{equation}
+である。$n^{-1}$ を除く十三形式は代数的に独立であり、
+右辺は十三変数の多項式環の一つの多項式による局所化である。
+\end{proposition}
+\begin{proof}
+命題\ref{inv:boundary-c-normalization}の $S$ 座標では
+\[
+ z=\frac{5P}{n},\quad A_3=-\frac{q_1}{5},\quad
+ A_2=\frac{q_4}{25},\quad A_1=Q_4,\quad A_0=Q_5.
+\]
+さらに源式を $a_5=1,a_4=0$ に制限すると
+\[
+ D_{16}=\frac n{25},\qquad
+ L_{26}=-\frac n5B_7,\qquad
+ T_{30}=nB_6+\frac7{25}nq_1z^2
+\]
+であるから
+\begin{equation}\label{eq:n-chart-B7-B6}
+ B_7=-\frac{5L_{26}}n,\qquad
+ B_6=\frac{T_{30}}n-\frac{7q_1P^2}{n^2}
+\end{equation}
+を得る。$B_8=z^2$ と、既存の $J_{4r+6}$ の単位三角係数
+\eqref{eq:S-chart-J-triangular-coefficient}から、$B_5,\ldots,B_0$ を順に回復する。
+ここで $J_{10}=36q_2$ である。
+全ての分母は非零定数と $n$ の冪だけなので、既知の $R_n=S_n$ から
+式\eqref{eq:n-thirteen-polynomial-coordinates}を得る。
+十三形式による分数体生成と $\operatorname{trdeg}_{\mathbb C}\operatorname{Frac}R=13$
+から、その代数的独立性も従う。
+\end{proof}
+
+\begin{theorem}[二つの完全な開集合による有限正規化入力]
+\label{inv:two-chart-completion-base}
+\begin{equation}\label{eq:two-chart-completion-base}
+ \mathcal C_*=\mathcal C_{14}
+ [L_{26},T_{30},F_{32},X_{30},X_{46},Y_{48}]
+\end{equation}
+と置く。これは指定した50元、最大重さ48で生成される有限双有理部分環であり、
+\begin{equation}\label{eq:two-chart-intersection}
+ (\mathcal C_*)_n=R_n,\qquad
+ (\mathcal C_*)_{q_5}=R_{q_5},\qquad
+ R=(\mathcal C_*)_n\cap(\mathcal C_*)_{q_5}
+\end{equation}
+である。指定元の最小性は主張しない。
+$Z_*=V(n,q_5)\subset\operatorname{Spec}\mathcal C_*$ は余次元二以上で、
+\[
+ \operatorname{Supp}_{\mathcal C_*}(R/\mathcal C_*)\subset Z_*.
+\]
+$\mathcal C_*$ は $R_1$ を満たすが $S_2$ を満たさない。
+\end{theorem}
+\begin{proof}
+有限性は $\mathcal B_{\mathrm{red}}\subset\mathcal C_*\subset R$ と既存の有限性から従う。
+二局所化の一致は命題\ref{inv:q5-four-cleared-generators}と
+命題\ref{inv:n-two-form-chart}で証明した。
+命題\ref{inv:four-boundary-divisors}によれば、$n$ の高さ一因子は $D_a,D_D$、
+$q_5$ の高さ一因子は $D_c,D_H$ であり、共通の因子はない。
+従ってこの二開集合は $R$ の全高さ一素点を覆う。
+正規 Noether 整域の高さ一局所環交叉表示から、式\eqref{eq:two-chart-intersection}を得る。
+有限生成複素整域の有限整拡大で高さは保存されるので、
+$\mathcal C_*$ の全高さ一素点もこの二開集合に入り、$R_1$ と余次元の主張が従う。
+差加群の支持の主張は二局所化での一致による。
+
+追加した六形式は全て重さ26以上であり、
+$(\mathcal C_*)_{15}=(\mathcal C_{14})_{15}=0$ である。
+$F_{15}\ne0$ が $R$ に属するので $\mathcal C_*\ne R$、
+従って Serre の判定から $S_2$ は成り立たない。
+\end{proof}
+
+\begin{proposition}[重さと五次係数次数による分母の上界]
+\label{inv:two-chart-denominator-bounds}
+$R_{k,d}$ は保型重さ $k$、五次係数次数 $d$ の斉次部分とする。
+$R_{k,d}\ne0$ なら
+\[
+ r=\frac{k-4d}{3}\in\mathbb Z_{\ge0}
+\]
+であり、
+\begin{equation}\label{eq:two-chart-denominator-bounds}
+ n^rR_{k,d}\subset\mathcal C_* ,\qquad
+ q_5^{r+2d}R_{k,d}\subset\mathcal C_*
+\end{equation}
+が成立する。特に各二重次数の全空間は、共通分数体内の有限次元交叉
+\begin{align}
+ R_{k,d}
+ ={}&n^{-r}(\mathcal C_*)_{k+24r,d+6r}\notag\\
+ &\cap q_5^{-(r+2d)}
+       (\mathcal C_*)_{k+13(r+2d),\,d+r+2d}
+ \label{eq:two-chart-bounded-intersection}
+\end{align}
+として決定できる。これらは十分な分母指数で、最小指数とは限らない。
+\end{proposition}
+\begin{proof}
+$S$ 座標では $A_0,\ldots,A_3\in\mathcal C_*$、
+$nz,nB_7,n^2B_6\in\mathcal C_*$ である。
+$J_{4r+6}$ は八次係数に関して一次で、$A_i$ を係数とする単位三角系なので、
+$n^2B_j\in\mathcal C_*$ は $0\le j\le6$ に対しても成立する。
+源単項式の五次係数次数を $d$、八次係数次数を $e$、$c$ の指数を $l$ とすると
+\[
+ k=4d+6e+3l,\qquad r=2e+l.
+\]
+$a_5=1,a_4=0$ への制限では、$n^{2e+l}$ を掛ければその単項式の全分母が払える。
+同じ $(k,d)$ の全単項式に $r$ は共通だから、第一包含が従う。
+
+$T$ の復元式から、順に
+\[
+ q_5^{6-i}A_i\in\mathcal C_*\quad(0\le i\le5),\qquad
+ q_5^{8-j}B_j\in\mathcal C_*\quad(0\le j\le6)
+\]
+を得る。最初の五座標は明示式から直ちに従い、残る各式でも
+右辺の項の分母指数は左辺の表示指数以下である。
+源単項式を $a_i^{\alpha_i}b_j^{\beta_j}c^l$ と書くと、$\ell=0$ の条件は
+\[
+ \sum_i(i-4)\alpha_i+\sum_j(j-6)\beta_j+l=0.
+\]
+$c=1,b_7=0$ に制限して残る単項式の必要分母指数は
+\[
+ \sum_i(6-i)\alpha_i+\sum_j(8-j)\beta_j
+ =2d+2e+l=r+2d
+\]
+となり、第二包含を得る。
+最後の交叉の一方の包含は二包含から従い、逆包含は
+式\eqref{eq:two-chart-intersection}と二重次数の一致から従う。
+\end{proof}
+
+\subsection{固定した一つのイデアル商による $S_2$ 化}
+\label{sec:fixed-colon-completion}
+
+\begin{theorem}[正則列による停止判定と有限反復]
+\label{inv:fixed-colon-completion}
+$\mathcal C_*\subset B\subset R$ とし、$I=(n,q_5)\subset B$ と置く。
+分数体内の有限 $B$-加群
+\begin{equation}\label{eq:fixed-colon-module}
+ L_B:=\frac{(nB:q_5)}n
+ =\{F\in R:nF\in B,\ q_5F\in B\}
+\end{equation}
+に対して
+\[
+ L_B/B\simeq(R/B)[I]
+ :=\{m\in R/B:nm=q_5m=0\}
+\]
+が成立し、
+\begin{equation}\label{eq:fixed-colon-stop}
+ B=R\quad\Longleftrightarrow\quad(nB:q_5)=nB
+ \quad\Longleftrightarrow\quad(n,q_5)\text{ は }B\text{ 上の正則列}
+\end{equation}
+である。さらに
+\begin{equation}\label{eq:fixed-colon-iteration}
+ \mathcal C^{\langle0\rangle}=\mathcal C_*,\qquad
+ \mathcal C^{\langle i+1\rangle}
+ =\mathcal C^{\langle i\rangle}
+ \left[\frac{(n\mathcal C^{\langle i\rangle}:q_5)}n\right]
+\end{equation}
+は有限回で $R$ に達する。
+具体的に $I^N R\subset\mathcal C_*$ となる $N$ が存在し、任意のそのような $N$ に対して
+$\mathcal C^{\langle N\rangle}=R$ となる。
+\end{theorem}
+\begin{proof}
+$a\in(nB:q_5)$ なら $F=a/n$ は $B_n$ に属し、
+$q_5a=nb$ となる $b\in B$ を使えば $F=b/q_5\in B_{q_5}$ でもある。
+$B_n=R_n$, $B_{q_5}=R_{q_5}$ と二局所化交叉表示から $F\in R$ である。
+逆包含は定義から従う。剰余を取れば $L_B/B$ の同定も得る。
+
+$M=R/B$ は有限加群で、$M_n=M_{q_5}=0$ である。
+従ってある $a,b\ge1$ について $n^aM=q_5^bM=0$ となり、
+$I^{a+b-1}M=0$ である。
+$M\ne0$ とし、$I^sM=0$ となる最小の正整数 $s$ を取れば、
+$0\ne I^{s-1}M\subset M[I]$ となる。
+よって $M[I]=0$ と $M=0$ は同値で、最初の停止判定を得る。
+$n$ は整域 $B$ の非零元だから、イデアル商の等式は
+$q_5$ が $B/nB$ 上非零因子であることと同値である。
+$I$ は正次数の元で生成されて真のイデアルなので、正則列の判定も従う。
+
+各反復で加える加群は $R$ に含まれるので、その生成環は有限中間環である。
+$I^{N-i}R\subset\mathcal C^{\langle i\rangle}$ とし、$i<N$ とする。
+$F\in I^{N-i-1}R$ に対して $nF,q_5F\in I^{N-i}R$ だから、
+式\eqref{eq:fixed-colon-module}により $F\in\mathcal C^{\langle i+1\rangle}$ となる。
+帰納法で有限停止を得る。
+\end{proof}
+
+この手順では各段階に固定した一つのイデアル商と除算を使う。
+根基除算\eqref{eq:radical-division-iteration}とは入力環も反復も異なる。
+$L_B$ 自体の乗法による閉性は仮定せず、式\eqref{eq:fixed-colon-iteration}では
+それが生成する代数を取る。
+一般の ideal transform や $S_2$ 化を新規な算法とするのではなく、
+本件で二つの完全な開集合と固定した対 $(n,q_5)$ を得たことを用いている。
+上の証明はこの具体的な反復の正当性と停止を自己完結に与える。
+次数付きの場合には、$L_B/B$ を最初の Koszul ホモロジーとしても扱える。
+実際、$F$ に $(-q_5F,nF)$ を対応させると
+\[
+ L_B/B\simeq H_1(n,q_5;B)(37)
+\]
+となる。ここでは $H_1$ は通常の次数付き Koszul 複体を用い、
+重さ $k$ の $F$ は同ホモロジーの重さ $k+37$ に対応する。
+
+\begin{corollary}[固定イデアル商の明示的な停止段数]
+\label{inv:fixed-colon-effective-steps}
+命題\ref{inv:two-chart-denominator-bounds}の記法で、$r=0$ なら
+$R_{k,d}\subset\mathcal C_*$ であり、$r>0$ なら
+\begin{equation}\label{eq:fixed-colon-component-steps}
+ R_{k,d}\subset\mathcal C^{\langle 2r+2d-1\rangle}.
+\end{equation}
+従って、定理\ref{inv:effective-bound}を入力とすると
+\begin{equation}\label{eq:fixed-colon-global-steps}
+ \mathcal C^{\langle18499\rangle}=R
+\end{equation}
+である。重さ58以下の全空間は高々37段で回収される。
+これらは理論上の十分な段数で、当該段階まで実計算したという主張ではない。
+また $I^{18499}R\subset\mathcal C_*$ という全体の導手指数の主張ではない。
+\end{corollary}
+\begin{proof}
+$r=0$ は $n^0R_{k,d}\subset\mathcal C_*$ による。
+$r>0$ とする。$I^{2r+2d-1}$ の生成単項式は、$n$ の指数が $r$ 以上か、
+$q_5$ の指数が $r+2d$ 以上である。
+式\eqref{eq:two-chart-denominator-bounds}から
+$I^{2r+2d-1}R_{k,d}\subset\mathcal C_*$ を得る。
+一般に $I^sF\subset\mathcal C_*$ なら $F\in\mathcal C^{\langle s\rangle}$ である。
+実際、$s=0$ は明らかで、$s>0$ では
+$I^{s-1}(nF),I^{s-1}(q_5F)\subset\mathcal C_*$ と帰納法から
+$nF,q_5F\in\mathcal C^{\langle s-1\rangle}$、従って次段で $F$ を得る。
+
+段数は $2r+2d-1=2(k-d)/3-1\le2\lfloor k/3\rfloor-1$ である。
+定理\ref{inv:effective-bound}の重さ27750以下の全斉次生成元は、
+高々 $2\cdot9250-1=18499$ 段で全て入る。
+各段階が環であるため、その段階は全 $R$ に一致する。
+重さ58以下についても $2\lfloor58/3\rfloor-1=37$ を得る。
+\end{proof}
+
+\begin{proposition}[固定イデアル商の初回と明示的な非正則列]
+\label{inv:fixed-colon-first-step}
+重さ24以下では
+\begin{equation}\label{eq:fixed-colon-first-bounded}
+ (\mathcal C^{\langle1\rangle})_k
+ =(\mathcal C_*[F_{15}])_k\qquad(0\le k\le24).
+\end{equation}
+従って初回の新しい加群方向は重さ15の $F_{15}$ と重さ23の $q_1F_{15}$ だけである。
+特に $\dim(\mathcal C^{\langle1\rangle})_{16}=3<5=\dim R_{16}$ なので、
+この反復も初回では停止しない。
+また $x=nF_{15}=PA_{16}/5$ の $\mathcal C_*/n\mathcal C_*$ における類は非零で、
+$q_5x=0$ である。
+\end{proposition}
+\begin{proof}
+$nF_{15}=PA_{16}/5$ と $q_5F_{15}=560V_{14}W_{14}$ は
+$\mathcal C_{14}\subset\mathcal C_*$ に属するので、$F_{15}\in L_{\mathcal C_*}$ である。
+$F_{15}\notin\mathcal C_*$ と整域での $n$ の消去から $x$ の類は非零である。
+$q_5F_{15}\in\mathcal C_*$ により $q_5x\in n\mathcal C_*$ を得る。
+
+有限範囲の等式は有理数上の全核計算による。
+各 $R_{k,d}$ の基底 $f_j$ を構成し、独立な二つの係数行空間に
+$(\mathcal C_*)_{k+24,d+6}\oplus0$、
+$0\oplus(\mathcal C_*)_{k+13,d+1}$ の全積の列と、
+$(nf_j,q_5f_j)$ の列を並べる。
+行消去により、両方の積が $\mathcal C_*$ に属する組合せを全て求めた。
+全基底に二つの所属証明書を付け、逆順の有理数消去でも階数を確認した。
+$\mathcal C_*$ との差が非零なのは重さ15と23で、いずれも一次元だった。
+上の明示元がそれぞれを張るので、除法加群の全空間が決まる。
+新しい元の最小重さは15であり、二つ以上の新元の積は重さ30以上である。
+一つの新元と基礎環の積は既に除法加群に入るので、重さ24以下では
+その生成環も同じ空間になる。
+再現コードは \texttt{compute\_s2\_completion.py} である。
+\end{proof}
+
+\paragraph{検証と残る課題}
+\texttt{verify\_two\_chart\_completion.py} は新形式の源での不変性と二重次数、
+二つの開集合の全十三座標の復元、残余族の評価を有理数上で確認する。
+二局所化交叉、分母上界、固定イデアル商の停止の証明は本文を正本とする。
+反復の全展開、全体の導手指数の上界、全 $R$ の実用的な最小生成系と全関係式は未決定である。
+有効な段数18499は既存の大域生成上界に依存する粗い保証であり、
+実用的な計算範囲がその大きさになると予測しているわけではない。
