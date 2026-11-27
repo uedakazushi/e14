@@ -1,7 +1,7 @@
 {
   "schema": "e14-current-certificates-v1",
   "date": "2026-11-28",
-  "version": "v0.30",
+  "version": "v0.31",
   "generator_table_binding": {
     "schema": "e14-exact-named-generators-v1",
     "count": 232,
@@ -382,6 +382,126 @@
       "bytes": 110198,
       "compressed_sha256": "ec7e71d3c0232f921e9188257ffb60ca9632ed8b21f6d74014439b728f6432ab",
       "sha256": "58e89c1e23f01e1cc6372a4bcfa857a8608aa8d1d062e24aae1ee51ec83492d3"
+    },
+    {
+      "file": "pure-odd-P8-module.json",
+      "archive": "pure-odd-P8-module.json.gz",
+      "scope": {
+        "module_generators": 41,
+        "minimal_relations": 76,
+        "relation_terms": 20988,
+        "max_generator_weight": 69,
+        "max_relation_weight": 129,
+        "checked_through_weight": 165,
+        "complete_P8_module_presentation": true
+      },
+      "independent_verification": {
+        "status": "PASS",
+        "checker": "scripts/verify_pure_odd_module.py",
+        "scope": "全76源ZZ恒等式、八パラメータの独立QQ核復元、117以下全生成、165以下全核、13新関係重さのQQ最小性。停止上界165はP23のd=0 Koszul成分と本文のTor完全列から得る。",
+        "seconds": 27.309
+      },
+      "input_sha256_fields": {
+        "input_files.generators": "inputs/generators.json",
+        "input_files.parameter_quotient": "even-parameters.json"
+      },
+      "compressed_bytes": 1113621,
+      "bytes": 2764832,
+      "compressed_sha256": "d9b5fdf3e145d17f508fbbc7f3e60fe661247e00e2604a45e0e8ea6d84b0ae85",
+      "sha256": "811f2b81d980d24e0f5aef9b832cdcc59649719aa164561ad79e318cdeae872e"
+    },
+    {
+      "file": "pure-odd-Ag-relations.json",
+      "archive": "pure-odd-Ag-relations.json.gz",
+      "scope": {
+        "module_generators": 15,
+        "relations": 220,
+        "relation_terms": 7105,
+        "max_relation_weight": 105,
+        "checked_through_weight": 129,
+        "complete_Ag_module_presentation": true,
+        "relation_minimality_claimed": false
+      },
+      "independent_verification": {
+        "status": "PASS",
+        "checker": "scripts/verify_pure_odd_relations.py",
+        "scope": "元九変数で係数基底と全220源ZZ恒等式を再構成し、129以下の全核を独立検算。220関係の最小性は未主張。",
+        "seconds": 62.1
+      },
+      "input_sha256_fields": {
+        "input_files.generators": "inputs/generators.json",
+        "input_files.module": "inputs/even-module.json",
+        "input_files.odd_parameter_certificate": "pure-odd-P8-module.json"
+      },
+      "compressed_bytes": 34922,
+      "bytes": 171677,
+      "compressed_sha256": "6d869431fa7aded04794e08f0df9b1ce83a1c893ff424361dbd9a90b314b8c40",
+      "sha256": "8313dfe8d0a6c2b00f4ceac1372cc9509b0e867b9518913d1ea7c565337499ca"
+    },
+    {
+      "file": "pure-octic-full-ring.json",
+      "archive": "pure-octic-full-ring.json.gz",
+      "scope": {
+        "algebra_generators": 32,
+        "minimal_relations": 342,
+        "relation_terms": 11130,
+        "max_generator_weight": 51,
+        "max_relation_weight": 102,
+        "checked_through_weight": 108,
+        "complete_algebra_presentation": true
+      },
+      "independent_verification": {
+        "status": "PASS",
+        "checker": "scripts/verify_pure_octic_ring.py",
+        "scope": "32元の導分・次数、全342源ZZ恒等式、108以下全核、18新関係重さのQQ最小性。停止108は36変数の完全表示からの斉次消去による。",
+        "seconds": 17.812
+      },
+      "input_sha256_fields": {
+        "input_files.generators": "inputs/generators.json",
+        "input_files.even_algebra": "pure-octic-algebra.json",
+        "input_files.odd_relations": "pure-odd-Ag-relations.json",
+        "input_files.odd_products": "odd-products.json"
+      },
+      "compressed_bytes": 43966,
+      "bytes": 215233,
+      "compressed_sha256": "a9bf91447eebdb0d3fced5b2391f33798c227f39d04c64720c8622db08507954",
+      "sha256": "9f724f183f815b9f91b01803b4b47a759d56b98c8e7c32169f20ef9f52888f99"
+    },
+    {
+      "file": "mixed-linear-free.json",
+      "archive": "mixed-linear-free.json.gz",
+      "scope": {
+        "T7_free_rank": 210,
+        "max_free_basis_weight": 100,
+        "checked_through_coefficient_degree": 21,
+        "checked_through_weight": 130,
+        "sum_component_dimensions": 25189,
+        "Ag_minimal_generators": 42,
+        "Ag_rank": 6,
+        "Ag_presentation_kernel_T7_free_rank": 1260,
+        "Ag_relation_weight_bound": 130,
+        "P8_minimal_generator_count": 162,
+        "P8_minimal_first_relation_count": 162,
+        "P8_t0_weight": 82,
+        "P8_t1_weight": 142,
+        "Ag_kernel_relation_coefficients_constructed": false,
+        "P8_minimal_differential_coefficients_constructed": false
+      },
+      "independent_verification": {
+        "status": "PASS",
+        "checker": "scripts/verify_mixed_linear_free.py",
+        "seconds": 68.643,
+        "scope": "T7自由210の全21源minorと独立character次元、パラメータQQ復元。P8零ファイバーの九作用を独立再構成し、非最大のe=11,12,13は源minorのQQ解法とFraction消去でrank9,10,9を確認。全最小Betti数162対162、全A_g関係上界130。A3のHilbert分子の負係数も独立整数検算。全微分・1260関係の係数は未構成。"
+      },
+      "input_sha256_fields": {
+        "input_files.generators": "inputs/generators.json",
+        "input_files.module": "inputs/even-module.json",
+        "input_files.pure_octic": "pure-octic-module.json"
+      },
+      "compressed_bytes": 174134,
+      "bytes": 1271824,
+      "compressed_sha256": "001cbb67a49cd6f2ba58f127ab44f2a661fab381ac52d8f21363bca7ce4198e3",
+      "sha256": "3d18df8760dce41e976ebbb34ec75ad3692566dc222f67faa17511257620bdec"
     }
   ]
 }

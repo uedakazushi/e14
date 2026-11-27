@@ -2,7 +2,7 @@
 
 Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 
-2026-11-28 / v1.28。研究草稿・計算資産。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
+2026-11-28 / v1.29。研究草稿・計算資産。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
 
 **最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読む。**
 対象は `P=U⊕E6(-1)` 偏極K3曲面と、直交補格子 `Q=2U⊕E8(-1)⊕A2(-1)` の保型形式環。
@@ -35,6 +35,10 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 | 元23式上の全最小加群生成族 | Aは元23式上で最小214元、最大重さ66・係数総次数11で生成される。低58の210に純八次60の3類、66の1類を加える。全136/t29の395成分・87128次元を有限QQモデルで認証し、追加二成分のQQ階数29/26・38/37で最小性を確認。 |
 | 全奇数積の具体的な表示 | 全103奇数元の5356対をQQで表示し、元15変数の整数恒等式として全式を独立検算した。101二重次数ブロック、全1341512項、最大重さ102。Jの103生成式も含む。全Aの関係と全Mの加群関係は残る。 |
 | 純八次偶数部分の完全表示 | A_gは21最小生成元・105最小関係、最大関係重さ108。P8上の28×28全最小自由表示、明示七元HSOP上の35自由基底・最大重さ78、a=-114も確定。全源恒等式、全Hilbert恒等式、行列式、120以下の全核とQQ最小性を独立検算した。 |
+| 純八次全環の完全表示 | R_gは32最小生成元・342最小関係、最大関係重さ102。全11130項を保存。M_gはP8上41最小元・76最小関係（最大129）、A_g上15元・220関係（最大105、220の最小性は未主張）。既知105偶数関係・120奇数積と組み立て、四偶数元を消去する。 |
+| 混合一次部分の構造 | A_1=⊕_e A_(1,e)はA_g上階数6・最小42生成の非自由な最大CM加群。T7上の明示210自由基底（最大100）を重さ130まで認証。42元の関係核はT7上自由階数1260・最大130で、全A_g関係の生成上界130。P8上の最小Betti数は162対162、t0=82・t1=142。1260関係および162×162最小微分の全係数は未構成。 |
+| 混合二次部分の理論 | A_2はA_g階数21の最大CM加群。T7上自由階数735・最高重さ116で、全自由シフトを全Hilbert有理式から決定した。735具体的自由基底の構成は未実施。 |
+| 固定した高い係数次数の障害 | A_3=⊕_e A_(3,e)のT7 Hilbert分子はe=22で−1、23・24で−3なので非CM。全AのCM性とは異なる主張であり、固定次数の自由性を一律に仮定できない。 |
 | 全次数の最小生成族と全関係上界 | Rは232元・最大重さ51、Aは153元・最大重さ54、Mは103個のA加群元・最大重さ51で最小生成される。J=q5Mも103元・最大重さ64。指定した生成族の全関係上界はR168・A166・M171・J184。232変数S上の射影次元は230、最終自由加群はS(−6632)で、その前十段もKoszul尾部で決まる。全関係式・全syzygyの算出を意味しない。 |
 | 完全表示した部分環 | Gr(2,8)の28元70式、二次整閉包CとS4,S5、全P-chartの有限正規化と導手を具体化。42最小元の有限双有理基礎環Bredの全核は84入力式の飽和で指定。飽和と全正規化の展開は未実行。 |
 | 保持する障害・具体例 | C14はR1だが非S2。P根基除算第二段階≤24にも重さ16の不足が残る。固定十元を含むHSOPの和≥1204で、全自由基底を使う方法は生成136を改善しない。二次共役はRを保たない。 |
@@ -48,7 +52,7 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 
 次の中心課題は、混合係数を含むAの全関係とMの全A加群関係の構成である。`odd:parity-presentation-assembly` に従い、Aの153変数での全関係を166以下、Mの103元での全A関係を171以下で構成する。全5356個の奇数積表示は完成済みであり、この二つの入力が揃えばA⊕Mの256変数表示が得られる。追加24偶数元は奇数対の積なので消去でき、232変数表示へ降りる。初期構成の上界171と表示変更から得た上界168を区別し、完全な斉次表示を得た後に168を越える冗長な関係を落とす。
 
-重さ168だけで232変数の単項式は215,958,656,370個あるため、全単項式の一律列挙は計算量の障害を持つ。係数二重次数、七式商の実基底、元23式上の加群構造と既知58以下の関係を使って圧縮する。有限体の基底証明書から有理関係の係数を無検証で読み取らず、QQでの復元・パラメータ倍の持ち上げ・源恒等式の検査を行う。Rの各重さの全核・最小関係・一次syzygyの明示計算は58までである。全奇数積の具体化は完成し、純八次偶数部分A_gでは21元・105最小関係による全表示を得た。A_gの105関係と七元HSOP上の35自由基底を既知の入力とし、五次係数次数正の関係ブロックと七式商からの持ち上げを進める。
+重さ168だけで232変数の単項式は215,958,656,370個あるため、全単項式の一律列挙は計算量の障害を持つ。係数二重次数、七式商の実基底、元23式上の加群構造と既知58以下の関係を使って圧縮する。有限体の基底証明書から有理関係の係数を無検証で読み取らず、QQでの復元・パラメータ倍の持ち上げ・源恒等式の検査を行う。Rの各重さの全核・最小関係・一次syzygyの明示計算は58までである。全奇数積の具体化に加え、純八次全環R_gの32元・342最小関係による全表示を得た。混合一次A_1はT7上210自由基底が明示でき、42生成元の関係核はT7上自由階数1260・最大重さ130となる。次にはこの1260関係の係数をQQで復元して源恒等式で検査し、A_g係数の最小関係を選ぶ。P8上の162対162の全Betti数も確定したが、微分行列の全係数とは区別する。A_2は理論的にT7自由735・最高116であるが、その具体的基底は未構成である。A_3は非CMであり、固定した全五次係数次数に自由性を仮定しない。
 
 Aの全P23加群生成系214個・最大重さ66が確定し、A7の加群関係は七式の正則性によりAの関係へ持ち上がる。M側には別に35次元（重さ33〜55）のTor1補正があり、商の関係の持ち上げと共に保持する。これは最小関係35個の追加を意味せず、既存の低関係を選択したP23表示へ変換して像を確認する必要がある。
 
@@ -147,6 +151,21 @@ python scripts/verify_odd_eleven_quotient.py --generators /tmp/e14-certified/inp
 
 上の直接生成コマンドは、認証済みの全136/135の表現族を指定する。`--extra-b8` は従来のモデルと座標の後に異なるb8特殊化を追加し、`--fiber-workers` はQQモデルの構築だけを並列化する。任意の `--basis-proposals` は保存語を提案として読み、現在の下位基底から画像を再計算し、新しいminorが非零の場合だけ高次数基底に採用する。低奇数では旧像のspanningを仮定せず、全種と残る積を調べる。提案ファイルを使わない上の実行でも同じ全生成判定を再現でき、独立checkerには提案ファイルは不要である。`compute_fiber_quotient.py` の既知語再評価は同梱の `even-seven.json` から再生成でき、専用の旧評価証明書を必須入力としない。
 
+純八次奇数加群と全環、および混合一次の自由基底・全最小Betti数は次で生成・検査する。最初に上の `restore_certificates.py` で現行入力を展開する。保存証明書の検査だけなら `verify_` の行を使う。全核の有限停止上界は主稿の証明を入力とし、checker単独が外部の構造定理まで形式証明するわけではない。
+
+```bash
+python scripts/compute_pure_odd_module.py --generators /tmp/e14-certified/inputs/generators.json --parameter-quotient /tmp/e14-certified/even-parameters.json --output /tmp/e14-pure-odd-P8-module.json
+python scripts/verify_pure_odd_module.py --generators /tmp/e14-certified/inputs/generators.json --parameter-quotient /tmp/e14-certified/even-parameters.json --certificate /tmp/e14-certified/pure-odd-P8-module.json --output /tmp/e14-pure-odd-P8-check.json
+python scripts/compute_pure_odd_relations.py --generators /tmp/e14-certified/inputs/generators.json --module /tmp/e14-certified/inputs/even-module.json --odd-parameter-certificate /tmp/e14-certified/pure-odd-P8-module.json --output /tmp/e14-pure-odd-Ag-relations.json
+python scripts/verify_pure_odd_relations.py --generators /tmp/e14-certified/inputs/generators.json --module /tmp/e14-certified/inputs/even-module.json --odd-parameter-certificate /tmp/e14-certified/pure-odd-P8-module.json --certificate /tmp/e14-certified/pure-odd-Ag-relations.json --output /tmp/e14-pure-odd-Ag-check.json
+python scripts/compute_pure_octic_ring.py --generators /tmp/e14-certified/inputs/generators.json --even-algebra /tmp/e14-certified/pure-octic-algebra.json --odd-relations /tmp/e14-certified/pure-odd-Ag-relations.json --odd-products /tmp/e14-certified/odd-products.json --output /tmp/e14-pure-octic-full-ring.json
+python scripts/verify_pure_octic_ring.py --generators /tmp/e14-certified/inputs/generators.json --even-algebra /tmp/e14-certified/pure-octic-algebra.json --odd-relations /tmp/e14-certified/pure-odd-Ag-relations.json --odd-products /tmp/e14-certified/odd-products.json --certificate /tmp/e14-certified/pure-octic-full-ring.json --output /tmp/e14-pure-octic-full-ring-check.json
+OPENBLAS_NUM_THREADS=2 python scripts/compute_mixed_linear_free.py --generators /tmp/e14-certified/inputs/generators.json --module /tmp/e14-certified/inputs/even-module.json --pure-octic /tmp/e14-certified/pure-octic-module.json --exact-blas --output /tmp/e14-mixed-linear-free.json
+OPENBLAS_NUM_THREADS=1 python scripts/verify_mixed_linear_free.py --generators /tmp/e14-certified/inputs/generators.json --module /tmp/e14-certified/inputs/even-module.json --pure-octic /tmp/e14-certified/pure-octic-module.json --certificate /tmp/e14-certified/mixed-linear-free.json --output /tmp/e14-mixed-linear-free-check.json
+```
+
+混合一次の独立検算は68.643秒で全PASSした。検査は、全e≤21の210自由基底の源minorと、P8最小Betti数を決める零ファイバー乗法を扱う。特にe=11,12,13の非最大階数はQQで検査する。出力は162×162微分や1260自由関係の全係数を含まない。A_3の非CM障害は同checkerの独立な整数character計算で検査する。
+
 各証明書の次数範囲と独立検算の状態は `certificates/manifest.json` に記載する。`even-direct.json` は偶数136・総次数29以下の全395成分、`odd-direct.json` は奇数135・総次数28以下の全372行を持ち、後者の高297成分が全生成判定を担う。両方とも全モデル・保存語・小行列式の独立整数検算済みである。圧縮サイズとSHA256はmanifestを正本とする。保存証明書の検査には上のcheckerの `--certificate` をそれぞれ `/tmp/e14-certified/even-direct.json` と `/tmp/e14-certified/odd-direct.json` へ変更する。七式・十一式の別経路の入力hashも同梱資料と一致する。圧縮ファイルの整合性確認、数学的な階数の独立再検算、生成処理内の検算は区別する。
 
 奇数積は次で再生成・独立検算する。保存積表は全5356対・1341512項を重複なく持つ。全式を元15変数の整数多項式として検査し、関係の係数を有限体から無検証で推定しない。全係数表を現行入力へ照合して回収し、今回の独立再検算は107.593秒でPASSした。全5356係数の生成処理自体を今回再実行したわけではない。
@@ -214,4 +233,4 @@ GitHub認証を伴う保存は接続済みコネクタからも行える。CLI�
 
 重さ58までの生成元・関係・syzygy、局所chart、零錐、境界加群などの既存QQ計算と再現コードを保持する。今回、大規模な全関係・全syzygy計算を再実行したわけではない。個別の検証範囲、独立照合と環境上の制約は研究ノートを参照する。
 
-偶数136・奇数135までの有限判定とその独立整数検算は完了した。全生成族の最小性は既知58以下のQQ非分解性にも依存する。全Rについて58を越える全関係・全syzygy、Jの全加群表示、C*からの正規化の全反復、det全表示は未構成である。純八次偶数部分は全有限表示まで完成しているが、混合係数を含む全Rについて全生成の完了を全有限表示の完成とはしない。最新の組版結果、非致命的なTeX環境の診断、未実施の形式検証は研究ノートに記す。PDF・SyncTeXはbuild/に生成し、Gitでは追跡しない。
+偶数136・奇数135までの有限判定とその独立整数検算は完了した。全生成族の最小性は既知58以下のQQ非分解性にも依存する。全Rについて58を越える全関係・全syzygy、Jの全加群表示、C*からの正規化の全反復、det全表示は未構成である。純八次全環R_gは32元342最小関係の全有限表示まで完成しているが、混合係数を含む全Rについて全生成の完了を全有限表示の完成とはしない。最新の組版結果、非致命的なTeX環境の診断、未実施の形式検証は研究ノートに記す。PDF・SyncTeXはbuild/に生成し、Gitでは追跡しない。
