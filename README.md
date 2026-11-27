@@ -27,7 +27,7 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 | 境界の追加元と完全表示 | 源で h=70000c²a5³H D16² と因数分解し、Rの四つの境界素因子と付値を決定。Z54=30n24 T30 と分解し、S5=S3[T30]を29元・71式で完全表示した。C⊊S4⊊S5⊊Rで、RはS5上も非有限。S3[V14,W22]は30元・73式で完全表示されるが非正規である。 |
 | 広い開集合での全表示と正規化 | L26=D16(8c²a4−5a5b7)を明示し、R_P=S4_(Pn)[L26]をS3_(Pn)上の二元・二式で完全表示。q1Pn上では有限正規化と導手(q5,d40)=q5Rを決定。q1を逆にしない範囲では実際のA¹ファイバーがあり非有限。S4,S5の非正規性を重さ58の積分元Theta58で示した。 |
 | 全環を回収する有限な基礎環 | Bfin=S3[元の23零錐形式]は重複を除いて高々47元・最大重さ42。RはBfin上有限で、Frac Bfin=Frac RなのでRはその正規化。J14=2880q1 B+rhoにより分数体の等式を証明した。Bfinの全関係と正規化の実計算は未完成であり、Rの生成元数上界47を意味しない。 |
-| 二次座標と境界の分母 | 既知の源生成元を1,Bと1,Z54の二次基底へ変換する厳密算法を実装。q5付値を局所冪零微分deltaの次数で正確に求める補題を証明。重さ24以下69元の復元・重さ・両基底表示と全276係数のq5付値をQQで照合した。 |
+| 二次座標と境界の分母 | 既知の源生成元を1,Bと1,Z54の二次基底へ変換する厳密算法を実装。q5付値を局所冪零微分deltaの次数で正確に求める補題を証明。既知232元すべてをQQで表示し、K=Frac S3内18元、両係数共通分母の最大指数はB基底で(12,6,14)、Z54基底で(11,6,15)。69元の全係数・276付値を別実装で照合。二次共役はRを保たない。 |
 | 全Hilbert級数・深さ | 三つの外側留数から全次数の有理式を決定。Krull次元13、`H²_(R_+)(R)=C(-3)`、頂点での深さは正確に2。偶数部分AはCohen–Macaulayだが非Gorensteinで、a不変量は−156、typeは少なくとも321。 |
 | 標準加群・因子類群 | `ω_R=N(-156)`、`ω_A=N_even(-156)` を加群として証明。`Cl(R)=Cl(A)=Z`、標準類は生成元の−27倍・−26倍。両環は頂点で非Q-Gorenstein。 |
 | 全指標環の標準加群 | `𝒜=A(Γ₀)` は `ω_𝒜≅𝒜(12)` を満たすquasi-Gorenstein環で、頂点の深さは2。Cohen–MacaulayでもGorensteinでもない。 |
@@ -94,7 +94,7 @@ python scripts/verify_scroll.py
 python scripts/verify_plucker.py --invariants /tmp/e14-invariants.json
 python scripts/verify_boundary_models.py
 python scripts/compute_even_module.py --invariants /tmp/e14-invariants.json --max-weight 58 --extend-even-kernels --extend-odd-kernels --algebra-indecomposables --generators-output /tmp/e14-generators.json --coordinate-output /tmp/e14-kernel-coordinates.json --output /tmp/e14-even-module.json
-python scripts/compute_quadratic_coordinates.py --invariants /tmp/e14-generators.json --max-weight 24 --output /tmp/e14-quadratic.json --summary /tmp/e14-quadratic-summary.md
+python scripts/compute_quadratic_coordinates.py --generators /tmp/e14-generators.json --max-weight 58 --output /tmp/e14-quadratic.json --summary /tmp/e14-quadratic-summary.md
 python scripts/compute_boundary_module.py --invariants /tmp/e14-generators.json --max-weight 48
 python scripts/extend_presentation.py --invariants /tmp/e14-invariants.json --generator-extension /tmp/e14-even-module.json --max-weight 58 --first-syzygies --output /tmp/e14-presentation.json
 ```
@@ -137,6 +137,7 @@ Luna、Stacks、CayleyのTable87、OliveのTheorem5.7とTable10を一次資料�
 零錐を切る元の23式と代替23式、十元正則列と九元目・十元目の最小重さ30・36の証明、最小分解による136/272の上界を独立に点検した。層ごとの式・核・積・Gröbner基底、商の成分を検出する制限式とJacobianを有理数上で再検算した。新しい三次元成分の全像・唯一の関係、十一元目の最小重さ48と、三項の固定式の全成分上での非消滅を論理点検した。第三層の原始性・特殊化とmod11のBézout恒等式、第五層の素イデアルによる次元論も独立に確認した。四つの原像の制限定数、第三層の因子を除く係数、第五層の共通零点の次元評価も独立に検算した。
 重さ0〜56の核・積と全偶数重さのA・加群商を再開なしで通し計算し、全232生成元の係数・各商の全行の一致を確認した。57・58は同じ生成元表に結び付けて再開し、別列挙・独立実装D・逆順QQ核で全10ブロックを照合した。q58=5の全T係数による独立検算と五代表のA内での分解も確認した。関係は40以下の入力を全て再検証した上で41〜58を再計算し、全47339本・最小11973個を得た。57・58の下位関係の階数は6129・7983、最小関係は926・912である。一次syzygyの標準順での全係数基底・下位像・最小商は58まで直接再生成し、全係数の恒等式と復元を確認した。58の核4275次元は、12258列と像の階数7983の差からも確定する。独立な下位倍の係数行列184列・339列の階数184・338から、57・58の最小一次syzygyは2942・3937個、二次syzygyは57以下で零・58で一次元と分かる。重さ56までの標準順・逆順の全核比較に加え、今回の58までの通し出力と既存56までの係数表について、全生成元・全関係・最小関係・全一次syzygy・最小代表の係数と順序が一致した。核の自由座標補題と小範囲の実装同値性、明示transvectant、低次Plücker関係の最小性も点検済みである。
 Gr(2,8)部分環の全生成式、28個の小行列式、70関係、13関数のJacobian、二次方程式と全slice座標の復元、非有限性を示すA¹族を検算した。q5を逆にしたRとslice環の一致により分数体の比較を正当化し、二次判別式の非平方性、h上の局所完全表示、整閉包との比較を独立に論理点検した。さらにS3のUFD性、G134の既約性と平方類、Y67の源恒等式、二次整閉包補題、CとS4の完全表示を独立に点検した。これらの具体的構成の新規性は未確認である。
+境界の源恒等式・重さ・scroll核・L26の全局所二式・Theta58の整関係・非有限A¹族とJ14係数を独立検算した。有限基礎環、flat base change、局所表示、正規化と導手の証明も独立点検した。二次座標は全232元についてQQで計算し、全13座標の復元、重さ、基底変更を確認。源Dと二重次数を別に確認し、同じ算術本体の再現コードと69元の全係数を比較した。全232元の処理は約18.3分、係数出力は約18 MBで、再生成できるため追跡しない。大きな関係・syzygy計算は今回追加で繰り返していない。
 外部解析・不変式理論の定理を計算や形式証明器で証明したとは扱わない。
-現行稿v0.13の追加箇所を組版確認中。直近の組版済み稿では99頁・201ラベル・25文献を確認した。PDFとSyncTeXの出力先はbuild/である。VS Code UIからのビルド・前方逆方検索は未実施。
+現行稿v0.13をLuaLaTeX/latexmkで108頁に組版した。追加した本文とその前後、要旨・目次・文献を画像として確認し、はみ出し・重なりを認めない。既存本文は前回の99頁版で全頁確認済みで、今回は全108頁の再目視は行っていない。217ラベル・26文献について重複ラベル、参照切れ、未解決の引用はなく、Overfull警告もない。PDFとSyncTeXの出力先はbuild/である。VS Code UIからのビルド・前方逆方検索は未実施。
 形式証明器およびVS Code UIからの操作は未実施。TeX環境と残る非致命的な診断は研究ノートに記す。

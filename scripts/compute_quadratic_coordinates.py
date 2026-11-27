@@ -225,6 +225,27 @@ def short_examples():
         'F24_3':Pair(u7)}
 
 
+def verify_conjugation_obstruction():
+    """The field involution sends E14 outside the polynomial T chart."""
+    from verify_plucker import construct_source
+    a,b,c,q,v,_=construct_source()
+    sl={c:1,b[7]:0}
+    x=q[0].subs(sl);Q2=q[1].subs(sl);U2=v[1].subs(sl)
+    r0=7*a[3]**2-a[4]*(Q2+56*a[2])/4-5*a[5]*U2/8
+    alpha_source=sp.Rational(30,7)*a[5]
+    beta_source=sp.Rational(72,5)*a[4]**2/a[5]-12*a[3]
+    assert sp.cancel(beta_source/alpha_source
+                     -14*(4*a[4]**2+x)/(25*a[5]**2))==0
+    cleared=sp.expand(50*a[5]**2*r0-7*x*(4*a[4]**2+x))
+    sp.Poly(r0,*(a+b[:7]),domain=sp.QQ)  # raises if a coordinate denominator remains
+    assert sp.expand(cleared.subs(a[5],0)+84*a[4]**4)==0
+    return {'chart':'normalized T coordinates c=1,b7=0',
+            'trace_formula':'Tr(E14)=2*r0-7*q1*(4*a4^2+q1)/(25*a5^2)',
+            'cleared_trace_mod_a5':'25*a5^2*Tr(E14) mod a5 = -84*a4^4',
+            'exact_pole_order':2,'source_identity_verified':True,
+            'consequence':'The involution of Frac(R)/Frac(S3) does not preserve R.'}
+
+
 def calculate(input_path,maximum,progress=True):
     start=monotonic()
     raw=input_path.read_bytes();data=json.loads(raw)
@@ -236,6 +257,7 @@ def calculate(input_path,maximum,progress=True):
     selected=[g for g in data['generators'] if g['weight']<=maximum]
     for generator in selected:verify_source(generator)
     coords=coordinates();verified=verify_coordinates(coords)
+    conjugation_obstruction=verify_conjugation_obstruction()
     if progress:
         print({'phase':'coordinates','seconds':round(monotonic()-start,3),
                'coordinate_round_trip_verified':verified},flush=True)
@@ -281,6 +303,7 @@ def calculate(input_path,maximum,progress=True):
             'coordinate_round_trip_verified':verified,
             'all_weights_and_Z54_basis_changes_verified':True,
             'short_normalized_examples_verified':examples_verified,
+            'conjugation_obstruction':conjugation_obstruction,
             'denominator_order':'q5,P,n; rational constants are units',
             'scope':'Exact reduced coefficient denominators at the three global primes q5,P,n. '
                     'The q5 order is computed by locally nilpotent differentiation on the q1 big cell. '
