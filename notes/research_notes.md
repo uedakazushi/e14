@@ -1,6 +1,6 @@
 # E14：現在有効な研究ノート
 
-2026-11-27 / v0.16。入口は [研究方針](../00_research_plan.md)。
+2026-11-27 / v0.17。入口は [研究方針](../00_research_plan.md)。
 証明の正本は [主原稿](../papers/e14.tex) とその分割節。ここには論文に重複しない着手情報、障害、検証範囲を置く。
 
 ## 1. 主張の依存と次の作業
@@ -21,7 +21,9 @@
 | 有限双有理な基礎環 | Bfin=S3[元23式]は46最小元。零錐を縮小したBred=S3[15式]は42最小元・最大重さ42で、全Rはその有限正規化。零錐の冪所属、16省略反例、全積のQQ階数を確認 | `inv:finite-birational-base`, `inv:finite-base-reduced`, `inv:finite-base-minimal` |
 | 基礎環の全核の指定 | Bredの42変数に対する70Plücker式・13一次式・1二次式の84入力をq1q5Pnで飽和すると全関係を得る。核の同定は証明、飽和GBと正規化の全展開は未実行 | `inv:finite-base-saturation` |
 | 全高さ一素点の正規化 | C14_(q1q5)=R_(q1q5)、C14_(nq1G22)=R_(nq1G22)。P上と合わせR1、三局所化の交叉はR。F15非所属からC14は非S2。局所恒等式・有限加群の論理を独立点検 | `inv:boundary-q5-normalization`, `inv:boundary-c-normalization`, `inv:two-weight14-R1` |
-| 根基除算の停止と初段 | PR根基、B/PB被約とB=Rが同値。根基除算は有限停止。第一段階は重さ24まで全計算・独立源D行列監査。F15は二段目。N≥2、上界・全反復は未計算 | `inv:P-reduced-normalization-criterion`, `inv:radical-division-termination`, `inv:radical-division-first-step` |
+| 根基除算の停止と第二段階 | PR根基、B/PB被約とB=Rが同値。第一・第二段階を重さ24まで決定。F15とG17は第二段階の追加方向で、Y16はなお入らずP導手指数N≥3。全反復は未計算 | `inv:P-reduced-normalization-criterion`, `inv:radical-division-termination`, `inv:radical-division-second-step` |
+| 二chartと固定colon | 50指定元のC*でR=C*_n∩C*_q5。B=Rと(nB:q5)=nBは同値。初回≤24を厳密計算。18499段は粗い理論上界で実行済み段数ではない | `inv:two-chart-completion-base`, `inv:fixed-colon-completion` |
+| 奇数部分の根基イデアル表示 | J=√(q5²A)=q5 R_odd、R=A⊕q5^{-1}J、J²⊂q5²A。源での短い証明を独立点検。Jの全加群表示と新規性は未確定 | 本ノート「偶数部分と一つの根基イデアルからの再構成」 |
 | 低重さの整関係 | V14はBred[U14]/Bred[E14]上正確に三次、C14は各上で最小三加群元。Bred加群元≥13、Bred14外の全R14のモニック次数≥6。F15はC14上二次 | `inv:weight14-mixed-cubic`, `inv:weight14-uniform-monic-obstruction`, `eq:F15-monic-quadratic` |
 | 二次座標と分母 | q5付値のdelta次数公式を証明。既知232元をQQで表示、K内18元。B/Z54の最大共通分母指数は(12,6,14)/(11,6,15)。69元・276係数は別に照合した。全生成性の検査とは別 | `inv:quadratic-coordinate-profiles`, `inv:q5-denominator-valuation` |
 | Hilbert級数 | sl2定数項を三留数で評価した全次数の有理式 | `inv:hilbert`, `inv:hilbert-rational` |
@@ -46,7 +48,7 @@
 ### 現在の核心
 
 周期比較が完成したため、係数環の計算は保型形式環の計算として解釈できる。
-現在の核心は、42最小元の有限基礎環Bredから二元拡大C14を経て、余次元二以上のS2障害を解消することである。C14は全高さ一素点でRと一致し、全RはP、q1q5、nq1G22による三局所化の交叉となる。第一根基除算環を重さ24まで計算し、F15が正確に二段目に入ることを確認した。全生成元と全関係イデアルの展開は残る。巨大な有限生成族と偶数環の重さ136・272上界は停止保証として保持する。
+現在の核心は、全n-chartと全q5-chartを回復するC*を含む有限中間環Bについて、固定colon `(nB:q5)=nB` を全次数で証明することである。既知232元の生成環B58はC*を含むため、この判定の具体的な候補になる。B58の58以下の全生成は既知だが、全次数の生成性・全核は未決定である。補助経路として、偶数環Aと一つの根基イデアルから奇数部分を復元する下記の補題を使う。中間環のS2化と、全Rの深さ2・非CM性を混同しない。構造結果の公表準備は全最小表示の完成と並行させる。
 理論上の生成上界27750は得たが、実用的な計算には全Hilbert級数による完全性の判定を併用する。
 `H2` の `u²` と `H6` の `c=単元·u`、それぞれのHodge符号の違いは本文で処理した。
 全Noether–Lefschetz層の可算和をHartogsの除外集合とせず、閉代数的な係数側のincidence集合と、周期側の局所有限な鏡の交差を用いる。
@@ -82,6 +84,54 @@ Sakai2026の二元四次式・六次式の194生成元は別の環であり転�
 Rは次元13で、Hilbert有理式の無限遠の多項式部分が正の `t³` である。奇数次元のCM環が斉次パラメータ多項式環上で有限自由なら、無限遠の最高係数は負になるため、RはCMではない。偶数部分は正則多項式環のSL2×Gm不変式環としてCMである。この部分の標準加群のHilbert級数は `−H_even(t⁻¹)`、初項は `t^156+t^158+2t^160+3t^162` なので、a不変量は−156であり、偶数部分はGorensteinではない。標準加群の同定と境界加群の計算から、typeの下界は321となる。全環にHironaka自由分解を仮定する計算方針を採らない。
 
 GHS2007の体積公式を係数環と独立に適用すると、Γの体積は `691/10329880264704000` で、次元漸近の `k^12/12!` の係数は `691/5164940132352000` となる。Hilbert有理式から求める係数と厳密に一致するが、低次元・関係式・周期同定をこれだけで決定できるわけではない。
+
+### 全生成の判定候補と計算規模
+
+重さ58以下の232非分解元の生成環をB58とする。C*の50指定元は重さ48以下なのでB58に属する。従って本文の二chartと有限性から、B58は有限双有理、R1で、全Rはそのnとq5による二局所化の交叉となる。本文の固定colon判定はそのままB58へ適用できる。
+
+58以下のcolon消失はB58の定義と既存計算から自動であり、新しい完了証明ではない。59以上の最初の不足を源で調べるだけでも、nfとq5fの分子には重さ83と72以上の積空間が現れる。C*の24以下の検算が約4秒だったことから、この検査も軽いとは推論しない。既知関係による積空間の圧縮、二重次数、23零錐式上の有限加群を先に利用する。
+
+全Hilbert有理式から、次の同次元を得る。136以下については独立なsl2指標展開とも一致した。
+
+| 重さk | dim R_k（偶数kではdim A_k） |
+| --- | ---: |
+| 58 | 2369 |
+| 100 | 108393 |
+| 136 | 1273059 |
+| 272 | 677051227 |
+
+偶数重さ0〜136の次元和は10160790である。これらは全環のベクトル空間次元で、最小生成元数や最小関係数ではない。再現は scripts/verify_hilbert_rational.py の rational_coefficients(272) と scripts/verify_hilbert.py の hilbert_coefficients(136) を使う。生成136・関係272は有限停止の保証として有用だが、全同次基底を逐一保存する実装方針にはしない。
+
+全核の証明には、候補関係式が源で消えることだけでは不十分である。例えば候補商のHilbert級数がRと一致しても、源への写像に核と余核が同時に残る可能性がある。実際の候補部分環への単射（全関係の同定）を別に保証した全有理式比較、または正確な環表示に対する全colon等式を完成証明書にする。B58の偶数部分には奇数生成元同士の積も必要であり、Rの偶数非分解元だけから作る環とは区別する。
+
+### 偶数部分と一つの根基イデアルからの再構成
+
+**状態：既存の源表示から導出した補題。** 以下の短い代数的証明を独立に論理点検した。新規性、Jの具体的な全加群表示、生成次数の上界は未確認・未決定である。主稿の全表示が完成したという主張ではない。
+
+B0=C[a0,…,a5,b0,…,b8]、C0=ker(D|B0)とし、主稿の第二次数ellを用いる。記号C0はこの段落だけの核環で、Plücker部分環の整閉包Cと区別する。主稿の還元群表示から
+
+\[
+A=(C_0)_{\ell=0},\qquad M=R_{\mathrm{odd}}=c(C_0)_{\ell=-1},\qquad c^2=b_8.
+\]
+
+\[
+H=2a_5b_4-2a_4b_5+3a_3b_6-7a_2b_7+28a_1b_8,
+\quad q=q_5=560cH,\quad \delta=q^2=560^2b_8H^2\in A_{26}.
+\]
+
+HはD不変で二重次数(10,−1)。a1,…,a5について原始な一次式で、係数28b8,−7b7,3b6,−2b5,2b4の最大公約因子は1なのでB0で既約である。b8とも互いに素である。このとき
+
+\[
+J:=\sqrt{\delta A}=qM,\qquad
+M\simeq J(13),\qquad
+R=A\oplus q^{-1}J,\qquad J^2\subset\delta A.
+\]
+
+**証明。** f∈Jなら、あるmについてf^m∈δA。B0の一意分解性からb8Hがfを割るのでf=b8Hgと書ける。Df=0、D(b8H)=0と整域性からDg=0であり、ell(b8H)=1からell(g)=−1。従ってf∈b8H(C0)_{ell=−1}=qMである（560は非零定数）。逆にf=b8Hg、g∈(C0)_{ell=−1}なら、f²/δ=b8g²/560²∈Aだからf∈J。残りは奇偶分解とqの重さ13から従う。これは根基と非還元群不変式の交換を仮定しない直接証明である。
+
+q^{-1}JはFrac(R)=Frac(A)(q)内に置き、Frac(A)内の分数イデアルと同一視しない。抽象的にはA⊕J(13)の奇数元j,j′の積をjj′/δ∈Aと定める。δはFrac(A)で非平方であることも、Frac(B0)内のb8の素因数次数から分かる。
+
+**完成表示への使い方。** A=P/Kが全表示済みなら、JのPへの逆像は√(K+(δ))。Jの有限生成元j_iと全A加群関係Σa_i j_i=0、積の商p_ij=j_i j_j/δ∈Aを求める。A[Z_i]にΣa_i Z_i=0とZ_iZ_j=p_ijを課せば全Rを表示できる。任意の式をZ次数1以下に還元し、A⊕q^{-1}Jと比較すると全核の完全性が従う。重さはdeg Z_i=deg j_i−13である。Aの136・272上界からJやMの加群生成・関係次数へ同じ上界は移せず、別の有効評価または全加群計算が必要である。
 
 ### 核の自由座標と実装
 
@@ -293,8 +343,7 @@ sourceの一意分解性と主束の降下から `Cl(A)=Z`、`Cl(R)=Z`、標準�
 ### 特殊化と正規化の候補
 
 `a5=c=0, b7≠0` のU⊕E8境界は、Hashimoto–Ueda2022とSakaiの新稿 arXiv:2609.10669 の比較先になる。
-後者の対象はsignature (2,10)であり、全10次元族の逆周期写像との一致は同論文§7でも予想である。
-そのEisenstein級数による明示式を、既に証明された逆周期写像と取り違えない。
+後者の対象はsignature (2,10)であり、逆周期写像との一致はSakai自身の§7では予想である。Clingher–Malmendier–Williamsの著者公開稿Proposition 2.5はHashimoto–Ueda係数との規格化を固定した比較により共通稠密開上の一致を示している。外部原稿の主張と証明の流れを確認したが、その全係数の独立再検算はしていない。対象格子は本件と異なり、この結果を本件の全表示の証明とは扱わない。
 係数F8,F10,F13とGritsenko liftの非零定数倍での一致は、周期比較と各重さの次元1から従う。比例定数の計算には、二形式とcusp座標の規格化を固定したFourier–Jacobi展開を用いる。
 
 ## 3. 判別因子・中心作用・局所収縮
@@ -345,7 +394,9 @@ t-chartの正重みの和156と係数判別式の重さ336は `−156+336/2=12` 
 | Wang2024 | Theorems4.6/5.1/6.2(b)。Jacobi積のWeyl因子、準引き戻しの指標、Coxeter条件。 |
 | Wang–Williams2024公刊版 | Theorem3.5、Notation3.8、Lemma5.11、(5.9)を加法liftに使用。Theorems1.4/6.8/6.13の非自由環の表示はE8成分を除外し、本件には適用しない。 |
 | Sakai2026, arXiv:2410.12907 | Theorems4.4/4.17/4.18。四次・六次のcovariantsとE8 Jacobi環。対象は本件と異なる。 |
-| Sakai2026, arXiv:2609.10669 | §§5–7、AppendixA。U⊕E8の場合の具体式。逆周期の一致は予想。 |
+| Sakai2026, arXiv:2609.10669 | §§5–7、AppendixA。U⊕E8の場合の具体式。本人の稿では逆周期の一致は予想。後続CMW稿と併読。 |
+| Clingher–Malmendier–Williams, 著者公開D8稿 | Proposition 2.5、§2.5、Appendix G。U⊕E8の11係数とSakaiの式を規格化して比較し、共通稠密開上の逆周期同定を述べる。§5のU⊕E8⊕A2は本件の偏極格子ではない。著者サイトの52頁版を2026-11-27に確認。版番号・arXiv版との同一性は未確認。 |
+| Tsuyumine1985 | Introduction、§1 Proposition Aと系、Hilbert/Siegelの結果。非CM性とVeroneseのCM性の古典的比較。本件の深さ2を直接与える定理ではない。 |
 | Cayley, Ninth Memoir, Collected Papers VII | Article462, Table87, p.341。五次式の23共変式の係数次数≤18、order≤9を原典画像で確認。 |
 | Olive2015, arXiv:1403.2283v5 | §5の式(5.1)、Theorem5.7。§8.4とTable10 p.40で八次式の係数次数≤12、order≤18。生成上界の外部入力。 |
 | Derksen2001 | Proposition3.1 p.957（nullcone方程式から有限加群）、Proposition4.2 p.960（任意の正次数CM環の加群次数界）。本稿では正則列でのbase changeと重み付きKoszul複体の評価から、さらに強い上界を導く。 |
@@ -367,12 +418,14 @@ Greuel–Laplagne–Seelisch, *Normalization of rings*, Journal of Symbolic Comp
 
 ## 5. 計算・組版の確認範囲
 
+2026-11-27の現状評価では、Hilbert有理式と重さ58までの指標展開、二chartの復元、固定colon初回≤24、P根基除算第二段階≤24を再実行して成功した。下記の既存の大規模生成元・関係・syzygyの計算記録を全て今回再実行したわけではない。周期比較・Borcherds・標準加群・二chartの中核を独立に重点点検したが、全文の包括的再証明・形式証明とは区別する。新たな根基イデアルによる奇数部分の同定は短い代数的証明の論理点検であり、全Jの計算ではない。
+
 - `scripts/compute_invariants.py --max-weight 40`：有理数上の全核、積空間、関係空間。重さ40までの219生成元と、関係空間を低次関係の変数倍で割った644最小関係を確認。
 - `scripts/verify_hilbert.py`：sl2文字による独立の次数別次元確認。核のコードを再利用しない。
 - `scripts/verify_hilbert_rational.py`：三留数の簡約、既約分子分母の次数290/287、13位極、無限遠の多項式部分、独立文字計算との重さ40までの一致を厳密確認。標準加群の初項とNの有理式相反恒等式も検算する。
 - `scripts/verify_volume.py`：行列式3、mod 2/mod 3の階数、mod 2二次形式の非分裂型、一般化Bernoulli数、Hirzebruch–Mumford体積とHilbert主要項の一致を厳密確認。
 - `scripts/verify_charts.py`：13個の変換係数、重さ、逆変換を記号的に確認。判別式変換は理論の指数120/22/54と一つの有理特殊化を確認。遷移Jacobian `5z^27`、I2/型IIの例の平方因子の不在、局所型II判別式の重複3も確認。普遍判別式の全係数展開は行っていない。
-- `scripts/verify_borcherds.py`：E8の220根と射影数72、6、6×27、A2 theta/Serre微分の初期係数、積のWeyl指数31/30を厳密計算。
+- `scripts/verify_borcherds.py`：E8の240根と射影数72、6、6×27、A2 theta/Serre微分の初期係数、積のWeyl指数31/30を厳密計算。
 - `scripts/verify_small_cone.py`：以下のGram行列・内積・正錐内部点を有理数で確認。
 - `scripts/verify_h6_local.py`：Jacobian加群の行列式と[t^4]非零の代数、E7/E6の行列式・原始補格子・指数3・根126本・normalizer・重みを厳密確認。解析的同時解消や局所周期定理を機械証明したものではない。
 - `scripts/verify_boundary_fiber.py`：二次元評価のchart恒等式、全405単項式liftと極次数・偶奇を確認。
@@ -393,7 +446,7 @@ Greuel–Laplagne–Seelisch, *Normalization of rings*, Journal of Symbolic Comp
 - 数学的証明は主原稿と下節に記載。周期比較は解析・代数幾何の論証として点検した。標準加群・類群・深さ・det被覆の双対性と、有効生成上界27750、零錐の根重複・23式と最小分解による136/272の上界は別担当でも全文を点検し、主要な欠落を認めなかった。有限計算が全周期比較や全有限表示を機械証明したわけではない。
 - 関係・一次syzygyの全係数出力は重さ58で約2.6 GiBになる。今回の通し計算は約74分、最大常駐メモリは約7.6 GiBを要した。重さ58の再現では重さ40の小さい入力から通して計算し、全核を再構成することを推奨する。コードは再計算前に入力の不要なsyzygy基底を解放し、出力全体の文字列を作らずjson.dumpで逐次書出し、完了後に指定先へ置き換える。大きなJSONの読込自体と並行するQQ消去にはメモリを要する。約10 GBの環境では大きな核計算の同時実行を避ける。大量出力は追跡せず、再現コード・次数・確定した次元表を正本に置く。
 - Python 3.12.14、SymPy 1.14.0で上記計算を実行した。使用バージョンは `requirements.txt` とREADMEに記載。
-- 現行稿v0.16のLuaLaTeX/latexmk組版を実行中。確定した頁数・参照・画像検査範囲は最終組版後に記載する。PDF・SyncTeXの出力先はbuild/。VS Code UIからのビルド・前方逆方検索は未実施。
+- 現行主稿v0.17はLuaLaTeX/latexmkで139頁に組版した。310ラベル・29文献に未定義参照・重複ラベルはなく、overfull/underfull boxとBibTeX警告もなし。namerefのlabel再定義警告1件とhyperrefのPDF文字列に関する非致命的警告3件が残る。全頁の画像検査、形式証明器、VS Code UIからのビルド・前方逆方検索は今回未実施。PDF・SyncTeXの出力先はbuild/。
 - 実行環境では不足していたTeX依存とフォントを作業環境内に補い、LuaHBTeX 1.18.0、LaTeX 2026-11-01、L3 2026-11-16を使用した。通常の完全なTeX Live環境ではREADMEの `latexmk` を用いる。環境固有のパッケージ・フォント・キャッシュはrepoへ収録しない。
 - 非致命的な診断として、namerefの `\label` 再定義警告とLuaTeX-jaの `lltjp-array: patch FAILED (\@tabular 2)` が残る。表と相互参照の実際の表示は確認したが、異なるTeXバージョンでの互換性までは検証していない。
 
@@ -484,4 +537,8 @@ E7のCartan内でE6を残す直線LのWeyl商は `τ=s²` であり、非零KS�
 
 ### 2026年の関連する明示的逆周期写像の文献
 
-Sakai, *F-theory on K3 surfaces and orthogonal modular forms*, arXiv:2609.10669v1（2026-09-09）, https://arxiv.org/abs/2609.10669 。本文17頁を確認した。対象は $U\perp E_8(-1)$、直交格子は $2U\perp E_8(-1)$、signature $(2,10)$ である。§5とAppendix Aでは11個のWeierstrass係数を対応するorthogonal Eisenstein級数の多項式で明示し、§6では $U\perp E_8(-1)\perp E_7(-1)$ への特殊化を検証している。§7では元の10次元族に対する逆周期写像との一致を予想として明記し、period積分による証明を今後の課題としている。本研究の $U\perp E_6(-1)$ の有限表示を与える定理ではない。$U\perp E_8(-1)$ へ退化する境界でのFourier–Jacobi展開と正規化の照合に用いる。
+Sakai, *F-theory on K3 surfaces and orthogonal modular forms*, arXiv:2609.10669v1（2026-09-09）, https://arxiv.org/abs/2609.10669 。本文17頁の確認記録を保持する。対象は $U\perp E_8(-1)$、直交格子は $2U\perp E_8(-1)$、signature $(2,10)$ である。§5とAppendix Aは11個のWeierstrass係数をorthogonal Eisenstein級数の多項式で明示し、本人の§7では逆周期写像との一致は予想としている。
+
+Clingher–Malmendier–Williams, *Some applications of the moduli space of U⊕D8(−1)-polarized K3 surfaces* の[著者公開PDF](https://btw-47.github.io/d8.pdf)（52頁、2026-11-27確認）のProposition 2.5は、SakaiとHashimoto–Uedaの係数を規格化を揃えて同定し、共通稠密開上の逆周期写像を扱う。§2.5の証明の流れとAppendix Gの所在を確認したが、全係数の独立再計算とarXiv版の同定は未実施。Sakai本人の予想としての記述と後続稿の定理を区別する。本研究ではU⊕E8への特殊化での規格化比較に使い、全Rの有限表示を与える文献とはしない。
+
+同稿Theorem 5.2の偏極格子は $\check P=U\perp E_8(-1)\perp A_2(-1)$、直交格子は $2U\perp E_6(-1)$ である。本件の $Q=U\perp\check P$ という分解から、選んだ双曲平面に関するDolgachev型の鏡偏極として比較できる（格子分解からの本研究側の推論）。両モジュライの次元と保型形式環は異なり、鏡側の自由生成定理を本件へ転用しない。これはcuspとWeierstrass模型を比較する後続課題で、全表示の完成条件ではない。
