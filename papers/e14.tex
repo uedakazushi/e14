@@ -1,4 +1,4 @@
-% 日本語LuaLaTeX現行稿。2026-11-27 / v0.20
+% 日本語LuaLaTeX現行稿。2026-11-27 / v0.21
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -40,7 +40,7 @@
 \newcommand{\GammaO}{\mathrm O^{+}(Q)}
 \title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の保型形式環と判別形式}
 \author{Kenji Hashimoto \and Atsuhira Nagano \and Kazushi Ueda}
-\date{2026年11月27日\quad v0.20（研究草稿）}
+\date{2026年11月27日\quad v0.21（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -240,8 +240,9 @@ $F_{48}=J_{22}J_{26}+J_{24}^2+K_{4,3}^2$ を明示し、
 全生成判定は395個の二重次数、商の総次元87128、最大ブロック2094へ帰着する。
 さらに命題\ref{inv:eleven-compressed-even-generation}の十一式商では総次元16958となる。
 命題\ref{can:source-quotient-exact}により源の商を使えることを保証し、
-命題\ref{inv:even-generation-72}ではQQ正規形と有限体小行列式を用いて
-既知153候補による生成を重さ72まで証明する。七式商の基底も同じ範囲で構成した。
+命題\ref{inv:even-generation-certified}ではQQ正規形と有限体小行列式を用いて
+既知153候補による生成を重さ80まで証明する。七式商の基底も同じ範囲で構成した。
+十一式商についても、四つの固定式の乗法を実際に計算し、重さ80までの基底3370次元を得た。
 全判定領域の計算は未完了である。
 重さ58までの核・積と最小関係を厳密に計算し、
 追加生成元を八次核と短いtransvectantで構成する
@@ -260,6 +261,9 @@ Van den Berghの不安定層の局所コホモロジーに関する方法
 \cite[Corollary 6.8 and Lemmas 6.1--6.7]{VanDenBergh1991Covariants}を入力とし、
 本件の16個の1PS符号型、補助次数の保存とコホモロジー指数を追って導く。
 残る $H^3$ は標準加群のHilbert相反式とEuler式で消える。
+系\ref{odd:buchsbaum-invariant}はさらに、頂点での局所環 $R_{R_+}$ が
+Buchsbaumであり、任意の局所パラメータイデアルについて余長と重複度の差が66となることを示す。
+標準加群の同じ差は1である。これは斉次パラメータだけに限った主張ではない。
 両環の因子類群は無限巡回群で、
 標準類はそれぞれ $-26$ 倍、$-27$ 倍の生成元であり、頂点で
 $\mathbb Q$-Gorensteinではない（定理\ref{can:class-groups}）。
@@ -282,6 +286,11 @@ $K=\operatorname{Hom}_A(M,\omega_A)$ の深さ12とhyper-Torを使い、
 $M$ の加群生成135・最初の $\mathcal P$-関係165・全 $A$-関係271を与える。
 従って全 $R$ の代数生成136・全関係272が従う。
 これは非CMな $M$ に偶数環のCM上界を移したものではない。
+命題\ref{odd:parameter-koszul}では奇数加群を部分パラメータ列で割る際の
+KoszulホモロジーとHilbert補正を決定する。
+七式商と源の核は重さ41を越えると一致するため、
+系\ref{odd:seven-compressed-generation}により奇数部分の全生成判定は
+重さ59から135、係数総次数28以下の297ブロック・総次元80282へ帰着する。
 命題\ref{odd:last-nullcone-syzygy}では、23変数上の最小分解の長さ21と
 末尾 $F_{11},\ldots,F_{21}$ の全シフトをKoszul分解から決定する。
 一方、全指標環 $\mathcal A=A(\Gamma_0)$ は
@@ -353,8 +362,9 @@ Hilbert・Siegelの場合にTsuyumine \cite[Introduction and Section 1]{Tsuyumin
 係数次数 $4d+6e\le136$、$d+e\le29$ の395ブロックに対し、
 七正則元で割った後の次元和は87128、最大ブロックは2094である。
 十一正則元を使えば、保型重さ136以下の判定空間は総次元16958となる。
-源の四式正規形を用いた計算から、偶数生成72までと同範囲の七式商基底を得た。
-次は七式商の乗法を再帰的に保持し、残る四式の像を除いて十一式商の全判定を完成する。
+源の四式正規形を用いた計算から、偶数生成80までと同範囲の七式商基底を得た。
+残る四式による乗法も重さ80まで計算し、十一式商の基底3370次元を構成した。
+次は商の乗法を高重さでも保持し、十一式商の全判定を完成する。
 全領域のHilbert次元と、実際に候補像が張ると確認した範囲を区別する。
 生成性の判定後には、生成136・関係272の上界と有限加群構造を使い、
 全関係の完全性を証明する必要がある。
@@ -363,6 +373,9 @@ $A$ の全表示を入力にすると、命題\ref{can:odd-colon-reconstruction}
 系\ref{can:odd-colon-presentation}により、奇数部分は
 一つの通常のイデアル商 $J=(q_5^2A:V_{14})$ から回復できる。
 必要なのは $J$ の全加群関係と $J\cdot J/q_5^2$ の乗法である。
+これと並行して、系\ref{odd:seven-compressed-generation}の七式源商を直接計算できる。
+奇数商の有限長の欠損は命題\ref{odd:parameter-koszul}で明示され、
+必要な新しい重さ59以上では七式源商との同型により影響しない。
 新たな局所コホモロジーの消失から、系\ref{odd:effective-module-bound}により
 $M$ の生成135・全 $A$-関係271、$J$ の生成148・全 $A$-関係284の有限範囲が使える。
 $M$ は深さ2のままであり、canonical dualの深さ12を使った別の証明による保証である。

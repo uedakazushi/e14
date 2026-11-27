@@ -1,0 +1,341 @@
+% !TeX root = ../e14.tex
+% 現行稿 2026-11-27 / v0.21
+\subsection{奇数加群の商の補正と有限生成判定}
+\label{odd:quotient-section}
+
+偶数環の正則列は、深さ2の奇数加群 $M$ 上では長さ3以降で正則ではない。
+しかし定理\ref{odd:full-local-cohomology}によって、そのKoszulホモロジーと
+商のHilbert級数に必要な補正を明示できる。
+以下では $\mathfrak a=A_+$、$\dim A=13$ とする。
+
+\begin{proposition}[部分パラメータ列による奇数加群のKoszulホモロジー]
+\label{odd:parameter-koszul}
+$f_1,\ldots,f_s\in A$ を正の保型重さ $w_1,\ldots,w_s$ を持つ
+$A$ 上の斉次正則列とし、$1\le s\le13$ とする。
+$I=(f_1,\ldots,f_s)A$、$N_I=M/IM$、
+$V_f=\bigoplus_{i=1}^s\mathbb C(-w_i)$ と置く。
+このとき、次数付き $A$ 加群として
+\begin{equation}\label{eq:odd-parameter-koszul}
+ H_p(f_1,\ldots,f_s;M)
+   \simeq\mathbb C(-3)\otimes_{\mathbb C}\bigwedge^{p+2}V_f
+       \qquad(p\ge1).
+\end{equation}
+さらに $s\le11$ なら
+\begin{align}
+ H^0_{\mathfrak a}(N_I)
+   &\simeq\mathbb C(-3)\otimes_{\mathbb C}\bigwedge^2V_f,
+   &H^1_{\mathfrak a}(N_I)
+   &\simeq\mathbb C(-3)\otimes_{\mathbb C}V_f.
+   \label{eq:odd-parameter-deficiency}
+\end{align}
+右辺の $A_+$ 作用は零である。特に、$e_j$ を基本対称式とすると
+\begin{equation}\label{eq:odd-quotient-hilbert-correction}
+ H_{N_I}(t)=H_M(t)\prod_{i=1}^s(1-t^{w_i})
+       +t^3\sum_{j=3}^s(-1)^{j-3}e_j(t^{w_1},\ldots,t^{w_s}).
+\end{equation}
+各 $f_i$ が係数二重次数についても斉次なら、これらの式は二重次数を保つ。
+その場合、$M=cM_0$ の $c$ による保型重さ3の移動を外し、
+$t^{w_i}$ を $x^{d_i}y^{e_i}$ に置き換えて読める。
+\end{proposition}
+\begin{proof}
+定理\ref{odd:full-local-cohomology}と局所双対性により、
+23変数多項式環 $\mathcal P$ 上の $M$ の非零なExtは
+$\operatorname{Ext}^{10}(M,\omega_{\mathcal P})$ と
+$\operatorname{Ext}^{21}(M,\omega_{\mathcal P})=\mathbb C(3)$ だけである。
+後者は頂点だけを台とする。従って頂点外で局所化すれば $M$ は最大CMである。
+$f_1,\ldots,f_s$ は $A$ の部分パラメータ系なので、頂点外での
+正次数のKoszulホモロジーは零となる。
+従って $p>0$ の $H_p(f;M)$ は全て有限長である。
+
+Koszul複体をコホモロジー次数 $-s,\ldots,0$ に置いて $C^\bullet$ と書く。
+有限生成イデアルの局所コホモロジーは拡大\v{C}ech複体とのテンソル積で計算できる
+\cite[Tag 0952, Lemma 47.9.1]{StacksProject}。
+この二重複体を二通りに計算する。
+まずKoszulコホモロジーを先に取ると
+\[
+ {}'E_2^{a,b}=H^a_{\mathfrak a}(H^b(C^\bullet))
+       \Longrightarrow H^{a+b}(R\Gamma_{\mathfrak a}(C^\bullet))
+\]
+である。$b<0$ の項は有限長だから $a=0$ の列だけにあり、
+$b=0$ の項は $H^a_{\mathfrak a}(N_I)$ である。
+微分の向き $(a,b)\mapsto(a+r,b-r+1)$ から非零項の間の高次微分は存在しない。
+従って全次数 $-p<0$ は $H_p(f;M)$ と、全次数 $i\ge0$ は
+$H^i_{\mathfrak a}(N_I)$ とそれぞれ一致する。
+
+局所コホモロジーを先に取るスペクトル系列は
+\[
+ E_1^{-p,q}=H^q_{\mathfrak a}(M)\otimes_{\mathbb C}\bigwedge^p V_f
+       \Longrightarrow H^{q-p}(R\Gamma_{\mathfrak a}(C^\bullet))
+\]
+である。非零行は $q=2,13$ だけで、$q=2$ は
+$\mathbb C(-3)\otimes\bigwedge^pV_f$ である。
+$A_+\mathbb C(-3)=0$ だから、この行の第1微分は零である。
+二つの行を結ぶ高次微分は、$q=13$ から $q=2$ への第12微分だけである。
+$s\le13$ では、その終点の横次数は0または $-1$ に限られる。
+全次数 $-p<0$ に対応する $q=2$ の項の横次数は $-(p+2)\le-3$ だから、
+この項には高次微分の出入りがなく、同じ全次数に他の非零項もない。
+これで $s\le13$ に対する式\eqref{eq:odd-parameter-koszul}を得る。
+$s\le11$ なら第12微分は存在せず、全次数0、1にも $q=2$ の行だけが寄与するので、
+式\eqref{eq:odd-parameter-deficiency}も従う。
+Koszul複体のHilbert級数のEuler式を取り、正次数のホモロジーを移項すれば
+式\eqref{eq:odd-quotient-hilbert-correction}となる。
+全ての微分は追加の二重次数も保つので、最後の主張も従う。
+\end{proof}
+
+\begin{corollary}[頂点でのBuchsbaum性とパラメータ欠損]
+\label{odd:buchsbaum-invariant}
+$\mathfrak m=R_+$ とする。
+$M_{\mathfrak a}$ は $A_{\mathfrak a}$ 上のBuchsbaum加群であり、
+$R_{\mathfrak m}$ はBuchsbaum局所環である。それらのBuchsbaum不変量はともに66である。
+すなわち任意の、斉次とは限らないパラメータイデアルについて
+\begin{align}
+ \operatorname{length}_{A_{\mathfrak a}}
+   (M_{\mathfrak a}/\mathfrak q M_{\mathfrak a})
+       -e_{\mathfrak q}(M_{\mathfrak a})&=66,
+       \label{eq:odd-buchsbaum-defect}\\
+ \operatorname{length}_{R_{\mathfrak m}}(R_{\mathfrak m}/\mathfrak r)
+       -e_{\mathfrak r}(R_{\mathfrak m})&=66.
+       \label{eq:ring-buchsbaum-defect}
+\end{align}
+さらに $K_{\mathfrak a}=\operatorname{Hom}_A(M,\omega_A)_{\mathfrak a}$ と
+$(\omega_R)_{\mathfrak m}$ も、それぞれの局所環上のBuchsbaum加群であり、
+それらの不変量は1である。
+\end{corollary}
+\begin{proof}
+Buchsbaum加群という用語は、全てのパラメータイデアルについて
+余長と重複度の差が一定であるという標準的な特徴付けによる
+\cite[Definition 2.1(1)]{GotoYoshida2007Buchsbaum}。
+ここではこの一定性を直接示す。
+
+まず13次元局所環上の、全体を台とする有限加群 $L$ について、最高次数未満の局所コホモロジーが
+一つの次数 $r$ にある剰余体だけである場合を考える。
+任意のパラメータ系 $z_1,\ldots,z_{13}$ を取る。
+そのKoszulホモロジーはパラメータイデアルで零になる有限加群なので全て有限長である。
+前命題と同じ二つのスペクトル系列を、次数付けを忘れて適用する。
+局所コホモロジーを先に取る側の非零行は $q=r,13$ だけであり、
+$z_i$ は剰余体を零にするので $q=r$ の行の第1微分は零である。
+行間に可能な微分は第 $14-r$ 微分だけである。
+全次数 $-p<0$ にある低い行の項は横次数 $-(p+r)$ だから、
+そこへ入る微分の始点の横次数は $-(p+14)<-13$ となり存在しない。
+同じ全次数に最高行からの寄与もない。従って
+\[
+ H_p(z_1,\ldots,z_{13};L)
+       \simeq \kappa^{\binom{13}{p+r}}\qquad(p\ge1),
+\]
+ただし $p+r>13$ の二項係数は零と読む。
+この議論はパラメータの斉次性を一切使わない。
+
+定理\ref{odd:full-local-cohomology}を頂点で局所化すると、
+$L=M_{\mathfrak a}$ および $L=R_{\mathfrak m}$ はともに $r=2$ の場合である。
+SerreのKoszul Euler重複度公式
+\cite[Tag 0AZZ, Theorem 43.15.5]{StacksProject}により、
+各パラメータイデアル $\mathfrak q=(z_1,\ldots,z_{13})$ について
+\[
+ e_{\mathfrak q}(L)=
+ \sum_{p=0}^{13}(-1)^p\operatorname{length}H_p(z;L).
+\]
+従って
+\[
+ \operatorname{length}(L/\mathfrak qL)-e_{\mathfrak q}(L)
+ =\sum_{p=1}^{11}(-1)^{p+1}\binom{13}{p+2}
+ =1-13+\binom{13}{2}=66=\binom{12}{2}.
+\]
+これはパラメータ系によらず、二つのBuchsbaum性と不変量を証明する。
+最後に $K$ と $\omega_R$ の中間局所コホモロジーは $H^{12}=\mathbb C(3)$ だけなので、
+同じ議論を $r=12$ に適用する。
+正次数のKoszulホモロジーは $H_1\simeq\kappa$ だけとなり、余長と重複度の差は1である。
+\end{proof}
+
+\begin{proposition}[源の商との比較に現れる有限個の例外次数]
+\label{odd:source-quotient-high-degree}
+命題\ref{odd:parameter-koszul}で $s\le11$ と仮定し、
+$I_0=(f_1,\ldots,f_s)B_0$ として
+\[
+ \mathcal K_I=
+ \ker\bigl(D:(B_0/I_0)_{\ell=-1}\longrightarrow(B_0/I_0)_{\ell=0}\bigr)(-3)
+\]
+と置く。この $(-3)$ は $M=c(C_0)_{\ell=-1}$ の保型重さの移動である。
+自然な源への制限写像は完全列
+\begin{equation}\label{eq:odd-source-finite-errors}
+ 0\longrightarrow T_I\longrightarrow N_I\longrightarrow\mathcal K_I
+   \longrightarrow\bigoplus_{i=1}^s\mathbb C(-3-w_i)\longrightarrow0
+\end{equation}
+を持ち、
+\[
+ T_I\subset H^0_{\mathfrak a}(N_I)
+       \simeq\bigoplus_{1\le i<j\le s}\mathbb C(-3-w_i-w_j)
+\]
+である。従って次の重さでは源の核と実際の奇数商が一致する。
+\[
+\begin{array}{c|c|c|c}
+ \text{正則列}&\text{核の最大重さ}&\text{余核の最大重さ}&
+      (N_I)_k\simeq(\mathcal K_I)_k\text{ の範囲}\\\hline
+ Q_2,J_{10},Q_3,G_{12}&27&15&k>27\\
+ Q_2,J_{10},Q_3,G_{12},J_{14},J_{16},T_{22}&41&25&k>41\\
+ \text{命題\ref{inv:regular-nullcone-eleven}の十一式}&87&51&k>87
+\end{array}
+\]
+ここで「核の最大重さ」は上界であり、$T_I$ と $H^0_{\mathfrak a}(N_I)$ 全体の
+同一視を仮定していない。
+\end{proposition}
+\begin{proof}
+まず核を評価する。
+$M_0=(C_0)_{\ell=-1}$ は $\mathcal S$ の $\det^{-1}$ 半不変部分である。
+還元群の同型成分への射影により
+\[
+ (I\mathcal S)^{\det^{-1}}=I M_0
+\]
+である。$M_0$ の元が源の $B_0/I_0$ で零になったとする。
+命題\ref{can:source-quotient-exact}と同じ $u\ne0$、$v\ne0$ 上の
+$\mathrm{SL}_2$ による積表示を使えば、その元は両開集合で $I\mathcal S$ に属する。
+従って十分高い $(u,v)$ の冪を掛けると $I\mathcal S$ に属する。
+$A_+\subset(u,v)\mathcal S$ と上の半不変部分の等式から、
+その $M_0/IM_0$ における類は $A_+$ の冪で零になる。
+重さ3を移せば $T_I\subset H^0_{\mathfrak a}(N_I)$ を得る。
+
+次に余核を計算する。
+係数二重次数 $(d,e)\ne(0,0)$ では、$\ell=-1$ に対応する
+Cartan重み $3d+4e-2$ は非負である。
+有限次元 $\mathfrak{sl}_2$ 表現の昇作用の全射性から
+\[
+ \operatorname{coker}\bigl(D:(B_0)_{\ell=-1}\to(B_0)_{\ell=0}\bigr)
+       =\mathbb C
+\]
+であり、余核は定数だけである。
+$B_{0,+}$ を全係数変数による正次数イデアルとすると、同じ議論を
+$\sum_i f_i g_i$ の各係数へ適用して
+\[
+ D((I_0)_{\ell=-1})=(B_{0,+}I_0)_{\ell=0},\qquad
+ \operatorname{coker}(D|_{I_0})=(I_0/B_{0,+}I_0)_{\ell=0}
+\]
+を得る。
+実際、正の係数次数を持つ $\ell=0$ の係数には $D$ の逆像があり、
+$\ell=-1$ の係数は定数項を持たない。
+
+$f_1,\ldots,f_s$ は源でも最小生成系である。
+そうでなければ斉次性から一つの $f_i$ が他の $s-1$ 個の源イデアルに属する。
+他の $s-1$ 個による $A$ の商は正深さのCM環なので、
+命題\ref{can:source-quotient-exact}の単射性により、$f_i$ は
+同じ $s-1$ 個の $A$ イデアルにも属する。
+これは $A$ 上の正則列であることに矛盾する。
+従って
+\[
+ \operatorname{coker}(D|_{I_0})\simeq\bigoplus_i\mathbb C(-w_i).
+\]
+$0\to I_0\to B_0\to B_0/I_0\to0$ の $\ell=-1,0$ 成分に
+$D$ を縦射とする蛇補題を適用する。
+上の余核から $\operatorname{coker}(D|_{B_0})=\mathbb C$ への写像は
+$w_i>0$ により零なので、重さ3を移すと
+式\eqref{eq:odd-source-finite-errors}を得る。
+核の上界は命題\ref{odd:parameter-koszul}から従う。
+二重斉次でない十一式でも、係数を二重次数ごとに分解して $D$ の逆像を取れば
+この証明は保型重さについて成立する。
+\end{proof}
+
+\begin{corollary}[七式商による奇数部分の有限判定]
+\label{odd:seven-compressed-generation}
+$E_{58}=\mathbb C[\bigoplus_{k\le58}A_k]$ とし、
+\[
+ T_{58}=E_{58}\cdot\bigoplus_{k\le58}M_k\subset M
+\]
+と置く。七式のイデアルを $I_7$ とし、$M=cM_0$ の係数二重次数を $(d,e)$ と書く。
+$T_{58}=M$ であるための必要十分条件は、全ての
+\begin{equation}\label{eq:odd-seven-test-region}
+ 59\le4d+6e+3\le135,\qquad d+e\le28
+\end{equation}
+で、$T_{58}$ の像が $(\mathcal K_{I_7})_{d,e}$ を張ることである。
+この領域は297ブロック、必要な次元の総和は80282、
+最大ブロックは $(d,e)=(3,20)$ の2076次元である。
+$E_{58}=A$ の判定も成功すれば、重さ58以下の既知の元が $R$ 全体を生成する。
+\end{corollary}
+\begin{proof}
+七式は全て重さ58以下の偶数不変式なので $E_{58}$ に属し、
+$T_{58}$ はその乗法で閉じている。
+系\ref{odd:effective-module-bound}により、$M$ の $E_{23}$ 加群生成元は
+$4d+6e+3\le135$ と $d+e\le28$ を同時に満たすように取れる。
+また $E_{23}\subset E_{58}$ である。
+重さ58以下では $T_{58}$ は定義により $M$ 全体を含み、
+重さ59以上では命題\ref{odd:source-quotient-high-degree}により
+$M/I_7M$ と源の核が一致する。
+従って表示した有限領域で像が全体を張れば、各加群生成元の商での像が
+$T_{58}$ の像に属する。$E_{23}$ を掛けると
+$M=T_{58}+I_7M$ となり、次数付きNakayamaから $M=T_{58}$ を得る。
+逆方向は同じ源の同型から従う。
+最後に $E_{58}=A$ も分かれば、$A$ と $M$ の双方が
+重さ58以下の元で生成される環に含まれるので結論を得る。
+次元は式\eqref{eq:odd-quotient-hilbert-correction}の二重次数版から計算する。
+\end{proof}
+
+\paragraph{次元の再現と計算範囲。}
+$h_{d,e}=\dim(M_0)_{d,e}$ は、$(d,e)\ne(0,0)$ に対して
+\[
+ h_{d,e}=[z^{d+2e+1}](1-z)
+       \genfrac{[}{]}{0pt}{}{d+5}{5}_z\genfrac{[}{]}{0pt}{}{e+8}{8}_z
+\]
+であり、$h_{0,0}=0$ とする。定数での例外を含め、
+\texttt{verify\_odd\_quotient\_dimensions.py} は長方形分割の漸化式と
+変数ごとの単項式計数を照合し、保型重さ135以下では
+既知の有理Hilbert級数の奇数係数とも一致することを確認する。
+七式について $4d+6e+3\le135$、$d+e\le28$ の全領域は372格子点、
+非零商成分は365個、次元和は81514である。
+このうち重さ58以下は1232次元であり、残りが上の80282次元である。
+
+十一式による $M/I_{11}M$ の重さ135以下の次元和は16487、
+重さ59から135までは15516、最大次元は664（重さ135）である。
+その $H^0$ は長さ55で、最高重さは87、重さ58を越える部分の長さは12である。
+従って十一式で源の核を使う際は、重さ59から87までについて
+実際の商への単射性を別途扱う必要がある。
+これらは正確な商次元と有限判定領域の計算であり、
+297ブロックの候補階数や十一式の奇数商の全基底を算出したという主張ではない。
+
+四式だけを用いる場合には源との同型は重さ27を越える全ての奇数次数で成立する。
+そのHilbert補正 $t^3(e_3-e_4)$ の最高重さは45である。
+従って既知の重さ58以下を入力として59以上の生成性を延ばす計算では、
+既存の四式の有理Gr\"obner基底と
+$H_M(t)(1-t^8)(1-t^{10})(1-t^{12})^2$ の係数をそのまま使用できる。
+
+\begin{proposition}[奇数重さ71までの生成性]
+\label{odd:generation-certified}
+重さ58以下に得た232個の環生成候補の生成する環を $B_{58}$ とする。
+全ての奇数重さ $k\le71$ で $(B_{58})_k=R_k$ である。
+従って命題\ref{inv:even-generation-certified}と合わせると、
+全ての重さ $k\le72$ で $(B_{58})_k=R_k$ が成立する。
+\end{proposition}
+\begin{proof}
+\texttt{compute\_odd\_quotient.py}は入力した232個の源不変式の次数と
+$D$ 不変性を検証し、そのうち103個の奇数形式から $c$ を一つ除いて
+$(C_0)_{\ell=-1}$ の元に直す。これらと既知153個の偶数候補との積を取り、
+四式の有理Gr\"obner基底の正規形を素数32003へ還元して階数を調べる。
+保持する各列は実際の奇数候補一つと偶数候補の単項式との積である。
+低重さでは源への写像の像だけを保持し、有限長の核を持ち得る商全体の基底とは呼ばない。
+新しい重さ59から71では、命題\ref{odd:source-quotient-high-degree}により
+実際の奇数商と源の核が同型であり、四式のHilbert補正も消えている。
+この範囲の全39非零ブロックで階数が理論次元へ到達し、その総和は5458である。
+指数tupleの正規形と別の行列消去を用いる
+\texttt{verify\_odd\_quotient.py}でも、低重さを含む114ブロックの
+全7585選択列の小行列式が非零であることを確認した。
+
+従って新しい各 $k$ で $M_k\subset(B_{58})_k+\sum_i f_iM_{k-w_i}$ である。
+四式 $f_i$ は $B_{58}$ に属する。既知の重さ58以下を初期条件とし、
+奇数重さについて帰納すれば主張を得る。
+偶数部分の候補も232個の元の単項式なので、偶数生成の結果と合わせた最後の主張が従う。
+これは生成性の証明であり、重さ58を越える全関係式を算出した主張ではない。
+\end{proof}
+
+\paragraph{高次数の核代表の持ち上げ。}
+源の $\ell=-1$ の元 $x$ について $Dx=\sum_i f_i g_i$ という所属証明書が得られ、
+全ての $g_i$ の係数次数が正なら、持ち上げも明示できる。
+$g\in(B_0)_{d,e,0}$、$(d,e)\ne(0,0)$、$m=3d+4e$ に対し
+\[
+ \mathcal R^-_m(g)=
+ \sum_{j\ge0}\frac{(-1)^jF^{j+1}D^jg}
+ {(j+1)!m(m+1)\cdots(m+j)}
+\]
+と置けば $D\mathcal R^-_m(g)=g$ である。
+これは式\eqref{eq:source-raising-right-inverse}と同じ相殺で従い、
+和は $j\le d+2e$ で打ち切れる。
+従って $x-\sum_i f_i\mathcal R^-_{3d_i'+4e_i'}(g_i)$ は実際の $M_0$ の元であり、
+同じ源商の類を代表する。ここで $(d_i',e_i')$ は各係数 $g_i$ の二重次数である。
+非二重斉次な係数では成分ごとにこの式を適用する。
+$M$ の重さが $3+\max_i w_i$ を越えれば全係数の次数は正となるので、
+余核の例外次数の外ではこの手順を使用できる。

@@ -30,7 +30,13 @@ def run(args):
     assert sp.isprime(prime)
     gb,serial=build_gb(4,prime)
     assert serial==cert['QQ_groebner']
-    ring=Quotient(gb,prime)
+    quotient_class,rank_class=Quotient,Rank
+    if getattr(args,'native',False):
+        from source_quotient_kernel import NativeQuotient, NativeRank
+        quotient_class,rank_class=NativeQuotient,NativeRank
+    compact=getattr(args,'compact',False)
+    assert not compact or getattr(args,'native',False)
+    ring=quotient_class(gb,prime,compact=True) if compact else quotient_class(gb,prime)
     for key,path in [('generators',args.generators),('module',args.module)]:
         assert hashlib.sha256(Path(path).read_bytes()).hexdigest()==cert['input_files'][key]
     gens,binding=source_generators(args.generators,args.module,ring)
@@ -77,6 +83,7 @@ def run(args):
         'input_binding':binding,'input_files':cert['input_files'],
         'candidate_words':cert['candidate_words'],'rows':rows,
         'complete':False,'global_generation_proved':False,
+        'arithmetic_backend':'native-exact' if getattr(args,'native',False) else 'python-reference',
     }
     for d,e in points:
         block_start=time.monotonic()
@@ -85,12 +92,12 @@ def run(args):
         assert 0<=dim_ideal<=dim4
         # Replay every retained four-equation column, independently of the
         # input's claimed rank.  The actual QQ-liftable word values are used.
-        four_rank=Rank(prime)
+        four_rank=rank_class(prime)
         for word,pivot in zip(four[d,e],four_pivots[d,e]):
             assert four_rank.insert(word_value(word))==pivot
         assert len(four_rank.rows)==dim4
         del four_rank
-        rank=Rank(prime)
+        rank=rank_class(prime)
         ideal_basis=[];ideal_pivots=[];ideal_tested=0
         for f in extra:
             if len(ideal_basis)==dim_ideal:break
@@ -144,4 +151,6 @@ if __name__=='__main__':
     parser.add_argument('--module',required=True)
     parser.add_argument('--output',required=True)
     parser.add_argument('--max-weight',type=int,default=72)
+    parser.add_argument('--native',action='store_true',help='optional exact C++17 accelerator')
+    parser.add_argument('--compact',action='store_true',help='use compact native polynomial storage; requires --native')
     run(parser.parse_args())
