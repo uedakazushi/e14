@@ -365,7 +365,13 @@ if __name__ == '__main__':
     result = calculate(args.invariants, args.generator_extension, args.max_weight,
                        args.first_syzygies)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(result, indent=2)+'\n')
+    # Stream large coefficient certificates instead of holding a second full
+    # JSON string in memory.  Replace the target only after the file is complete.
+    pending_output = args.output.with_name(args.output.name + '.tmp')
+    with pending_output.open('w') as output_stream:
+        json.dump(result, output_stream, indent=2)
+        output_stream.write('\n')
+    pending_output.replace(args.output)
     print({'weight_bound': args.max_weight, 'generators': len(result['generators']),
            'full_relation_basis_size': len(result['relations']),
            'minimal_relations': len(result['minimal_relations'])}, flush=True)

@@ -7,7 +7,8 @@ selects eight equations, certifies both chart radicals, and verifies the mixed
 transvectant normal forms, the eight-element regular sequence, and the sharp
 minimum weights of a ninth and a tenth element. It also checks an alternative
 23-equation family without replacing the original family used by module code,
-and the explicit quadric component forcing an eleventh weight of at least 48.
+the explicit quadric component forcing an eleventh weight of at least 48,
+and six explicit weight-48 forms whose general linear combination is regular.
 This is finite exact algebra, not a formal
 proof of the geometric descent or associated-prime arguments.
 """
@@ -471,6 +472,106 @@ def verify_regular_eight_and_ninth(a, b, u, v, kernels, quintic):
         eleventh_c0_reachable = {old+e*weight for old in eleventh_c0_reachable
             for e in range(42//weight+1) if old+e*weight < 42}
     assert set(range(6,42,6)).isdisjoint(eleventh_c0_reachable)
+
+    # The bound 48 is attained by a GENERAL linear combination of six
+    # explicitly specified forms.  We do not specify one coefficient vector.
+    # The computations below certify formulas on every source stratum;
+    # the component/dimension argument and Reynolds descent are in the paper.
+    j22 = source_transvectant(f**4,20,g,8,6)
+    j26 = source_transvectant(f**5,25,g,8,7)
+    j24 = source_transvectant(f**3,15,g**2,16,7)
+    for form,weight in ((j22,22),(j26,26),(j24,24)):
+        derivative = sum((i+1)*a[i+1]*sp.diff(form,a[i]) for i in range(5))
+        derivative += sum((i+1)*b[i+1]*sp.diff(form,b[i]) for i in range(8))
+        equal(derivative,0)
+        for mon in sp.Poly(form,*a,*b,domain=sp.QQ).as_dict():
+            assert sum(e*w for e,w in zip(mon,[4]*6+[6]*9)) == weight
+            assert sum(e*w for e,w in zip(mon,[i-4 for i in range(6)]+
+                                              [j-6 for j in range(9)])) == 0
+    c30 = sp.factorial(30)*sp.factorial(8)/sp.factorial(22)
+    first_nine = {
+        a[4]:0,a[3]:0,a[2]:0,a[1]:0,
+        b[8]:0,b[6]:0,b[5]:0,b[4]:0,b[3]:0,
+        b[0]:7*b[2]*b[7]**4/(128*c30*a[5]**6),
+    }
+    assert all(sp.cancel(form.subs(first_nine,simultaneous=True)) == 0
+               for form in nine_forms)
+    first_m36 = sp.factor(m36.subs(first_nine,simultaneous=True))
+    equal(first_m36,-sp.Rational(35,2048)*b[1]*b[7]**5)
+    first_j24 = sp.factor(j24.subs(first_nine,simultaneous=True))
+    equal(first_j24,326918592000*a[5]**2*b[7]*(a[5]*b[2]-a[0]*b[7]))
+    # On the b7=0 branch this is C0 with beta=0.  On C0 the two
+    # components of M36=0 are beta=0 and gamma=0; J22*J26 and Q4^3
+    # respectively are nonzero.  No numerical point substitutes for this
+    # factorization/component argument.
+    c0_tenth_m36 = sp.factor(m36.subs(c0_cut))
+    equal(c0_tenth_m36,a[1]*a[0])
+    c22 = sp.factorial(20)*sp.factorial(6)/sp.factorial(14)
+    c26 = sp.factorial(25)*sp.factorial(7)/sp.factorial(18)
+    equal(j22.subs(c0_cut),c22*b[2])
+    equal(j26.subs(c0_cut),c26*b[1])
+    equal(quintic[2].subs(c0_cut),a[1])
+
+    # Third stratum: normalize b8=1.  Its free coordinates are
+    # alpha=a5!=0, t=b7, z=b6, r=b3.  Q4 is a unit times z^2.
+    # To prove that no component of M36 is contained in z=0, it is enough
+    # to exhibit a nonzero coefficient of M36 restricted to z=0.
+    ip_b0 = -ip_ninth.subs(b[0],0)/(c30*a[5]**6)
+    third_specialize = {b[8]:1,b[6]:0}
+    third_zero_z = {
+        a[4]:0,a[3]:0,a[2]:0,a[1]:0,a[0]:a[5]*b[3]/2184,
+        b[8]:1,b[6]:0,b[5]:0,b[4]:0,
+        b[2]:sp.cancel(ip_b2.subs(third_specialize,simultaneous=True)),
+        b[1]:sp.cancel(ip_b1.subs(third_specialize,simultaneous=True)),
+        b[0]:sp.cancel(ip_b0.subs(third_specialize,simultaneous=True)),
+    }
+    assert all(sp.cancel(form.subs(third_zero_z,simultaneous=True)) == 0
+               for form in nine_forms)
+    third_m36_zero_z = sp.cancel(m36.subs(third_zero_z,simultaneous=True))
+    third_r2_coefficient = sp.factor(sp.Poly(third_m36_zero_z,b[3]).nth(2))
+    equal(third_r2_coefficient,
+          b[7]*(sp.Rational(5621472000,91)*a[5]**3-sp.Rational(5147,5824)*b[7]))
+    assert third_r2_coefficient != 0
+    third_q4 = sp.cancel(quintic[2].subs(depressed,simultaneous=True)
+                         .subs(ip,simultaneous=True).subs(b[8],1))
+    equal(third_q4,sp.Rational(45,112)*a[5]**4*b[6]**2)
+
+    # Fourth stratum, after b7=1 and b6=0: M36 has the single component
+    # b1=0, and K_(4,3)=-b3/512 is nonzero on it.
+    fourth_nine = {
+        a[5]:0,a[4]:0,a[3]:0,a[2]:0,a[1]:0,
+        b[8]:0,b[7]:1,b[6]:0,b[5]:0,b[4]:0,b[2]:0,
+    }
+    assert all(sp.cancel(form.subs(fourth_nine,simultaneous=True)) == 0
+               for form in nine_forms)
+    equal(m36.subs(fourth_nine,simultaneous=True),-sp.Rational(35,2048)*b[1])
+    equal(kernels[6].subs(fourth_nine,simultaneous=True),-b[3]/512)
+
+    # Fifth stratum C1: three degree-four octic forms have common zero
+    # locus of dimension at most two already in its ambient five-space.
+    # If b6=0 the equations are b0=0 and b3*b5=0; if b6!=0 then
+    # 7*b5^2+4*b6^3=0, b3=2*b6^4/(49*b5), b0=-b6^4/87808.
+    # Thus no three-dimensional component of K54=M36=0 is contained in
+    # their common zero locus.  The dimension inference is geometric.
+    c1_quartics = [sp.factor(kernels[i].subs(c1,simultaneous=True))
+                   for i in (4,5,6)]
+    c1_quartic_expected = [
+        b[3]*b[5]-b[5]**2*b[6]/7-6*b[6]**4/49,
+        -sp.Rational(15,784)*b[6]*(7*b[5]**2+4*b[6]**3),
+        b[0]+b[5]**2*b[6]/1568+33*b[6]**4/87808,
+    ]
+    for actual,expected in zip(c1_quartics,c1_quartic_expected):
+        equal(actual,expected)
+    assert [sp.factor(form.subs(b[6],0)) for form in c1_quartics] == [
+        b[3]*b[5],0,b[0]]
+    c1_nonzero_z = {b[3]:2*b[6]**4/(49*b[5]),b[0]:-b[6]**4/87808}
+    c1_curve = sp.Poly(7*b[5]**2+4*b[6]**3,b[5],b[6],domain=sp.QQ)
+    for form in c1_quartics:
+        numerator = sp.cancel(form.subs(c1_nonzero_z,simultaneous=True)).as_numer_denom()[0]
+        assert sp.Poly(numerator,b[5],b[6],domain=sp.QQ).rem(c1_curve).is_zero
+    # Sixth stratum: both components b1=0 and b3=0 allow b0 freely.
+    equal(kernels[6].subs(sixth_nine_family),b[0])
+
     eleventh_certificate = {
         'eleventh_quadric_source_family':'f=a1*x; g=x^8+b3*x^3+b0',
         'eleventh_sixth_nine_M36_restriction':'b1*b3',
@@ -488,9 +589,25 @@ def verify_regular_eight_and_ninth(a, b, u, v, kernels, quintic):
         'eleventh_C0_branch_semigroup_weights':eleventh_c0_weights,
         'eleventh_C0_branch_missing_weights':list(range(6,42,6)),
         'eleventh_necessary_weight_lower_bound':48,
-        'eleventh_existence_at_bound_proved':False,
+        'eleventh_existence_at_bound_proved':True,
         'eleventh_obstruction_scope':
             'all A_k with 0<k<48 after the fixed ten forms; geometric proof in manuscript',
+        'eleventh_weight48_candidates':[
+            'Q4^3','J22*J26','((f^3,g^2)_7(w))^2',
+            'K_(4,1)^2','K_(4,2)^2','K_(4,3)^2'],
+        'eleventh_weight48_mixed_D_and_gradings':'PASS',
+        'eleventh_weight48_first_M36':str(first_m36),
+        'eleventh_weight48_first_J24':str(first_j24),
+        'eleventh_weight48_C0_M36':str(c0_tenth_m36),
+        'eleventh_weight48_third_Q4':str(third_q4),
+        'eleventh_weight48_third_M36_at_z0_r2_coefficient':str(third_r2_coefficient),
+        'eleventh_weight48_fourth_M36':'-35*b1/2048',
+        'eleventh_weight48_fourth_K43':'-b3/512',
+        'eleventh_weight48_C1_quartics':[str(form) for form in c1_quartics],
+        'eleventh_weight48_C1_common_zero_dimension_upper_bound':2,
+        'eleventh_weight48_sixth_K43':'b0',
+        'eleventh_weight48_existence_scope':
+            'general linear combination of six explicit forms; all six source strata, CM, and Reynolds descent in manuscript; no fixed coefficient vector asserted',
     }
 
     return {'eight_regular_sequence_source_D_and_gradings':'PASS',
