@@ -1,4 +1,4 @@
-% 日本語LuaLaTeX現行稿。2026-11-28 / v0.29
+% 日本語LuaLaTeX現行稿。2026-11-28 / v0.30
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -40,7 +40,7 @@
 \newcommand{\GammaO}{\mathrm O^{+}(Q)}
 \title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の保型形式環と判別形式}
 \author{Kenji Hashimoto \and Atsuhira Nagano \and Kazushi Ueda}
-\date{2026年11月28日\quad v0.29（研究草稿）}
+\date{2026年11月28日\quad v0.30（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -53,6 +53,8 @@ $U\perp E_6(-1)$ 偏極K3曲面に付随する保型形式環の具体的な有�
 元23零錐式上での $A$ の最小加群生成元数は214、最大重さは66である。
 指定した生成族に対する全関係の生成重さは、$R$ で168、$A$ で166、
 $M$ の $A$ 加群関係で171以下である。
+全5356個の奇数生成元積の係数を決定する。さらに純八次の偶数部分を、
+21最小生成元・105最小関係で完全表示し、最大関係重さ108を得る。
 ベクトル値形式 $\Theta_{E_8\perp E_6}/\Delta$ の Borcherds 積は重さ168を持ち、
 零因子は $H_2+27H_6$ である。重さ7の明示的障害形式からこの重複度比の必要性を示し、
 係数判別式が同積の二乗の非零定数倍であることを証明する。
@@ -404,6 +406,7 @@ Buchsbaumのパラメータ欠損による特徴付けは既知であり
 \input{sections/quotients}
 \input{sections/borcherds}
 \input{sections/canonical}
+\input{sections/pure_octic}
 
 \section{有限表示に向けて}
 \label{sec:remaining}
@@ -435,17 +438,21 @@ $A$ の全表示を入力にすると、命題\ref{can:odd-colon-reconstruction}
 一つの通常のイデアル商 $J=(q_5^2A:V_{14})$ から回復できる。
 具体的には命題\ref{odd:parity-presentation-assembly}に従い、
 $A$ の153変数による全関係を重さ166以下、$M$ の103元による全 $A$ 関係を171以下で構成し、
-奇数元の5356個の非順序対の積を重さ102以下で表示する。
-命題\ref{odd:bounded-products-certified}と\ref{odd:pure-octic-products-certified}で
-そのうち3994個の有理表示を構成・独立検算し、
+奇数元の5356個の非順序対の積表示を組み合わせる。
+命題\ref{odd:all-products-certified}で全5356個の有理表示を構成・独立検算し、
 系\ref{odd:J-generator-polynomials}では $J$ の全103生成多項式を得た。
-これらは $A\oplus M$ の256変数表示を与える。
+残る二種類の全関係が揃えば、$A\oplus M$ の256変数表示を得る。
 偶数側の追加24元は奇数対の積なので消去でき、232変数表示へ降りる。
 この構成経路の初期関係上界171と、抽象的な上界168は区別する。
 完全な斉次表示を得た後には、168を越える関係を省いても全イデアルを生成する。
 重さ168だけでも232変数の単項式は $215\,958\,656\,370$ 個あるため、
 全単項式を一律に列挙する方法は計算規模の障害を持つ。
 係数二重次数、七式・十一式商、既知の加群構造を用いて関係構成を圧縮する。
+純八次の偶数部分 $A_g$ では、定理\ref{inv:pure-octic-algebra-presentation}により
+21最小生成元・105最小関係による全表示を得た。
+八つの元零錐式上の28行28列の全最小加群表示と、
+七元パラメータ環上の明示35自由基底も得られる。
+全 $A$ では、この純八次関係を既知の入力として混合二重次数へ進む。
 商で得た関係は、パラメータ倍の項まで持ち上げ、有理数上の源恒等式として確認する必要がある。
 通常の平方と反射的平方の違いも、乗法の計算で保持しなければならない。
 

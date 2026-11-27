@@ -1,7 +1,7 @@
 {
   "schema": "e14-current-certificates-v1",
   "date": "2026-11-28",
-  "version": "v0.29",
+  "version": "v0.30",
   "generator_table_binding": {
     "schema": "e14-exact-named-generators-v1",
     "count": 232,
@@ -268,22 +268,22 @@
     {
       "file": "odd-products.json",
       "archive": "odd-products.json.gz",
-      "compressed_sha256": "de40dda7654c2b00ff25b6dd14cc6cde08338d8c5ca103fa3927d9d38d2be230",
-      "sha256": "7a2918b033c51935416be623ca49687ffae8afd5e76380fc2bc41946554e0547",
-      "compressed_bytes": 3910738,
-      "bytes": 17038355,
+      "compressed_sha256": "74b9455deff30c6fcd7f45c3e88503d2060c1ec403f19519387b2f23119da1b9",
+      "sha256": "d672c3b555868e2525fade226d62c39346b6310c21937f833e8d02c9876b37d2",
+      "compressed_bytes": 7726312,
+      "bytes": 32682304,
       "scope": {
-        "all_pairs_max_weight": 64,
-        "pure_octic_max_weight": 102,
-        "pairs": 3994,
-        "relation_terms": 739347,
-        "all_5356_odd_products": false
+        "all_pairs_max_weight": 102,
+        "pairs": 5356,
+        "bidegree_blocks": 101,
+        "relation_terms": 1341512,
+        "all_5356_odd_products": true
       },
       "independent_verification": {
         "status": "PASS",
         "checker": "scripts/verify_odd_products.py",
-        "scope": "全64以下3896積と純八次全102以下120積の和集合3994対を元15変数の整数多項式として検査。入力D閉性・二重次数・対象pairの過不足も独立確認。",
-        "seconds": 16.273
+        "scope": "現行入力に一致する全5356対を元15変数ZZ恒等式として独立再検算。全期待pair集合、D・多重次数・named digestも検査。全係数生成の今回の再実行ではない。",
+        "seconds": 107.593
       },
       "input_sha256_fields": {
         "input_files.generators": "inputs/generators.json",
@@ -323,6 +323,65 @@
         "input_files.module": "inputs/even-module.json",
         "input_files.even_direct": "even-direct.json"
       }
+    },
+    {
+      "file": "pure-octic-module.json",
+      "archive": "pure-octic-module.json.gz",
+      "scope": {
+        "P8_generators": 28,
+        "P8_relations": 28,
+        "relation_terms": 8560,
+        "max_relation_weight": 120,
+        "complete_P8_module_presentation": true,
+        "explicit_seven_hsop": true,
+        "explicit_free_basis_size": 35,
+        "max_free_basis_weight": 78,
+        "a_invariant_automorphic_weight": -114
+      },
+      "independent_verification": {
+        "status": "PASS",
+        "checker": "scripts/verify_pure_octic_relations.py",
+        "scope": "元9変数で全28源恒等式を完全展開。全Hilbert交差積、形式28×28行列式、七元HSOP、35自由基底の3×3minorを独立検査。全生成は既存P23認証へ依存。",
+        "seconds": 3.906
+      },
+      "input_sha256_fields": {
+        "input_files.generators": "inputs/generators.json",
+        "input_files.parameter_quotient": "even-parameters.json"
+      },
+      "compressed_bytes": 526202,
+      "bytes": 1276874,
+      "compressed_sha256": "1f8341b56d4544e2ab98e6e54b553d78631c57245feedb3d35d875e0cdc0c7af",
+      "sha256": "7a28c429e274dfb7e74f3ad7f093442d027af2c8da7c50a7c89ad12d0104e4ff"
+    },
+    {
+      "file": "pure-octic-algebra.json",
+      "archive": "pure-octic-algebra.json.gz",
+      "scope": {
+        "algebra_generators": 21,
+        "minimal_relations": 105,
+        "relation_terms": 5277,
+        "max_relation_weight": 108,
+        "checked_through_weight": 120,
+        "theoretical_relation_bound": 120,
+        "complete_algebra_presentation": true
+      },
+      "independent_verification": {
+        "status": "PASS",
+        "checker": "scripts/verify_pure_octic_algebra.py",
+        "scope": "全105源ZZ恒等式、独立分割数、120以下の全kernel rank、旧関係倍のQQ rankによる最小性を検査。全次数の完全性はP8表示からの上界120も用いる。",
+        "seconds": 7.407,
+        "required_options": [
+          "--check-minimality"
+        ]
+      },
+      "input_sha256_fields": {
+        "input_files.generators": "inputs/generators.json",
+        "input_files.module": "inputs/even-module.json"
+      },
+      "compressed_bytes": 24597,
+      "bytes": 110198,
+      "compressed_sha256": "ec7e71d3c0232f921e9188257ffb60ca9632ed8b21f6d74014439b728f6432ab",
+      "sha256": "58e89c1e23f01e1cc6372a4bcfa857a8608aa8d1d062e24aae1ee51ec83492d3"
     }
   ]
 }
