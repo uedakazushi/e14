@@ -1000,6 +1000,258 @@ $E_{14}$ のモニック関係は
 \]
 
 
+\subsection{Pl\"ucker 部分環の大域的な二次整閉包}
+\begin{lemma}\label{inv:plucker-ufd}
+二十八個の Pl\"ucker 座標の環 $S_3$ は一意分解整域であり、
+各 Pl\"ucker 座標は素元である。
+\end{lemma}
+\begin{proof}
+既証の表示により、$S_3$ を $\operatorname{Gr}(2,8)$ のアフィン錐の
+座標環 $\mathbb C[P_{ij}:0\le i<j\le7]/J$ と同一視する。
+列の置換で各座標を $P_{01}$ に移せるので、まず $P_{01}$ の素元性を示す。
+$P_{01}$ は二行 tableau の成分ごとの順序で最小である。
+従って $(P_{01})$ のベクトル空間基底は $P_{01}$ を含む標準単項式であり、
+商の基底はそれを含まない標準単項式である。
+
+二行八列の行列の列を
+\[
+ C_0=(s,0)^{\mathsf t},\qquad C_1=(t,0)^{\mathsf t},\qquad
+ C_i=(x_i,y_i)^{\mathsf t}\quad(2\le i\le7)
+\]
+とする。この行列の小行列式への代入は、上の商から多項式環への準同型を与える。
+$x_2>\cdots>x_7>y_2>\cdots>y_7$ を含む辞書式順序では、
+小行列式の先頭項はそれぞれ $sy_j,ty_j,x_iy_j$ である。
+$P_{01}$ を含まない標準 tableau の下段には $0,1$ が現れず、
+その上段と下段は共に非減少である。
+従って像の先頭単項式から両段を一意に復元でき、
+異なる標準単項式の像の先頭項は異なる。
+この準同型は単射であり、$S_3/(P_{01})$ は整域である。
+
+特に $q_5=P_{05}$ は素元である。既証の big cell の表示は
+\[
+ S_3[q_5^{-1}]
+ =\mathbb C[q_5^{\pm1},q_i,u_i:1\le i\le7,\ i\ne5]
+\]
+であり、右辺は Laurent 多項式環、従って一意分解整域である。
+$S_3$ は Noether 環なので、Nagata の一意分解性の判定法
+\cite[Tag 0AFU]{StacksProject}を
+素元 $q_5$ の冪の乗法系に適用して結論を得る。
+\end{proof}
+
+\begin{lemma}\label{inv:quadratic-ufd-normalization}
+$A$ を $2\in A^{\times}$ を満たす一意分解整域、$K=\operatorname{Frac}A$
+とし、$L/K$ を二次体拡大とする。
+$L=K(\sqrt F)$ となる平方因子を持たない $F\in A$ を選ぶと、
+$L$ における $A$ の整閉包は
+\[
+ \overline A=A\oplus A\sqrt F
+ \simeq A[Y]/(Y^2-F)
+\]
+である。特に $\overline A$ は $A$ 上自由階数 $2$ である。
+\end{lemma}
+\begin{proof}
+任意の平方類の代表を $K$ の素元分解によって平方因子で割れば、
+各素元の指数が $0$ または $1$ である $F\in A$ を選べる。
+$x=a+b\sqrt F$ ($a,b\in K$) が $A$ 上整とする。
+共役も整であり、$2a=\operatorname{Tr}_{L/K}(x)$ は $A$ 上整である。
+$A$ は整閉で $2$ は可逆だから $a\in A$。
+次いで $(x-a)^2=b^2F\in K$ も $A$ 上整なので $b^2F\in A$ である。
+任意の素元 $p$ に付随する付値について
+\[
+ 2v_p(b)+v_p(F)\ge0,\qquad v_p(F)\in\{0,1\}
+\]
+だから、整数性より $v_p(b)\ge0$ である。
+一意分解性から $b\in A$ となる。
+逆に $\sqrt F$ は整であるから $A\oplus A\sqrt F\subset\overline A$。
+最後の表示の核は、単首除法と $F$ が $K$ の平方ではないことにより
+$(Y^2-F)$ に一致する。
+\end{proof}
+
+
+次の記号を用いる：
+\[
+ P=p_{14},\qquad n_{24}=2q_1^3-q_4^2,\qquad
+ d_{40}=2q_1^2p_{15}-q_4p_{45}.
+\]
+$S_3$ の重さ $134$ の元を
+\begin{align}
+ G_{134}={}&q_3n_{24}^4q_5^2-70p_{25}P n_{24}^3q_5
+             -210q_2d_{40}P n_{24}^2q_5\notag\\
+ &+2940P^2\bigl(4q_1d_{40}^2+4p_{15}d_{40}n_{24}
+                    +q_1^2P^2q_5^2\bigr)
+ \label{inv:global-G134}
+\end{align}
+で定める。
+
+以下の式に現れる $a_i,b_j,c,H$ は、正規化したスライス座標ではなく、
+元の源係数を表す。$P=p_{14}$ は $c$ で割り切れるので
+$P/c$ は源係数の多項式である。
+\begin{align}
+ Z_{54}&=30\left(\frac{P}{c}\right)^2
+ \bigl[c^2(42a_4^2-35a_3a_5)+25a_5^2b_6-35a_4a_5b_7\bigr],
+ \label{inv:global-Z54}\\
+ Y_{67}&=q_5Z_{54}
+ \label{inv:global-Y67}
+\end{align}
+と置く。これらはそれぞれ $R_{54},R_{67}$ に属する。
+$Y_{67}$ には次の同値な源多項式表示もある：
+\begin{align*}
+ Y_{67}={}&30q_5n_{24}^2b_6+210q_5P^2(4a_4^2+q_1)
+             -117600HPa_4n_{24}b_7.
+\end{align*}
+
+\begin{proposition}\label{inv:plucker-normalization}
+$G_{134}$ は $S_3$ で既約であり、
+\[
+ Y_{67}^2=15G_{134}.
+\]
+$L=\operatorname{Frac}R$ における $S_3$ の整閉包 $C$ は
+\[
+ C=S_3[Y_{67}]
+   \simeq S_3[Y]/(Y^2-15G_{134})
+   =S_3\oplus S_3Y_{67}
+\]
+で完全表示される。
+従って $C$ は $28+1$ 元と、$70$ 個の Pl\"ucker 関係および
+一つの二次関係による環である。
+一方、$Z_{54}\in R\setminus C$ であり、$C\subsetneq R$ である。
+\end{proposition}
+\begin{proof}
+まず $q_5\ne0$ の Pl\"ucker 座標環で判別式の平方類を求める。
+\[
+ x=q_1,\quad y=q_4,\quad s=u_1,\quad t=u_4,\quad
+ n=2x^3-y^2,\quad P=xt-ys,\quad d=yt-2x^2s
+\]
+と置く。ここで $u_i=-p_{i5}/q_5$ であり、$p_{ij}$ は反対称に延長する。
+この開集合の座標環は
+\[
+ \mathbb C[q_1,\ldots,q_7,q_5^{-1},u_1,u_2,u_3,u_4,u_6,u_7]
+\]
+である。
+\eqref{inv:plucker-quadratic}の係数を $\alpha,\beta,\gamma$ と書く。
+前節の復元式、特に
+\[
+ a_5=\frac{n}{5P},\qquad a_4=\frac d{2P},\qquad
+ a_3=\frac{2xs^2-t^2}{2P},\qquad
+ a_2=\frac{s+a_3a_4}{5a_5}
+\]
+を代入すると
+\begin{align}
+ \Delta_{\mathrm{Pl}}:=\beta^2-4\alpha\gamma
+  &=\frac{12F_{108}}{245n^2P^2}
+   =\left(\frac2{35nP}\right)^2 15F_{108},
+ \label{inv:bigcell-squareclass}\\
+ F_{108}
+  &=q_3n^4+70u_2Pn^3-210q_2dPn^2\notag\\
+  &\hspace{8mm}+2940P^2(4xd^2-4sdn+x^2P^2)
+ \label{inv:bigcell-F108}
+\end{align}
+を得る。この恒等式は少数変数の有理式の計算で直接確認できる。
+
+$F_{108}$ は $\mathbb C[x,y,s,t,q_2,q_3,u_2]$ で既約である。
+実際、$q_2,q_3,u_2$ に関して一次であり、$q_3$ の係数は $n^4$ である。
+$n=2x^3-y^2$ は既約である。例えば $\mathbb C(x)$ で $2x^3$ の
+$x$ 進付値が奇数であることから、これが平方でないと分かる。
+一方、$d^2-2xP^2=n(2xs^2-t^2)$ を使うと
+\[
+ 2940P^2(4xd^2-4sdn+x^2P^2)
+ \equiv26460x^2P^4\not\equiv0\pmod n.
+\]
+従って一次式の係数の content は $1$ である。
+$\mathbb C(x,y,s,t)$ 上では非定数一次式として既約なので、Gauss の補題が
+$\mathbb C$ 上の既約性を与える。
+
+$u_1=-p_{15}/q_5$, $u_2=-p_{25}/q_5$, $u_4=-p_{45}/q_5$ だから、
+$d=d_{40}/q_5$ であり、\eqref{inv:global-G134}は
+\[
+ G_{134}=q_5^2F_{108}
+\]
+という分母払いにほかならない。
+$q_5$ を逆にした環では $G_{134}$ は既約である。
+また抽象 Pl\"ucker cone の点として、行列の上段を
+$(0,1,0,0,0,0,0,0)$、下段を $(-1,0,0,0,1,1,0,0)$ と取る。
+この点では
+\[
+ q_5=0,\quad q_1=1,\quad q_4=0,\quad P=1,\quad
+ n_{24}=2,\quad p_{15}=1,\quad d_{40}=2
+\]
+であり、$G_{134}=94080\ne0$ となる。
+従って素元 $q_5$ は $G_{134}$ を割らない。
+$S_3$ が補題\ref{inv:plucker-ufd}によりUFDであることから、$G_{134}$ は $S_3$ でも既約である。
+
+次に源多項式を確認する。$P/c$ は $D$ で消え、重さ $20$、
+$\ell$ 次数 $-1$ を持つ。
+\eqref{inv:global-Z54}の角括弧内は $D$ で消え、重さ $14$、
+$\ell$ 次数 $2$ を持つ。従って $Z_{54}\in R_{54}$、
+$Y_{67}=q_5Z_{54}\in R_{67}$ である。
+源上の恒等式
+\[
+ cn_{24}=5a_5P,\qquad q_5=560cH
+\]
+を使えば、$Y_{67}$ の二つの表示が一致することも分かる。
+$c=1$, $b_7=0$ のスライスで $B=t_6$ と書くと、
+\[
+ Y_{67}=30q_5n^2B+210q_5(d^2+xP^2)
+       =\frac{35}{2}q_5nP(2\alpha B+\beta).
+\]
+$\alpha B^2+\beta B+\gamma=0$ と
+\eqref{inv:bigcell-squareclass}から $Y_{67}^2=15q_5^2F_{108}=15G_{134}$ が従う。
+$R\hookrightarrow T$ が単射なので、これは $R$ 全体の恒等式である。
+また $Y_{67}$ は $\sqrt{\Delta_{\mathrm{Pl}}}$ の非零 $\operatorname{Frac}S_3$ 倍であり、
+$L=\operatorname{Frac}S_3(Y_{67})$ である。
+
+既約元 $G_{134}$ は平方因子を持たない。
+従って補題\ref{inv:quadratic-ufd-normalization}を $15G_{134}$ に適用すると、
+\[
+ C=S_3\oplus S_3Y_{67}
+\]
+を得る。すなわち、整な元 $a+bY_{67}$ の trace と norm から
+$a\in S_3$、$b^2G_{134}\in S_3$ が分かり、
+各高さ一素元の付値が $b\in S_3$ を与える。
+これで表示した整閉包の完全表示を得る。
+
+$Z_{54}=Y_{67}/q_5$ は $R$ に属するが、もし $C$ に属するなら、
+$\{1,Y_{67}\}$ による関数体上の係数比較から $q_5^{-1}\in S_3$ となる。
+$q_5$ は正重さの非単元なので、これは不可能である。
+従って $Z_{54}\in R\setminus C$ である。
+\end{proof}
+
+\begin{corollary}\label{inv:plucker-birational-model}
+$S_4=S_3[Z_{54}]\subset R$ は $29$ 元で生成され、$70$ 個の
+Pl\"ucker 関係と
+\[
+ q_5^2Z_{54}^2-15G_{134}=0
+\]
+で完全表示される。また
+\[
+ C\subsetneq S_4\subsetneq R,\qquad
+ \operatorname{Frac}S_4=\operatorname{Frac}R,
+ \qquad S_4[h^{-1}]=R[h^{-1}],
+ \quad h=q_5p_{14}n_{24}.
+\]
+$R$ は $S_4$ 上でも有限加群ではない。
+\end{corollary}
+\begin{proof}
+$\gcd(q_5^2,G_{134})=1$ なので二次式は $S_3$ 上 primitive であり、
+$\operatorname{Frac}S_3$ 上では既約である。
+Gauss の補題によりこの二次式が核全体を生成し、完全表示を得る。
+$Y_{67}=q_5Z_{54}$ と $Z_{54}\notin C$ が最初の厳密包含を与える。
+分数体の等式は同じ式から従い、$h$ 上の等式は
+$C[h^{-1}]=R[h^{-1}]$ と包含関係から従う。
+
+族 $\mathfrak f=0$, $\mathfrak g=x^8+\lambda x^2$, $c=1$ では
+全 Pl\"ucker 生成元に加えて $Z_{54}$ も零である。
+一方、前の $P_{18}\in R$ は $1568\lambda$ に制限される。
+従って $\operatorname{Spec}R\to\operatorname{Spec}S_4$ の頂点上にも
+閉じた一次元のファイバーがあり、この射は有限ではない。
+これで $S_4\ne R$ も分かる。
+\end{proof}
+
+$G_{134}$ はこの二次関数体拡大の整閉包を記述する判別式であり、
+K3 モジュライの反射因子や Borcherds 積の判別式との同定は別の問題である。
+$C$ と $S_4$ の上の完全表示は、全環 $R$ の大域的な完全表示を意味しない。
+
+
 \subsection{Hilbert 級数の定数項公式}\label{inv:bounded}
 $B$ の二変数 Hilbert 級数を
 \[

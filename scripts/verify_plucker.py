@@ -484,7 +484,97 @@ def verify_eight_columns(a, b, c, q, v, deriv, six_result):
                         'branch_scope':'This is the algebraic quadratic-cover discriminant; no identification with a Borcherds discriminant is asserted.'},
         'nonfinite_family':'f=0, g=x^8+lambda*x^2, c=1',
         'all_28_minors_zero_along_family':True, 'P18_restriction':'1568*lambda',
-        'globally_finite':False}
+        'globally_finite':False,
+        'global_normalization':verify_global_normalization(a,b,c,qs,forms,deriv)}
+
+
+def verify_global_normalization(a, b, c, qs, forms, deriv):
+    """Small big-cell identities plus source checks for the global double cover.
+
+    Factoriality of S3 and the trace/norm normalization lemma are proved in
+    the manuscript.  The identity in R follows from its injective map to T;
+    expanding the square of a weight67 source polynomial is unnecessary.
+    """
+    x,y,u,v,q2,q3,w = sp.symbols('q1 q4 u1 u4 q2 q3 u2')
+    P = x*v-y*u; n = 2*x**3-y**2; d = y*v-2*x**2*u
+    A5 = n/(5*P); A4 = d/(2*P); A3 = (2*x*u**2-v**2)/(2*P)
+    A2 = (u+A3*A4)/(5*A5)
+    alpha = sp.Rational(30,7)*A5
+    beta = sp.Rational(72,5)*A4**2/A5-12*A3
+    gamma = sp.Rational(6,5)*A4*(q2+56*A2)/A5-A5*q3/14-w
+    delta = beta**2-4*alpha*gamma
+    k = 4*x*d**2-4*u*d*n+x**2*P**2
+    F = q3*n**4+70*w*P*n**3-210*q2*d*P*n**2+2940*P**2*k
+    assert sp.cancel(delta-12*F/(245*n**2*P**2)) == 0
+    # F is linear in q2,q3,u2 and primitive: n is the irreducible cusp
+    # polynomial y^2-2x^3, and its reduction of the constant term is nonzero.
+    assert sp.rem(sp.Poly(k-9*x**2*P**2,y),sp.Poly(n,y)).as_expr() == 0
+    assert sp.gcd(n,2940*P**2*k) == 1
+    l,p15,p25,p45,PP = sp.symbols('q5 p15 p25 p45 P')
+    d40 = 2*x**2*p15-y*p45
+    G = (q3*n**4*l**2-70*p25*PP*n**3*l-210*q2*d40*PP*n**2*l
+         +2940*PP**2*(4*x*d40**2+4*p15*d40*n+x**2*PP**2*l**2))
+    assert sp.expand(G.subs({PP:P,p15:-l*u,p25:-l*w,p45:-l*v})-l**2*F) == 0
+    gvars = [x,y,q2,q3,l,p15,p25,p45,PP]
+    gweights = [8,12,10,12,13,24,26,28,23]
+    assert all(sum(e*k for e,k in zip(exponent,gweights)) == 134
+               for exponent in sp.Poly(G,*gvars).monoms())
+    # A genuine Pluecker point with q5=0: q1=1, v4=v5=1, all others zero.
+    generic_q = [1,0,0,0,0,0,0]; generic_v = [0,0,0,1,1,0,0]
+    minors = {(i+1,j+1):generic_q[i]*generic_v[j]-generic_q[j]*generic_v[i]
+              for i,j in combinations(range(7),2)}
+    point = {x:1,y:0,q2:0,q3:0,l:0,p15:minors[1,5],p25:minors[2,5],
+             p45:minors[4,5],PP:minors[1,4]}
+    assert G.subs(point) == 94080
+
+    source = a+b+(c,)
+    ns = sp.expand(2*qs[0]**3-qs[3]**2); Ps = forms[1,4]
+    H = sp.cancel(qs[4]/(560*c)); Pc = sp.cancel(Ps/c)
+    assert sp.denom(Pc) == 1
+    Z54 = 30*Pc**2*(c**2*(42*a[4]**2-35*a[3]*a[5])
+                    +25*a[5]**2*b[6]-35*a[4]*a[5]*b[7])
+    Y67 = qs[4]*Z54
+    Ylong = (30*qs[4]*ns**2*b[6]+210*qs[4]*Ps**2*(4*a[4]**2+qs[0])
+             -117600*H*Ps*a[4]*ns*b[7])
+    assert sp.expand(Y67-Ylong) == 0
+    assert deriv(Z54) == 0
+    lam = sp.Symbol('lambda')
+    family = dict.fromkeys(source,0); family.update({c:1,b[2]:lam})
+    assert Z54.subs(family) == 0
+    weights = [4]*6+[6]*8+[3]
+    ell = [i-4 for i in range(6)]+[j-6 for j in range(8)]+[1]
+    for f,weight in [(Z54,54),(Y67,67)]:
+        for exponent in sp.Poly(f,*source).monoms():
+            assert sum(e*k for e,k in zip(exponent,weights)) == weight
+            assert sum(e*h for e,h in zip(exponent,ell)) == 0
+    B = sp.Symbol('B')
+    Yslice = 30*l*n**2*B+210*l*(d**2+x*P**2)
+    assert sp.cancel(Yslice-sp.Rational(35,2)*l*n*P*(2*alpha*B+beta)) == 0
+    assert sp.cancel(Yslice**2-15*l**2*F
+                     -1050*l**2*n**3*P*(alpha*B**2+beta*B+gamma)) == 0
+    return {
+        'square_class':'Delta=(2/(35*n24*p14))^2*(15*F108)',
+        'F108':'q3*n24^4+70*u2*P*n24^3-210*q2*d*P*n24^2+2940*P^2*(4*q1*d^2-4*u1*d*n24+q1^2*P^2)',
+        'big_cell_definitions':'P=p14=q1*u4-q4*u1; n24=2*q1^3-q4^2; d=q4*u4-2*q1^2*u1',
+        'F108_absolute_irreducibility':'Linear in q2,q3,u2 with content one; modulo the irreducible n24, its constant coefficient is 26460*q1^2*P^4.',
+        'G134':'q3*n24^4*q5^2-70*p25*P*n24^3*q5-210*q2*d40*P*n24^2*q5+2940*P^2*(4*q1*d40^2+4*p15*d40*n24+q1^2*P^2*q5^2)',
+        'global_d40':'2*q1^2*p15-q4*p45', 'G134_equals_q5_squared_F108':True,
+        'G134_nonzero_on_q5_divisor':94080,
+        'Y67_source':'30*q5*n24^2*b6+210*q5*p14^2*(4*a4^2+q1)-117600*H*p14*a4*n24*b7',
+        'Z54_source':'30*(p14/c)^2*(c^2*(42*a4^2-35*a3*a5)+25*a5^2*b6-35*a4*a5*b7)',
+        'source_variables_scope':'The Y67 and Z54 formulas use the original source coefficients, not their slice normalizations.',
+        'source_D_ell_and_weights':True, 'Y67_equals_q5_Z54':True,
+        'Y67_squared_equals_15_G134_via_injective_slice':True,
+        'normalization':'C=S3[Y67]/(Y67^2-15*G134)=S3 direct_sum S3*Y67, strictly contained in R.',
+        'proof_dependencies':'S3 is factorial and q5 is prime; G134 is irreducible by localization and the displayed q5=0 point; the trace/norm and height-one valuation lemma gives the integral closure.',
+        'explicit_element_of_R_outside_C':'Z54=Y67/q5',
+        'birational_subring_S4':{'generators':29,'Plucker_relations':70,
+                                'additional_relation':'q5^2*Z54^2-15*G134=0',
+                                'fraction_field':'Frac(R)','agrees_with_R_on_D_h0':True,
+                                'strict_inclusions':'C proper_subset S4 proper_subset R',
+                                'Z54_zero_on_nonfinite_family':True,'R_finite_over_S4':False,
+                                'proof_dependency':'Primitivity from gcd(q5,G134)=1 and Gauss lemma over the factorial S3.'},
+        'scope':'This is the integral closure of the Pluecker subring in Frac(R), not a global presentation of R or an identification of its branch divisor with a Borcherds discriminant.'}
 
 def main():
  parser=argparse.ArgumentParser(description=__doc__)
