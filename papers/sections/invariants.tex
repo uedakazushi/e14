@@ -2615,12 +2615,13 @@ $(\mathcal B_{\mathrm{red}})_{14}$ は $J_{14}$ だけで張られる。
 \]
 は明示的な有限双有理拡大であり、重さ14の全ての元を回収する。
 有限性は $R$ が $\mathcal B_{\mathrm{red}}$ 上有限であることから従う。
-全 $R$ との一致や、この中間環の正規性はここでは主張しない。
+この中間環の $R_1$ 性と非正規性は、系\ref{inv:two-weight14-R1}で証明する。
 
 \begin{proposition}\label{inv:finite-base-low-monic-obstruction}
 $E_{14}$ と $U_{14}$ が $\mathcal B_{\mathrm{red}}$ 上満たす
-モニック整関係の次数は少なくとも4である。
-$V_{14}$ については少なくとも5である。
+モニック整関係の次数は、それぞれ少なくとも5、6である。
+$V_{14}$ については少なくとも6である。
+系\ref{inv:weight14-uniform-monic-obstruction}では、全ての非基礎環重さ14形式について下界6を得る。
 \end{proposition}
 \begin{proof}
 $F$ を上記三形式の一つとする。重さ14、五次係数次数2の斉次元なので、
@@ -2640,18 +2641,20 @@ $F$ を上記三形式の一つとする。重さ14、五次係数次数2の斉�
  E_{14},U_{14},V_{14}&1&1&1&1&2\\
  E_{14},U_{14},V_{14}&2&16&9&9&10\\
  E_{14},U_{14},V_{14}&3&100&46&44&45\\
- V_{14}&4&556&218&193&194
+ E_{14},U_{14},V_{14}&4&556&218&193&194\\
+ U_{14},V_{14}&5&2741&922&752&753
 \end{array}
 \]
 各場合に階数が一つ増えるため、必要な包含は成立しない。
 列順とpivot順を逆にした別の有理数疎消去でも全階数が一致する。
-最大の場合も源単項式1071行、該当列218本の行列であり、
-全 $R_{56}$ の核を計算する必要はない。
+次数4では源単項式1071行、該当列218本、次数5では3608行、該当列922本であり、
+全 $R_{70}$ の核を計算する必要はない。
 \end{proof}
 
 この計算は
-\texttt{compute\_finite\_base\_relations.py --minimal-only --integrality14 4}
-で再現できる。$E_{14},U_{14}$ の次数4および全形式の次数5以上は未計算である。
+\texttt{compute\_finite\_base\_relations.py --minimal-only --integrality14 5}
+で再現できる。$E_{14}$ の次数5は下の混合加群商から排除する。
+次数6以上のモニック整関係の判定は完了していない。
 低次数でモニック式が見つからないことは整性の否定ではなく、
 式\eqref{eq:finite-base-weight14-defect}の分母をモニック式で取り除く際の
 具体的な次数障害である。
@@ -2668,6 +2671,111 @@ $\Delta_0$ 上で新しい二変数が一意に消去されることと、
 命題\ref{inv:finite-base-saturation}と同じである。
 これは44変数・86個の飽和前入力を与えるが、
 その最小生成元数、Gr\"obner 基底、正規化の展開は未計算である。
+
+\begin{proposition}\label{inv:weight14-mixed-cubic}
+$J=J_{14}$、$U=U_{14}$、$V=V_{14}$ と略記し、
+$\mathcal C_{14}=\mathcal B_{\mathrm{red}}[U,V]
+=\mathcal B_{\mathrm{red}}[E_{14},V]$ とする。
+\[
+ A_{16}=500Q_4+3q_1^2,\qquad
+ W_{14}=c^2(3a_3^2-8a_2a_4+20a_1a_5)
+\]
+と置くと
+\begin{equation}\label{eq:weight14-mixed-cubic}
+ V^2W_{14}=\frac{q_5^2A_{16}}{7840000},\qquad
+ U-2V-\frac{J}{3360}=-4W_{14}.
+\end{equation}
+従って $V$ は次の二つのモニック三次式を満たす：
+\begin{align}
+ V^3+\left(\frac{J}{6720}-\frac U2\right)V^2
+       -\frac{q_5^2A_{16}}{3920000}&=0,\label{eq:weight14-cubic-over-U}\\
+ V^3+\left(E_{14}-\frac{J}{10080}\right)V^2
+       -\frac{q_5^2A_{16}}{7840000}&=0.\label{eq:weight14-cubic-over-E}
+\end{align}
+$V$ のモニック整次数は
+$\mathcal B_{\mathrm{red}}[U]$ 上でも
+$\mathcal B_{\mathrm{red}}[E_{14}]$ 上でも正確に3であり、
+$1,V,V^2$ はそれぞれの環上の $\mathcal C_{14}$ の最小加群生成系である。
+これは自由階数3という主張ではない。
+\end{proposition}
+\begin{proof}
+$I=3a_3^2-8a_2a_4+20a_1a_5$ と置く。
+源の多項式を展開すると
+\[
+ A_{16}=25a_5^2I,\qquad W_{14}=c^2I,\qquad
+ V=a_5H,\quad q_5=560cH,\quad
+ U-2V-J/3360=-4c^2I
+\]
+を得る。これらを代入すると
+式\eqref{eq:weight14-mixed-cubic}の両辺は正確に一致する。
+式\eqref{eq:weight14-cubic-over-U}はこれを整理したものであり、
+$J=5760E_{14}+1440U+2880V$ を代入すれば
+式\eqref{eq:weight14-cubic-over-E}を得る。
+源の15変数における有理数上の全係数でも恒等式を独立に確認できる。
+
+$\mathfrak m=(\mathcal B_{\mathrm{red}})_+$ とする。
+忠実な $T$-slice の係数行列から、
+$\mathcal C_{14}/\mathfrak m\mathcal C_{14}$ の
+重さ $0,14,28$ の部分は、それぞれ
+\[
+ \mathbb C,\qquad\langle U,V\rangle,\qquad
+ \langle U^2,UV,V^2\rangle
+\]
+を基底に持つ。有理数上の係数行列の階数は複素数体への拡大でも変わらない。従って $\mathcal B_{\mathrm{red}}[U]$ 上で
+$V$ に次数2以下のモニック整関係は存在しない。
+$E_{14}\equiv-U/4-V/2\pmod{\mathfrak m\mathcal C_{14}}$ なので、
+$(E_{14},V)$ は $(U,V)$ の可逆線形変換であり、
+$\mathcal B_{\mathrm{red}}[E_{14}]$ 上でも同じ議論が使える。
+モニック三次式は $1,V,V^2$ による生成を与え、
+上記の一次・二次部分の独立性はこの3元の最小性を与える。
+実際、どちらの基礎環の正次数極大イデアルで割った商も
+$\mathbb C[V]/(V^3)$ と同型である。
+\end{proof}
+
+\paragraph{有限基礎環上の加群非分解商。}
+$\mathcal C_{14}$ は $\mathcal B_{\mathrm{red}}$ 上で
+$U^aV^b$ により生成されるので、加群非分解商の重さは14の倍数だけである。
+全下位積を用いた有理数係数行列の階数は次の通りである。
+$\rho_k$ は正次数の $\mathcal B_{\mathrm{red}}$ 倍の階数、
+$\sigma_k$ は総 $U,V$ 次数 $k$ の単項式も加えた階数である。
+\[
+\begin{array}{c|r|r|r|l}
+k&\rho_k&\sigma_k&\sigma_k-\rho_k&\text{新しく残る単項式}\\\hline
+0&0&1&1&1\\
+1&1&3&2&V,\ U\\
+2&10&13&3&V^2,\ UV,\ U^2\\
+3&54&57&3&V^3,\ U^2V,\ U^3\\
+4&243&246&3&V^4,\ U^3V,\ U^4\\
+5&956&957&1&U^5
+\end{array}
+\]
+従って $\mathcal C_{14}$ の $\mathcal B_{\mathrm{red}}$ 加群としての
+最小生成元数は少なくとも13である。
+総次数5で $V$ を含む全ての単項式は下位の正次数倍に戻る。
+これらの還元式も有理数係数で構成できる。
+この表だけから総次数6以上の消失は結論しない。
+
+\begin{corollary}\label{inv:weight14-uniform-monic-obstruction}
+$R_{14}\setminus(\mathcal B_{\mathrm{red}})_{14}$ の任意の元が
+$\mathcal B_{\mathrm{red}}$ 上満たすモニック整関係の次数は少なくとも6である。
+\end{corollary}
+\begin{proof}
+重さ14の元は $F=aU+bV+dJ$ と書ける。
+$a\ne0$ なら、上の加群非分解商で
+\[
+ F^5=a^5U^5\ne0
+\]
+である。従って次数5以下のモニック式は存在しない。
+実際、モニック式の斉次成分を取り、必要なら $F$ の冪を掛けて次数5とした後、
+正次数の基礎環の元を零にすれば $F^5=0$ となるはずである。
+
+$a=0$ なら $b\ne0$ なので、基礎環の元の平行移動と非零定数倍を除けば
+$F=V$ である。$V^5$ に関する有理数係数行列は、
+全2741候補のうち該当五次次数の922列、源単項式3608行からなり、
+係数の階数752に対して $V^5$ を加えた階数は753である。
+このため $V$ にも次数5のモニック式は存在しない。
+列順とpivot順を逆にした疎有理数消去でも同じ階数を得る。
+\end{proof}
 
 \begin{corollary}[一つの境界に沿う正規化の停止判定]
 \label{inv:P-test-ideal}
@@ -2717,6 +2825,8 @@ $R$ 自身も有限 $\mathcal B_0$ 加群である。
 源では $P=5ca_5D_{16}$ なので、残る正規化はこれら三因子の境界とその交差に集中する。
 以前の $h=0$ の第四因子 $H=0$ については、$P\ne0$ の部分で既に一致が得られた。
 境界の交差では、前述の $S_2$ 障害の例と同様に余次元二も調べる必要がある。
+
+\input{sections/normalization}
 
 \begin{proposition}\label{inv:quadratic-involution-boundary}
 二次拡大 $\operatorname{Frac}R/K$ の非自明な共役を $\tau$ とする．

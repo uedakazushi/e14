@@ -1,0 +1,552 @@
+% !TeX root = ../e14.tex
+% 2026-11-27 / v0.15
+\subsection{根基除算と余次元二に残る正規化}
+\label{sec:radical-division}
+
+有限基礎環の正規化を具体化するため、$P$ の源での平方因子の有無を使う。
+以下の根基除算の反復は、式\eqref{eq:P-test-ideal-iteration}の
+自己準同型環の反復とは区別する。
+
+\begin{proposition}[被約な境界による正規化判定]
+\label{inv:P-reduced-normalization-criterion}
+$PR$ は根基イデアルである。
+任意の中間環 $\mathcal B_{\mathrm{red}}\subset B\subset R$ に対して
+\begin{equation}\label{eq:radical-division-contraction}
+ J(B):=\sqrt{PB}=PR\cap B,\qquad
+ \frac{J(B)}P=\{F\in R:PF\in B\}
+\end{equation}
+が成立する。右辺は分数体内の $B$-加群であり、一般には環ではない。
+さらに
+\begin{equation}\label{eq:reduced-boundary-normality}
+ B=R\quad\Longleftrightarrow\quad J(B)=PB
+ \quad\Longleftrightarrow\quad B/PB\text{ が被約}
+\end{equation}
+である。
+\end{proposition}
+\begin{proof}
+源の多項式環を $\mathcal P=\C[a_0,\ldots,a_5,b_0,\ldots,b_7,c]$ と書く。
+命題\ref{inv:four-boundary-divisors}の因数分解
+$P=5ca_5D_{16}$ では三因子は相異なる既約元なので、$P\mathcal P$ は根基である。
+また
+\[
+ P\mathcal P\cap R=PR
+\]
+が成立する。実際、$F\in R$ が源の多項式として $P$ で割り切れれば、
+$F/P$ は $D$ で消え、第二次数は零なので再び $R$ に属する。
+根基イデアルの縮約は根基であるから $PR$ も根基である。
+
+$R$ は $B$ 上整であり、整拡大における根基の縮約から
+$\sqrt{PB}=\sqrt{PR}\cap B=PR\cap B$ を得る。
+これを $P$ で割れば式\eqref{eq:radical-division-contraction}の第二式となる。
+差加群 $M=R/B$ について、この等式は
+\[
+ \bigl(J(B)/P\bigr)/B\simeq M[P]
+ :=\{m\in M:Pm=0\}
+\]
+も与える。
+$M$ は有限加群で $M_P=0$ なので、ある $N$ に対して $P^NM=0$ である。
+従って $M[P]=0$ なら $M=0$ である。
+逆方向は $PR$ が根基であることから従う。
+最後の同値は根基イデアルと被約商の定義である。
+\end{proof}
+
+\begin{corollary}[根基除算の有限停止]
+\label{inv:radical-division-termination}
+\begin{equation}\label{eq:radical-division-iteration}
+ \mathcal B^{[0]}=\mathcal B_{\mathrm{red}},\qquad
+ \mathcal B^{[i+1]}
+ =\mathcal B^{[i]}\left[\frac{\sqrt{P\mathcal B^{[i]}}}{P}\right]
+\end{equation}
+と定める。各環は $\mathcal B_{\mathrm{red}}$ 上有限であり、
+$P^NR\subset\mathcal B_{\mathrm{red}}$ を満たす任意の $N$ に対して
+$\mathcal B^{[N]}=R$ となる。
+各段階の停止判定は $\mathcal B^{[i]}/P\mathcal B^{[i]}$ の被約性である。
+\end{corollary}
+\begin{proof}
+前命題により、加える全ての分数は $R$ に属し、基礎環上整である。
+根基イデアルは有限生成なので、それらを加えた環も有限である。
+$P^{N-i}R\subset\mathcal B^{[i]}$ と仮定し、$i<N$ とする。
+各 $F\in R$ に対して $P^{N-i}F$ は
+$PR\cap\mathcal B^{[i]}=\sqrt{P\mathcal B^{[i]}}$ に属するので、
+これを $P$ で割れば $P^{N-i-1}F\in\mathcal B^{[i+1]}$ となる。
+帰納法により $i=N$ で $R\subset\mathcal B^{[N]}$ を得る。
+逆包含は構成から従う。
+\end{proof}
+
+この反復の利点は、各段階のイデアル商を根基と除算に置き換えられることにある。
+これは $PR$ の被約性を証明した本件への適用であり、
+一般の正規化に対して任意の非零因子を選べるという主張ではない。
+$N$ の上界と根基イデアルの全生成元はまだ計算していない。
+次の有限計算は、この反復の最初の段階と、自己準同型環の反復との違いを明示する。
+
+\begin{proposition}[第一段階の厳密計算]
+\label{inv:radical-division-first-step}
+$J_0=\sqrt{P\mathcal B_{\mathrm{red}}}$ とする。
+$U_{14},V_{14}\in J_0/P$ であるが、
+\[
+ U_{14},V_{14}\notin
+ \operatorname{End}_{\mathcal B_{\mathrm{red}}}(J_0).
+\]
+特に $J_0/P$ は環ではない。
+第一の根基除算環 $\mathcal B^{[1]}$ の重さ24までの次元は次表で与えられる。
+第三列は $J_0/P$、最終列は $\mathcal B^{[1]}$ の代数非分解商の次元であり、
+元の基礎環の生成元も数える。
+\[
+\begin{array}{c|r|r|r|r}
+ k&\dim R_k&\dim(J_0/P)_k&\dim\mathcal B^{[1]}_k
+   &\dim(\mathcal B^{[1]}_+/(\mathcal B^{[1]}_+)^2)_k\\\hline
+ 8&1&1&1&1\\
+ 10&1&1&1&1\\
+ 12&2&2&2&2\\
+ 13&1&1&1&1\\
+ 14&3&3&3&3\\
+ 15&1&0&0&0\\
+ 16&5&4&4&3\\
+ 17&3&1&1&1\\
+ 18&7&4&4&3\\
+ 19&4&0&0&0\\
+ 20&11&4&4&1\\
+ 21&7&3&3&2\\
+ 22&15&8&8&3\\
+ 23&10&3&3&2\\
+ 24&22&12&12&2
+\end{array}
+\]
+省略した正重さ $1,\ldots,7,9,11$ は全て零である。
+特に $\mathcal B^{[1]}\ne R$ であり、
+$P^NR\subset\mathcal B_{\mathrm{red}}$ となる整数は $N\ge2$ を満たす。
+\end{proposition}
+\begin{proof}
+式\eqref{eq:finite-base-weight14-defect}と
+式\eqref{eq:radical-division-contraction}から $U_{14},V_{14}\in J_0/P$ を得る。
+重さ51、五次係数次数9の基礎環の全単項式は47列を与え、その階数は43である。
+$PU_{14}^2,PU_{14}V_{14},PV_{14}^2$ のいずれを加えても階数は44となる。
+よって三つの積は全て $\mathcal B_{\mathrm{red}}$ に属さない。
+$PU_{14},PV_{14}\in J_0$ なので、$U_{14}$ と $V_{14}$ は $J_0$ を保たない。
+また $U_{14}^2\notin J_0/P$ なので、この加群は環でない。
+
+表の計算では各 $R_{k,d}$ を微分 $D$ の核として全て再構成する。
+固定した42生成元の重さ $k+23$、五次係数次数 $d+5$ の全積を列に並べ、
+$P R_{k,d}$ との交叉を有理数の行消去で計算する。
+式\eqref{eq:radical-division-contraction}によって、この交叉を $P$ で割った空間が
+正確に $(J_0/P)_{k,d}$ である。
+その基底を重さの小さい順に取り、既得基底の全積を除くことで、
+第一段階の環の全空間と代数非分解商を得る。
+次数は正なので、重さ24を超える元はこの表に寄与しない。
+各交叉基底には $PF$ を基礎環の単項式の線形結合とする証明書を付け、
+源係数で復元した。全階数を列順・pivot順を逆にした疎有理数消去でも確認した。
+再現コードは \texttt{compute\_normalization\_steps.py} である。
+最後の $N\ge2$ は $PU_{14}^2\notin\mathcal B_{\mathrm{red}}$ からも従う。
+\end{proof}
+
+\begin{proposition}[二つの重さ14形式による $q_1q_5$-chart の正規化]
+\label{inv:boundary-q5-normalization}
+\[
+ \mathcal C_{14}=\mathcal B_{\mathrm{red}}[U_{14},V_{14}]
+ =\mathcal B_{\mathrm{red}}[E_{14},V_{14}]
+\]
+と置く。このとき
+\begin{equation}\label{eq:q1-q5-normalization}
+ \mathcal C_{14}[(q_1q_5)^{-1}]=R[(q_1q_5)^{-1}].
+\end{equation}
+局所化元は $\mathcal B_{\mathrm{red}}$ に属し、重さは21である。
+この開集合は $P=0$ の $a_5=0$ 成分と $D_{16}=0$ 成分の一般点を含む。
+従って、この開集合における $\mathcal B_{\mathrm{red}}$ の正規化は
+$U_{14},V_{14}$ の二元を加えることで具体的に得られる。
+\end{proposition}
+\begin{proof}
+既知の局所化同型 $R[q_5^{-1}]=T[q_5^{-1}]$ を用いる。
+$c=1,b_7=0$ に正規化した $T$ の十三座標を
+$A_0,\ldots,A_5,B_0,\ldots,B_6$ と書く。
+これらは未正規化の源係数とは区別する。
+$C=\mathcal C_{14}[(q_1q_5)^{-1}]$、$R'=R[(q_1q_5)^{-1}]$ と置く。
+$u_i=-p_{i5}/q_5$ ($i=1,2,3,4,6,7$) と置けば、
+スライス上で $v_5=0$ なので、$u_i$ は源の $v_i$ の制限に等しい。
+
+まず $t=A_5=560V_{14}/q_5\in C$ をさらに逆にし、
+次の順序で全座標を復元する：
+\begin{align*}
+ A_5&=\frac{560V_{14}}{q_5},&
+ A_4&=\frac{q_4-5A_5u_1}{2q_1},\\
+ A_3&=-\frac{u_4+2A_4u_1}{2q_1},&
+ A_2&=\frac{u_1+A_3A_4}{5A_5}.
+\end{align*}
+$A_3$ の式には
+$u_4=-2A_4u_1-2q_1A_3$ を使った。
+\[
+ r_0=7A_3^2-\frac{A_4(q_2+56A_2)}4-\frac{5A_5u_2}{8}
+\]
+と置けば、$E_{14}=q_1B_6/2+r_0$ より
+\begin{align*}
+ B_6&=\frac{2(E_{14}-r_0)}{q_1},&
+ B_5&=\frac{q_2+56A_2+12A_4B_6}{10A_5},\\
+ B_4&=\frac{q_3-60B_6^2}{224},&
+ B_3&=\frac{-u_3-20B_5B_6}{280},\\
+ A_1&=\frac{q_5/560-3A_3B_6+2A_4B_5-2A_5B_4}{28},\\
+ A_0&=\frac{5A_5B_3-4A_4B_4+5A_3B_5-10A_2B_6-q_6/(4A_5)}{280},\\
+ B_2&=\frac{5B_5^2-12B_4B_6-u_6/A_5^2}{56},\\
+ B_1&=\frac{q_7/4+8B_4B_5-36B_3B_6}{784},\\
+ B_0&=\frac{u_7-6B_6^4-112B_5^2B_6+224B_4B_6^2}{175616}.
+\end{align*}
+右辺に現れる分母は、非零定数を除けば $q_1,q_5,V_{14}$ の冪だけである。
+従って全ての $T$ 座標が $C[t^{-1}]$ に属し、
+$C[t^{-1}]=R'[t^{-1}]$ が従う。
+これは全十三座標の復元による一致であって、有限次数までの一致ではない。
+
+次に $t=0$ の境界を調べる。
+上の $A_4,A_3$ の式は $t$ を逆にしなくても $C$ の元を与える。
+$R'/tR'$ では $q_1=2A_4^2$ なので、$A_4$ の逆元は $2A_4/q_1$ である。
+この商環では、以下の順序で全ての残余座標を $C$ の像から回収できる：
+\begin{align*}
+ A_4&=\frac{q_4}{2q_1},& A_3&=-\frac{u_1}{A_4},\\
+ B_6&=\frac{E_{14}-7A_3^2}{2q_1},&
+ B_4&=\frac{q_3-60B_6^2}{224},\\
+ B_5&=\frac{u_2+12A_3B_6}{12A_4},&
+ A_2&=\frac{-q_2-12A_4B_6}{56}.
+\end{align*}
+続いて
+\begin{align*}
+ A_1&=\frac{q_5/560-3A_3B_6+2A_4B_5}{28},\\
+ B_3&=\frac{-u_3-20B_5B_6}{280},\\
+ A_0&=\frac{-34560A_4(2B_4+B_6^2)+224640A_3B_5
+                 -1048320A_2B_6-M_{16}}{62899200},\\
+ B_2&=K_{3,1}-\frac{5B_5^2}{112}-\frac{15B_6^3}{784},\\
+ B_1&=\frac{q_7/4+8B_4B_5-36B_3B_6}{784},\\
+ B_0&=\frac{u_7-6B_6^4-112B_5^2B_6+224B_4B_6^2}{175616}.
+\end{align*}
+ここで $M_{16}=(\mathfrak f,\mathfrak g^2)_5(1,0)$ と $K_{3,1}$ は
+$\mathcal B_{\mathrm{red}}$ に含まれる固定形式である。
+例えば $A_0$ の復元は
+\[
+ M_{16}\bmod A_5
+ =-34560A_4(2B_4+B_6^2)+224640A_3B_5
+       -1048320A_2B_6-62899200A_0
+\]
+から、$B_2$ の復元は
+$K_{3,1}=B_2+5B_5^2/112+15B_6^3/784$ から従う。
+従って $C\to R'/tR'$ は全射である。
+
+$M=R'/C$ は有限 $C$ 加群で、$M[t^{-1}]=0$ より
+ある $N$ について $t^NM=0$ である。
+上の境界全射は $R'=C+tR'$、従って $M=tM$ を意味する。
+反復して $M=t^NM=0$ となり、式\eqref{eq:q1-q5-normalization}を得る。
+この議論には $t$ が Jacobson 根基に入るという仮定は不要である。
+
+この開集合が $D_{16}=0$ と交わることは、例えば正規化後の源係数
+\[
+ A_5=1,\quad A_4=0,\quad A_3=-10,\quad A_2=20,
+ \quad A_1=1,\quad A_0=0,\quad B_3=1
+\]
+と、残る $B_j=0$ で確認できる。
+この点では
+\[
+ P=D_{16}=0,\quad q_1=50,\quad q_5=15680,
+ \quad q_6=20,\quad V_{14}=28.
+\]
+$a_5=0$ 成分については $c=1,a_4=a_2=a_1=1$、残りの源係数を零とすれば、
+$q_1=2,q_5=15680$ である。
+各成分は既約であり、$q_1q_5$ が恒等的に零でないから、両方の一般点を含む。
+\end{proof}
+
+ここでは $\mathcal B_{\mathrm{red}}$ 自身との局所的一致や、
+この局所正規化の導手の最小生成系は主張しない。
+十三座標と $A_5=0$ 上の十二座標の復元恒等式は、
+源列と固定した零錐形式からの有理数計算で直接検算できる。
+
+\begin{proposition}[二つの明示的な残余族]
+\label{inv:q5-two-residual-families}
+\[
+ A_{20}=(\mathfrak f^2,\mathfrak g^2)_6(1,0)\in R_{20}
+\]
+と置く。このとき
+\[
+ (\mathcal C_{14})_{q_5}\subsetneq R_{q_5},\qquad
+ (\mathcal C_{14}[A_{20}])_{q_5}\subsetneq R_{q_5}
+\]
+が成立する。従って前命題の $q_1$ の局所化は単に除くことはできず、
+$A_{20}$ 一元を加えても $q_5$-chart 全体は回復しない。
+\end{proposition}
+\begin{proof}
+まず $t\ne0$ として、$c=1,b_7=0$ の族
+\[
+ \mathfrak f=\sigma x^3y^2+txy^4,\qquad \mathfrak g=x^8
+\]
+を取る。この族上では $q_5=15680t$、残る全ての $q_i$ と $p_{ij}$ は零である。
+縮約した十五形式のうち非零なのは $J_{14}=40320\sigma^2$ だけであり、
+$E_{14}=7\sigma^2$、$U_{14}=V_{14}=0$ となる。
+従って $(\mathcal C_{14})_{q_5}$ の評価像は正確に
+$\mathbb C[t,t^{-1},\sigma^2]$ である。
+他方、$R_{q_5}=T_{q_5}$ の評価像は
+$\mathbb C[t,t^{-1},\sigma]$ である。
+明示した大域形式の評価も
+\[
+ A_{20}=8302694400\,t\sigma
+\]
+となり、最初の真包含を直接示す。
+
+次に
+\[
+ \mathfrak f=txy^4,\qquad
+ \mathfrak g=x^8+\lambda x^6y^2,\qquad t\ne0
+\]
+を取る。ここでは
+\[
+ q_3=60\lambda^2,\quad q_5=15680t,\quad
+ p_{37}=360\lambda^6,\quad p_{57}=94080t\lambda^4
+\]
+以外の Pl\"ucker 生成元は零である。
+混合形式と $Q_4,Q_5,E_{14},U_{14},V_{14},A_{20}$ は全て零であり、
+残る五つの八次形式は順に
+\[
+ \begin{array}{c|ccccc}
+  &K_{3,1}&K_{4,3}&\widehat K_{30}&K_{6,9}&K_{7,12}\\\hline
+  \text{制限}
+  &\dfrac{15\lambda^3}{784}
+  &\dfrac{3\lambda^4}{87808}
+  &\dfrac{39\lambda^5}{4802}
+  &-\dfrac{5\lambda^6}{87808}
+  &-\dfrac{15\lambda^7}{614656}
+ \end{array}
+\]
+となる。従って $(\mathcal C_{14}[A_{20}])_{q_5}$ の像は
+尖点の環 $\mathbb C[t,t^{-1},\lambda^2,\lambda^3]$ であり、
+$R_{q_5}$ の像 $\mathbb C[t,t^{-1},\lambda]$ より真に小さい。
+既存の大域形式 $F_{32}=H^2(16c^2b_6-7b_7^2)$ は
+\[
+ F_{32}=12544t^2\lambda
+\]
+に制限され、この族の正規化パラメータを具体的に与える。
+これはこの族での回復であり、$F_{32}$ まで加えた環が
+$q_5$-chart 全体で $R$ に一致するという主張ではない。
+\end{proof}
+
+\begin{proposition}[$c=0$ 境界を含む局所正規化]
+\label{inv:boundary-c-normalization}
+$\mathcal C_{14}=\mathcal B_{\mathrm{red}}[U_{14},V_{14}]
+=\mathcal B_{\mathrm{red}}[E_{14},V_{14}]$ とし、
+\[
+ G_{22}=42q_1E_{14}-260q_1V_{14}+7q_4q_2
+ \in(\mathcal C_{14})_{22}
+\]
+と置く。このとき
+\begin{equation}\label{eq:c-boundary-local-normalization}
+ (\mathcal C_{14})_{nq_1G_{22}}=R_{nq_1G_{22}}.
+\end{equation}
+この開集合は命題\ref{inv:four-boundary-divisors}の素因子 $D_c$ の一般点を含む。
+\end{proposition}
+\begin{proof}
+$n=25a_5^2D_{16}$ なので、$a_5$ の冪による源での分母払いから
+$R_n=S_n$ を得る。ここでは $a_5=1,a_4=0$ に正規化した $S$ の座標を
+\[
+ A_0,A_1,A_2,A_3,B_0,\ldots,B_7,z
+\]
+と書き、未正規化の源係数とは区別する。
+$B_8=z^2$ とすると、このスライスでは
+\[
+ z=\frac{5P}{n},\qquad A_3=-\frac{q_1}{5},\qquad
+ A_2=\frac{q_4}{25},\qquad A_1=Q_4,\qquad A_0=Q_5.
+\]
+従って、これら五座標は既に $(\mathcal B_{\mathrm{red}})_n$ に属する。
+
+$J_{4r+6}=(f^r,g)_{r+2}$ ($1\le r\le6$) の源をこのスライスに制限すると、
+$B_{6-r},B_{7-r},\ldots,B_8$ に関する一次式になり、
+$B_{6-r}$ の係数は
+\begin{equation}\label{eq:S-chart-J-triangular-coefficient}
+ \frac{(5r)!(r+2)!}{(4r-2)!}\ne0
+\end{equation}
+である。実際、transvectant の和のうち $f^r$ を $u$ だけで微分する項が
+この係数を与え、他の項は添字の大きい $B_j$ だけを含む。
+$J_{10}=36q_2$ および $J_{14},J_{18},J_{22},J_{26},J_{30}$ は
+全て $\mathcal B_{\mathrm{red}}$ に属するので、
+\begin{equation}\label{eq:S-chart-two-octic-coordinates}
+ R_n=(\mathcal B_{\mathrm{red}})_n[B_6,B_7]
+\end{equation}
+も従う。
+
+$z=0$ で制限した恒等式は
+\begin{align}
+ q_1M_{16}
+   &=1440q_2(E_{14}-5V_{14})-288G_{22}B_7,
+   \label{eq:c-boundary-M16-linear}\\
+ 10q_1B_6&=5E_{14}-25V_{14}-7q_4B_7,\label{eq:c-boundary-B6}\\
+ 10B_4&=E_{14}+q_1B_6,\label{eq:c-boundary-B4}\\
+ 50B_5&=5q_2+21q_1B_7\label{eq:c-boundary-B5}
+\end{align}
+である。ここで $M_{16}=(f,g^2)_5$ は固定した零錐形式である。
+式\eqref{eq:c-boundary-M16-linear}は $f=u^5+A_3u^3v^2+
+A_2u^2v^3+A_1uv^4+A_0v^5$ と
+$g=\sum_{j=0}^7B_ju^jv^{8-j}$ を代入し、単項式を微分して得られる。
+他の三式は $q_i,E_{14},V_{14}$ の源式を直接整理したものである。
+$q_1G_{22}$ を逆にすると、まず $B_7$、次に $B_6$ を回収できる。
+従って式\eqref{eq:S-chart-two-octic-coordinates}より、
+\[
+ C=(\mathcal C_{14})_{nq_1G_{22}},\qquad T=R_{nq_1G_{22}}
+\]
+に対して $C\longrightarrow T/zT$ は全射である。
+
+$T$ は $C$ 上有限なので、$M=T/C$ は有限 $C$-加群である。
+$z=5P/n\in C$ であり、$z$ を逆にすれば既知の
+$(\mathcal B_{\mathrm{red}})_P=R_P$ によって $C_z=T_z$ となる。
+従ってある $N$ について $z^NM=0$ である。
+上の全射は $M=zM$ を意味するから、$M=z^NM=0$ である。
+これは $z$ が Jacobson 根基に属するという仮定を用いない。
+式\eqref{eq:c-boundary-local-normalization}が従った。
+
+最後に、未記載の源係数を零とした
+$a_5=a_3=b_6=1,c=0$ では
+\[
+ n=-250,\qquad q_1=-5,\qquad G_{22}=2850
+\]
+である。従って $nq_1G_{22}$ は既約な $D_c$ 上で恒等的に消えず、
+この開集合はその一般点を含む。
+\end{proof}
+
+\begin{corollary}[二元拡大の $R_1$ 性と三局所環による交叉表示]
+\label{inv:two-weight14-R1}
+$\mathcal C_{14}$ および任意の中間環
+\[
+ \mathcal C_{14}\subset B\subset R
+\]
+は Serre の条件 $R_1$ を満たす。
+同じ分数体の中で
+\begin{equation}\label{eq:normalization-three-open-intersection}
+ R=(\mathcal C_{14})_P
+   \cap(\mathcal C_{14})_{q_1q_5}
+   \cap(\mathcal C_{14})_{nq_1G_{22}}.
+\end{equation}
+ただし $\mathcal C_{14}\ne R$ であり、$\mathcal C_{14}$ は $S_2$ を満たさない。
+\end{corollary}
+\begin{proof}
+$\mathcal C_{14}$ は $\mathcal B_{\mathrm{red}}$ 上有限であり、
+$R$ はその有限正規化である。
+したがって任意の中間環 $B$ も有限である。
+複素数体上の有限生成整域の有限整拡大では高さが保存される。
+実際、上にある素イデアルの剰余環は下の剰余環上整なので次元が等しく、
+双方に $\operatorname{ht}\mathfrak p=\dim B-\dim B/\mathfrak p$
+を適用すればよい。
+
+命題\ref{inv:four-boundary-divisors}より、$R$ で $P$ を含む高さ一素イデアルは
+$D_c,D_a,D_D$ の三つだけである。
+命題\ref{inv:boundary-q5-normalization}の
+$(\mathcal C_{14})_{q_1q_5}=R_{q_1q_5}$ は $D_a,D_D$ の一般点を覆う。
+例えば、未記載の源係数を零とした
+\[
+ a_4=a_2=c=b_5=1,\quad a_5=0
+\]
+では $q_1=2,q_5=-1120,D_{16}=-8$ であり、
+\[
+ a_5=c=b_3=b_4=1,\quad a_4=0,\quad
+ a_3=-\frac25,\quad a_2=\frac4{25}
+\]
+では $D_{16}=0,q_1=2,q_5=1120$ である。
+命題\ref{inv:boundary-c-normalization}は残る $D_c$ の一般点を覆う。
+$P\ne0$ では既に $\mathcal B_{\mathrm{red}}$ と $R$ が一致する。
+高さの保存によって、$\mathcal C_{14}$ および $B$ の全ての高さ一素イデアルは、
+この三開集合のいずれかに入る。そこでは $B$ と $R$ が一致するため、
+高さ一局所環は正規な一次元局所環、従って離散付値環である。
+これで $R_1$ を得る。
+
+三局所環はいずれも対応する $R$ の局所化に等しい。
+その交叉は $R$ の全ての高さ一局所環に含まれ、
+正規 Noether 整域はその高さ一局所環の交叉に等しいので
+\cite[Tag 031T]{StacksProject}、
+式\eqref{eq:normalization-three-open-intersection}が従う。
+
+一方、非零の形式
+\[
+ F_{15}=ca_5(3a_3^2-8a_2a_4+20a_1a_5)\in R_{15}
+\]
+は $\mathcal C_{14}$ に属さない。
+実際、$\mathcal C_{14}$ の指定生成元は重さ $8$ 以上で、重さ $15$ の元はなく、
+二元以上の積の重さは $16$ 以上なので $(\mathcal C_{14})_{15}=0$ である。
+$R$ は $\mathcal C_{14}$ の正規化だから $\mathcal C_{14}$ は正規でない。
+既に $R_1$ を得たので、Serre の判定\cite[Tag 031S]{StacksProject}より $S_2$ は成立しない。
+\end{proof}
+
+第一の根基除算環 $\mathcal B^{[1]}$ は $\mathcal C_{14}$ を含むので、
+この系の $R_1$ の結論が適用される。
+命題\ref{inv:radical-division-first-step}で $\mathcal B^{[1]}_{15}=0$ を確認したため、
+同じ $F_{15}$ によって $\mathcal B^{[1]}$ も $S_2$ を満たさない。
+また
+\[
+ Z=V(P,q_1q_5,nq_1G_{22})\subset\Spec\mathcal C_{14}
+\]
+は余次元二以上であり、
+$R=\Gamma(\Spec\mathcal C_{14}\setminus Z,\mathcal O)$ である。
+従って残る正規化は、この除外集合を越える切断の具体的な回収に帰着する。
+
+\paragraph{重さ15形式の短い整関係}
+既存の記法
+\[
+ W_{14}=c^2(3a_3^2-8a_2a_4+20a_1a_5)
+\]
+を保つ。$\widetilde W_{14}=U_{14}-2V_{14}-J_{14}/3360$ と書くなら
+$\widetilde W_{14}=-4W_{14}$ であって、両者を同じ記号で呼ばない。
+$A_{16}=500Q_4+3q_1^2$ と置けば、全源多項式環で
+\[
+ A_{16}=25a_5^2(3a_3^2-8a_2a_4+20a_1a_5)
+\]
+だから
+\begin{align}
+ 5nF_{15}&=PA_{16},&
+ 5PF_{15}&=nW_{14},\label{eq:F15-boundary-linear}\\
+ q_5F_{15}&=560V_{14}W_{14},&
+ 25F_{15}^2&=A_{16}W_{14}.\label{eq:F15-monic-quadratic}
+\end{align}
+ここで $W_{14}=(J_{14}/3360-U_{14}+2V_{14})/4\in\mathcal C_{14}$ なので、
+最後の式は $F_{15}$ の $\mathcal C_{14}$ 上のモニック二次整関係である。
+モニック一次関係は $F_{15}\in\mathcal C_{14}$ を意味して矛盾するから、
+この整関係のモニック次数はちょうど二である。
+これは共通分数体上の最小多項式の次数についての主張ではない。
+
+$PU_{14}=-K_{37}/2$ と $2800PV_{14}=q_5n$ を使うと、
+\begin{equation}\label{eq:F15-P2-finite-base}
+ P^2F_{15}
+  =\frac{nK_{37}}{40}+\frac{q_5n^2}{28000}
+   +\frac{nPJ_{14}}{67200}\in\mathcal B_{\mathrm{red}}
+\end{equation}
+も得られる。
+$PF_{15}\in\mathcal C_{14}\subset\mathcal B^{[1]}$ なので、
+第二の根基除法環には $F_{15}$ が属する。
+命題\ref{inv:radical-division-first-step}の表によって
+$F_{15}\notin\mathcal B^{[1]}$ なので、$F_{15}$ が初めて現れるのは
+正確に第二段階 $\mathcal B^{[2]}$ である。
+$PF_{15}$ の非所属は、重さ38・五次係数次数8の基礎環の全12単項式の
+階数12が、この元を加えると13になることでも確認できる。
+これと式\eqref{eq:F15-P2-finite-base}により、
+$P^jF_{15}\in\mathcal B_{\mathrm{red}}$ を満たす最小整数 $j$ は二である。
+
+$\mathcal C_{15}=\mathcal C_{14}[F_{15}]$ と置くと、
+$1,F_{15}$ は $\mathcal C_{14}$ 上の最小加群生成系である。
+これは自由階数二を意味せず、両環の分数体は同じである。
+式\eqref{eq:F15-boundary-linear}--\eqref{eq:F15-monic-quadratic}から
+\[
+ (P,n,q_5)(\mathcal C_{15}/\mathcal C_{14})=0
+\]
+を得る。導手の完全な決定はしていない。
+全核は既存の44変数・86入力へ変数 $F$ と
+$5PF-nW_{14}$ を加え、同じ $\Delta_0$ で飽和して指定できる。
+従って45変数・87個の飽和前入力を得るが、
+飽和イデアルの最小生成系と $\mathcal C_{15}=R$ は主張しない。
+
+\begin{corollary}[余次元二以上に残る境界の非被約部分]
+\label{inv:first-division-boundary-nilpotent}
+$x=PF_{15}=nW_{14}/5$ は
+$\mathcal C_{14}/P\mathcal C_{14}$ と
+$\mathcal B^{[1]}/P\mathcal B^{[1]}$ の両方で非零な平方零元を与える。
+\end{corollary}
+\begin{proof}
+$F_{15}$ はどちらの環にも属さないので、整域 $R$ 内で $P$ を消去すれば、
+$x$ はどちらの $P$ の主イデアルにも属さない。
+他方、$x^2=P^2A_{16}W_{14}/25$ は $P\mathcal C_{14}$ に属する。
+両環は高さ一では $R$ と一致し $PR$ は根基なので、
+この非被約部分は余次元二以上に支持される。
+\end{proof}
+
+\paragraph{検証と未解決部分。}
+\texttt{verify\_normalization\_charts.py} は $q_1q_5$-chart の全十三座標、
+$A_5=0$ の十二座標、$c=0$ の八次座標の回収、二つの反例族の全生成元の像、
+$F_{15}$ の短恒等式を有理数上で検算する。
+有限加群を用いる局所化の貼り合わせ、$R_1$ と交叉表示の証明は上の本文を正本とする。
+最初の根基除算環の全表示、第二段階以降の全生成元、$N$ の上界、
+余次元二以上の不足の消滅は未解決である。

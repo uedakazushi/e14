@@ -24,6 +24,8 @@ Examples:
   python scripts/compute_finite_base_relations.py --minimal-only
   python scripts/compute_finite_base_relations.py --minimal-only --integrality14 4 \
       --output /tmp/integrality14.json
+  python scripts/compute_finite_base_relations.py --minimal-only --integrality14 5 \
+      --module14 5 --output /tmp/weight14-extensions.json
   python scripts/compute_finite_base_relations.py --output /tmp/finite-base.json \
       --summary /tmp/finite-base-summary.json
 """
@@ -229,9 +231,8 @@ def minimal_generators(forms, label, progress=True):
                      'its complete minimal generator count, not that of R.'}
 
 
-def integrality14(forms, maximum_v=3, progress=True):
-    """Test monic equations for E14,U14,V14; only V14 may be tested to degree 4."""
-    assert maximum_v in {3, 4}
+def weight14_data(forms):
+    """Construct the three source forms and verify their exact P identities."""
     forms = sorted([f for f in forms if f['name'] != 'p57'],
                    key=lambda f: (f['weight'], f['name']))
     a_positions = [W.index(16-3*i) for i in range(6)]
@@ -284,6 +285,14 @@ def integrality14(forms, maximum_v=3, progress=True):
     assert P*U == -K/2
     assert P*E == P*base['M2']/5760+K/8-q5*n/5600
 
+    return forms, degrees, source_forms, targets
+
+
+def integrality14(forms, maximum_v=3, progress=True):
+    """Exact monic tests: scope 5 adds V5, U5, and E4 to the legacy scopes."""
+    assert maximum_v in {3, 4, 5}
+    forms, degrees, source_forms, targets = weight14_data(forms)
+
     @lru_cache(None)
     def monomials(weight, first=0):
         if weight == 0:
@@ -300,7 +309,9 @@ def integrality14(forms, maximum_v=3, progress=True):
 
     rows = []
     for name, F in targets.items():
-        maximum = maximum_v if name == 'V14' else 3
+        maxima = {'V14': maximum_v, 'E14': 4 if maximum_v == 5 else 3,
+                  'U14': 5 if maximum_v == 5 else 3}
+        maximum = maxima[name]
         powers = [{ZERO: sp.QQ.one}, F]
         for _ in range(2, maximum+1):
             powers.append(mul(powers[-1], F))
@@ -327,7 +338,7 @@ def integrality14(forms, maximum_v=3, progress=True):
             lower = total if member else total-1
             assert reverse_sparse_rank(columns) == lower
             assert reverse_sparse_rank(columns+[target]) == total
-            expected = {1: (1, 2), 2: (9, 10), 3: (44, 45), 4: (193, 194)}
+            expected = {1: (1, 2), 2: (9, 10), 3: (44, 45), 4: (193, 194), 5: (752, 753)}
             assert not member and (lower, total) == expected[m]
             row = {'target': name, 'degree': m, 'weight': 14*m,
                    'all_columns': all_columns, 'quintic_degree': 2*m,
@@ -352,9 +363,118 @@ def integrality14(forms, maximum_v=3, progress=True):
                   'A nonhomogeneous monic relation would give a relation of '
                   'the same degree by its weight-14m, quintic-degree-2m component.',
         'results': rows,
-        'monic_degree_lower_bounds': {'V14': maximum_v+1, 'E14': 4, 'U14': 4},
-        'scope': 'No degree >=5 tested; E14 and U14 only through degree 3. '
+        'monic_degree_lower_bounds': {name: degree+1 for name, degree in maxima.items()},
+        'scope': 'Exact ranges are listed in results; scope 5 tests V5,U5,E4. '
                  'No full R kernel is computed.'}
+
+
+def module14(forms, maximum=5, progress=True):
+    """The Bred-module fibre of C14=Bred[U14,V14], and exact reduction rules."""
+    assert 2 <= maximum <= 5
+    forms, degrees, _, targets = weight14_data(forms)
+    T = ring(','.join('t'+str(w) for w in W), sp.QQ)[0]
+    base = {f['name']: T.from_dict(f['poly']) for f in forms}
+    E, U, V = [T.from_dict(targets[name]) for name in ['E14', 'U14', 'V14']]
+    A = 500*base['Q4']+3*base['q1']**2
+    J, q5 = base['M2'], base['q5']
+    assert U*V**2 == 2*V**3+J*V**2/3360-q5**2*A/1960000
+    assert V**3+(J/6720-U/2)*V**2-q5**2*A/3920000 == 0
+    assert V**3+(E-J/10080)*V**2-q5**2*A/7840000 == 0
+    up = [{ZERO: sp.QQ.one}, targets['U14']]
+    vp = [{ZERO: sp.QQ.one}, targets['V14']]
+    for _ in range(2, maximum+1):
+        up.append(mul(up[-1], up[1]))
+        vp.append(mul(vp[-1], vp[1]))
+
+    @lru_cache(None)
+    def uv(i, j):
+        return mul(up[i], vp[j])
+
+    @lru_cache(None)
+    def monomials(weight, first=0):
+        if weight == 0:
+            return ((),)
+        return tuple((i,)+tail for i in range(first, len(forms))
+                     if forms[i]['weight'] <= weight
+                     for tail in monomials(weight-forms[i]['weight'], i))
+
+    @lru_cache(None)
+    def value(monomial):
+        if not monomial:
+            return {ZERO: sp.QQ.one}
+        return mul(forms[monomial[0]]['poly'], value(monomial[1:]))
+
+    rows, relations = [], []
+    selected = [{'u': 0, 'v': 0}]
+    for m in range(1, maximum+1):
+        columns, labels = [], []
+        all_count = 0
+        for k in range(m):
+            for i in range(k+1):
+                j = k-i
+                for monomial in monomials(14*(m-k)):
+                    all_count += 1
+                    if sum(degrees[l] for l in monomial)+2*k != 2*m:
+                        continue
+                    columns.append(mul(value(monomial), uv(i, j)))
+                    labels.append({'base_monomial': [forms[l]['name'] for l in monomial],
+                                   'u_power': i, 'v_power': j})
+        lower_count = len(columns)
+        for i in range(m+1):
+            columns.append(uv(i, m-i))
+            labels.append({'base_monomial': [], 'u_power': i, 'v_power': m-i})
+        keys = sorted({e for p in columns for e in p})
+        position = {e: i for i, e in enumerate(keys)}
+        entries = defaultdict(dict)
+        for j, p in enumerate(columns):
+            for e, c in p.items():
+                entries[position[e]][j] = c
+        matrix = DomainMatrix(dict(entries), (len(keys), len(columns)), sp.QQ)
+        reduced, pivots = matrix.rref(method='GJ')
+        rr = reduced.to_dod()
+        lower_rank = sum(j < lower_count for j in pivots)
+        total_rank = len(pivots)
+        assert reverse_sparse_rank(columns[:lower_count]) == lower_rank
+        assert reverse_sparse_rank(columns) == total_rank
+        expected = {1: (1, 3), 2: (10, 13), 3: (54, 57),
+                    4: (243, 246), 5: (956, 957)}
+        assert (lower_rank, total_rank) == expected[m]
+        new = [labels[j] for j in pivots if j >= lower_count]
+        selected.extend({'u': f['u_power'], 'v': f['v_power']} for f in new)
+        for j in range(lower_count, len(columns)):
+            if j in pivots:
+                continue
+            relation, check = [], defaultdict(lambda: sp.QQ.zero)
+            for i, pivot in enumerate(pivots):
+                coefficient = rr.get(i, {}).get(j, sp.QQ.zero)
+                if coefficient:
+                    relation.append({'coefficient': str(coefficient), **labels[pivot]})
+                    for e, c in columns[pivot].items():
+                        check[e] += coefficient*c
+            assert {e: c for e, c in check.items() if c} == columns[j]
+            relations.append({'target': labels[j], 'total_degree': m,
+                              'identity_target_equals': relation})
+        row = {'total_degree': m, 'weight': 14*m, 'all_lower_columns': all_count,
+               'relevant_lower_columns': lower_count, 'source_monomials': len(keys),
+               'lower_rank': lower_rank, 'rank_with_pure_powers': total_rank,
+               'module_indecomposables': total_rank-lower_rank, 'new_monomials': new}
+        rows.append(row)
+        if progress:
+            print(f'C14 module degree {m}: rank {lower_rank}->{total_rank}, '
+                  f'{total_rank-lower_rank} indecomposables', flush=True)
+    return {
+        'field': 'QQ', 'base': 'Bred', 'algebra': 'C14=Bred[U14,V14]',
+        'maximum_total_degree': maximum, 'rows': rows,
+        'module_monomials_selected': selected, 'relations': relations,
+        'module_generator_lower_bound': len(selected),
+        'mixed_cubic_verified': True,
+        'monic_cubic_over_U': 'V^3+(J14/6720-U/2)*V^2-q5^2*A16/3920000=0',
+        'monic_cubic_over_E': 'V^3+(E-J14/10080)*V^2-q5^2*A16/7840000=0',
+        'A16': '500*Q4+3*q1^2',
+        'minimal_module_generators_over_Bred_U_or_Bred_E': ['1', 'V', 'V^2'],
+        'scope': 'The relative three-generator modules are not free of rank 3. '
+                 'The Bred-module is checked only to the stated total degree; '
+                 'no stopping beyond it is claimed.'}
 
 
 def quadratic_coordinates(nullcone, progress=True):
@@ -616,10 +736,12 @@ def main():
     parser.add_argument('--minimal-only', action='store_true',
                         help='Skip quadratic coefficients; verify exact minimality only.')
     parser.add_argument('--integrality14', type=int, nargs='?', const=3,
-                        choices=[3, 4],
+                        choices=[3, 4, 5],
                         help='Also exclude monic degrees <=3 for E14,U14,V14; '
-                             'value 4 tests degree 4 for V14 only.')
+                             'value 4 tests V4 only; value 5 adds V5,U5,E4.')
     parser.add_argument('--quiet', action='store_true')
+    parser.add_argument('--module14', type=int, nargs='?', const=5, choices=[2, 3, 4, 5],
+                        help='Compute the C14/Bred module fibre through this U/V degree.')
     args = parser.parse_args()
     start = monotonic()
     nullcone = nullcone_equations()
@@ -643,6 +765,9 @@ def main():
     if args.integrality14:
         integral = integrality14(reduced, args.integrality14, not args.quiet)
         result['integrality14'] = summary['integrality14'] = integral
+    if args.module14:
+        module = module14(reduced, args.module14, not args.quiet)
+        result['module14'] = summary['module14'] = module
     if not args.minimal_only:
         values, rows = quadratic_coordinates(nullcone, not args.quiet)
         relative = relative_coefficients(values, rows)
