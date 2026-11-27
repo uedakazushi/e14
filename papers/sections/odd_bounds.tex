@@ -1,5 +1,5 @@
 % !TeX root = ../e14.tex
-% 現行稿 2026-11-27 / v0.20
+% 現行稿 2026-11-27 / v0.26
 \subsection{奇数加群の全中間局所コホモロジーと有効表示}
 
 $M_0=(C_0)_{\ell=-1}$、$M=cM_0=M_0(-3)$ と置く。
@@ -263,5 +263,178 @@ $A\oplus M$ の直和によりこれらが全関係を与える。
 \begin{remark}
 この証明は $M$ をCMとせず、$\operatorname{Hom}_A(M,A)$ のCM性を二重双対へ移してもいない。
 使用したのは全中間局所コホモロジーの決定と、canonical dual $K$ の深さ12である。
-全中間局所コホモロジーの消失は、次の命題で最小自由分解の末尾も決定する。
+全中間局所コホモロジーの消失は、命題\ref{odd:last-nullcone-syzygy}で最小自由分解の末尾も決定する。
+\end{remark}
+
+\paragraph{小さい生成系への多項式表示の変更。}
+既知候補の全生成性を確定できた場合には、その小さい重さを用いて
+関係式の停止上界を改善できる。必要な一般的事実を次に記す。
+
+\begin{lemma}[多項式表示の変更による最初のTorの上界]
+\label{odd:polynomial-presentation-change}
+$\Bbbk$ を体とし、正の重さを持つ多項式環
+\[
+ P=\Bbbk[Y_1,\ldots,Y_n],\qquad
+ Q=P[Z_1,\ldots,Z_m],\qquad S=\Bbbk[Z_1,\ldots,Z_m]
+\]
+を取る。$\deg Y_i=a_i$、$\deg Z_j=b_j$、$b=\max_j b_j$ とする。
+$L$ を $P$ 上有限な次数付き $Q$ 加群とし、
+\[
+ t_i^P(L)=\sup\{v:\operatorname{Tor}_i^P(L,\Bbbk)_v\ne0\}
+\]
+と置く。零加群の上限は $-\infty$ とし、$Q,S$ についても同様に定義する。
+このとき
+\begin{equation}\label{eq:odd-presentation-change-tor}
+ t_1^Q(L)\le\max\{t_1^P(L),\ t_0^P(L)+b\}.
+\end{equation}
+さらに、各 $i$ について重さ $a_i$ の斉次多項式 $F_i\in S$ が存在し、
+$Y_i-F_i(Z)$ が $L$ を零にすると仮定する。このとき
+\begin{equation}\label{eq:odd-graph-elimination-tor}
+ \operatorname{Tor}_1^Q(L,\Bbbk)
+ \simeq\operatorname{Tor}_1^S(L,\Bbbk)
+   \oplus\bigoplus_{i=1}^n\operatorname{Tor}_0^S(L,\Bbbk)(-a_i),
+\end{equation}
+従って $t_1^S(L)$ も式\eqref{eq:odd-presentation-change-tor}の右辺以下である。
+$P$ の変数の $L$ 上の作用が正則列をなすことは仮定しない。
+\end{lemma}
+\begin{proof}
+形式変数によるKoszul複体は、多項式環の剰余体の自由分解である。
+$Y$ と $Z$ の二組に分けた $Q$ のKoszul複体を $L$ とテンソルし、
+$Y$ 方向のホモロジーを先に取る。
+$W_Z=\bigoplus_j\Bbbk(-b_j)$ とすると、その二重複体のスペクトル系列は
+\[
+ E^1_{p,q}=\operatorname{Tor}_p^P(L,\Bbbk)
+               \otimes_{\Bbbk}\bigwedge^qW_Z
+       \Longrightarrow\operatorname{Tor}_{p+q}^Q(L,\Bbbk)
+\]
+である。両Koszul次数は有限範囲にあり、内部の重さは全ての微分で保たれる。
+この有界二重複体の収束は、通常の二重複体のスペクトル系列による
+\cite[Tag 012X, Lemmas 12.25.1 and 12.25.3]{StacksProject}。
+全ホモロジー次数1の随伴次数付き空間は、
+$\operatorname{Tor}_1^P(L,\Bbbk)$ と
+$\operatorname{Tor}_0^P(L,\Bbbk)\otimes W_Z$ の部分商からなる。
+両者に存在しない内部重さは収束先にも存在しないので、
+式\eqref{eq:odd-presentation-change-tor}を得る。
+ここで使った正則性は多項式環の形式変数の正則性だけであり、
+その作用先の環への写像が単射であることも必要ない。
+
+追加の仮定の下で $U_i=Y_i-F_i(Z)$ と置けば、
+$Q=S[U_1,\ldots,U_n]$ は重さを保つ多項式変数変換である。
+$F_i$ は正の重さを持つため、この変換は剰余体を定める斉次極大イデアルも保つ。
+各 $U_i$ は $L$ を零にするから、$Z,U$ に関するKoszul複体を $L$ とテンソルすると、
+$Z$ のKoszul複体と、微分が零の
+$\bigwedge^\bullet(\bigoplus_i\Bbbk(-a_i))$ のテンソル積になる。
+その次数1のホモロジーが式\eqref{eq:odd-graph-elimination-tor}である。
+\end{proof}
+
+\begin{corollary}[既知候補の全生成を仮定した最小性と関係上界]
+\label{odd:small-generators-conditional-bounds}
+\S\ref{inv:finite-weight-calc}の232個の斉次元を $G$、その奇数部分103個を $U$ とし、
+命題\ref{inv:even-module-computation}の153個の偶数候補を $G_A$ とする。
+これらは全て具体的な源多項式として指定されている。
+\[
+ B_{58}=\mathbb C[G],\qquad E_{58}=\mathbb C[G_A]
+\]
+と置き、ここでは次の全次数の等式を仮定する。
+\begin{equation}\label{eq:odd-small-generator-completion-assumption}
+ B_{58}=R,\qquad E_{58}=A.
+\end{equation}
+このとき $G,G_A,U,qU$ は、それぞれ $R,A,M,J=qM$ の最小斉次生成系であり、
+以下の結論が成り立つ。
+\[
+\begin{array}{c|c|r|r|r}
+ \text{対象}&\text{生成の種類}&\text{最小生成元数}&
+ \text{生成元の最大重さ}&\text{全関係の生成重さ上界}\\\hline
+ R&\mathbb C\text{ 代数}&232&51&187\\
+ A&\mathbb C\text{ 代数}&153&54&190\\
+ M&A\text{ 加群}&103&51&189\\
+ J&A\text{ 加群}&103&64&202
+\end{array}
+\]
+環の行の関係とは、指定した生成系を変数とする多項式環からの写像の核である。
+加群の行では、指定した生成系による最小 $A$ 自由表示の核を意味する。
+$R$ に関する結論には $B_{58}=R$ だけで足りる。
+生成元数は斉次生成系の中で最小であるだけでなく、任意の代数生成系、
+または任意の $A$ 加群生成系に対する最小個数でもある。
+\end{corollary}
+\begin{proof}
+まず生成性と最小性を確認する。
+$G$ による奇数重さの単項式は、奇数因子を一つ残して他の奇数因子を二つずつ組にすれば、
+$U$ の元と $A$ の元との積になる。従って $B_{58}=R$ から $M=A\cdot U$ を得る。
+\S\ref{inv:finite-weight-calc}の非分解商の計算により、$G$ の232類は
+$R_+/(R_+)^2$ の重さ58以下の部分の基底であり、最大重さは51である。
+全生成の仮定の下では、それらの類が非分解商全体を張る。
+同様に命題\ref{inv:even-module-computation}により、$G_A$ の153類は
+$A_+/(A_+)^2$ 全体の基底となり、最大重さは54である。
+これらの最大重さでは非分解商が非零なので、表示した最大値は達成される。
+さらに
+\[
+ \bigl((R_+)^2\bigr)_{\mathrm{odd}}=A_+M
+\]
+だから、$M/A_+M$ は $R$ の非分解商の奇数部分であり、
+$U$ の103類がその基底となる。$J\simeq M(-13)$ から $qU$ についても従う。
+任意の代数生成系から各元の定数項を引いた類は頂点の余接空間を張り、
+任意の加群生成系の類は $M/A_+M$ または $J/A_+J$ を張るため、
+これらの個数より少ない生成系は存在しない。
+
+次に関係の上界を示す。系\ref{inv:even-generation-bound}の証明と
+系\ref{odd:effective-module-bound}は、共通の23変数多項式環 $\mathcal P$ 上で
+\[
+ \begin{array}{c|rr}
+ L&t_0^{\mathcal P}(L)&t_1^{\mathcal P}(L)\\\hline
+ A&\le136&\le166\\
+ M&\le135&\le165\\
+ R=A\oplus M&\le136&\le166
+ \end{array}
+\]
+を与える。元の23零錐式の重さは42以下であり、既知の重さ58以下の生成計算から、
+それぞれ $G$ または $G_A$ の重さを保つ多項式として表せる。
+従って補題\ref{odd:polynomial-presentation-change}の
+$Y_i-F_i(Z)$ による消去を適用できる。
+$\mathcal P\to A\subset R$ が非単射であることは、この適用を妨げない。
+
+$S_R=\mathbb C[Z_g:g\in G]$、$S_A=\mathbb C[X_h:h\in G_A]$ と書く。
+まず $\mathcal P[Z_g:g\in G]$ を用いてから $\mathcal P$ の変数を消去すると、
+\[
+ t_1^{S_R}(R)\le\max\{166,136+51\}=187.
+\]
+仮定により $S_R\to R$ は全射なので、その核 $I_R$ に対して
+$\operatorname{Tor}_1^{S_R}(R,\mathbb C)=I_R/(S_{R,+}I_R)$ である。
+従って $I_R$ は重さ187以下で生成される。
+同じ議論を $\mathcal P[X_h:h\in G_A]$ と $A$ に適用すると
+\[
+ t_1^{S_A}(A)\le\max\{166,136+54\}=190
+\]
+となり、$A$ の関係イデアルの上界を得る。
+
+$M$ に対しては
+\[
+ t_1^{S_A}(M)\le\max\{165,135+54\}=189.
+\]
+これはまず多項式環 $S_A$ 上の最初の関係の上界である。
+$U=\{u_j\}$、$\mu_j=\deg u_j$ と置き、
+\[
+ F_S=\bigoplus_j S_A(-\mu_j)\longrightarrow M,\qquad
+ F_A=\bigoplus_j A(-\mu_j)\longrightarrow M
+\]
+を考える。$I_A=\ker(S_A\to A)$ とすれば、その核の間には完全列
+\[
+ 0\longrightarrow I_AF_S
+ \longrightarrow\ker(F_S\to M)
+ \longrightarrow\ker(F_A\to M)\longrightarrow0
+\]
+がある。最後の全射は、$A$ 係数の関係の係数を $S_A$ へ持ち上げれば得られる。
+$U$ は $S_A$ 上でも最小生成系なので、中央の核は重さ189以下で生成される。
+その像により、$M$ の全 $A$ 線形関係も同じ上界で生成される。
+最後に $J=M(-13)$ の表示を取ると、関係の重さも13だけ移動し、上界は202となる。
+\end{proof}
+
+\begin{remark}
+式\eqref{eq:odd-small-generator-completion-assumption}は全次数についての仮定である。
+命題\ref{inv:finite-fiber-generation}と命題\ref{odd:finite-fiber-generation}の
+有限判定を全領域で満たせば、この仮定を確認できる。
+本系はその判定の完了を主張せず、系\ref{odd:effective-module-bound}の
+無条件の生成136・関係272の保証を保持する。
+また、本系の関係上界は重さ58を越える関係式やそのsyzygyの実際の算出ではない。
+指定した232変数による $R$ の全関係イデアルの具体化は、生成性とは別に必要である。
 \end{remark}

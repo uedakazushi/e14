@@ -1,7 +1,7 @@
 {
   "schema": "e14-current-certificates-v1",
   "date": "2026-11-27",
-  "version": "v0.25",
+  "version": "v0.26",
   "generator_table_binding": {
     "schema": "e14-exact-named-generators-v1",
     "count": 232,
@@ -173,34 +173,6 @@
       }
     },
     {
-      "file": "even-seven-fibers.json",
-      "archive": "even-seven-fibers.json.gz",
-      "compressed_sha256": "3843a02ac00df1645944e29d501ad7e5411bc1b28e99b073ba675ded37897bf7",
-      "sha256": "ca86dc75faff91f5b4e4ff84c406d856b89adee3eed10b2aaec312f0c951cf05",
-      "compressed_bytes": 78535,
-      "bytes": 493977,
-      "scope": {
-        "max_weight": 96,
-        "blocks_excluding_unit": 216,
-        "basis_dimension_including_unit": 15507,
-        "finite_algebras": {
-          "a5": 64,
-          "b8": 64,
-          "b7_base": 3,
-          "b7_b0_values": 15
-        }
-      },
-      "independent_verification": {
-        "status": "MINOR_DETERMINANTS_CHECKED",
-        "scope": "207個の非空小行列式をFLINTで独立再計算。9個の零次元成分は空小行列式=1。QQ代数と評価の認証はproducer内。別checkerによる全96の再構築は未実施。",
-        "checker": "scripts/compute_fiber_quotient.py"
-      },
-      "input_sha256_fields": {
-        "input_files.generators": "inputs/generators.json",
-        "input_files.module": "inputs/even-module.json"
-      }
-    },
-    {
       "file": "odd-eleven.json",
       "archive": "odd-eleven.json.gz",
       "compressed_sha256": "ae81dc254edc54cabf3176775dc770a167168b357099cb25438e1c41f3ecaf1e",
@@ -234,22 +206,23 @@
     {
       "file": "even-direct.json",
       "archive": "even-direct.json.gz",
-      "compressed_sha256": "6fe6e318eae9525522e7dad13419427b41b386139f97eff1e59551e6d5d0a78d",
-      "sha256": "18e9837de0958b11356500361953616d6dbb2ea7997f004a7e2dcbc6375d0436",
-      "compressed_bytes": 74864,
-      "bytes": 409742,
+      "compressed_sha256": "41c3770bf3b52fe13a2a9bb2432a4879c2e617e22ec425735b67e9a666b49574",
+      "sha256": "3b50dd2a02a6a54c355b7a15a839a36115b19d27bc3d6e32a514ab92b84fe6e9",
+      "compressed_bytes": 164917,
+      "bytes": 873406,
       "scope": {
-        "max_weight": 96,
+        "max_weight": 114,
         "max_total": 29,
-        "blocks_excluding_unit": 216,
-        "basis_dimension_including_unit": 15507,
-        "finite_models": 146,
-        "evaluation_coordinates": 2940
+        "blocks_excluding_unit": 299,
+        "basis_dimension_including_unit": 36507,
+        "finite_models": 164,
+        "evaluation_coordinates": 4344
       },
       "independent_verification": {
         "status": "PASS",
         "checker": "scripts/verify_fiber_generation.py",
-        "scope": "全QQモデルを再認証し、元c入力から保存語を直接再評価。全216保存minorをNumPy整数消去で確認。七パラメータのQQ所属恒等式も検査。"
+        "scope": "全164モデル・299成分・36506非定数語と全保存minorを独立整数演算で再検証。七パラメータのQQ所属恒等式も確認。",
+        "seconds": 341.446
       },
       "input_sha256_fields": {
         "input_files.generators": "inputs/generators.json",
@@ -259,24 +232,38 @@
     {
       "file": "odd-direct.json",
       "archive": "odd-direct.json.gz",
-      "compressed_sha256": "0b739cbc2c58be589a4db80fe6a1e564a8e3543580b6b8f31077e5af073514e3",
-      "sha256": "4c0ed4694f19eb27082cc57aa1559f8888de422fcc610b648322edf0337c69ce",
-      "compressed_bytes": 54356,
-      "bytes": 439287,
+      "compressed_sha256": "d4769f982f6c9c177868ab2ff13206209d8fd9c5f25c6f2677ef553e0afdc0ce",
+      "sha256": "860796f2ce966a35740678a682fdcd8b4df0cc5d82386641ff2681f55873dea7",
+      "compressed_bytes": 170472,
+      "bytes": 1292720,
       "scope": {
-        "min_weight": 59,
-        "max_weight": 87,
+        "max_weight_completely_certified": 111,
+        "attempted_max_weight": 135,
         "max_total": 28,
-        "new_blocks": 94,
-        "new_basis_dimension": 7939,
+        "fully_certified_new_blocks_through_111": 196,
+        "new_basis_dimension_through_111": 29646,
+        "additional_full_block": [
+          2,
+          17,
+          113,
+          1063
+        ],
+        "first_deficit": {
+          "d": 5,
+          "e": 15,
+          "weight": 113,
+          "rank": 575,
+          "expected": 576
+        },
         "low_image_dimension": 1211,
-        "finite_models": 146,
-        "evaluation_coordinates": 2940
+        "finite_models": 164,
+        "evaluation_coordinates": 4344
       },
       "independent_verification": {
-        "status": "MINOR_DETERMINANTS_CHECKED",
+        "status": "PASS_PARTIAL_SCOPE",
         "checker": "scripts/verify_fiber_generation.py",
-        "scope": "全保存語の小行列式をFLINTで確認。別checkerによる全QQモデル・保存語・整数minorの再生は実行中。"
+        "scope": "全QQモデル・保存語を独立再構成し、273保存成分32495語の全minorを整数NumPyで検査。59〜111の全196成分29646次元と113の(2,17)は完全基底。113の(5,15)は575本の独立性のみ。全135の完了ではない。",
+        "seconds": 326.748
       },
       "input_sha256_fields": {
         "input_files.generators": "inputs/generators.json",
