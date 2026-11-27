@@ -2,7 +2,7 @@
 
 Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 
-2026-11-27 / v1.22。研究草稿・計算資産。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
+2026-11-27 / v1.23。研究草稿・計算資産。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
 
 **最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読む。**
 対象は `P=U⊕E6(-1)` 偏極K3曲面と、直交補格子 `Q=2U⊕E8(-1)⊕A2(-1)` の保型形式環。
@@ -27,6 +27,7 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 | 商の実計算と生成96 | 正深さの商と源のD核の同型・明示右逆を証明。四式のQQ Gröbner基底とmod32003の階数証明書により、既知153偶数元がAの重さ96以下を生成する。四式商は216非定数ブロック・定数込み51895次元、七式商は96以下で15507次元（理想部分36388次元）。四式・七式の小行列式は別実装でも確認。十一式商は96以下で6107次元を構成し、生成処理内で各段階の階数を確認した。 |
 | 奇数商の補正・有限判定 | s≤13の正則A部分パラメータ列で、Mの正のKoszulホモロジーはC(−3)⊗Λ^(p+2)V。Hilbert補正はt³(e3−e4+…)。s≤11ではH0=C(−3)⊗Λ²V、H1=C(−3)⊗V。源のD核との比較を証明し、四式・七式・十一式で各k>27・41・87なら実際の商と同型。七式商の奇数59〜135・総次数28以下は297ブロック80282次元。十一式商は135以下16487次元、59〜135の39重さ15516次元。四式商内の実イデアル商として構成すれば、58超のH0の12次元も保持できる。 |
 | 奇数生成87・全Rの生成88 | 103個の既知奇数元と153個の偶数候補の積による四式商の証明書を独立検算した。169ブロック・26170本の源商内の独立列を確認し、新しい奇数59〜87の94ブロック・24043次元で理論階数に到達。Mの生成は87まで、Aと合わせたB58によるRの生成は88まで確定した。全関係・syzygyの算出は58まで。 |
+| 有限QQモデルの直接生成 | 旧商基底を入力せず、偶数96の216非定数成分・定数込み15507次元、奇数59〜87の94成分・7939次元を構成。低奇数は1211次元の像のみで、N7≤58の1232次元と区別する。直接生成96の独立checkerはPASS、87は実行中。全136/135判定は未確定。奇数十一式商87の3433次元は独立検算PASS。 |
 | 有限範囲の計算 | Rの重さ58以下の非分解元232個、最小関係11973個。一次syzygyは全核14585・最小13884、二次syzygyは58で初めて一次元。Aの非分解元は153個、元23式上の加群商は58以下で210次元。全生成元数とは未確定。 |
 | 全R・奇数部分の停止上界 | 全Rは代数生成136・全関係272。Mは元23式上で生成135・一次関係165、全A関係271、Jは148・178・284。M0=c^{-1}Mの係数総次数は28・33、Jは31・36。非CMなMの局所コホモロジーとcanonical dualから証明した。23変数上のF11〜F21はKoszul尾部、F21=P(−521)。全表示の算出は未完了。 |
 | 偶数・CM加群の上界 | Aは元23式上で生成136・一次関係166、係数総次数29・34。CM加群L=(ker D)_(ell=1)は138・168、IHは148・178。各上界の仮定と証明は主稿で区別する。 |
@@ -38,9 +39,9 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 
 ## 残る核心と次の一手
 
-偶数環Aの生成は重さ96まで、七式商の実基底は同範囲で15507次元まで確定した。十一式商は七式商の座標でL18,L30,M36,F48を順に割り、96以下で6107次元を構成した。高重さで四式源正規形が大きくなるため、次は三chartの有限QQ代数への評価で七式商の基底を直接生成する。固定した173評価で96以下の全216成分を再認証できたので、認証済み下次数基底と153候補の全積から次の基底を選び、k≤136,d+e≤29の395成分・87128次元を完成する。有限表現の全体的な忠実性は仮定せず、各成分で理論次元の非零小行列式を要求する。十一式経路も保持するが、その入力では七式商を総次数29で切らず、保型重さごとの全二重次数を含める。
+偶数環Aの生成は重さ96まで、奇数部分Mは87まで、全Rは88まで確定した。七式商の直接生成を有限QQモデルで実装し、旧商基底を入力せず、偶数96の216非定数成分・定数込み15507次元と、奇数59〜87の94成分・7939次元に到達した。低奇数の保存像1211次元は、実際のN7の58以下1232次元の全基底ではない。主稿 `inv:finite-fiber-generation`, `odd:finite-fiber-generation` に従い、実際の語の非零minorと理論次元を使う。直接生成96の独立checkerはPASS、87は実行中である。146モデルの全範囲への計算は偶数98の(d,e)=(5,13)で325/327、奇数95の(5,12)で301/303となり停止した。標数零の非生成性とは判断せず、b7側の特殊化を増やして情報欠落を調べる。偶数395成分・87128次元、奇数297成分・80282次元の完成を次の目標とする。有限モデル全体の忠実性は仮定せず、最初の不足で止めて表現の情報欠落と生成元不足を区別する。
 
-奇数部分Mの生成は87まで、七式商は59〜87の94ブロック・7939次元まで独立に検証した。四式の源への比較核は正確にH0の6次元であり、明示したτijで代表できる。十一式商を実際のN4内のイデアル商として構成すれば、59〜87にある12次元の有限長部分も保持できる。`compute_odd_eleven_quotient.py` は七式商の実座標で追加四式を割り、59〜87の15重さ・3433次元を構成した。全60段階の理論階数一致と67以下のPython/native照合を確認したが、87全体の別checkerは未実行。次はその独立検算と、残る89〜135の24重さ・12083次元を進める。全135の四式入力には総次数33までの全二重次数を含め、生成上界28で切らない。
+奇数十一式商は59〜87の15重さ・3433次元まで独立検算を完了した。`verify_odd_eleven_quotient.py` は元c多項式から候補を再構成し、全積を独立tuple正規形で計算、94個のN4 minorと15個のN7 minorをNumPy整数消去で確認した。全60段階のKoszul補正済み次元と一致し、実行は827.158秒。67以下の全897乗法列も別runで照合した。四式の比較核は明示τijで代表されるH0の6次元であり、実イデアル商の計算はN11の59〜87にある12次元の有限長部分も保持する。残る89〜135は24重さ・12083次元。全135の四式入力には総次数33までの全二重次数を含める。
 
 Aの全表示が得られれば、一つのcolon `J=(q5²A:V14)`、Jの全加群関係と積 `j_i j_j/q5²` によりRを復元する経路も保つ。Mを直接表示する場合の全A関係は271以下、奇数積は270以下で足りる。既知232元の環B58の全colon判定も保持する。q5根基除算58段・固定colon89段はB58とC*単独の双方で成立するが、B58=R自体は未証明である。導手包含にはE23を含むという追加仮定が要る。
 
@@ -124,12 +125,17 @@ python scripts/verify_even_quotient.py --generators /tmp/e14-certified/inputs/ge
 python scripts/verify_odd_seven_quotient.py --generators /tmp/e14-certified/inputs/generators.json --module /tmp/e14-certified/inputs/even-module.json --input-four /tmp/e14-certified/odd-four.json --certificate /tmp/e14-certified/odd-seven.json --output /tmp/e14-certified/odd-seven-check.json
 ```
 
-有限QQ代数による七式商の別経路を再現する場合は、任意依存 `python-flint==0.9.0` を導入すると有理行列の認証を高速化できる。SymPy参照経路もあるが、78次元モデル全体の非FLINT実行時間は未測定である。
+有限QQ代数による七式商の別経路を再現する場合は、任意依存 `python-flint==0.9.0` を導入すると有理行列の認証を高速化できる。SymPy参照経路もあるが、78次元モデル全体の非FLINT実行時間は未測定である。QQモデルの再生成・有理認証と、保存語の独立再評価・小行列式検査を分ける。直接生成器の任意オプション `--exact-blas` は整数範囲と内積の上界を確認したbinary64演算を使う高速化であり、最終checkerは整数演算の経路を使う。
 
 ```bash
 python -m pip install python-flint==0.9.0
 python scripts/compute_fiber_quotient.py --generators /tmp/e14-certified/inputs/generators.json --module /tmp/e14-certified/inputs/even-module.json --seven /tmp/e14-certified/even-seven-fibers.json --max-weight 96 --a5 64 --b8 64 --b7 3 --b7-b0-samples 15 --output /tmp/e14-fiber-check.json
+python scripts/compute_even_fiber_generation.py --generators /tmp/e14-certified/inputs/generators.json --module /tmp/e14-certified/inputs/even-module.json --max-weight 96 --max-total 29 --b7-b0-samples 6 --output /tmp/e14-even-direct.json
+python scripts/compute_odd_fiber_generation.py --generators /tmp/e14-certified/inputs/generators.json --module /tmp/e14-certified/inputs/even-module.json --max-weight 87 --max-total 28 --b7-b0-samples 6 --output /tmp/e14-odd-direct.json
+python scripts/verify_fiber_generation.py --generators /tmp/e14-certified/inputs/generators.json --module /tmp/e14-certified/inputs/even-module.json --certificate /tmp/e14-even-direct.json --output /tmp/e14-even-direct-check.json
+python scripts/verify_fiber_generation.py --generators /tmp/e14-certified/inputs/generators.json --module /tmp/e14-certified/inputs/even-module.json --certificate /tmp/e14-odd-direct.json --output /tmp/e14-odd-direct-check.json
 python scripts/compute_odd_eleven_quotient.py --generators /tmp/e14-certified/inputs/generators.json --module /tmp/e14-certified/inputs/even-module.json --input-four /tmp/e14-certified/odd-four.json --input-seven /tmp/e14-certified/odd-seven.json --max-weight 87 --native --output /tmp/e14-odd-eleven.json
+python scripts/verify_odd_eleven_quotient.py --generators /tmp/e14-certified/inputs/generators.json --module /tmp/e14-certified/inputs/even-module.json --input-four /tmp/e14-certified/odd-four.json --input-seven /tmp/e14-certified/odd-seven.json --certificate /tmp/e14-odd-eleven.json --output /tmp/e14-odd-eleven-check.json
 ```
 
 各証明書の次数範囲と独立検算の状態は `certificates/manifest.json` に記載する。七式商の検証には同梱の四式商を使い、十一式商の入力hashも同梱資料と一致する。圧縮ファイルの整合性確認、数学的な階数の独立再検算、生成処理内での検算は区別する。
@@ -170,7 +176,7 @@ GitHub認証を伴う保存は接続済みコネクタからも行える。CLI�
 
 全中間局所コホモロジーを決める1PS論証について、外部原文のスペクトル系列、補助次数の保存、コホモロジー指数、16符号型の整数計算を点検した。canonical dualの深さ12、二重双対三角、hyper-Tor、135/165/271と全Rの136/272、導手45/58/89と反復58/89は独立に論理点検した。奇数商の二つのスペクトル系列、源の有限個の例外次数、任意の局所パラメータ系でのBuchsbaum不変量66・1、全指標環の欠損複体の分裂・不変量67と全Veroneseの分類も独立点検した。形式証明器による確認ではない。
 
-商の実計算では、四式QQ Gröbner基底の所属・全S対、七式の独立全微分式、96以下の全216非定数ブロックの非零小行列式を検算した。七式商では96以下で理想部分と商代表の双方の階数が理論値へ到達し、十一式商も96以下で全段階の次元を確認した。有限QQ代数の別経路は同じ全216成分・15507次元を再認証し、207非空minorをFLINTの別det実装で確認、9成分は空minorを用いた。奇数商は87以下の169ブロック・26170列、七式商59〜87の94ブロック・7939次元を独立に再検査した。奇数十一式商は59〜87で3433次元を構成し、全60段階の理論次元一致と67以下の897乗法列のPython/native一致を確認した。奇数87の十一式商の独立checkerは未実行である。
+商の実計算では、四式QQ Gröbner基底の所属・全S対、七式の独立全微分式、96以下の全216非定数ブロックの非零小行列式を検算した。七式商では96以下で理想部分と商代表の双方の階数が理論値へ到達し、十一式商も96以下で全段階の次元を確認した。有限QQ代数の別経路は同じ全216成分・15507次元を再認証し、207非空minorをFLINTの別det実装で確認、9成分は空minorを用いた。奇数商は87以下の169ブロック・26170列、七式商59〜87の94ブロック・7939次元を独立に再検査した。奇数十一式商59〜87の3433次元は、独立tuple正規形とNumPy座標変換・消去で全94 source minor・15 quotient minor・60段階を検査しPASS（827.158秒）。67の全897乗法列も独立に照合した。有限QQモデルからの直接生成は偶数96・奇数87で理論次元へ到達し、直接生成96の独立checkerはPASSし、87は実行中である。
 
 重さ58までの生成元・関係・syzygy、局所chart、零錐、境界加群などの既存QQ計算と再現コードを保持する。今回、大規模な全関係・全syzygy計算を再実行したわけではない。個別の検証範囲、独立照合と環境上の制約は研究ノートを参照する。
 

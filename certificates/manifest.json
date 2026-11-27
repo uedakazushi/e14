@@ -1,7 +1,7 @@
 {
   "schema": "e14-current-certificates-v1",
   "date": "2026-11-27",
-  "version": "v0.24",
+  "version": "v0.25",
   "generator_table_binding": {
     "schema": "e14-exact-named-generators-v1",
     "count": 232,
@@ -219,14 +219,68 @@
         "replayed_source_blocks": 94
       },
       "independent_verification": {
-        "status": "NOT_PERFORMED",
-        "scope": "producerの全60段階の理論rankと94源ブロック再生は完了。重さ67以下897乗法列・選択語・pivotはPython/nativeで一致したが、87の独立checkerは未実施。"
+        "status": "PASS",
+        "checker": "scripts/verify_odd_eleven_quotient.py",
+        "scope": "元c多項式、独立tuple正規形、NumPy座標変換・消去で全94 source minor・15 quotient minor・60段階を検査。67以下の全897乗法列も独立照合。",
+        "seconds": 827.158
       },
       "input_sha256_fields": {
         "input_files.generators": "inputs/generators.json",
         "input_files.module": "inputs/even-module.json",
         "input_four_sha256": "odd-four.json",
         "input_seven_sha256": "odd-seven.json"
+      }
+    },
+    {
+      "file": "even-direct.json",
+      "archive": "even-direct.json.gz",
+      "compressed_sha256": "6fe6e318eae9525522e7dad13419427b41b386139f97eff1e59551e6d5d0a78d",
+      "sha256": "18e9837de0958b11356500361953616d6dbb2ea7997f004a7e2dcbc6375d0436",
+      "compressed_bytes": 74864,
+      "bytes": 409742,
+      "scope": {
+        "max_weight": 96,
+        "max_total": 29,
+        "blocks_excluding_unit": 216,
+        "basis_dimension_including_unit": 15507,
+        "finite_models": 146,
+        "evaluation_coordinates": 2940
+      },
+      "independent_verification": {
+        "status": "PASS",
+        "checker": "scripts/verify_fiber_generation.py",
+        "scope": "全QQモデルを再認証し、元c入力から保存語を直接再評価。全216保存minorをNumPy整数消去で確認。七パラメータのQQ所属恒等式も検査。"
+      },
+      "input_sha256_fields": {
+        "input_files.generators": "inputs/generators.json",
+        "input_files.module": "inputs/even-module.json"
+      }
+    },
+    {
+      "file": "odd-direct.json",
+      "archive": "odd-direct.json.gz",
+      "compressed_sha256": "0b739cbc2c58be589a4db80fe6a1e564a8e3543580b6b8f31077e5af073514e3",
+      "sha256": "4c0ed4694f19eb27082cc57aa1559f8888de422fcc610b648322edf0337c69ce",
+      "compressed_bytes": 54356,
+      "bytes": 439287,
+      "scope": {
+        "min_weight": 59,
+        "max_weight": 87,
+        "max_total": 28,
+        "new_blocks": 94,
+        "new_basis_dimension": 7939,
+        "low_image_dimension": 1211,
+        "finite_models": 146,
+        "evaluation_coordinates": 2940
+      },
+      "independent_verification": {
+        "status": "MINOR_DETERMINANTS_CHECKED",
+        "checker": "scripts/verify_fiber_generation.py",
+        "scope": "全保存語の小行列式をFLINTで確認。別checkerによる全QQモデル・保存語・整数minorの再生は実行中。"
+      },
+      "input_sha256_fields": {
+        "input_files.generators": "inputs/generators.json",
+        "input_files.module": "inputs/even-module.json"
       }
     }
   ]
