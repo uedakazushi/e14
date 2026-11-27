@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact verification for ten- and fifteen-form Pluecker subalgebras of E14.
+"""Exact verification for Pluecker subalgebras of E14 through Gr(2,8).
 
 Without arguments, all source expressions and checks are self-contained.
 With --invariants, also check the embedding into the bounded presentation
@@ -328,7 +328,163 @@ def verify_six_columns(a, b, c, q, v, deriv):
         'global_minimality_scope':
             'The source and formal identities above do not by themselves prove global minimality; '
             'the bounded presentation and first/second syzygy ranks are separate checks.'}
-    return result, (forms, symbols, relations)
+    return result, (forms, symbols, relations), (qs, vs)
+
+
+def verify_eight_columns(a, b, c, q, v, deriv, six_result):
+    """Add two columns; verify dimension 13, the quadratic field, and its open model.
+
+    Generic straightening proves primeness of the 70 Pluecker relations in
+    the manuscript; a large Groebner calculation is unnecessary here.
+    The old six-column certificate and Koszul identities remain unchanged.
+    """
+    source = a+b+(c,)
+    h14 = a[5]*(5*a[5]*b[3]-4*a[4]*b[4]+5*a[3]*b[5]-10*a[2]*b[6]
+                 +35*a[1]*b[7]-280*a[0]*c**2)
+    s20 = a[5]**2*(5*b[5]**2-12*b[4]*b[6]+21*b[3]*b[7]-56*b[2]*c**2)
+    h18 = (5*b[5]**2*b[7]-12*b[4]*b[6]*b[7]-8*b[4]*b[5]*c**2+21*b[3]*b[7]**2
+           +36*b[3]*b[6]*c**2-196*b[2]*b[7]*c**2+784*b[1]*c**4)
+    s24 = (6*b[6]**4-28*b[5]*b[6]**2*b[7]-49*b[5]**2*b[7]**2+112*b[5]**2*b[6]*c**2
+           +196*b[4]*b[6]*b[7]**2-224*b[4]*b[6]**2*c**2-343*b[3]*b[7]**3
+           +2744*b[2]*b[7]**2*c**2-21952*b[1]*b[7]*c**4+175616*b[0]*c**6)
+    qs = q+[4*c*h14, 4*c*h18]
+    vs = v+[-b[7]*h14+s20, -b[7]*h18+s24]
+    q_weights = [8, 10, 12, 12, 13, 17, 21]
+    assert all(deriv(f) == 0 for f in [h14, s20, h18, s24]+qs)
+    assert all(sp.expand(deriv(g)+2*c*f) == 0 for f, g in zip(qs, vs))
+    source_weights = [4]*6+[6]*8+[3]
+    source_ell = [i-4 for i in range(6)]+[j-6 for j in range(8)]+[1]
+    for f, weight in list(zip(qs, q_weights))+list(zip(vs, [k+3 for k in q_weights])):
+        for exponent in sp.Poly(f, *source).monoms():
+            assert sum(e*w for e, w in zip(exponent, source_weights)) == weight
+            assert sum(e*h for e, h in zip(exponent, source_ell)) == 0
+    pairs = list(combinations(range(8), 2))
+    forms = {(0, i+1): f for i, f in enumerate(qs)}
+    forms.update({(i+1, j+1): sp.expand(qs[i]*vs[j]-qs[j]*vs[i])
+                  for i, j in combinations(range(7), 2)})
+    # Verify all universal identities before substituting the source forms.
+    # This keeps the extension small while proving the same 70 identities.
+    z = sp.symbols('z1:8'); y = sp.symbols('y1:8')
+    universal = {(0, i+1): f for i, f in enumerate(z)}
+    universal.update({(i+1, j+1): z[i]*y[j]-z[j]*y[i]
+                      for i, j in combinations(range(7), 2)})
+    for i, j, k, l in combinations(range(8), 4):
+        assert sp.expand(universal[i,j]*universal[k,l]-universal[i,k]*universal[j,l]
+                         +universal[i,l]*universal[j,k]) == 0
+
+    chart = qs[:5]+[forms[1,j] for j in range(2,6)]+[qs[5],forms[1,6],qs[6],forms[1,7]]
+    columns = list(a[1:6])+list(b[3:7])+[a[0],b[2],b[1],b[0]]
+    jacobian = sp.Matrix(chart).jacobian(columns)
+    assert jacobian[:9,9:] == sp.zeros(9,4)
+    block = jacobian[9:,9:]
+    assert all(block[i,j] == 0 for i in range(4) for j in range(i+1,4))
+    diagonal = [-1120*a[5]*c**3, -56*qs[0]*a[5]**2*c**2, 3136*c**5, 175616*qs[0]*c**6]
+    assert all(sp.expand(block[i,i]-diagonal[i]) == 0 for i in range(4))
+    point = dict(zip(source,range(1,16)))
+    evaluated = jacobian.subs(point)
+    det9 = int(six_result['jacobian_minor'])
+    det11 = evaluated[:11,:11].det(method='bareiss')
+    det13 = evaluated.det(method='bareiss')
+    assert det11 == det9*sp.prod(f.subs(point) for f in diagonal[:2])
+    assert det13 == det9*sp.prod(f.subs(point) for f in diagonal)
+    assert det11 and det13
+
+    # q5 != 0 identifies R localized at q5 with the rational slice T[q5^-1].
+    # The manuscript proves this by clearing the c denominators with q5=560cH.
+    sl = {c:1,b[7]:0}
+    qq = [sp.expand(f.subs(sl)) for f in qs]
+    uu = [sp.expand(f.subs(sl)) for f in vs]
+    assert uu[4] == 0
+    assert sp.expand(5*a[5]*(qq[0]*uu[3]-qq[3]*uu[0])-(2*qq[0]**3-qq[3]**2)) == 0
+    assert sp.expand(2*qq[0]*a[4]-(qq[3]-5*a[5]*uu[0])) == 0
+    assert sp.expand(2*forms[1,4].subs(sl)*a[4]-(qq[3]*uu[3]-2*qq[0]**2*uu[0])) == 0
+    assert sp.expand(5*a[5]*a[3]-(2*a[4]**2-qq[0])) == 0
+    assert sp.expand(5*a[5]*a[2]-(uu[0]+a[3]*a[4])) == 0
+    quad = (sp.Rational(30,7)*a[5]*b[6]**2
+            +(sp.Rational(72,5)*a[4]**2/a[5]-12*a[3])*b[6]
+            +sp.Rational(6,5)*a[4]*(qq[1]+56*a[2])/a[5]-a[5]*qq[2]/14-uu[1])
+    assert sp.expand(70*a[5]*quad) == 0
+    recovery = {
+        b[5]:(qq[1]+56*a[2]+12*a[4]*b[6])/(10*a[5]),
+        b[4]:(qq[2]-60*b[6]**2)/224,
+        b[3]:(-uu[2]-20*b[5]*b[6])/280,
+        a[1]:(qq[4]/560-3*a[3]*b[6]+2*a[4]*b[5]-2*a[5]*b[4])/28,
+        a[0]:(5*a[5]*b[3]-4*a[4]*b[4]+5*a[3]*b[5]-10*a[2]*b[6]-qq[5]/(4*a[5]))/280,
+        b[2]:(5*b[5]**2-12*b[4]*b[6]-uu[5]/a[5]**2)/56,
+        b[1]:(qq[6]/4+8*b[4]*b[5]-36*b[3]*b[6])/784,
+        b[0]:(uu[6]-6*b[6]**4-112*b[5]**2*b[6]+224*b[4]*b[6]**2)/175616}
+    assert all(sp.cancel(f-coordinate) == 0 for coordinate, f in recovery.items())
+    E14 = (10*a[5]**2*b[4]-10*a[4]*a[5]*b[5]+4*a[4]**2*b[6]
+           +5*a[3]*a[5]*b[6]-7*a[3]*a[4]*b[7]+7*a[3]**2*c**2)
+    r0_slice = 7*a[3]**2-a[4]*(qq[1]+56*a[2])/4-5*a[5]*uu[1]/8
+    assert deriv(E14) == 0
+    assert sp.expand(E14.subs(sl)-qq[0]*b[6]/2-r0_slice) == 0
+    numerator = sp.expand(2*qs[0]**3-qs[3]**2)
+    assert sp.expand(c*numerator-5*a[5]*forms[1,4]) == 0
+    denominator = qs[4]*forms[1,4]*numerator
+    assert denominator.subs(point) != 0
+    assert all(sum(e*w for e,w in zip(exponent,source_weights)) == 60
+               for exponent in sp.Poly(denominator,*source).monoms())
+    H = sp.cancel(qs[4]/(560*c))
+    J12 = 16*c**2*b[6]-7*b[7]**2
+    F32 = H**2*J12
+    assert deriv(J12) == 0 and deriv(F32) == 0
+    for exponent in sp.Poly(F32,*source).monoms():
+        assert sum(e*w for e,w in zip(exponent,source_weights)) == 32
+        assert sum(e*h for e,h in zip(exponent,source_ell)) == 0
+    assert sp.expand(F32.subs(sl)-qq[4]**2*b[6]/19600) == 0
+    # Complete the square in the monic quadratic on this open set.
+    X,U2 = sp.symbols('X U2')
+    alpha = sp.Rational(30,7)*a[5]
+    beta = sp.Rational(72,5)*a[4]**2/a[5]-12*a[3]
+    gamma = sp.Rational(6,5)*a[4]*(qq[1]+56*a[2])/a[5]-a[5]*qq[2]/14-U2
+    discriminant = beta**2-4*alpha*gamma
+    monic = X**2+beta/alpha*X+gamma/alpha
+    assert sp.expand((2*alpha*X+beta)**2-discriminant-4*alpha**2*monic) == 0
+    assert sp.diff(discriminant,U2) == sp.Rational(120,7)*a[5]
+    Z = sp.Symbol('Z')
+    r0 = 7*a[3]**2-a[4]*(qq[1]+56*a[2])/4-5*a[5]*U2/8
+    E_relation = (Z**2+(beta*qq[0]/(2*alpha)-2*r0)*Z+r0**2
+                  -beta*qq[0]*r0/(2*alpha)+gamma*qq[0]**2/(4*alpha))
+    assert sp.expand(E_relation.subs(Z,r0+qq[0]*X/2)-qq[0]**2*monic/4) == 0
+    scale32 = qq[4]**2/19600
+    F32_relation = Z**2+beta*scale32/alpha*Z+gamma*scale32**2/alpha
+    assert sp.expand(F32_relation.subs(Z,scale32*X)-scale32**2*monic) == 0
+
+    # A closed A1 in the fiber of the vertex proves nonfiniteness globally.
+    lam = sp.Symbol('lambda')
+    family = dict.fromkeys(source,0); family.update({c:1,b[2]:lam})
+    assert all(f.subs(family) == 0 for f in forms.values())
+    P18 = (30*b[6]**3-105*b[5]*b[6]*b[7]+70*b[5]**2*c**2+147*b[4]*b[7]**2
+           -588*b[3]*b[7]*c**2+1568*b[2]*c**4)
+    assert deriv(P18) == 0 and P18.subs(family) == 1568*lam
+    return {
+        'source_D_and_gradings': True, 'q_weights':q_weights,
+        'new_source_forms':{name:str(f) for name,f in [('h14',h14),('s20',s20),('h18',h18),('s24',s24)]},
+        'column_definition':'q6=4c*h14, v6=-b7*h14+s20, q7=4c*h18, v7=-b7*h18+s24',
+        'universal_plucker_identities_checked':70,
+        'presentation_proof_scope':'Primeness follows from the manuscript standard-tableau argument; no large Groebner calculation is used.',
+        'Gr27':{'generators':21,'relations':35,'dimension':11},
+        'Gr28':{'generators':28,'relations':70,'dimension':13},
+        'jacobian_columns':list(map(str,columns)), 'jacobian_point':list(range(1,16)),
+        'new_jacobian_diagonal':list(map(str,diagonal)),
+        'jacobian_minor_11':str(det11), 'jacobian_minor_13':str(det13),
+        'slice_reconstruction_identities':True, 'fraction_field_degree':2,
+        'global_weight32_generator':'F32=H^2*(16*c^2*b6-7*b7^2), H=q5/(560*c)',
+        'weight32_slice_relation':'F32=q5^2*B/19600',
+        'weight32_generator_monic_relation_checked':True,
+        'known_weight14_generator':str(E14),
+        'weight14_generator_requires_q1_inverse':True,
+        'weight14_slice_relation':'E14=(q1/2)*B+r0, r0=7*a3^2-a4*(q2+56*a2)/4-5*a5*u2/8',
+        'weight14_generator_monic_relation_checked':True,
+        'nonsquare_reason':'The discriminant is linear in the independent coordinate u2, with nonzero coefficient 120*a5/7.',
+        'localization':{'denominator':'q5*p14*(2*q1^3-q4^2)','weight':60,
+                        'finite_free_rank':2,'monic_quadratic_and_completed_square':True,
+                        'normalization_agrees_on_this_open_set':True,
+                        'branch_scope':'This is the algebraic quadratic-cover discriminant; no identification with a Borcherds discriminant is asserted.'},
+        'nonfinite_family':'f=0, g=x^8+lambda*x^2, c=1',
+        'all_28_minors_zero_along_family':True, 'P18_restriction':'1568*lambda',
+        'globally_finite':False}
 
 def main():
  parser=argparse.ArgumentParser(description=__doc__)
@@ -400,8 +556,9 @@ def main():
   'groebner_basis_size':len(gb.polys),'jacobian_minor':str(jacobian),
   'jacobian_source_columns':list(map(str,chosen_source)),
   'hilbert_numerator':str(expected_num),'first_pfaffian_syzygy_weight':45}
- six_result, extended=verify_six_columns(a,b,c,q,v,deriv)
+ six_result, extended, six_columns=verify_six_columns(a,b,c,q,v,deriv)
  result['six_column_plucker']=six_result
+ result['eight_column_plucker']=verify_eight_columns(a,b,c,*six_columns,deriv,six_result)
  if args.invariants:
   result['bounded_presentation']=verify_input(args.invariants,src,forms,p,rels,extended)
  print(json.dumps(result,indent=2))
