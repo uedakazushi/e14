@@ -294,6 +294,85 @@ def verify_finite_base(context):
         'scope': 'The identities prove fraction-field equality. Finiteness uses the proved nullcone lemma and R finite over its even part. The global relation ideal of Bfin is not computed.'}
 
 
+
+def verify_P_chart(context):
+    """Full P-chart, one finite quadratic normalization, and its conductors.
+
+    The source identities are exact in all fifteen original variables.
+    The free module decompositions and full ideals are proved in the paper;
+    this function verifies their polynomial coordinate transformations.
+    """
+    a, b, c = context['a'], context['b'], context['c']
+    q, v = context['qs'], context['vs']
+    source_P, source_n = context['P'], context['n']
+    source_Xi = 30*q[0]*context['T30']-105*q[3]*context['L26']
+    source_Upsilon = 30*q[3]*context['T30']-210*q[0]**2*context['L26']
+    for f, weight in [(source_Xi, 38), (source_Upsilon, 42)]:
+        assert context['deriv'](f) == 0
+        check_grading(f, context['source'], weight, 0)
+    Q4 = (a[5]**3*a[1]-sp.Rational(2, 5)*a[5]**2*a[2]*a[4]
+          +sp.Rational(3, 25)*a[5]*a[3]*a[4]**2-sp.Rational(3, 125)*a[4]**4)
+    p12 = q[0]*v[1]-q[1]*v[0]
+    p24 = q[1]*v[3]-q[3]*v[1]
+    source_K37 = 2*q[0]**2*p12+q[3]*p24
+    assert sp.expand(1960000*source_P**3*Q4-
+                     (70*source_K37*source_n**2+q[4]*source_n**3
+                      -5880*source_P**3*q[0]**2
+                      +28*source_P*source_n*source_Xi)) == 0
+    assert sp.expand(q[0]*q[4]*source_Upsilon-q[4]*q[3]*source_Xi
+                     +420*source_P*context['d40']) == 0
+    assert sp.expand(context['Z54']-2*q[0]**2*source_Xi
+                     +q[3]*source_Upsilon) == 0
+    u, w = sp.symbols('u w')
+    f = sum(a[i]*u**i*w**(5-i) for i in range(6))
+    g = sum(b[i]*u**i*w**(8-i) for i in range(8))+c**2*u**8
+    J14 = sp.expand(transvectant(f*f, g, 4, u, w).subs({u: 1, w: 0}))
+    assert sp.expand(5*source_P*source_n**2*J14-33600000*source_P**3*Q4
+                     +8400*source_K37*source_n**2+12*q[4]*source_n**3
+                     -201600*q[0]**2*source_P**3) == 0
+
+    x, y, P, d, Z, q2, q3, q5, K, xi, eta, W = sp.symbols(
+        'q1 q4 P d Z54 q2 q3 q5 K37 Xi38 Upsilon42 W63')
+    n = 2*x**3-y**2
+    lam = q2*n**2+42*y*P**2
+    C108 = 15*q3*n**4+1050*K*P*n**2+44100*x**2*P**4
+    F = 23520*x*P**2*d**2-280*P*lam*d+C108/15
+    xi_expr = (x*Z-420*P*y*d)/n
+    eta_expr = (y*Z-840*P*x**2*d)/n
+    assert sp.cancel((y*xi_expr-x*eta_expr)/(420*P)-d) == 0
+    assert sp.cancel(2*x**2*xi_expr-y*eta_expr-Z) == 0
+    alpha = 10*x*lam/n
+    beta = -2*x*xi**2-10*y*lam*xi/n+C108/n
+    quadratic = eta**2+alpha*eta+beta
+    assert sp.cancel(quadratic.subs({xi: xi_expr, eta: eta_expr})
+                     +(Z**2-15*F)/n) == 0
+    assert sp.diff(quadratic, q3) == 15*n**3
+    base_quadratic = W**2+alpha*x*q5*W+beta*(x*q5)**2
+    assert sp.expand(base_quadratic.subs(W, x*q5*eta)
+                     -(x*q5)**2*quadratic) == 0
+    assert sp.cancel(2*x**2/n*(x*q5)-y*q5/n*y-q5) == 0
+    return {
+        'source_forms': {'Xi38': '30*q1*T30-105*q4*L26',
+                         'Upsilon42': '30*q4*T30-210*q1^2*L26'},
+        'source_D_ell_and_weights': [[38, 0], [42, 0]],
+        'Q4_identity': '1960000*P^3*Q4=70*K37*n^2+q5*n^3-5880*P^3*q1^2+28*P*n*Xi38',
+        'J14_identity': 'J14=96*Xi38/n+20160*q1^2*P^2/n^2-1440*K37/P+36*n*q5/(35*P)',
+        'inverse_coordinates': ['d=(q4*Xi38-q1*Upsilon42)/(420*P)',
+                                'Z54=2*q1^2*Xi38-q4*Upsilon42'],
+        'lambda58': 'q2*n^2+42*q4*P^2',
+        'C108': '15*q3*n^4+1050*K37*P*n^2+44100*q1^2*P^4',
+        'monic_quadratic': 'Upsilon42^2+10*q1*(lambda58/n)*Upsilon42-2*q1*Xi38^2-10*q4*(lambda58/n)*Xi38+C108/n=0',
+        'coefficient_of_q3': '15*n^3',
+        'base_D': 'C[P^+-1,q1,q4,n^-1,q2,K37,q3,K39,q6,K44,q7,K48,q5,Xi38]',
+        'full_chart': 'R[P^-1]=D direct_sum D*Upsilon42',
+        'finite_birational_base': 'BQ=S3[(P*n)^-1][Q4]=S3[(P*n)^-1][J14]=D direct_sum (q1*q5)*D*Upsilon42',
+        'base_hypersurface': 'D[W63]/(W63^2+alpha*q1*q5*W63+beta*(q1*q5)^2), W63=q5*q4*Xi38-420*P*d40',
+        'conductor': '(q1*q5)*R[P^-1]=(q1*q5,q5*q4*Xi38-420*P*d40)*BQ',
+        'with_Z54': 'BQ[Z54]=D direct_sum (q4,q5)*D*Upsilon42; conductor=(q4,q5)*R[P^-1]',
+        'finite_base_comparison': 'For the finite bases containing Q4, n is already invertible on P!=0. Writing each added form A_i+B_i*Upsilon42 gives D direct_sum I*Upsilon42 with I=(q1*q5,B_i); its conductor is I*R[P^-1].',
+        'scope': 'Complete local presentations and conductor proofs are in the manuscript. Equality of the entire reduced finite base with R on P!=0 remains undecided.'}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, help='Optional JSON output path; stdout is always written.')
@@ -304,7 +383,8 @@ def main():
               'scroll_presentation': verify_scroll(),
               'L26_local_model': verify_L26_chart(),
               'polynomial_fibers': verify_polynomial_fibers(context),
-              'finite_birational_base': verify_finite_base(context)}
+              'finite_birational_base': verify_finite_base(context),
+              'P_chart_normalization': verify_P_chart(context)}
     serialized = json.dumps(result, ensure_ascii=False, indent=2)+'\n'
     if args.output:
         args.output.write_text(serialized)

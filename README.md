@@ -2,7 +2,7 @@
 
 Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 
-2026-11-27 / v1.11。研究草稿・計算資産。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
+2026-11-27 / v1.12。研究草稿・計算資産。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
 
 **最初に [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を読む。**
 対象は `P=U⊕E6(-1)` 偏極K3曲面と、直交補格子 `Q=2U⊕E8(-1)⊕A2(-1)` の保型形式環。
@@ -26,7 +26,9 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 | 整閉包と同一関数体の部分環 | S3のFrac R内整閉包Cを、重さ67の源多項式Y67を加えた29元・71式、Y67²=15G134で完全表示。G134を明示して既約性を証明した。Z54=Y67/q5∈Rを加えたS4も29元・71式で完全表示され、Frac S4=Frac R、C⊊S4⊊R。S4_h=R_hだがRはS4上も有限でない。 |
 | 境界の追加元と完全表示 | 源で h=70000c²a5³H D16² と因数分解し、Rの四つの境界素因子と付値を決定。Z54=30n24 T30 と分解し、S5=S3[T30]を29元・71式で完全表示した。C⊊S4⊊S5⊊Rで、RはS5上も非有限。S3[V14,W22]は30元・73式で完全表示されるが非正規である。 |
 | 広い開集合での全表示と正規化 | L26=D16(8c²a4−5a5b7)を明示し、R_P=S4_(Pn)[L26]をS3_(Pn)上の二元・二式で完全表示。q1Pn上では有限正規化と導手(q5,d40)=q5Rを決定。q1を逆にしない範囲では実際のA¹ファイバーがあり非有限。S4,S5の非正規性を重さ58の積分元Theta58で示した。 |
-| 全環を回収する有限な基礎環 | Bfin=S3[元の23零錐形式]は重複を除いて高々47元・最大重さ42。RはBfin上有限で、Frac Bfin=Frac RなのでRはその正規化。J14=2880q1 B+rhoにより分数体の等式を証明した。Bfinの全関係と正規化の実計算は未完成であり、Rの生成元数上界47を意味しない。 |
+| 全P-chartの有限正規化 | 重さ16のQ4を加えたBQ=S3_(Pn)[Q4]=S3_(Pn)[J14]に対し、重さ42のUpsilon42を明示。局所多項式環D上でR_P=D⊕D Upsilon42、BQ=D⊕q1q5D Upsilon42と完全表示し、導手はq1q5R_P。q1を逆にする制限を外せた。BQ[Z54]の導手は(q4,q5)R_P。Bred_PそのものがR_Pに等しいかは、係数イデアルの単元性として未解決。 |
+| 全環を回収する42元の有限な基礎環 | S3に15形式を加えたBredを構成。零錐式の冪所属と16個の省略反例をQQで確認した。p57=175616q5 K_(4,3)を除き、全積の階数からBredは正確に42最小元・最大重さ42と確認。RはBredの有限正規化。元Bfin=S3[23式]は46最小元で、別の基礎環として保持する。全Rの生成元数が42という主張ではない。 |
+| 基礎環の全関係の指定 | Bredの42変数に対し、70Plücker式、13一次式、1二次式の計84式を二次座標から構成し、q1q5Pnで飽和すると全核を得る。84式は飽和前の入力数。飽和のGröbner基底と正規化の全展開は未実行。 |
 | 二次座標と境界の分母 | 既知の源生成元を1,Bと1,Z54の二次基底へ変換する厳密算法を実装。q5付値を局所冪零微分deltaの次数で正確に求める補題を証明。既知232元すべてをQQで表示し、K=Frac S3内18元、両係数共通分母の最大指数はB基底で(12,6,14)、Z54基底で(11,6,15)。69元の全係数・276付値を別実装で照合。二次共役はRを保たない。 |
 | 全Hilbert級数・深さ | 三つの外側留数から全次数の有理式を決定。Krull次元13、`H²_(R_+)(R)=C(-3)`、頂点での深さは正確に2。偶数部分AはCohen–Macaulayだが非Gorensteinで、a不変量は−156、typeは少なくとも321。 |
 | 標準加群・因子類群 | `ω_R=N(-156)`、`ω_A=N_even(-156)` を加群として証明。`Cl(R)=Cl(A)=Z`、標準類は生成元の−27倍・−26倍。両環は頂点で非Q-Gorenstein。 |
@@ -55,7 +57,7 @@ Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究�
 Cohen–Macaulayな偶数部分と奇数部分の有限加群を分けて計算する。
 偶数部分では23個の零錐方程式を使い、生成136・関係272という証明付きの範囲内で探索する。
 重さ58までの232元を確定し、重さ41〜46・51の追加元を八次核とtransvectantで指定した。
-優先するのは、有限な基礎環Bfinの関係を具体化し、その正規化として全Rを回収することである。既知のS5と重さ26のL26はPを逆にした全表示を与える。q1Pn上の導手は既に決定したが、q1=0には非有限ファイバーが残り、源のh=0は四つの素因子に分かれる。二次座標と境界付値を使い、既知232元の中から正規化に必要な元を選別する。Bfinを使う有限な正規化と、S4/S5に対する非有限な境界追加を区別し、23式上の有限加群・全Hilbert級数を完全性の判定に用いる。重さ59・60以降の大きな核計算は、残る具体的な不足の検証に必要な場合に行う。
+優先するのは、42最小元の基礎環Bredを正規化して全Rを回収することである。全関係を42変数・84入力式の飽和として指定した。二次座標と源の四境界の付値を使い、既知232元の中から必要な整元を選別する。Pを逆にした局所完全表示と導手を使い、残るP=0を中心に解析する。Bredを使う有限な正規化と、S4/S5に対する非有限な境界追加を区別し、元23式上の有限加群と全Hilbert級数を完全性の判定に用いる。重さ59・60以降の大きな核計算は、残る具体的な不足の検証に必要な場合に行う。
 first syzygyは非分解商で最小性を判定する。固定した前段の後の九元目・十元目の最小重さは30・36であり、その追加だけでは停止上界は改善しない。十一元目の最小重さ48を証明し、三項の固定式F48=J22 J26+J24²+K_(4,3)²で構成した。固定十元列を含むパラメータ系の自由基底をそのまま代数生成族に使う方法には、主原稿の重さ和の障害がある。有限加群と関係の整理を優先する。
 候補生成元が実際に張る部分環のHilbert級数を、決定済みの全有理式と比較する。
 det部分の有限加群表示と、lift・判別式の比例定数の決定も残る。
@@ -93,6 +95,8 @@ python scripts/verify_nullcone.py
 python scripts/verify_scroll.py
 python scripts/verify_plucker.py --invariants /tmp/e14-invariants.json
 python scripts/verify_boundary_models.py
+python scripts/verify_finite_base.py
+python scripts/compute_finite_base_relations.py --output /tmp/e14-finite-base.json --summary /tmp/e14-finite-base-summary.json
 python scripts/compute_even_module.py --invariants /tmp/e14-invariants.json --max-weight 58 --extend-even-kernels --extend-odd-kernels --algebra-indecomposables --generators-output /tmp/e14-generators.json --coordinate-output /tmp/e14-kernel-coordinates.json --output /tmp/e14-even-module.json
 python scripts/compute_quadratic_coordinates.py --generators /tmp/e14-generators.json --max-weight 58 --output /tmp/e14-quadratic.json --summary /tmp/e14-quadratic-summary.md
 python scripts/compute_boundary_module.py --invariants /tmp/e14-generators.json --max-weight 48

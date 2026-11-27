@@ -1,0 +1,535 @@
+#!/usr/bin/env python3
+"""Exact finite bases, minimal generators, and quadratic coefficients for E14.
+
+The original finite base is S3[the 23 nullcone forms].  The reduced finite
+base deletes F2G3, FH, K_7_11 and replaces K_5_1,K_5_4 by their sum.
+Four nullcone forms already belong to S3.  In either base the additional
+identity p57=175616*q5*K_4_3 eliminates one of the 28 Pluecker coordinates.
+
+This program determines the minimal generators of these *defined subrings*,
+not of R.  Its exact QQ ranks enumerate every product at the weights of the
+finite input set.  The independent rank audit reverses both columns and pivot
+order.  Quadratic coordinates use the proved faithful T slice and the existing
+reconstruction of Frac(R)/Frac(S3).  The output may be regenerated; it should
+not be committed to the repository.
+
+Examples:
+  python scripts/compute_finite_base_relations.py --minimal-only
+  python scripts/compute_finite_base_relations.py --output /tmp/finite-base.json \
+      --summary /tmp/finite-base-summary.json
+"""
+import argparse
+from collections import defaultdict
+from datetime import date
+from functools import lru_cache
+from itertools import combinations
+import json
+from pathlib import Path
+from time import monotonic
+
+import sympy as sp
+from sympy.polys.matrices import DomainMatrix
+from sympy.polys.rings import ring
+
+from compute_boundary_module import W, ZERO, mul
+from compute_even_module import nullcone_equations
+import compute_quadratic_coordinates as quadratic
+from verify_plucker import construct_source, construct_extra_columns
+from verify_nullcone import octic_kernels
+
+DUPLICATES = {'Q2', 'Q3', 'K_2_0', 'M1'}
+REMOVED = {'F2G3', 'FH', 'K_7_11', 'K_5_1', 'K_5_4'}
+Q_WEIGHTS = [8, 10, 12, 12, 13, 17, 21]
+
+
+def reduced_forms(forms):
+    """The smaller finite base; equality with the original base is not claimed."""
+    reduced = [f for f in forms if f['name'] not in REMOVED]
+    first = next(f for f in forms if f['name'] == 'K_5_1')
+    second = next(f for f in forms if f['name'] == 'K_5_4')
+    polynomial = dict(first['poly'])
+    for m, c in second['poly'].items():
+        polynomial[m] = polynomial.get(m, 0) + c
+    reduced.append({'name': 'K30_hat', 'weight': 30,
+                    'kind': 'nullcone',
+                    'poly': {m: c for m, c in polynomial.items() if c}})
+    return reduced
+
+
+def source_candidates(nullcone):
+    """All 28 minors and the 19 nonduplicate nullcone forms, in faithful T."""
+    a, b, c, qs, vs, deriv = construct_source()
+    H = (28*a[1]*c**2 - 7*a[2]*b[7] + 3*a[3]*b[6]
+         - 2*a[4]*b[5] + 2*a[5]*b[4])
+    extra_q, extra_v, (_, _, _, s24) = construct_extra_columns(a, b, c)
+    qs = qs + [560*c*H] + extra_q
+    vs = vs + [-140*b[7]*H] + extra_v
+    expressions = [('q'+str(i+1), Q_WEIGHTS[i], qs[i]) for i in range(7)]
+    expressions += [
+        ('p'+str(i+1)+str(j+1), Q_WEIGHTS[i]+Q_WEIGHTS[j]+3,
+         qs[i]*vs[j]-qs[j]*vs[i]) for i, j in combinations(range(7), 2)]
+    source = a+b[:7]
+    positions = ([W.index(16-3*i) for i in range(6)]
+                 + [W.index(24-3*j) for j in range(7)])
+    result = []
+    for name, weight, expression in expressions:
+        assert deriv(sp.expand(expression)) == 0, name
+        polynomial = {}
+        for m, coefficient in sp.Poly(
+                expression.subs({c: 1, b[7]: 0}), *source, domain=sp.QQ).terms():
+            exponent = [0]*13
+            for e, j in zip(m, positions):
+                exponent[j] = e
+            polynomial[tuple(exponent)] = sp.QQ.convert(coefficient)
+        result.append({'name': name, 'weight': weight, 'kind': 'S3',
+                       'poly': polynomial})
+    for f in nullcone:
+        if f['name'] not in DUPLICATES:
+            result.append(dict(f, kind='nullcone',
+                               poly={m: sp.QQ.convert(c)
+                                     for m, c in f['poly'].items()}))
+    # This is an identity before passing to the slice.
+    p57 = qs[4]*vs[6]-qs[6]*vs[4]
+    bb = sp.symbols('bb0:9')
+    kernels, dimensions = octic_kernels(bb)
+    assert dimensions[:3] == [1, 2, 4]
+    K43 = kernels[sum(dimensions[:2])+3].subs(
+        dict(zip(bb, list(b)+[c**2])))
+    assert sp.expand(s24-175616*K43) == 0
+    assert sp.expand(p57-175616*qs[4]*K43) == 0
+    assert len(result) == 47
+    return result
+
+
+def reverse_sparse_rank(columns):
+    """Independent QQ elimination: reverse columns, highest pivot first."""
+    pivots = {}
+    for column in reversed(columns):
+        vector = dict(column)
+        while vector:
+            pivot = max(vector)
+            if pivot not in pivots:
+                c = vector[pivot]
+                pivots[pivot] = {m: v/c for m, v in vector.items()}
+                break
+            c = vector[pivot]
+            for m, v in pivots[pivot].items():
+                value = vector.get(m, sp.QQ.zero)-c*v
+                if value:
+                    vector[m] = value
+                else:
+                    vector.pop(m, None)
+    return len(pivots)
+
+
+def minimal_generators(forms, label, progress=True):
+    start = monotonic()
+    kept, rows, relations = [], [], []
+    positions = [W.index(16-3*i) for i in range(6)]
+
+    def degree(polynomial):
+        degrees = {sum(m[i] for i in positions) for m in polynomial}
+        assert len(degrees) == 1
+        return degrees.pop()
+
+    @lru_cache(None)
+    def value(monomial):
+        if not monomial:
+            return {ZERO: sp.QQ.one}
+        return mul(kept[monomial[0]]['poly'], value(monomial[1:]))
+
+    for weight in sorted({f['weight'] for f in forms}):
+        current = sorted([f for f in forms if f['weight'] == weight],
+                         key=lambda f: (f['kind'] != 'S3', f['name']))
+
+        @lru_cache(None)
+        def monomials(k, first=0):
+            if k == 0:
+                return ((),)
+            return tuple((i,)+tail for i in range(first, len(kept))
+                         if kept[i]['weight'] <= k
+                         for tail in monomials(k-kept[i]['weight'], i))
+
+        products = monomials(weight)
+        blocks = defaultdict(list)
+        for m in products:
+            p = value(m)
+            blocks[degree(p)].append(
+                (p, {'monomial': [kept[i]['name'] for i in m]}))
+        for f in current:
+            blocks[degree(f['poly'])].append(
+                (f['poly'], {'candidate': f['name']}))
+        selected = set()
+        lower_rank = total_rank = 0
+        block_rows = []
+        for deg, block in sorted(blocks.items()):
+            keys = sorted({m for p, _ in block for m in p})
+            positions_of_monomials = {m: i for i, m in enumerate(keys)}
+            entries = defaultdict(dict)
+            for j, (p, _) in enumerate(block):
+                for m, coefficient in p.items():
+                    entries[positions_of_monomials[m]][j] = coefficient
+            matrix = DomainMatrix(dict(entries), (len(keys), len(block)), sp.QQ)
+            reduced, pivots = matrix.rref(method='GJ')
+            rr = reduced.to_dod()
+            lower_pivots = 0
+            for j in pivots:
+                if 'candidate' in block[j][1]:
+                    selected.add(block[j][1]['candidate'])
+                else:
+                    lower_pivots += 1
+            lower_rank += lower_pivots
+            total_rank += len(pivots)
+            assert reverse_sparse_rank([p for p, _ in block]) == len(pivots)
+            assert reverse_sparse_rank(
+                [p for p, meta in block if 'monomial' in meta]) == lower_pivots
+            for j, (p, meta) in enumerate(block):
+                if 'candidate' not in meta or j in pivots:
+                    continue
+                terms, check = [], defaultdict(lambda: sp.QQ.zero)
+                for i, pivot in enumerate(pivots):
+                    coefficient = rr.get(i, {}).get(j, sp.QQ.zero)
+                    if coefficient:
+                        target = block[pivot][1]
+                        names = target.get('monomial', [target.get('candidate')])
+                        terms.append([str(coefficient), names])
+                        for m, c in block[pivot][0].items():
+                            check[m] += coefficient*c
+                assert {m: c for m, c in check.items() if c} == p
+                relations.append({'eliminated': meta['candidate'],
+                                  'weight': weight, 'terms': terms})
+            block_rows.append({'quintic_degree': deg, 'columns': len(block),
+                               'rank': len(pivots)})
+        retained = [f for f in current if f['name'] in selected]
+        kept.extend(retained)
+        rows.append({'weight': weight, 'products': len(products),
+                     'product_rank': lower_rank, 'rank_with_candidates': total_rank,
+                     'candidates': [f['name'] for f in current],
+                     'retained': [f['name'] for f in retained], 'blocks': block_rows})
+    if progress:
+        print(f'{label}: {len(forms)} candidates, {len(kept)} minimal, '
+              f'QQ reverse audit PASS ({monotonic()-start:.3f}s)', flush=True)
+    return {'field': 'QQ', 'label': label, 'input_count': len(forms),
+            'minimal_count': len(kept),
+            'minimal_generators': [{k: f[k] for k in ['name', 'weight', 'kind']}
+                                  for f in kept],
+            'rows': rows, 'eliminated_generators': relations,
+            'independent_reverse_ranks_verified': True,
+            'scope': 'Every weighted product in the lower retained generators. '
+                     'The input finite set defines the algebra; this determines '
+                     'its complete minimal generator count, not that of R.'}
+
+
+def quadratic_coordinates(nullcone, progress=True):
+    q = quadratic
+    source = q.coordinates()
+    assert q.verify_coordinates(source)
+    lookup = {16-3*i: source[i] for i in range(6)}
+    lookup.update({24-3*j: source[6+j] for j in range(7)})
+    coordinates = [lookup[w] for w in W]
+
+    @lru_cache(None)
+    def powers(i, e):
+        return coordinates[i]**e
+
+    @lru_cache(None)
+    def monomial(exponent):
+        answer = q.Pair(1)
+        for i, e in enumerate(exponent):
+            if e:
+                answer *= powers(i, e)
+        return answer
+
+    values, rows = {}, {}
+    Z = q.Pair(210*(q.d**2+q.q1*q.P**2), 30*q.n**2)
+    for form in sorted(nullcone, key=lambda f: (f['weight'], f['name'])):
+        started = monotonic()
+        value = q.Pair()
+        for exponent, coefficient in form['poly'].items():
+            value += sp.QQ.convert(coefficient)*monomial(tuple(exponent))
+        q.verify_weight(value, form['weight'])
+        zb = value.z_basis()
+        assert q.Pair(zb.a)+Z*zb.b == value
+        values[form['name']] = value
+        row = {'name': form['name'], 'weight': form['weight'],
+               'B_basis': value.record(), 'Z54_basis': zb.record(),
+               'in_K': not bool(value.b)}
+        row['B_common_denominator'] = q.common_denominator(row['B_basis'])
+        row['Z_common_denominator'] = q.common_denominator(row['Z54_basis'])
+        rows[form['name']] = row
+        if progress:
+            print(form['name'], form['weight'], row['Z_common_denominator'],
+                  f'{monotonic()-started:.3f}s', flush=True)
+    assert values['Q2'] == -q.q1/sp.QQ(5)
+    assert values['Q3'] == q.q4/sp.QQ(25)
+    assert values['M1'] == 36*q.q2
+    assert values['K_2_0'] == q.q3/sp.QQ(224)
+    assert values['M2'].z_basis().b == q.Fraction(96*q.q1, 0, 2)
+    assert values['K_4_3'] == q.u7/sp.QQ(175616)
+    values['K30_hat'] = values['K_5_1']+values['K_5_4']
+    value = values['K30_hat']
+    zb = value.z_basis()
+    q.verify_weight(value, 30)
+    assert q.Pair(zb.a)+Z*zb.b == value
+    row = {'name': 'K30_hat', 'weight': 30, 'B_basis': value.record(),
+           'Z54_basis': zb.record(), 'in_K': not bool(value.b)}
+    row['B_common_denominator'] = q.common_denominator(row['B_basis'])
+    row['Z_common_denominator'] = q.common_denominator(row['Z54_basis'])
+    rows['K30_hat'] = row
+    return values, rows
+
+
+def relative_coefficients(values, rows):
+    """Store r=E/E0, s=A-r*A0 with at most one additional q1 denominator."""
+    q = quadratic
+    A0 = values['M2'].z_basis().a
+    result = {}
+
+    def divide_q1(value):
+        quotient, remainder = value.num.div(q.q1)
+        if not remainder:
+            value = q.Fraction(quotient, value.p, value.n)
+            exponent = 0
+        else:
+            exponent = 1
+        return {'q1_order': exponent, **value.record()}
+
+    for name, value in values.items():
+        if name in DUPLICATES or name in REMOVED:
+            continue
+        zb = value.z_basis()
+        # E/E0 = (E*n^2/96)/q1; coefficients of 1 and Z remain separated.
+        R = zb.b*(q.n**2/sp.QQ(96))
+        S = q.q1*zb.a-R*A0
+        result[name] = {'name': name, 'weight': rows[name]['weight'],
+                        'A': zb.a.record(), 'E': zb.b.record(),
+                        'r': divide_q1(R), 's': divide_q1(S)}
+        assert value*q.q1 == values['M2']*R+q.Pair(S)
+    assert len(result) == 15
+    assert result['M2']['r']['numerator'] == '1'
+    return result
+
+
+def saturation_inputs(values, relative):
+    """Explicit 84 polynomial inputs in 42 variables, with exact QQ checks.
+
+    Polynomial strings retain products by powers of q1,q5,P,n rather than
+    expanding them.  They are finite polynomial expressions, not rational
+    functions or a claimed Groebner basis.  The full kernel is their
+    saturation by Delta=q1*q5*P*n.
+    """
+    q = quadratic
+    additional = sorted(relative, key=lambda name:
+                        (name != 'M2', relative[name]['weight'], name))
+    minor_names = ['p'+str(i)+str(j) for i, j in combinations(range(1, 8), 2)
+                   if (i, j) != (5, 7)]
+    names = ([f'q{i}' for i in range(1, 8)]+minor_names
+             +['X_'+name for name in additional])
+    formal, *variables = ring(','.join(names), sp.QQ)
+    g = dict(zip(names, variables))
+    positions = {name: i for i, name in enumerate(names)}
+    weights = dict(zip(names[:7], Q_WEIGHTS))
+    weights.update({'p'+str(i)+str(j): Q_WEIGHTS[i-1]+Q_WEIGHTS[j-1]+3
+                    for i, j in combinations(range(1, 8), 2) if (i, j) != (5, 7)})
+    weights.update({'X_'+name: relative[name]['weight'] for name in additional})
+    weight_vector = [weights[name] for name in names]
+    assert len(names) == 42
+    factor_names = ['q1', 'q5', 'p14', '(2*q1**3-q4**2)']
+    factor_weights = [8, 13, 23, 24]
+    # u7=p57/q5=175616*X_K_4_3 after the exact generator elimination.
+    substitutions = [('p15', -1), ('p25', -1), ('p35', -1),
+                     ('p45', -1), ('p56', 1), ('X_K_4_3', 175616)]
+
+    def globalize(coefficient, q1_order=0):
+        """Clear the chart denominators and check the full inverse substitution."""
+        coefficient = q.scalar(coefficient)
+        if q1_order:
+            quotient, remainder = coefficient.num.div(q.q1)
+            if not remainder:
+                coefficient = q.Fraction(quotient, coefficient.p, coefficient.n)
+                q1_order -= 1
+        pole = max([0]+[sum(m[7:12])-m[4] for m in coefficient.num])
+        terms = {}
+        for m, c in coefficient.num.items():
+            exponent = list(m[:7])+[0]*(len(names)-7)
+            exponent[4] += pole-sum(m[7:12])
+            for e, (name, scale) in zip(m[7:], substitutions):
+                exponent[positions[name]] += e
+                c *= scale**e
+            assert exponent[4] >= 0
+            terms[tuple(exponent)] = terms.get(tuple(exponent), sp.QQ.zero)+c
+        numerator = formal.from_dict(terms)
+        # Every global numerator here only uses q_i,p_i5 and X_K_4_3,
+        # so its inverse substitution is a monomial operation, without gcds.
+        inverse = defaultdict(lambda: sp.QQ.zero)
+        allowed = set(range(7)) | {positions[name] for name, _ in substitutions}
+        for m, c in numerator.items():
+            assert all(not e for i, e in enumerate(m) if i not in allowed)
+            exponent = list(m[:7])+[0]*6
+            for j, (name, scale) in enumerate(substitutions):
+                e = m[positions[name]]
+                exponent[7+j] += e
+                if j < 5:
+                    exponent[4] += e
+                    c *= scale**e
+                else:
+                    c /= sp.QQ(scale)**e
+            inverse[tuple(exponent)] += c
+        assert q.poly.from_dict(dict(inverse)) == coefficient.num*q.q5**pole
+        return numerator, (q1_order, pole, coefficient.p, coefficient.n)
+
+    inputs = []
+
+    def append_equation(name, kind, terms, value_weight):
+        """terms=(globalized coefficient, additional variable, its power)."""
+        common = tuple(max(item[0][1][i] for item in terms) for i in range(4))
+        target = value_weight+sum(e*w for e, w in zip(common, factor_weights))
+        pieces = []
+        for (numerator, denominator), variable, power in terms:
+            if not numerator:
+                continue
+            missing = tuple(a-b for a, b in zip(common, denominator))
+            extra_weight = sum(e*w for e, w in zip(missing, factor_weights))
+            if variable:
+                extra_weight += power*weights[variable]
+            assert all(sum(e*w for e, w in zip(m, weight_vector))+extra_weight
+                       == target for m in numerator)
+            factors = ['('+str(numerator.as_expr())+')']
+            factors += [name+'**'+str(e) for name, e in zip(factor_names, missing) if e]
+            if variable:
+                factors.append(variable if power == 1 else variable+'**'+str(power))
+            pieces.append('*'.join(factors))
+        inputs.append({'name': name, 'kind': kind, 'weight': target,
+                       'clearing_orders_q1_q5_P_n': list(common),
+                       'polynomial': ' + '.join(pieces) or '0'})
+
+    # The seventy Pluecker inputs use p57=175616*q5*X_K_4_3 from the start.
+    p = {(0, i): g['q'+str(i)] for i in range(1, 8)}
+    p.update({(i, j): g['p'+str(i)+str(j)]
+              for i, j in combinations(range(1, 8), 2) if (i, j) != (5, 7)})
+    p[5, 7] = 175616*g['q5']*g['X_K_4_3']
+    qs = list(q.poly.gens[:7])
+    us = [q.u1, q.u2, q.u3, q.u4, q.poly.zero, q.u6, q.u7]
+    local = {(0, i): qs[i-1] for i in range(1, 8)}
+    local.update({(i, j): qs[i-1]*us[j-1]-qs[j-1]*us[i-1]
+                  for i, j in combinations(range(1, 8), 2)})
+    for i, j, k, ell in combinations(range(8), 4):
+        polynomial = p[i, j]*p[k, ell]-p[i, k]*p[j, ell]+p[i, ell]*p[j, k]
+        assert (local[i, j]*local[k, ell]-local[i, k]*local[j, ell]
+                + local[i, ell]*local[j, k]) == 0
+        degrees = {sum(e*w for e, w in zip(m, weight_vector)) for m in polynomial}
+        assert len(degrees) == 1
+        inputs.append({'name': f'Pl_{i}{j}{k}{ell}', 'kind': 'Pluecker',
+                       'weight': degrees.pop(), 'polynomial': str(polynomial.as_expr())})
+
+    A0 = values['M2'].z_basis().a
+    E0 = q.Fraction(96*q.q1, 0, 2)
+    for name in additional:
+        if name in {'M2', 'K_4_3'}:
+            continue
+        zb = values[name].z_basis()
+        R = zb.b*(q.n**2/sp.QQ(96))
+        S = q.q1*zb.a-R*A0
+        assert values[name]*q.q1 == values['M2']*R+q.Pair(S)
+        append_equation('L_'+name, 'linear', [
+            (globalize(1), 'X_'+name, 1),
+            (globalize(-R, 1), 'X_M2', 1),
+            (globalize(-S, 1), None, 0)], relative[name]['weight'])
+
+    Z = q.Pair(210*(q.d**2+q.q1*q.P**2), 30*q.n**2)
+    norm = Z*Z
+    assert not norm.b
+    # Check the global G134 normalization independently of the quadratic formula.
+    p15, p25, p45 = -q.q5*q.u1, -q.q5*q.u2, -q.q5*q.u4
+    d40 = 2*q.q1**2*p15-q.q4*p45
+    G = (q.q3*q.n**4*q.q5**2-70*p25*q.P*q.n**3*q.q5
+         -210*q.q2*d40*q.P*q.n**2*q.q5
+         +2940*q.P**2*(4*q.q1*d40**2+4*p15*d40*q.n
+                       +q.q1**2*q.P**2*q.q5**2))
+    quotient, remainder = (15*G).div(q.q5**2)
+    assert not remainder and norm.a == quotient
+    constant = A0**2-E0**2*norm.a
+    assert values['M2']**2-values['M2']*(2*A0)+constant == 0
+    append_equation('Q_M2', 'quadratic', [
+        (globalize(1), 'X_M2', 2),
+        (globalize(-2*A0), 'X_M2', 1),
+        (globalize(constant), None, 0)], 28)
+    assert len(inputs) == 84
+    return {
+        'variables': names,
+        'additional_variable_map': {'X_'+name: name for name in additional},
+        'eliminated_variable': 'p57=175616*q5*X_K_4_3',
+        'saturating_polynomial': 'q1*q5*p14*(2*q1**3-q4**2)',
+        'kernel': '(the 84 input polynomials):(q1*q5*p14*(2*q1**3-q4**2))^infinity',
+        'equivalent_elimination': 'Add 1-t*Delta and eliminate the new variable t.',
+        'polynomial_syntax': 'Python/SymPy rational polynomial expressions; ** is power.',
+        'input_counts': {'Pluecker': 70, 'linear': 13, 'quadratic': 1, 'total': 84},
+        'all_global_numerators_round_trip_verified': True,
+        'all_homogeneous_weights_and_field_identities_verified': True,
+        'G134_norm_identity_verified': True,
+        'saturation_Groebner_basis_computed': False,
+        'normalization_computed': False,
+        'inputs': inputs}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, help='Full reproducible coefficient JSON.')
+    parser.add_argument('--summary', type=Path, help='Small ranks and pole-profile JSON.')
+    parser.add_argument('--minimal-only', action='store_true',
+                        help='Skip quadratic coefficients; verify exact minimality only.')
+    parser.add_argument('--quiet', action='store_true')
+    args = parser.parse_args()
+    start = monotonic()
+    nullcone = nullcone_equations()
+    forms = source_candidates(nullcone)
+    reduced = reduced_forms(forms)
+    assert len(reduced) == 43
+    original_minimal = minimal_generators(forms, 'original', not args.quiet)
+    reduced_minimal = minimal_generators(reduced, 'reduced', not args.quiet)
+    assert original_minimal['minimal_count'] == 46
+    assert reduced_minimal['minimal_count'] == 42
+    expected = [{'eliminated': 'p57', 'weight': 37,
+                 'terms': [['175616', ['q5', 'K_4_3']]]}]
+    assert original_minimal['eliminated_generators'] == expected
+    assert reduced_minimal['eliminated_generators'] == expected
+    result = {'date': date.today().isoformat(), 'field': 'QQ',
+              'source': 'compute_even_module.nullcone_equations and verify_plucker',
+              'original': original_minimal, 'reduced': reduced_minimal,
+              'source_p57_identity_verified': True,
+              'p57_identity': 'p57=175616*q5*K_4_3'}
+    summary = dict(result)
+    if not args.minimal_only:
+        values, rows = quadratic_coordinates(nullcone, not args.quiet)
+        relative = relative_coefficients(values, rows)
+        saturation = saturation_inputs(values, relative)
+        result.update({'coefficient_variables': list(map(str, quadratic.poly.symbols)),
+                       'quadratic_coordinates': rows,
+                       'reduced_relative_coefficients': relative,
+                       'saturated_presentation': saturation,
+                       'all_reconstruction_weights_basis_changes_verified': True,
+                       'all_relative_identities_verified': True})
+        summary.update({
+            'original_nullcone_count': 23, 'reduced_additional_count': 15,
+            'quadratic_profiles': [{k: row[k] for k in
+                                   ['name', 'weight', 'in_K',
+                                    'B_common_denominator', 'Z_common_denominator']}
+                                  for row in rows.values()],
+            'all_reconstruction_weights_basis_changes_verified': True,
+            'all_relative_identities_verified': True,
+            'saturated_presentation': {
+                key: value for key, value in saturation.items()
+                if key not in {'inputs', 'variables', 'additional_variable_map'}}})
+    result['seconds'] = summary['seconds'] = round(monotonic()-start, 3)
+    for path, data in [(args.output, result), (args.summary, summary)]:
+        if path:
+            with path.open('w') as stream:
+                json.dump(data, stream, indent=2)
+                stream.write('\n')
+    print(json.dumps({'original_minimal': 46, 'reduced_minimal': 42,
+                      'quadratic_coordinates': not args.minimal_only,
+                      'seconds': result['seconds']}, sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()

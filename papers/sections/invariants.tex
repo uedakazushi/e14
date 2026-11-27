@@ -1649,6 +1649,195 @@ $S_5[(Pn)^{-1}]=S_4[(Pn)^{-1}]$ なので、同じ障害は $S_5$ にも適用�
 \end{proof}
 
 
+\subsection{重さ16と42の形式による全P-chartの有限正規化}
+\label{inv:P-chart-finite-normalization-section}
+以下では $x=q_1$, $y=q_4$, $P=p_{14}$, $n=2x^3-y^2$ と略記する。
+既存の $L_{26},T_{30},Z_{54}$ から、二つの大域的形式
+\begin{equation}\label{eq:P-chart-Xi-Upsilon}
+ \Xi_{38}=30q_1T_{30}-105q_4L_{26},\qquad
+ \Upsilon_{42}=30q_4T_{30}-210q_1^2L_{26}
+\end{equation}
+を定める。添字は保型重さであり、両式は元の源係数の多項式として $R$ に属する。
+また $d=d_{40}/q_5=nL_{26}/(4P)\in R[P^{-1}]$ と書けば
+\begin{align}
+ n\Xi_{38}&=xZ_{54}-420Pyd,&
+ n\Upsilon_{42}&=yZ_{54}-840Px^2d,\notag\\
+ d&=\frac{y\Xi_{38}-x\Upsilon_{42}}{420P},&
+ Z_{54}&=2x^2\Xi_{38}-y\Upsilon_{42}.
+ \label{eq:P-chart-linear-inverse}
+\end{align}
+逆変換では $x$ や $y$ を逆にする必要がない。
+
+$i\in\{2,3,6,7\}$ に対して
+\[
+ K_i=2x^2p_{1i}-yp_{4i}
+\]
+と置き、重さを付けて $K_2=K_{37}$, $K_3=K_{39}$,
+$K_6=K_{44}$, $K_7=K_{48}$ と書く。
+$p_{ij}$ は反対称に延長する。このとき
+\[
+ \mathcal B_P=\mathbb C[P^{\pm1},x,y,n^{-1},
+ q_2,K_{37},q_3,K_{39},q_6,K_{44},q_7,K_{48}]
+\]
+は十一個の独立変数の多項式環の局所化であり、
+$S_3[(Pn)^{-1}]=\mathcal B_P[q_5,d_{40}]$ である。
+実際、各 $i$ に対して
+\[
+ \begin{pmatrix}q_i\\K_i\end{pmatrix}
+ =\begin{pmatrix}y/P&-x/P\\2x^2&-y\end{pmatrix}
+   \begin{pmatrix}p_{1i}\\p_{4i}\end{pmatrix},\qquad
+ \det=\frac nP
+\]
+という可逆な座標変換を使う。
+
+\begin{theorem}\label{inv:P-chart-finite-normalization}
+$Q_4$ は元の零錐切断に用いた、五次式の係数による重さ16の形式
+\[
+ Q_4=a_5^3a_1-\frac25a_5^2a_2a_4+\frac3{25}a_5a_3a_4^2-\frac3{125}a_4^4
+\]
+とし、
+\[
+ \mathcal B_Q=S_3[(Pn)^{-1}][Q_4]
+\]
+と置く。次が成立する。
+\begin{enumerate}
+\item
+$\mathcal D=\mathcal B_P[q_5,\Xi_{38}]$ は十三変数の多項式環の局所化である。
+\[
+ \lambda=q_2n^2+42yP^2,\qquad
+ C=15q_3n^4+1050K_{37}Pn^2+44100x^2P^4
+\]
+と置けば、全 $P$-chart は
+\begin{equation}\label{eq:P-chart-monic-presentation}
+ R[P^{-1}]
+ =\mathcal D[\Upsilon_{42}]/\left(
+ \Upsilon_{42}^2+\frac{10x\lambda}{n}\Upsilon_{42}
+ -2x\Xi_{38}^2-\frac{10y\lambda}{n}\Xi_{38}+\frac Cn\right)
+\end{equation}
+と完全表示され、$\mathcal D$ 上の自由基底は $1,\Upsilon_{42}$ である。
+\item
+$\mathcal B_Q=S_3[(Pn)^{-1}][J_{14}]$ でもあり、
+\begin{equation}\label{eq:P-chart-base-module}
+ \mathcal B_Q=\mathcal D\oplus(xq_5)\mathcal D\Upsilon_{42},\qquad
+ R[P^{-1}]=\mathcal B_Q[\Upsilon_{42}]
+\end{equation}
+である。従って $R[P^{-1}]$ は $\mathcal B_Q$ の有限正規化である。
+その導手は正確に
+\begin{equation}\label{eq:P-chart-base-conductor}
+ (xq_5)R[P^{-1}]
+ =\bigl(xq_5,\ q_5y\Xi_{38}-420Pd_{40}\bigr)\mathcal B_Q
+\end{equation}
+である。
+\item
+$\alpha=10x\lambda/n$,
+$\beta=-2x\Xi_{38}^2-10y\lambda\Xi_{38}/n+C/n$ とすると、
+$W=q_5y\Xi_{38}-420Pd_{40}=xq_5\Upsilon_{42}$ により
+\[
+ \mathcal B_Q\simeq
+ \mathcal D[W]/\bigl(W^2+\alpha xq_5W+\beta(xq_5)^2\bigr)
+\]
+という基礎環自身の完全表示を得る。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+既存の $P$-chart の完全表示は
+\[
+ R[P^{-1}]=\mathcal B_P[q_5,d,Z_{54}]/
+ \bigl(Z_{54}^2-352800xP^2d^2+4200P\lambda d-C\bigr)
+\]
+であり、$d_{40}=q_5d$ である。
+式\eqref{eq:P-chart-linear-inverse}は $\mathcal B_P$ 上可逆な線形変換なので、
+これを代入すると式\eqref{eq:P-chart-monic-presentation}を得る。
+正確には、新しい単首二次式の値は元の二次式の $-1/n$ 倍である。
+従ってこの変換は全関係イデアルを保ち、単首性から自由基底も従う。
+また新しい二次式の $q_3$ 係数は $15n^3$ で単元である。
+$q_3$ を消去すれば、この環が多項式環の局所化、特に正則かつ正規であることも分かる。
+
+源係数の直接展開から
+\begin{align}
+ 1960000P^3Q_4
+ &=70K_{37}n^2+q_5n^3-5880P^3x^2+28Pn\Xi_{38},
+ \label{eq:P-chart-Q4}\\
+ J_{14}
+ &=\frac{96\Xi_{38}}n+\frac{20160x^2P^2}{n^2}
+       -\frac{1440K_{37}}P+\frac{36nq_5}{35P}
+ \label{eq:P-chart-J14}
+\end{align}
+を得る。従って $Q_4$ と $J_{14}$ は、ここではどちらも $\Xi_{38}$ を加えることと同値である。
+特に両者を同時に加えても $\Upsilon_{42}$ 方向の不足は変わらない。
+
+$S_3[(Pn)^{-1}]=\mathcal B_P[q_5,d_{40}]$ と
+\[
+ xq_5\Upsilon_{42}=q_5y\Xi_{38}-420Pd_{40}
+\]
+から、$\mathcal B_Q=\mathcal D[xq_5\Upsilon_{42}]$ となる。
+単首二次式を使って冪を簡約すれば、式\eqref{eq:P-chart-base-module}を得る。
+この環は $\mathcal D$ 上 $1,xq_5\Upsilon_{42}$ を自由基底に持つため、
+表示した $W$ の二次式が核全体を生成する。
+$\Upsilon_{42}$ は単首式を満たすので拡大は有限であり、
+$xq_5\ne0$ を逆にすれば両環は等しいので双有理である。
+正規性より正規化の主張が従う。
+
+導手を求める。$a+xq_5b\Upsilon_{42}$ ($a,b\in\mathcal D$) に
+$\Upsilon_{42}$ を掛けたときの線形係数は $a-\alpha xq_5b$ である。
+これが再び $(xq_5)\mathcal D$ に入る条件は $a\in(xq_5)\mathcal D$ である。
+従って導手は $(xq_5)\mathcal D\oplus(xq_5)\mathcal D\Upsilon_{42}$ であり、
+式\eqref{eq:P-chart-base-conductor}を得る。
+\end{proof}
+
+\begin{corollary}\label{inv:P-chart-Z54-improvement}
+$\mathcal B_Q[Z_{54}]=S_4[(Pn)^{-1}][Q_4]$ と $R[P^{-1}]$ の間の導手は
+\[
+ (q_4,q_5)R[P^{-1}]
+\]
+である。特に $q_4\ne0$ または $q_5\ne0$ の部分では
+\[
+ \bigl(S_4[(Pn)^{-1}][Q_4]\bigr)_{q_4}=R[(Pq_4)^{-1}],\qquad
+ \bigl(S_4[(Pn)^{-1}][Q_4]\bigr)_{q_5}=R[(Pq_5)^{-1}]
+\]
+が成立する。
+$q_1=0$ かつ $P\ne0$ の境界は $q_4\ne0$ に含まれるため、
+この境界での既存の非有限性は $Q_4$ または $J_{14}$ を加えることで解消される。
+\end{corollary}
+\begin{proof}
+$Z_{54}=2x^2\Xi_{38}-y\Upsilon_{42}$ より
+\[
+ \mathcal B_Q[Z_{54}]
+ =\mathcal D\oplus(y,xq_5)\mathcal D\Upsilon_{42}.
+\]
+$n=2x^3-y^2$ が単元なので $(y,xq_5)=(y,q_5)$ である。
+前証明と同じ乗算による判定で導手を得る。
+また $x=0$ なら $n=-y^2$ なので $y$ は単元である。
+\end{proof}
+
+\paragraph{有限基礎環自身との一致を判定する残るイデアル。}
+$\mathcal B_{\mathrm{fin}}$、および零錐切断を縮小した有限双有理基礎環を
+$\mathcal E$ と書く。$R$ は $\mathcal E$ 上整であり、
+$R[P^{-1}]$ では $nW_{22}=P^2$ により $n$ が単元である。
+整拡大で単元になった基礎環の元は既に単元なので、
+\[
+ \mathcal E[P^{-1}]=\mathcal E[(Pn)^{-1}]
+\]
+である。$Q_4$ は残しているため $\mathcal D\subset\mathcal E[P^{-1}]$ となる。
+各追加形式を自由基底で一意に
+\[
+ F_i=A_i+B_i\Upsilon_{42},\qquad A_i,B_i\in\mathcal D
+\]
+と書き、$I=(xq_5,B_i)_i\subset\mathcal D$ と置けば
+\[
+ \mathcal E[P^{-1}]=\mathcal D\oplus I\Upsilon_{42},\qquad
+ (\mathcal E[P^{-1}]:R[P^{-1}])=I R[P^{-1}].
+\]
+実際、$I$ は加算と単首二次式による乗算で保たれ、各 $A_i$ は既に
+$\mathcal D$ に属するので、両包含が成り立つ。導手の計算も上と同じである。
+従って $\mathcal E[P^{-1}]=R[P^{-1}]$ は $I=\mathcal D$ と同値である。
+この係数イデアルの全体での単元性は、ここではまだ主張しない。
+以前の非有限な一次元族については直接代入で
+\[
+ Q_4=-\frac{3}{500}t,\qquad J_{14}=-40320t
+\]
+となり、両形式のいずれも族のパラメータを回復する。
+
 \subsection{全環を正規化として回収する有限な基礎環}
 \label{inv:finite-birational-base-section}
 小行列式だけを使う $S_3$ と、その二次拡大 $S_4,S_5$ では、
@@ -1717,6 +1906,297 @@ $\mathcal B_{\mathrm{fin}}$ の全関係イデアルと、その正規化で追�
 特に、$R$ が47個の元で生成されるという主張ではない。
 重さ58までに232個の非分解元を要するという後の計算とは両立する。
 
+
+
+\paragraph{零錐切断の縮小による有限基礎環。}
+元の23式の記法を引き続き用い、
+\[
+ J_{4n+6}=(\mathfrak f^n,\mathfrak g)_{n+2}(w),\qquad
+ \mathcal H=(\mathfrak g,\mathfrak g)_2
+\]
+と置く。また、この段落では
+\[
+ M_{16}=(\mathfrak f,\mathfrak g^2)_5(w),\quad
+ M_{22}=(\mathfrak f,\mathfrak g\mathcal H)_5(w),\quad
+ M_{28}=(\mathfrak f,\mathcal H^2)_5(w)
+\]
+と書く。添字は保型重さである。
+
+\begin{proposition}[元の23式の部分集合による縮小]
+\label{inv:finite-base-44}
+次の16形式を $\mathcal E_{16}$ とする：
+\[
+\begin{gathered}
+ Q_4,Q_5,\qquad J_{14},J_{18},J_{22},J_{26},J_{30},\qquad
+ M_{16},M_{22},M_{28},\\
+ K_{3,1},K_{4,3},K_{5,1},K_{5,4},K_{6,9},K_{7,12}.
+\end{gathered}
+\]
+$\mathcal B_{\mathrm{sub}}=S_3[\mathcal E_{16}]$ と置くと、$R$ は
+$\mathcal B_{\mathrm{sub}}$ 上有限で、両者の分数体は等しい。従って
+\[
+ R=\overline{\mathcal B_{\mathrm{sub}}}^{\,\operatorname{Frac}\mathcal B_{\mathrm{sub}}}.
+\]
+$\mathcal B_{\mathrm{sub}}$ は44個の候補形式で生成され、最大重さは42である。
+後述の $p_{57}$ の関係を使えば生成元数は43個以下となる。
+さらに、$S_3$ に元の23式の部分集合を追加する方法では、
+有限性のために $\mathcal E_{16}$ の各元が必要である。
+これは任意の形式を選べる場合の最小生成元数の主張ではない。
+\end{proposition}
+
+\begin{proof}
+源係数空間上では、$S_3$ の28生成元が全て零となる条件は $q_1=\cdots=q_7=0$ である。
+ここに含まれる $q_1,q_2,q_3,q_4$ はそれぞれ
+$Q_2,J_{10},K_{2,0},Q_3$ の非零定数倍である。
+
+まず純八次の条件を調べる。
+$q_7=4ch_{18}$ に現れる多項式を $b_8=c^2$ を使って書けば
+\[
+\begin{split}
+ h_{18}={}&5b_5^2b_7-12b_4b_6b_7-8b_4b_5b_8
+       +21b_3b_7^2+36b_3b_6b_8\\
+       &-196b_2b_7b_8+784b_1b_8^2.
+\end{split}
+\]
+$b_8\ne0$ ではスカラー倍と平行移動により $b_8=1,b_7=0$ とする。
+この chart 上で、
+\[
+ K_{2,0},K_{3,1},K_{4,3},K_{5,1},K_{5,4},K_{6,9},K_{7,12},h_{18}
+\]
+の制限が生成するイデアルを $I_{44}$ と置くと、有理数上の
+Gr\"obner 基底による剰余計算は
+\[
+ (K_{7,11}|_{b_8=1,b_7=0})^2\in I_{44}
+\]
+を与える。基底は11元であり、付属コードは標準核基底の構成から
+この所属までを再計算する。
+$b_8=0,b_7\ne0$ では $b_7=1,b_6=0$ とできる。
+このとき、残す式は順に $b_5,b_4,b_3,b_2,b_1,b_0$ を零にし、
+\[
+ K_{7,11}=-\frac{784b_2b_5+1029b_3b_4+237b_4b_5^2}{1404928}
+\]
+も零となる。$b_8=b_7=0$ では $K_{2,0}=15b_6^2/56$ から
+$b_6=0$ である。従って元の八次8式と同様に、
+$\deg g\leq5$ または有限点の7重根を得る。
+
+$a_5\ne0$ なら、$Q_2,\ldots,Q_5$ の消滅から平行移動後に
+$f=\alpha x^5$ となる。$J_{10},J_{14},\ldots,J_{30}$ は
+$b_5,\ldots,b_0$ を零にし、$K_{2,0}$ はさらに $b_6=0$ を強制する。
+よって有限点で重複度 $5,7$ 以上の共通根を持つ。
+
+$a_5=0$ では $Q_2=0$ から $a_4=0$、従って $\deg f\leq3$ である。
+$\deg g\leq5$ なら直ちに nullcone に入る。
+残りは7重根を $0$ に移し、
+\[
+ f=a_3x^3+a_2x^2+a_1x+a_0,\qquad g=Bx^8+Cx^7
+\]
+としてよい。このとき、以下の $\doteq$ は非零有理数倍の一致を表す：
+\[
+\begin{aligned}
+ M_{16}&\doteq120a_0B^2-15a_1BC+a_2C^2,\\
+ M_{22}&\doteq20a_0BC^2-a_1C^3,\qquad
+ M_{28}\doteq a_0C^4,\qquad J_{14}\doteq a_3^2B,\\
+ q_2&=-56a_2B+21a_3C.
+\end{aligned}
+\]
+$C\ne0$ では $M_{28},M_{22},M_{16},q_2$ の順に
+$a_0,a_1,a_2,a_3$ が零になる。
+$C=0$ なら $B\ne0$ であり、$c^2=B$ なので $c\ne0$ である。
+この場合
+\[
+ q_5=15680ca_1B.
+\]
+従って $M_{16},q_5,q_2,J_{14}$ の順に
+$a_0,a_1,a_2,a_3$ が零になる。
+これで元の混合式 $(\mathfrak f^2,\mathfrak g^3)_8$ と
+$(\mathfrak f,\mathcal H)_3$ を使わずに零錐を切ることが分かった。
+
+有限性を偶数部分環から降ろすには、$q_5,q_7$ の代わりに
+$q_5^2,q_7^2\in A$ を取ればよい。
+$q_1,q_2,q_3,q_4,q_5^2,q_7^2$ と $\mathcal E_{16}$ の偶数形式は
+$\operatorname{Spec}\mathcal S$ の nullcone を切る。
+実際、$w\ne0$ は上の源係数表示で尽くされ、$b_8=c^2$ の平方根を
+取ることは零点の有無に影響しない。$w=0$ は元々 nullcone に入る。
+従って $A$ はこれらの形式が生成する環上有限であり、$R$ も有限である。
+この環は $\mathcal B_{\mathrm{sub}}$ に含まれるので、$R$ は
+$\mathcal B_{\mathrm{sub}}$ 上有限である。
+$S_3$ と $J_{14}$ は残しているから、定理\ref{inv:finite-birational-base}
+の分数体の議論はそのまま適用できる。$R$ の正規性より整閉包の表示を得る。
+
+部分集合としての最小性には次表の源係数点を用いる。
+各行で $q_1,\ldots,q_7$ は全て零であり、元の23式のうち
+左端の式だけが非零となる。$w=(1,0)$ としている。
+\[
+\begin{array}{c|c|c|c}
+ \text{非零となる式}&f(x)&g(x)&c\\\hline
+ Q_4&x^5+x&0&0\\
+ Q_5&x^5+1&0&0\\
+ J_{4n+6}\ (2\leq n\leq6)&x^5&x^{6-n}&0\\
+ M_{16}&1&x^8&1\\
+ M_{22}&x&x^7&0\\
+ M_{28}&1&x^7&0\\
+ K_{3,1}&0&x^7+x^4&0\\
+ K_{4,3}&0&x^7+x^3&0\\
+ K_{5,1}&0&x^8+x^3&1\\
+ K_{5,4}&0&x^7+x^2&0\\
+ K_{6,9}&0&x^7+x&0\\
+ K_{7,12}&0&x^7+1&0
+\end{array}
+\]
+例えば $J_{4n+6}$ の値は
+$(5n)!(n+2)!/(4n-2)!$ である。
+八次式6行の値は順に
+\[
+ 3/32,\quad -1/512,\quad 1,\quad -7/128,\quad -49/2048,\quad -343/4096
+\]
+となる。
+残る非零定数と全ての零評価も付属コードで有理数上確認する。
+省略した形式の保型重さによるスカラー作用を考えると、これらの点は
+基礎環の頂点上に無限個の $R$ の点を与える。
+従って該当式を省略した環上では $R$ は有限にならない。
+\end{proof}
+
+\begin{proposition}[同重さの和による有限基礎環]
+\label{inv:finite-base-reduced}
+\[
+ \widehat K_{30}=K_{5,1}+K_{5,4},\qquad
+ \mathcal E_{15}=
+ (\mathcal E_{16}\setminus\{K_{5,1},K_{5,4}\})\cup\{\widehat K_{30}\},
+ \qquad \mathcal B_{\mathrm{red}}=S_3[\mathcal E_{15}]
+\]
+と置く。この環は43個の候補形式で生成され、$R$ はその有限な正規化である。
+さらに $p_{57}=175616q_5K_{4,3}$ により $p_{57}$ を除けるので、
+高々42元、最大重さ42で生成される。
+\end{proposition}
+\begin{proof}
+前証明の純八次部分だけを変更する。
+$b_8=1,b_7=0$ 上のイデアル
+\[
+ I_{43}=(K_{2,0},K_{3,1},K_{4,3},\widehat K_{30},K_{6,9},K_{7,12},h_{18})
+ \big|_{b_8=1,b_7=0}
+\]
+に対して、有理数上の13元の Gr\"obner 基底から
+\[
+ (K_{5,1}|)^3\in I_{43},\qquad
+ (K_{5,4}|)^3\in I_{43},\qquad
+ (K_{7,11}|)^2\in I_{43}
+\]
+を得る。縦線はいずれもこの chart への制限である。
+$b_8=0,b_7=1,b_6=0$ 上では
+$K_{5,1}=-b_4b_5/10$ であり、$b_5=b_4=b_3=0$ の後には
+$\widehat K_{30}=-7b_2/128$ となる。
+従って残る式から再び $b_2=b_1=b_0=0$ を得る。
+この chart の Gr\"obner 基底は実際に $b_0,\ldots,b_5$ である。
+第三の chart と混合式の議論は変わらず、前命題と同じ有限性・双有理性を得る。
+最後に、源第七列を $v_7=-b_7h_{18}+s_{24}$ と書くと
+$s_{24}=175616K_{4,3}$ である。$v_5=-140b_7H$ と
+$q_5=560cH$, $q_7=4ch_{18}$ から
+$p_{57}=q_5v_7-q_7v_5=q_5s_{24}$ を得る。
+\end{proof}
+
+\begin{remark}
+ここで証明したのは
+\[
+ \mathcal B_{\mathrm{red}}\subset\mathcal B_{\mathrm{sub}}\subset\mathcal B_{\mathrm{fin}}\subset R
+\]
+という中間環について、全ての分数体が等しく、正規化が $R$ になることである。
+中間環同士の一致や、$R$ 自体が42元で生成されることは主張しない。
+また、元の23式上の加群商の計算を、これらの別の基礎環上の計算に
+読み替えることはできない。任意の追加形式を許した場合の最小個数、
+$\mathcal B_{\mathrm{red}}$ の全関係の飽和表示を命題\ref{inv:finite-base-saturation}で与えるが、
+飽和と正規化の全展開は未実行である。
+\end{remark}
+
+\begin{proposition}\label{inv:finite-base-minimal}
+命題\ref{inv:finite-base-reduced}の有限基礎環
+$\mathcal B_{\mathrm{red}}$ の最小斉次代数生成元数は正確に42である。
+具体的には、$S_3$ の28個の小行列式から $p_{57}$ を除いた27個と、
+同命題の15個の追加形式を取れる。
+一方、元の23零錐形式を全て加えた $\mathcal B_{\mathrm{fin}}$ の
+最小斉次代数生成元数は正確に46である。
+その最小生成系は同じ27個の小行列式と、既に $S_3$ に入る4形式を除いた
+19個の零錐形式からなる。
+両方の場合、取り除ける小行列式は
+\begin{equation}\label{eq:finite-base-p57}
+ p_{57}=175616\,q_5K_{4,3}
+\end{equation}
+で与えられる。他の候補は下の重さの生成元の積では表せない。
+\end{proposition}
+\begin{proof}
+第5列と第7列の源の式は
+\[
+ q_5=560cH,\quad v_5=-140b_7H,\qquad
+ q_7=4ch_{18},\quad v_7=-b_7h_{18}+s_{24}
+\]
+である。従って $p_{57}=q_5v_7-q_7v_5=q_5s_{24}$。
+固定した八次核の規格化では $s_{24}=175616K_{4,3}$ であり、
+これは $b_8=c^2$ を代入した源多項式の全係数の一致で確認できる。
+これで式\eqref{eq:finite-base-p57}と上記の42元・46元による生成を得る。
+
+最小性は小さな有理数係数行列の階数に帰着する。
+各環を定義する有限候補集合を $\mathcal C$ とし、
+重さ $k$ 未満で既に選ばれた生成元の積で重さ $k$ を持つもの全てを
+$\mathcal M_k$ とする。源の $c=1,b_7=0$ slice に制限すると
+$T=\mathbb Q[t_1,\ldots,t_{13}]$ へ単射なので、
+単項式係数行列の階数を使って
+\[
+ \dim_{\mathbb Q}\bigl(\mathcal B_+/\mathcal B_+^2\bigr)_k
+ =\operatorname{rank}_{\mathbb Q}
+       [\mathcal M_k,\mathcal C_k]
+  -\operatorname{rank}_{\mathbb Q}[\mathcal M_k]
+\]
+を求められる。斉次生成元の重さが全て正なので、
+$\mathcal B_+^2$ の重さ $k$ の部分には $k$ 未満の元しか現れない。
+従って小さい重さからこの操作を行えば、下の重さで選ばれた生成元だけを
+使った全積の列挙で不足はない。
+
+次表の $\rho_k,\sigma_k$ は、それぞれ
+$[\mathcal M_k]$ と $[\mathcal M_k,\mathcal C_k]$ の有理数上の階数である。
+列挙と消去は \texttt{compute\_finite\_base\_relations.py} で再現できる。
+五次式の係数次数ごとに分けて疎行列を作り、
+各ブロックで有理数消去を行う。捨てる候補は、その消去が与える
+下位積の線形結合と全単項式係数で再照合する。
+\[
+\begin{array}{c|rr|rr}
+ k&\rho_k^{\mathrm{red}}&\sigma_k^{\mathrm{red}}
+  &\rho_k^{\mathrm{fin}}&\sigma_k^{\mathrm{fin}}\\\hline
+ 8&0&1&0&1\\
+ 10&0&1&0&1\\
+ 12&0&2&0&2\\
+ 13&0&1&0&1\\
+ 14&0&1&0&1\\
+ 16&1&3&1&4\\
+ 17&0&1&0&1\\
+ 18&1&3&1&3\\
+ 20&3&4&3&4\\
+ 21&1&3&1&3\\
+ 22&3&5&3&5\\
+ 23&1&3&1&3\\
+ 24&7&9&8&10\\
+ 25&3&5&3&5\\
+ 26&8&10&9&12\\
+ 27&2&3&2&3\\
+ 28&11&15&13&17\\
+ 30&14&17&15&19\\
+ 32&20&23&24&27\\
+ 33&13&14&14&15\\
+ 34&27&28&31&32\\
+ 36&37&40&42&45\\
+ 37&25&25&28&28\\
+ 41&43&44&48&49\\
+ 42&79&80&96&98
+\end{array}
+\]
+候補のない重さでは、定義上その重さの全ての元が下位生成元の積なので、
+非分解商は零である。最大候補重さ42を越えても同様である。
+表の差 $\sigma_k-\rho_k$ を合計すると、それぞれ42と46となり、
+唯一差が候補数より小さい重さ37で捨てる元は $p_{57}$ である。
+\end{proof}
+
+この最小性は具体的に定義した二つの有限基礎環についての主張であり、
+$R$ の最小生成元数を42または46とするものではない。
+また $\mathcal B_{\mathrm{red}}$ と $\mathcal B_{\mathrm{fin}}$ が
+同じ環であるとは主張しない。
 
 \subsection{二次基底による既知生成元の表示}
 \label{inv:quadratic-coordinate-profiles}
@@ -1846,6 +2326,100 @@ $q_5$ 付値は別の厳密な Laurent 特殊化でも一致を確認した。
 全係数は付属コードで再生成できる。この有限範囲の確認と、
 補題による一般の付値公式の証明は区別する。
 
+
+
+\subsection{有限基礎環の全関係を与える飽和イデアル}
+\label{inv:finite-base-saturation-section}
+二次座標を用いると、有限双有理基礎環の全関係を、
+明示的な有限個の多項式と一つの飽和操作によって指定できる。
+ここで飽和前の多項式の個数と、全関係イデアルの最小生成元数は区別する。
+
+\begin{proposition}\label{inv:finite-base-saturation}
+命題\ref{inv:finite-base-reduced}の15個の追加形式を
+$F_0=J_{14},F_1,\ldots,F_{14}$ と並べ、
+$\mathcal P=\mathbb Q[p_{ij}:0\leq i<j\leq7]$ と置く。
+$I_{\mathrm{Pl}}$ を70個の Pl\"ucker 関係のイデアルとし、
+$S_{3,\mathbb Q}=\mathcal P/I_{\mathrm{Pl}}$ と書く。
+各形式の二次座標を
+\[
+ F_j=A_j+E_jZ_{54},\qquad
+ A_j,E_j\in\operatorname{Frac}S_{3,\mathbb Q}
+\]
+とする。これらの係数は、式\eqref{eq:quadratic-basis-change}と
+源の式から有理数演算だけで一意に計算できる。
+特に
+\[
+ E_0=\frac{96q_1}{n^2},\qquad
+ \Delta_0=q_1q_5Pn
+\]
+と置き、$1\leq j\leq14$ に対して
+\[
+ r_j=\frac{E_j}{E_0},\qquad s_j=A_j-r_jA_0
+\]
+とすれば、$A_0,E_0,r_j,s_j$ は全て $(S_{3,\mathbb Q})_{\Delta_0}$ に属する。
+
+$u_i=-p_{i5}/q_5$ を代入し、$\Delta_0$ の冪を掛けて分母を払った
+次の15式の多項式代表を $Q_0,L_1,\ldots,L_{14}$ とする：
+\begin{align*}
+ Q_0&=d_0\left((X_0-A_0)^2-
+                 \frac{15E_0^2G_{134}}{q_5^2}\right),\\
+ L_j&=d_j(X_j-r_jX_0-s_j)\quad(1\leq j\leq14).
+\end{align*}
+ここで各 $d_j$ は分母を払うのに十分な $\Delta_0$ の冪でよく、
+異なる選択による結果は以下の飽和後に一致する。
+写像
+\[
+ \mathcal P[X_0,\ldots,X_{14}]\longrightarrow\mathcal B_{\mathrm{red},\mathbb Q},
+ \qquad X_j\longmapsto F_j
+\]
+の全核は正確に
+\begin{equation}\label{eq:finite-base-saturation}
+ \bigl(I_{\mathrm{Pl}},Q_0,L_1,\ldots,L_{14}\bigr):\Delta_0^\infty
+\end{equation}
+である。この記述は $\mathbb C$ 上への係数拡大でも成立する。
+さらに $F_j=K_{4,3}$ に対する式は、飽和後には
+$p_{57}=175616q_5X_j$ に置き換えられるので、この式と変数 $p_{57}$ を消去できる。
+残る42変数については、置換後の70個の Pl\"ucker 式、13個の一次式と
+1個の二次式、計84式を同じ $\Delta_0$ で飽和すれば全核を得る。
+\end{proposition}
+\begin{proof}
+$F_0=J_{14}=2880q_1B+\rho$ と
+$Z_{54}=30n^2B+210(d^2+q_1P^2)$ から
+$E_0=96q_1/n^2$ を得る。
+二次座標の復元式の分母は $q_5,P,n$ の冪だけであり、
+$E_0$ による除算で加わるのは $q_1$ の冪だけである。
+よって記載した係数は全て $\Delta_0$ を逆にすれば正則である。
+
+$\Delta_0$ を逆にすると $E_0$ は単元なので、
+$Z_{54}=(X_0-A_0)/E_0$ による変数変換が可能である。
+このとき $L_j$ は他の14変数を消去し、$Q_0$ は
+$Z_{54}^2=15G_{134}/q_5^2$ となる。
+既知の $\operatorname{Frac}R/\operatorname{Frac}S_3$ の拡大次数は2なので、
+このモニック二次式は分数体上既約である。
+従ってその商は $\operatorname{Frac}R$ へ埋め込まれ、
+局所化後の全核が、記載した15式と Pl\"ucker 関係で生成される。
+局所化前の全核はその縮約である。
+実際、写像の像は整域で $\Delta_0$ は非零なので、全核自身が
+$\Delta_0$ に関して飽和している。
+局所化したイデアルの縮約は $\Delta_0$ による飽和に等しいため、
+式\eqref{eq:finite-base-saturation}を得る。
+$\mathbb Q$ から $\mathbb C$ への拡大は平坦であり、
+局所化とその核の計算は係数拡大と可換である。
+$K_{4,3}=p_{57}/(175616q_5)$ には $Z_{54}$ 成分がないので、
+対応する $L_j$ の飽和は上記の一次関係を含む。
+この関係により $p_{57}$ を消去しても $\Delta_0$ は変わらず、
+消去と局所化・縮約を同じように行える。
+\end{proof}
+
+従って、最小42生成元に対する飽和前の入力は計84式である。
+これは84式自体が全関係イデアルを生成するという主張ではなく、
+飽和により境界上の追加関係を全て含めた式
+\eqref{eq:finite-base-saturation}が全核を与える。
+通常の消去形式では、補助変数 $t$ と関係式 $1-t\Delta_0$ を加え、
+$t$ を消去すればよい。
+飽和イデアルの Gr\"obner 基底の全展開と、この商環の正規化の全展開は
+まだ実行していない。零錐の計算による有限性、ここでの全核の同定、
+正規化による全 $R$ の回収は、それぞれ別の主張である。
 
 
 \begin{proposition}\label{inv:quadratic-involution-boundary}
