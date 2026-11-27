@@ -8,7 +8,7 @@ transvectant normal forms, the eight-element regular sequence, and the sharp
 minimum weights of a ninth and a tenth element. It also checks an alternative
 23-equation family without replacing the original family used by module code,
 the explicit quadric component forcing an eleventh weight of at least 48,
-and six explicit weight-48 forms whose general linear combination is regular.
+and the explicit three-term regular form J22*J26+J24^2+K_(4,3)^2.
 This is finite exact algebra, not a formal
 proof of the geometric descent or associated-prime arguments.
 """
@@ -473,10 +473,10 @@ def verify_regular_eight_and_ninth(a, b, u, v, kernels, quintic):
             for e in range(42//weight+1) if old+e*weight < 42}
     assert set(range(6,42,6)).isdisjoint(eleventh_c0_reachable)
 
-    # The bound 48 is attained by a GENERAL linear combination of six
-    # explicitly specified forms.  We do not specify one coefficient vector.
-    # The computations below certify formulas on every source stratum;
-    # the component/dimension argument and Reynolds descent are in the paper.
+    # Begin with six explicit weight-48 forms.  The component calculations
+    # below give general regular combinations; the subsequent checks fix
+    # the coefficients to obtain the three-term form recorded in the paper.
+    # Component/dimension arguments and Reynolds descent are geometric.
     j22 = source_transvectant(f**4,20,g,8,6)
     j26 = source_transvectant(f**5,25,g,8,7)
     j24 = source_transvectant(f**3,15,g**2,16,7)
@@ -572,6 +572,129 @@ def verify_regular_eight_and_ninth(a, b, u, v, kernels, quintic):
     # Sixth stratum: both components b1=0 and b3=0 allow b0 freely.
     equal(kernels[6].subs(sixth_nine_family),b[0])
 
+    # Fix the coefficients: F48 = J22*J26 + J24^2 + K_(4,3)^2.
+    # The fixed sum, rather than merely one of its summands, must be
+    # nonzero on every component.  Four strata simplify immediately.
+    equal(j26.subs(first_nine,simultaneous=True),c26*a[5]**5*b[1])
+    equal(kernels[6].subs(first_nine,simultaneous=True),0)
+    c0_nine = {**c0,b[0]:0}
+    equal(j24.subs(c0_nine),0)
+    equal(kernels[6].subs(c0_nine),0)
+    equal(j22.subs(c0_nine)*j26.subs(c0_nine),c22*c26*a[5]**9*b[1]*b[2])
+    for chart in (fourth_nine,sixth_nine_family):
+        assert all(sp.cancel(form.subs(chart,simultaneous=True)) == 0
+                   for form in (j22,j26,j24))
+
+    # C1: (K54,K43) is prime since K54 is primitive linear in b1,
+    # independent of b0, and K43 is monic linear in b0.  A point of this
+    # prime locus with M36!=0 proves that its intersection with M36 has
+    # dimension two, excluding every three-dimensional component.
+    c1_fixed_point = {**{z:0 for z in a},b[8]:1,b[7]:0,b[6]:1,b[5]:1,
+        b[4]:-sp.Rational(15,56),b[3]:0,b[2]:-sp.Rational(25,392),
+        b[1]:sp.Rational(519,38416),b[0]:-sp.Rational(89,87808)}
+    assert all(sp.expand(form.subs(c1_fixed_point)) == 0
+               for form in (g12,k31,k54,kernels[6]))
+    c1_fixed_witness = sp.cancel(m36.subs(c1_fixed_point))
+    equal(c1_fixed_witness,sp.Rational(28247,4302592))
+
+    # Third stratum: work over QQ[a5^+/-1,b7,b6,b3].  The numerator of
+    # M36 is primitive in a5, as certified by its leading coefficient
+    # and the two nondivisibility checks below.  A specialization which
+    # preserves its a5-degree then detects every possible common factor.
+    third_normal = {
+        a[4]:0,a[3]:0,a[2]:0,
+        a[1]:beta.subs(b[8],1),a[0]:gamma.subs(b[8],1),
+        b[8]:1,b[5]:0,b[4]:-sp.Rational(15,56)*b[6]**2,
+        b[2]:sp.cancel(ip_b2.subs(b[8],1)),
+        b[1]:sp.cancel(ip_b1.subs(b[8],1)),
+        b[0]:sp.cancel(ip_b0.subs(b[8],1)),
+    }
+    equal(ip_ninth.subs(b[0],ip_b0),0)
+    third_fixed_forms = [sp.cancel(form.subs(third_normal,simultaneous=True))
+                         for form in (m36,j22,j26,j24,kernels[6])]
+    third_m36,third_j22,third_j26,third_j24,third_k43 = third_fixed_forms
+    third_f48 = sp.cancel(third_j22*third_j26+third_j24**2+third_k43**2)
+    third_m_num,third_m_den = third_m36.as_numer_denom()
+    third_f_num,third_f_den = third_f48.as_numer_denom()
+    third_m_poly = sp.Poly(third_m_num,a[5])
+    assert third_m_poly.degree() == 15
+    third_m_leading = sp.factor(third_m_poly.LC())
+    equal(third_m_leading,
+          767298810662092800000*b[6]**2*(112*b[3]+12255*b[6]**2*b[7]))
+    equal(third_m36.subs(b[6],0),third_m36_zero_z)
+    # The nonzero r^2 coefficient already checked excludes b6.
+    # Setting b7=b3=0,b6=1 lies on the other leading-coefficient factor.
+    third_leading_factor_witness = sp.factor(
+        third_m_num.subs({b[7]:0,b[6]:1,b[3]:0}))
+    equal(third_leading_factor_witness,
+          368050176*(1469214119520000*a[5]**6+1))
+    assert third_leading_factor_witness != 0
+
+    theta = sp.Symbol('T')
+    third_coprime_point = {b[7]:0,b[6]:1,b[3]:1}
+    def primitive_T(poly):
+        alpha_poly = sp.Poly(poly.subs(third_coprime_point),a[5],domain=sp.QQ)
+        content,alpha_poly = alpha_poly.primitive()
+        assert content.q == 1 and int(content) % 11 != 0
+        terms = []
+        for (degree,),coefficient in alpha_poly.terms():
+            assert degree % 3 == 0
+            terms.append(coefficient*theta**(degree//3))
+        return sp.Poly(sp.Add(*terms),theta,domain=sp.QQ)
+    third_m_special = primitive_T(third_m_num)
+    third_f_special = primitive_T(third_f_num)
+    assert third_m_special.degree()*3 == third_m_poly.degree()
+    assert third_m_special.degree() == 5 and third_f_special.degree() == 8
+    equal(third_m_special.as_expr(),
+          233493888600000*theta**5-840050788439052288000000*theta**3
+          -370294566556320000*theta**2+1)
+    special_den = 1269210513392640000
+    assert special_den % 11 == 6
+    special_chart_coefficients = [sp.cancel(third_normal[b[i]].subs(third_coprime_point))
+                                  for i in (2,1,0)]
+    special_chart_expected = [
+        -15*(29381560320*a[5]**3+13)/10192,
+        -sp.Rational(2239,7644),
+        (29380522500000*a[5]**6+1)/(special_den*a[5]**6),
+    ]
+    for actual,expected in zip(special_chart_coefficients,special_chart_expected):
+        equal(actual,expected)
+    special_form_restrictions = [sp.cancel(form.subs(third_coprime_point))
+                                 for form in (third_j22,third_j26,third_j24,third_k43)]
+    special_form_expected = [
+        -sp.Rational(58320000,637)*a[5]**4*(9490243983360*a[5]**3+3107),
+        -sp.Rational(46495652400000,13)*a[5]**5,
+        230861664000*a[5]**3,
+        (506375180640000*a[5]**6+1)/(special_den*a[5]**6),
+    ]
+    for actual,expected in zip(special_form_restrictions,special_form_expected):
+        equal(actual,expected)
+    equal(third_m36.subs(third_coprime_point),
+          third_m_special.as_expr().subs(theta,a[5]**3)/(special_den*a[5]**6))
+    special_product_scale = sp.Rational(58320000*46495652400000,637*13)
+    assert (special_den**2*special_product_scale).is_Integer
+    equal(third_f_special.as_expr(),
+          special_den**2*special_product_scale*theta**7*(9490243983360*theta+3107)
+          +special_den**2*230861664000**2*theta**6
+          +(506375180640000*theta**2+1)**2)
+    # All rational denominators are scalar multiples of powers of a5.
+    # Their scalar parts and the primitive-content factors are units mod 11.
+    third_denominator_units = []
+    for denominator,alpha_degree in ((third_m_den,6),(third_f_den,12)):
+        scalar = sp.cancel(denominator/a[5]**alpha_degree)
+        assert scalar.is_Integer and int(scalar)%11 != 0
+        third_denominator_units.append(int(scalar)%11)
+    m11 = sp.Poly(third_m_special,theta,modulus=11)
+    f11 = sp.Poly(third_f_special,theta,modulus=11)
+    assert m11.degree() == 5 and f11.degree() == 8
+    assert m11 == sp.Poly(-5*theta**5+theta**3-theta**2+1,theta,modulus=11)
+    assert f11 == sp.Poly(-2*theta**8-4*theta**7+theta**4+2*theta**2+1,
+                         theta,modulus=11)
+    bezout_m = -5*theta**7+2*theta**6-5*theta**5+4*theta**4-4*theta**3+theta**2-2*theta-5
+    bezout_f = -4*theta**4+3*theta**3+4*theta**2+2*theta-5
+    assert sp.Poly(bezout_m*m11.as_expr()+bezout_f*f11.as_expr()-1,
+                   theta,modulus=11).is_zero
+
     eleventh_certificate = {
         'eleventh_quadric_source_family':'f=a1*x; g=x^8+b3*x^3+b0',
         'eleventh_sixth_nine_M36_restriction':'b1*b3',
@@ -607,7 +730,28 @@ def verify_regular_eight_and_ninth(a, b, u, v, kernels, quintic):
         'eleventh_weight48_C1_common_zero_dimension_upper_bound':2,
         'eleventh_weight48_sixth_K43':'b0',
         'eleventh_weight48_existence_scope':
-            'general linear combination of six explicit forms; all six source strata, CM, and Reynolds descent in manuscript; no fixed coefficient vector asserted',
+            'fixed F48=J22*J26+J24^2+K_(4,3)^2; every component of all six source strata, CM, and Reynolds descent in manuscript',
+        'eleventh_weight48_fixed_form':'J22*J26+J24^2+K_(4,3)^2',
+        'eleventh_weight48_fixed_coefficients':[0,1,1,0,0,1],
+        'eleventh_weight48_fixed_easy_strata':'PASS: fixed sums on every component, not just individual summands',
+        'eleventh_weight48_fixed_C1_prime_locus_witness':str(c1_fixed_witness),
+        'eleventh_weight48_fixed_third_primitive_numerator':{
+            'alpha_degree':15,'leading_coefficient':str(third_m_leading),
+            'leading_linear_factor_nondivisibility':str(third_leading_factor_witness),
+            'z_nondivisibility':'nonzero z=0,r^2 coefficient checked above'},
+        'eleventh_weight48_fixed_third_denominators':[str(third_m_den),str(third_f_den)],
+        'eleventh_weight48_fixed_third_specialized_numerators':[
+            str(third_m_special.as_expr()),str(third_f_special.as_expr())],
+        'eleventh_weight48_fixed_third_mod11':{
+            'specialization':{'b7':0,'b6':1,'b3':1},
+            'T':'a5^3','degrees':[5,8],
+            'specialized_denominator':special_den,
+            'specialized_b2_b1_b0':[str(form) for form in special_chart_coefficients],
+            'specialized_J22_J26_J24_K43':[str(form) for form in special_form_restrictions],
+            'denominator_scalar_units':third_denominator_units,
+            'M':str(m11.as_expr()),'F':str(f11.as_expr()),
+            'bezout_M':str(bezout_m),'bezout_F':str(bezout_f),
+            'bezout_result':1},
     }
 
     return {'eight_regular_sequence_source_D_and_gradings':'PASS',

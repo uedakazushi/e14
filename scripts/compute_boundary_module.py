@@ -175,7 +175,7 @@ def products(gens,k,start=0):
     return ans
 
 def verify_explicit_boundary_classes(result):
-    """Certify short bases of ker(rho) in the weight-45/46 quotients.
+    """Certify short bases of ker(rho) in the weight-45..48 quotients.
 
     Compare with the QQ quotient representatives already computed above;
     then check the exact Laurent poles in the S chart.  This is a change
@@ -207,7 +207,7 @@ def verify_explicit_boundary_classes(result):
         return answer
 
     reports=[]
-    for k in (45,46):
+    for k in range(45,49):
         if k>result['bound']:continue
         row=result['rows'][k]
         pairs=[(i,(k-i)//3) for i in range(k%3,28,3)
@@ -217,12 +217,13 @@ def verify_explicit_boundary_classes(result):
             assert j>=2
             forms.append(X**i*Z**(j//2) if j%2==0
                          else X**i*Z**((j-3)//2)*V)
-        specifications=(
-            [(2+6*r,5-r,13,r) for r in range(4)]
-            +[(5+6*r,5-r,10,r) for r in range(3)]
-            if k==45 else
-            [(6*r,6-r,10,r) for r in range(4)]
-            +[(3+6*r,5-r,13,r) for r in range(3)])
+        specifications=[]
+        for d in ((13,10) if k==45 else (10,13)):
+            zmax=(k-d)//6
+            for r,zp in enumerate(range(zmax,-1,-1)):
+                xp=k-d-6*zp
+                if xp+2*zp+(2 if d==10 else 3)<=27:
+                    specifications.append((xp,zp,d,r))
         extra=[]
         for xp,zp,d,r in specifications:
             p=X**xp*Z**zp*factors[d]

@@ -262,6 +262,10 @@ def calculate(source_path, extension_path, maximum, first_syzygies=False):
         relation_weights = [r['weight'] for r in data['minimal_relations']]
         syzygy_rows, syzygy_basis, minimal_basis_indices = [], [], []
         full_by_weight = defaultdict(list)
+        # A later lower product has weight at least this basis weight plus
+        # min(weights).  Higher bases remain in the output but need not be
+        # retained a second time in the multiplier cache.
+        last_multiplier_weight = maximum-min(weights)
         for weight in range(1, maximum+1):
             started = monotonic()
             columns, labels = [], []
@@ -276,6 +280,7 @@ def calculate(source_path, extension_path, maximum, first_syzygies=False):
                                     for mon, c in relation.items()})
             reduced, pivots = exact_rref(columns)
             kernel = nullspace_vectors(reduced, pivots, len(columns))
+            del reduced  # the integral kernel now contains all needed data
             first_basis_index = len(syzygy_basis)
             for _, vector in kernel:
                 value = defaultdict(int)
@@ -283,7 +288,8 @@ def calculate(source_path, extension_path, maximum, first_syzygies=False):
                     for monomial, a in columns[j].items():
                         value[monomial] += coefficient*a
                 assert not any(value.values()), ('first syzygy identity', weight)
-                full_by_weight[weight].append({labels[j]: c for j, c in vector.items()})
+                if weight <= last_multiplier_weight:
+                    full_by_weight[weight].append({labels[j]: c for j, c in vector.items()})
                 syzygy_basis.append({
                     'weight': weight,
                     'terms': [(coefficient, labels[j][0],

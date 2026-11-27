@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact verification for a ten-form Pluecker subalgebra of E14.
+"""Exact verification for ten- and fifteen-form Pluecker subalgebras of E14.
 
 Without arguments, all source expressions and checks are self-contained.
 With --invariants, also check the embedding into the bounded presentation
@@ -35,7 +35,7 @@ def rank(polynomials, rows=None):
     return len(matrix.rref(method='GJ')[1])
 
 
-def verify_input(path, source_variables, source_forms, symbols, relations):
+def verify_input(path, source_variables, source_forms, symbols, relations, extended=None):
     """Check the ten indecomposables and five minimal relations in full R."""
     # Reuse the existing source-polynomial arithmetic; no T-chart evaluation.
     from compute_boundary_module import derivative, mul
@@ -161,7 +161,7 @@ def verify_input(path, source_variables, source_forms, symbols, relations):
                 lower.append({tuple(sorted(m+multiplier)): c for m, c in polynomial.items()})
     before, after = rank(lower, rows), rank(lower+[pfaffian], rows)
     assert (len(rows), len(lower), before, after) == (989, 472, 417, 418)
-    return {'input': str(path), 'input_sha256': hashlib.sha256(raw).hexdigest(),
+    result = {'input': str(path), 'input_sha256': hashlib.sha256(raw).hexdigest(),
             'dependency': 'The supplied minimal presentation through weight 40 is preverified; old full kernels are not recomputed.',
             'input_generators_checked': len(generators), 'input_minimal_relations_used': len(minimal),
             'input_generator_D_and_gradings': True, 'source_formula_matches': 10,
@@ -170,10 +170,165 @@ def verify_input(path, source_variables, source_forms, symbols, relations):
             'fifth_pfaffian': {'weight': 48, 'quintic_degree': 6, 'formal_monomials': len(rows),
                               'lower_columns': len(lower), 'lower_rank': before,
                               'rank_with_pfaffian': after, 'minimal_in_full_R': True}}
+    if extended is not None:
+        six_forms, six_symbols, six_relations = extended
+        pairs = list(combinations(range(6), 2))
+        expression_map = dict(zip(combinations(range(5), 2), expressions))
+        expression_map.update({
+            (0, 5): 560*F['F13_1'],
+            (1, 5): 2*F['F8_1']*F['F16_1']+50*F['F10_1']*F['F14_3']
+                    -F['F24_5']+15*F['F24_6']+150*F['F24_8']-5*F['F24_9'],
+            (2, 5): 24*F['F8_1']*F['F18_1']+160*F['F12_1']*F['F14_3']
+                    -8*F['F26_4']-40*F['F26_9']+60*F['F26_10'],
+            (3, 5): 200*F['F28_4']+60*F['F28_9']-20*F['F28_11'],
+            (4, 5): F['F8_1']*(-4*F['F8_1']*F['F12_1']+2*F['F20_2']
+                    -15*F['F20_3']-50*F['F20_5']+5*F['F20_6'])
+                    -100*F['F14_3']*(4*F['F14_1']-F['F14_2'])})
+        six_expressions = [expression_map[ij] for ij in pairs]
+        for expression, expected in zip(six_expressions, six_forms):
+            assert value(formal(expression)) == sp.Poly(expected, *source_variables).as_dict()
+        new_classes = []
+        for weight, indices, expected_dimension in ((13, [(0, 5)], 1), (24, [(1, 5)], 1),
+                                                    (26, [(2, 5)], 1),
+                                                    (28, [(3, 5), (4, 5)], 1)):
+            products = [evaluate(m) for m in monomials(weight) if len(m) >= 2]
+            selected = [value(formal(expression_map[ij])) for ij in indices]
+            before, after = rank(products), rank(products+selected)
+            assert after-before == expected_dimension
+            new_classes.append({'weight': weight, 'forms': indices,
+                                'decomposable_rank': before, 'rank_with_forms': after,
+                                'independent_classes': expected_dimension})
+        assert all(len(mon) >= 2 for mon in formal(expression_map[4, 5]))
+        quadruples = list(combinations(range(6), 4))
+        matching = []
+        triples = list(combinations(range(1, 6), 3))
+        old_indices = [24, 25, 39, 72, 107, 108, 168, 242, 243, 473]
+        factors = [-1, -1, 1, -1, -4, -1, -2, -4, -1, -4]
+        substitution = dict(zip(six_symbols, six_expressions))
+        for triple, relation_index, factor in zip(triples, old_indices, factors):
+            expression = six_relations[quadruples.index((0,)+triple)]
+            polynomial = formal(expression.subs(substitution, simultaneous=True))
+            assert polynomial == {m: factor*c for m, c in parsed[relation_index].items()}
+            matching.append({'triple': triple, 'minimal_relation_index': relation_index,
+                             'factor': factor, 'weight': minimal[relation_index]['weight']})
+        result['six_column_embedding'] = {
+            'source_formula_matches': 15, 'new_generator_expressions': {
+                str(ij): str(expression_map[ij]) for ij in pairs if ij[1] == 5},
+            'new_indecomposable_checks': new_classes,
+            'p45_decomposable_in_full_R': True,
+            'independent_generator_classes_in_full_R': 14,
+            'ten_low_minimal_relation_matches': matching,
+            'remaining_five_pfaffians':
+                'The original weight48 Pfaffian was verified above; minimality of the other four is not asserted.'}
+    return result
 
 def pfaffian4(matrix, indices):
  i,j,k,l=indices
  return sp.expand(matrix[i,j]*matrix[k,l]-matrix[i,k]*matrix[j,l]+matrix[i,l]*matrix[j,k])
+
+def verify_six_columns(a, b, c, q, v, deriv):
+    """The sixth column, complete Pluecker presentation, and Koszul tail.
+
+    The source-image dimension and straightening checks prove the subring
+    presentation.  Minimality in the full E14 presentation is a separate
+    bounded-input check below; the fifth new minor is decomposable there.
+    """
+    source = a+b+(c,)
+    H = 28*a[1]*c**2-7*a[2]*b[7]+3*a[3]*b[6]-2*a[4]*b[5]+2*a[5]*b[4]
+    qs = q+[560*c*H]
+    vs = v+[-140*b[7]*H]
+    assert all(deriv(f) == 0 for f in qs)
+    assert all(sp.expand(deriv(f)+2*c*g) == 0 for f, g in zip(vs, qs))
+    matrix = sp.Matrix([[0]+qs, [-1]+vs])
+    pairs = list(combinations(range(6), 2))
+    forms = [sp.expand(matrix[:, [i, j]].det()) for i, j in pairs]
+    q_weights = [8, 10, 12, 12, 13]
+    weights = [q_weights[j-1] if i == 0 else q_weights[i-1]+q_weights[j-1]+3
+               for i, j in pairs]
+    source_weights = [4]*6+[6]*8+[3]
+    source_ell = [i-4 for i in range(6)]+[j-6 for j in range(8)]+[1]
+    for f, weight in zip(forms, weights):
+        assert deriv(f) == 0
+        for exponent in sp.Poly(f, *source).monoms():
+            assert sum(e*w for e, w in zip(exponent, source_weights)) == weight
+            assert sum(e*h for e, h in zip(exponent, source_ell)) == 0
+    symbols = sp.symbols(' '.join(f'P{i}{j}' for i, j in pairs))
+    alternating = sp.zeros(6)
+    for (i, j), symbol in zip(pairs, symbols):
+        alternating[i, j] = symbol
+        alternating[j, i] = -symbol
+    quadruples = list(combinations(range(6), 4))
+    relations = [pfaffian4(alternating, indices) for indices in quadruples]
+    relation_weights = []
+    for relation in relations:
+        degrees = {sum(e*w for e, w in zip(exponent, weights))
+                   for exponent in sp.Poly(relation, *symbols).monoms()}
+        assert len(degrees) == 1
+        relation_weights.append(degrees.pop())
+        assert sp.expand(relation.subs(dict(zip(symbols, forms)), simultaneous=True)) == 0
+
+    # The same standard-tableau straightening works with six columns.
+    auxiliary_weights = [(j-i)**2 for i, j in pairs]
+    order = lambda mon: (sum(e*w for e, w in zip(mon, auxiliary_weights)), mon)
+    basis = sp.groebner(relations, *symbols, order=order, domain=sp.QQ)
+    leading = {tuple(f.LM(order=order).exponents) for f in basis.polys}
+    expected = set()
+    for i, j, k, l in quadruples:
+        exponent = [0]*len(pairs)
+        exponent[pairs.index((i, l))] += 1
+        exponent[pairs.index((j, k))] += 1
+        expected.add(tuple(exponent))
+    assert len(basis.polys) == 15 and leading == expected
+
+    source_columns = [a[1], a[2], a[3], a[4], a[5], b[3], b[4], b[5], b[6]]
+    chart_pairs = [(0, i) for i in range(1, 6)]+[(1, i) for i in range(2, 6)]
+    chart_forms = [forms[pairs.index(ij)] for ij in chart_pairs]
+    point = dict(zip(source, range(1, 16)))
+    jacobian = sp.Matrix(chart_forms).jacobian(source_columns).subs(point).det()
+    assert jacobian == -5454675280480275293875200000000000000000000000
+
+    # E_(ijk) denotes a free-module basis vector for R_(0ijk), not the
+    # polynomial R_(0ijk) itself.  This distinction makes the second
+    # identity an actual relation between first syzygies.
+    triples = list(combinations(range(1, 6), 3))
+    four_sets = list(combinations(range(1, 6), 4))
+    e_symbols = sp.symbols(' '.join('E'+''.join(map(str, I)) for I in triples))
+    e = dict(zip(triples, e_symbols))
+    formal_q = [alternating[0, i] for i in range(1, 6)]
+    first_syzygies = {}
+    first_weights = []
+    for indices in four_sets:
+        first_syzygies[indices] = sp.expand(sum(
+            (-1)**position*formal_q[i-1]*e[indices[:position]+indices[position+1:]]
+            for position, i in enumerate(indices)))
+        first_weights.append(sum(q_weights[i-1] for i in indices)+3)
+    e_to_relations = {e[I]: relations[quadruples.index((0,)+I)] for I in triples}
+    assert all(sp.expand(syzygy.subs(e_to_relations, simultaneous=True)) == 0
+               for syzygy in first_syzygies.values())
+    all_indices = tuple(range(1, 6))
+    second = sum((-1)**position*formal_q[i-1]
+                 *first_syzygies[all_indices[:position]+all_indices[position+1:]]
+                 for position, i in enumerate(all_indices))
+    assert sp.expand(second) == 0
+    assert first_weights == [45, 46, 46, 48, 50]
+    result = {
+        'source_D_and_gradings': True,
+        'column_q5': str(qs[4]), 'column_v5': str(vs[4]),
+        'generator_pairs': pairs, 'generator_weights': weights,
+        'relation_quadruples': quadruples, 'relation_weights': relation_weights,
+        'source_pluecker_identities': 15, 'groebner_basis_size': len(basis.polys),
+        'standard_tableau_leading_terms': True,
+        'dimension': 9, 'jacobian_minor': str(jacobian),
+        'jacobian_source_columns': list(map(str, source_columns)),
+        'jacobian_point': list(range(1, 16)),
+        'first_syzygy_quadruples': four_sets,
+        'first_syzygy_weights': first_weights,
+        'koszul_second_syzygy_weight': sum(q_weights)+3,
+        'koszul_second_syzygy_as_free_module_identity': True,
+        'global_minimality_scope':
+            'The source and formal identities above do not by themselves prove global minimality; '
+            'the bounded presentation and first/second syzygy ranks are separate checks.'}
+    return result, (forms, symbols, relations)
 
 def main():
  parser=argparse.ArgumentParser(description=__doc__)
@@ -245,8 +400,10 @@ def main():
   'groebner_basis_size':len(gb.polys),'jacobian_minor':str(jacobian),
   'jacobian_source_columns':list(map(str,chosen_source)),
   'hilbert_numerator':str(expected_num),'first_pfaffian_syzygy_weight':45}
+ six_result, extended=verify_six_columns(a,b,c,q,v,deriv)
+ result['six_column_plucker']=six_result
  if args.invariants:
-  result['bounded_presentation']=verify_input(args.invariants,src,forms,p,rels)
+  result['bounded_presentation']=verify_input(args.invariants,src,forms,p,rels,extended)
  print(json.dumps(result,indent=2))
 
 if __name__=='__main__':main()
