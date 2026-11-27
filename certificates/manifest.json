@@ -1,7 +1,7 @@
 {
   "schema": "e14-current-certificates-v1",
   "date": "2026-11-27",
-  "version": "v0.27",
+  "version": "v0.28",
   "generator_table_binding": {
     "schema": "e14-exact-named-generators-v1",
     "count": 232,
@@ -206,23 +206,27 @@
     {
       "file": "even-direct.json",
       "archive": "even-direct.json.gz",
-      "compressed_sha256": "e689f92dfc893158438931992853bf30b2a4209f57579ef98997aec040de0525",
-      "sha256": "ff6f8d3552e9ae6ec0bcd92e4908e66602b35e4558cb4f65be9a28a695c9f694",
-      "compressed_bytes": 231465,
-      "bytes": 1265854,
+      "compressed_sha256": "6af8548b7ced9f95b721d21840865d2d78009718a7c695600f6380973fd27f20",
+      "sha256": "f6a6b9cdd577671f99b0767f469a26e79e119c9e19a2361157ff3be083116f85",
+      "compressed_bytes": 403091,
+      "bytes": 2183046,
       "scope": {
-        "max_weight": 122,
+        "max_weight": 136,
         "max_total": 29,
-        "blocks_excluding_unit": 338,
-        "basis_dimension_including_unit": 51433,
-        "finite_models": 200,
-        "evaluation_coordinates": 7152
+        "blocks_excluding_unit": 394,
+        "nonempty_minors": 385,
+        "basis_dimension_including_unit": 87128,
+        "finite_models": 280,
+        "distinct_QQ_algebras": 220,
+        "evaluation_coordinates": 8112,
+        "global_generation_criterion_attained": true
       },
       "independent_verification": {
         "status": "PASS",
         "checker": "scripts/verify_fiber_generation.py",
-        "scope": "全200モデル・338非定数成分・51432語と全保存minorを独立整数演算で再検証。七パラメータのQQ所属恒等式も確認。",
-        "seconds": 302.998
+        "scope": "全280モデル・394非定数成分87127語と全保存minorを独立整数演算で再検証。単位込み395成分87128次元が全136/t29の判定を満たす。七パラメータのQQ所属恒等式も確認。",
+        "seconds": 339.101,
+        "global_generation_criterion_verified": true
       },
       "input_sha256_fields": {
         "input_files.generators": "inputs/generators.json",
@@ -232,26 +236,29 @@
     {
       "file": "odd-direct.json",
       "archive": "odd-direct.json.gz",
-      "compressed_sha256": "27fffb1d541e412c54578210bfc721ebf306cf838ecb100c6c397f8a4afac063",
-      "sha256": "32210b394f3d915cb17a2e53b1d72d3ae36dab691300f7bd958d5ff48e33e038",
-      "compressed_bytes": 295806,
-      "bytes": 2238827,
+      "compressed_sha256": "2af21d9b7446f32939a52d0c0c77f3353aa877dff6871e1d506b5211a088dc90",
+      "sha256": "e8612654ba3b3c4a5f4c8355a55b3111bd851e11fdd1481109550f5ab6bd5bcf",
+      "compressed_bytes": 439527,
+      "bytes": 3272304,
       "scope": {
-        "max_weight": 125,
+        "max_weight": 135,
         "max_total": 28,
-        "new_blocks": 260,
-        "new_basis_dimension": 55196,
+        "new_blocks": 297,
+        "new_basis_dimension": 80282,
         "low_image_dimension": 1211,
-        "saved_blocks": 335,
-        "saved_words": 56407,
-        "finite_models": 200,
-        "evaluation_coordinates": 7152
+        "saved_blocks": 372,
+        "saved_words": 81493,
+        "finite_models": 264,
+        "distinct_QQ_algebras": 204,
+        "evaluation_coordinates": 7920,
+        "global_generation_criterion_attained": true
       },
       "independent_verification": {
         "status": "PASS",
         "checker": "scripts/verify_fiber_generation.py",
-        "scope": "全200モデル・335保存行・56407語の全minorを独立整数演算で検査。59〜125の全260成分55196次元は完全基底。低次数1211は評価像であり、七式商全体1232の基底とはしない。",
-        "seconds": 310.27
+        "scope": "全264モデル・372保存行・81493語の全minorを独立整数演算で検査。59〜135の全297成分80282次元は完全基底で、全奇数生成の有限判定を満たす。低次数1211は評価像であり、七式商全体1232の基底とはしない。",
+        "seconds": 337.709,
+        "global_generation_criterion_verified": true
       },
       "input_sha256_fields": {
         "input_files.generators": "inputs/generators.json",

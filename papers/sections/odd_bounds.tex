@@ -1,5 +1,5 @@
 % !TeX root = ../e14.tex
-% 現行稿 2026-11-27 / v0.26
+% 現行稿 2026-11-27 / v0.28
 \subsection{奇数加群の全中間局所コホモロジーと有効表示}
 
 $M_0=(C_0)_{\ell=-1}$、$M=cM_0=M_0(-3)$ と置く。
@@ -267,8 +267,9 @@ $A\oplus M$ の直和によりこれらが全関係を与える。
 \end{remark}
 
 \paragraph{小さい生成系への多項式表示の変更。}
-既知候補の全生成性を確定できた場合には、その小さい重さを用いて
-関係式の停止上界を改善できる。必要な一般的事実を次に記す。
+命題\ref{inv:direct-even-generation-certified}と命題\ref{odd:direct-generation-certified}で
+確定する具体的生成系の小さい重さを用いて、関係式の停止上界を改善する。
+必要な一般的事実を次に記す。
 
 \begin{lemma}[多項式表示の変更による最初のTorの上界]
 \label{odd:polynomial-presentation-change}
@@ -327,19 +328,19 @@ $\bigwedge^\bullet(\bigoplus_i\Bbbk(-a_i))$ のテンソル積になる。
 その次数1のホモロジーが式\eqref{eq:odd-graph-elimination-tor}である。
 \end{proof}
 
-\begin{corollary}[既知候補の全生成を仮定した最小性と関係上界]
-\label{odd:small-generators-conditional-bounds}
+\begin{corollary}[具体的な最小生成系と全関係の上界]
+\label{odd:minimal-generators-and-relation-bounds}
 \S\ref{inv:finite-weight-calc}の232個の斉次元を $G$、その奇数部分103個を $U$ とし、
 命題\ref{inv:even-module-computation}の153個の偶数候補を $G_A$ とする。
 これらは全て具体的な源多項式として指定されている。
 \[
  B_{58}=\mathbb C[G],\qquad E_{58}=\mathbb C[G_A]
 \]
-と置き、ここでは次の全次数の等式を仮定する。
-\begin{equation}\label{eq:odd-small-generator-completion-assumption}
+と置く。このとき次の全次数の等式が成立する。
+\begin{equation}\label{eq:odd-small-generator-completion}
  B_{58}=R,\qquad E_{58}=A.
 \end{equation}
-このとき $G,G_A,U,qU$ は、それぞれ $R,A,M,J=qM$ の最小斉次生成系であり、
+さらに $G,G_A,U,qU$ は、それぞれ $R,A,M,J=qM$ の最小斉次生成系であり、
 以下の結論が成り立つ。
 \[
 \begin{array}{c|c|r|r|r}
@@ -353,17 +354,18 @@ $\bigwedge^\bullet(\bigoplus_i\Bbbk(-a_i))$ のテンソル積になる。
 \]
 環の行の関係とは、指定した生成系を変数とする多項式環からの写像の核である。
 加群の行では、指定した生成系による最小 $A$ 自由表示の核を意味する。
-$R$ に関する結論には $B_{58}=R$ だけで足りる。
 生成元数は斉次生成系の中で最小であるだけでなく、任意の代数生成系、
 または任意の $A$ 加群生成系に対する最小個数でもある。
 \end{corollary}
 \begin{proof}
-まず生成性と最小性を確認する。
+全生成性は命題\ref{inv:direct-even-generation-certified}と
+命題\ref{odd:direct-generation-certified}による。
+次に最小性を確認する。
 $G$ による奇数重さの単項式は、奇数因子を一つ残して他の奇数因子を二つずつ組にすれば、
 $U$ の元と $A$ の元との積になる。従って $B_{58}=R$ から $M=A\cdot U$ を得る。
 \S\ref{inv:finite-weight-calc}の非分解商の計算により、$G$ の232類は
 $R_+/(R_+)^2$ の重さ58以下の部分の基底であり、最大重さは51である。
-全生成の仮定の下では、それらの類が非分解商全体を張る。
+全生成性により、それらの類が非分解商全体を張る。
 同様に命題\ref{inv:even-module-computation}により、$G_A$ の153類は
 $A_+/(A_+)^2$ 全体の基底となり、最大重さは54である。
 これらの最大重さでは非分解商が非零なので、表示した最大値は達成される。
@@ -398,7 +400,7 @@ $S_R=\mathbb C[Z_g:g\in G]$、$S_A=\mathbb C[X_h:h\in G_A]$ と書く。
 \[
  t_1^{S_R}(R)\le\max\{166,136+51\}=187.
 \]
-仮定により $S_R\to R$ は全射なので、その核 $I_R$ に対して
+$S_R\to R$ は全射なので、その核 $I_R$ に対して
 $\operatorname{Tor}_1^{S_R}(R,\mathbb C)=I_R/(S_{R,+}I_R)$ である。
 従って $I_R$ は重さ187以下で生成される。
 同じ議論を $\mathcal P[X_h:h\in G_A]$ と $A$ に適用すると
@@ -430,11 +432,65 @@ $U$ は $S_A$ 上でも最小生成系なので、中央の核は重さ189以下
 \end{proof}
 
 \begin{remark}
-式\eqref{eq:odd-small-generator-completion-assumption}は全次数についての仮定である。
-命題\ref{inv:finite-fiber-generation}と命題\ref{odd:finite-fiber-generation}の
-有限判定を全領域で満たせば、この仮定を確認できる。
-本系はその判定の完了を主張せず、系\ref{odd:effective-module-bound}の
-無条件の生成136・関係272の保証を保持する。
-また、本系の関係上界は重さ58を越える関係式やそのsyzygyの実際の算出ではない。
+系\ref{odd:effective-module-bound}の生成136・関係272は、具体的な小生成系の
+完全性を使わずに得られる停止保証である。本系はその有限範囲の認証を用いて上界を改善する。
+本系の関係上界は重さ58を越える関係式やそのsyzygyの実際の算出ではない。
 指定した232変数による $R$ の全関係イデアルの具体化は、生成性とは別に必要である。
 \end{remark}
+
+\begin{proposition}[偶奇分解による全関係の有限な組立手順]
+\label{odd:parity-presentation-assembly}
+上の153個の偶数生成元を $h_1,\ldots,h_{153}$、
+103個の奇数生成元を $u_1,\ldots,u_{103}$ とし、
+\[
+ S_A=\mathbb C[X_1,\ldots,X_{153}]\twoheadrightarrow A,
+ \qquad X_i\longmapsto h_i
+\]
+とする。次の三種類の斉次式が具体的に与えられたとする。
+\begin{enumerate}
+ \item $I_A=\ker(S_A\to A)$ の生成系 $\mathcal F_A$。
+ \item $\bigoplus_{j=1}^{103}A(-\deg u_j)\to M$ の核の生成系
+ $\sum_j a_{\lambda j}u_j=0$ と、各係数の斉次持ち上げ
+ $\widetilde a_{\lambda j}\in S_A$。
+ \item 全ての $1\le i\le j\le103$ に対する
+ $u_i u_j=P_{ij}(h_1,\ldots,h_{153})$ を満たす斉次多項式 $P_{ij}\in S_A$。
+\end{enumerate}
+このとき $S_A[Y_1,\ldots,Y_{103}]\twoheadrightarrow R$ の全核は
+\[
+ \mathcal F_A,\qquad
+ \sum_j\widetilde a_{\lambda j}Y_j,\qquad
+ Y_iY_j-P_{ij}(X)\quad(1\le i\le j\le103)
+\]
+で生成される。三種類の重さをそれぞれ190、189、102以下に取れ、
+最後の積の数は $\binom{104}{2}=5356$ である。
+
+153偶数生成元のうち、129個は元の $G$ の偶数元であり、残り24個は指定された奇数元二個の積である。
+この24個に対応する変数を消去すれば、元の232変数による全関係族が重さ190以下に得られる。
+その斉次関係族のうち重さ188から190の式を除いても、残りは全関係イデアルを生成する。
+\end{proposition}
+\begin{proof}
+表示した全ての式は $R$ で零になる。
+積の式を用いれば、任意の多項式の $Y$ に関する次数を1以下へ下げられる。
+従って、これらの式による商の任意の元は
+$a(X)+\sum_j b_j(X)Y_j$ と書ける。
+その $R=A\oplus M$ への像が零なら、偶数部分と奇数部分を別々に取ることにより
+$a\in I_A$、$\sum_j b_j(h)u_j=0$ を得る。
+後者は与えられた $A$ 線形関係の組合せであり、その係数を $S_A$ へ持ち上げると、
+各 $Y_j$ の係数に残る差は $I_A$ に属する。従って表示した式で全核が生成される。
+
+前二種類の上界は系\ref{odd:minimal-generators-and-relation-bounds}による。
+最後の積は $\deg u_i\le51$ により重さ102以下であり、
+$S_A\to A$ の全射性により同じ重さの $P_{ij}$ が存在する。
+24個の追加偶数元は入力において実際の奇数積として指定されているので、
+該当する $P_{ij}$ をその偶数変数自体と選べる。
+それらの関係で24変数を置き換える操作は重さを保ち、
+残る129偶数変数と103奇数変数による全核を与える。
+
+この全核を $I_R$ とすると、同じ系により $I_R$ は重さ187以下で生成される。
+全関係族が斉次で変数の重さが正なので、$I_R$ の重さ187以下の部分を生成する際には、
+重さ188以上の式は使えない。従って、その高重さ部分を除いても全 $I_R$ が生成される。
+\end{proof}
+
+この命題は、全核の構成に必要な入力と十分性を明示するものである。
+$\mathcal F_A$、奇数加群の全関係係数、5356個の積表示をすべて構成する計算は未完了であり、
+重さ58以下の既存関係計算からそれらの完成を推定しない。

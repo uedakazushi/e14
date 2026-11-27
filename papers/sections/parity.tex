@@ -1,5 +1,5 @@
 % !TeX root = ../e14.tex
-% 2026-11-27 / v0.20
+% 2026-11-27 / v0.28
 \subsection{奇数部分、通常のイデアル商、偶奇二次被覆}
 ここでは $A=R^{\mathrm{ev}}$、$M=R^{\mathrm{odd}}$ とし、
 $R=A\oplus M$ を次数付き $A$ 加群として考える。
@@ -440,5 +440,43 @@ $\operatorname{Ext}^{10}=K$ と $\operatorname{Ext}^{21}=\mathbb C(3)$ だけで
 \end{proof}
 
 
-これは23零錐式上の加群分解についての結果であり、232変数の環表示の関係次数とは異なる。
-末尾の多数のsyzygyと、代数の生成136・関係272という上界は異なる対象の主張である。
+これは23零錐式上の加群分解についての結果である。
+小さい代数生成系による多項式表示にも、同じ欠損から対応する尾部が現れる。
+
+\begin{corollary}[232変数による表示の最小自由分解の尾部]
+\label{odd:minimal-algebra-syzygy-tail}
+系\ref{odd:minimal-generators-and-relation-bounds}の全生成系を用いる。
+既知232元を変数とする多項式環を
+\[
+ S=\mathbb C[Z_1,\ldots,Z_{232}],\qquad
+ w_i=\deg Z_i,\qquad \sum_iw_i=6629
+\]
+とし、$S\twoheadrightarrow R$ による最小自由分解を $F_\bullet$ とする。
+このとき、その長さは230であり、$0\le j\le10$ に対して
+\[
+ F_{230-j}=
+ \bigoplus_{\substack{I\subset\{1,\ldots,232\}\\|I|=j}}
+ S\left(-6632+\sum_{i\in I}w_i\right).
+\]
+特に $F_{230}=S(-6632)$、
+$\operatorname{rank}F_{220}=\binom{232}{10}=102259765646444560$ である。
+\end{corollary}
+\begin{proof}
+重さの和は\S\ref{inv:finite-weight-calc}で指定した生成系の重さから計算する。
+$S\twoheadrightarrow R$ なので $S_+R=R_+$ であり、
+$\operatorname{depth}_S R=2$ とAuslander--Buchsbaum公式から
+$\operatorname{pd}_S R=232-2=230$ を得る。
+$\omega_S=S(-6629)$ と定理\ref{odd:full-local-cohomology}による局所双対性から、
+双対複体の非零コホモロジーは
+\[
+ \operatorname{Ext}^{219}_S(R,\omega_S)=\omega_R,\qquad
+ \operatorname{Ext}^{230}_S(R,\omega_S)=\mathbb C(3)
+\]
+だけである。
+命題\ref{odd:last-nullcone-syzygy}の証明と同じ最小性の議論により、
+双対複体の末尾11項は $\mathbb C(3)$ のKoszul分解の最初11項と一致する。
+双対を戻すと主張を得る。$F_{219}$ に対応する位置には
+$\omega_R$ のコホモロジーがあるため、この論証は $j=11$ へは延長しない。
+\end{proof}
+
+これらの末尾の項を構造から決定することと、最初の関係式やsyzygyを実際に算出することは区別される。
