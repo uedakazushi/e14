@@ -1,7 +1,7 @@
 {
   "schema": "e14-current-certificates-v1",
-  "date": "2026-11-27",
-  "version": "v0.28",
+  "date": "2026-11-28",
+  "version": "v0.29",
   "generator_table_binding": {
     "schema": "e14-exact-named-generators-v1",
     "count": 232,
@@ -263,6 +263,65 @@
       "input_sha256_fields": {
         "input_files.generators": "inputs/generators.json",
         "input_files.module": "inputs/even-module.json"
+      }
+    },
+    {
+      "file": "odd-products.json",
+      "archive": "odd-products.json.gz",
+      "compressed_sha256": "de40dda7654c2b00ff25b6dd14cc6cde08338d8c5ca103fa3927d9d38d2be230",
+      "sha256": "7a2918b033c51935416be623ca49687ffae8afd5e76380fc2bc41946554e0547",
+      "compressed_bytes": 3910738,
+      "bytes": 17038355,
+      "scope": {
+        "all_pairs_max_weight": 64,
+        "pure_octic_max_weight": 102,
+        "pairs": 3994,
+        "relation_terms": 739347,
+        "all_5356_odd_products": false
+      },
+      "independent_verification": {
+        "status": "PASS",
+        "checker": "scripts/verify_odd_products.py",
+        "scope": "全64以下3896積と純八次全102以下120積の和集合3994対を元15変数の整数多項式として検査。入力D閉性・二重次数・対象pairの過不足も独立確認。",
+        "seconds": 16.273
+      },
+      "input_sha256_fields": {
+        "input_files.generators": "inputs/generators.json",
+        "input_files.module": "inputs/even-module.json"
+      }
+    },
+    {
+      "file": "even-parameters.json",
+      "archive": "even-parameters.json.gz",
+      "compressed_sha256": "1e8ad3300ca9ea9143bf3b0ae17b68620f350432a4da0d6029780dbdcadc618b",
+      "sha256": "d70a52c74a3166175b6dea1237d06e31a7e410c30ddb321fdc09a94c82eb4419",
+      "compressed_bytes": 483695,
+      "bytes": 5376618,
+      "scope": {
+        "max_weight": 136,
+        "max_total": 29,
+        "components_including_unit": 395,
+        "A7_dimension_including_unit": 87128,
+        "selected_ideal_columns": 86914,
+        "quotient_words_excluding_unit": 213,
+        "nonempty_minors": 385,
+        "quotient_dimension_QQ": 214,
+        "minimal_P23_generators": 214,
+        "maximum_generator_weight": 66,
+        "maximum_generator_coefficient_total": 11,
+        "global_P23_spanning_proved": true
+      },
+      "independent_verification": {
+        "status": "PASS",
+        "checker": "scripts/verify_even_parameter_quotient.py",
+        "scope": "280モデル/220QQ代数、395成分87128次元、86914理想列と残余213語、全385非空minorを独立整数再生。60/66では再構築した下位実基底の全32/48積に対する3/1有理汎関数と補集合への非零応答を独立QQ検算し、最小214・最大66を確認。",
+        "seconds": 383.902,
+        "global_P23_minimality_verified": true
+      },
+      "input_sha256_fields": {
+        "input_files.generators": "inputs/generators.json",
+        "input_files.module": "inputs/even-module.json",
+        "input_files.even_direct": "even-direct.json"
       }
     }
   ]

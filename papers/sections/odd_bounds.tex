@@ -1,5 +1,5 @@
 % !TeX root = ../e14.tex
-% 現行稿 2026-11-27 / v0.28
+% 現行稿 2026-11-28 / v0.29
 \subsection{奇数加群の全中間局所コホモロジーと有効表示}
 
 $M_0=(C_0)_{\ell=-1}$、$M=cM_0=M_0(-3)$ と置く。
@@ -346,16 +346,18 @@ $\bigwedge^\bullet(\bigoplus_i\Bbbk(-a_i))$ のテンソル積になる。
 \begin{array}{c|c|r|r|r}
  \text{対象}&\text{生成の種類}&\text{最小生成元数}&
  \text{生成元の最大重さ}&\text{全関係の生成重さ上界}\\\hline
- R&\mathbb C\text{ 代数}&232&51&187\\
- A&\mathbb C\text{ 代数}&153&54&190\\
- M&A\text{ 加群}&103&51&189\\
- J&A\text{ 加群}&103&64&202
+ R&\mathbb C\text{ 代数}&232&51&168\\
+ A&\mathbb C\text{ 代数}&153&54&166\\
+ M&A\text{ 加群}&103&51&171\\
+ J&A\text{ 加群}&103&64&184
 \end{array}
 \]
 環の行の関係とは、指定した生成系を変数とする多項式環からの写像の核である。
 加群の行では、指定した生成系による最小 $A$ 自由表示の核を意味する。
 生成元数は斉次生成系の中で最小であるだけでなく、任意の代数生成系、
 または任意の $A$ 加群生成系に対する最小個数でもある。
+また、23変数多項式環 $\mathcal P$ 上の加群生成重さは
+$A$ では66、$M$ では117以下、$J$ では130以下、$R$ では117以下に取れる。
 \end{corollary}
 \begin{proof}
 全生成性は命題\ref{inv:direct-even-generation-certified}と
@@ -379,14 +381,23 @@ $U$ の103類がその基底となる。$J\simeq M(-13)$ から $qU$ につい�
 任意の加群生成系の類は $M/A_+M$ または $J/A_+J$ を張るため、
 これらの個数より少ない生成系は存在しない。
 
-次に関係の上界を示す。系\ref{inv:even-generation-bound}の証明と
-系\ref{odd:effective-module-bound}は、共通の23変数多項式環 $\mathcal P$ 上で
+次に関係の上界を示す。定理\ref{inv:parameter-module-completion}により、
+$A$ の最小 $\mathcal P$ 加群生成元は214個で、その最大重さは66である。
+この生成族を $\{h_\alpha\}_{\alpha=1}^{214}$ と書くと、既証の $M=A\cdot U$ から
+\[
+ M=\sum_{\alpha=1}^{214}\sum_{u\in U}\mathcal P\,h_\alpha u
+\]
+を得る。従って $t_0^{\mathcal P}(M)\le66+51=117$ である。
+ここで得られる $214\cdot103=22042$ 個の候補について、最小性は必要ない。
+$J=M(-13)$ により $t_0^{\mathcal P}(J)\le130$ も従う。
+これを系\ref{inv:even-generation-bound}の一次関係上界と
+系\ref{odd:effective-module-bound}に合わせると、共通の23変数多項式環 $\mathcal P$ 上で
 \[
  \begin{array}{c|rr}
  L&t_0^{\mathcal P}(L)&t_1^{\mathcal P}(L)\\\hline
- A&\le136&\le166\\
- M&\le135&\le165\\
- R=A\oplus M&\le136&\le166
+ A&66&\le166\\
+ M&\le117&\le165\\
+ R=A\oplus M&\le117&\le166
  \end{array}
 \]
 を与える。元の23零錐式の重さは42以下であり、既知の重さ58以下の生成計算から、
@@ -398,20 +409,20 @@ $\mathcal P\to A\subset R$ が非単射であることは、この適用を妨�
 $S_R=\mathbb C[Z_g:g\in G]$、$S_A=\mathbb C[X_h:h\in G_A]$ と書く。
 まず $\mathcal P[Z_g:g\in G]$ を用いてから $\mathcal P$ の変数を消去すると、
 \[
- t_1^{S_R}(R)\le\max\{166,136+51\}=187.
+ t_1^{S_R}(R)\le\max\{166,117+51\}=168.
 \]
 $S_R\to R$ は全射なので、その核 $I_R$ に対して
 $\operatorname{Tor}_1^{S_R}(R,\mathbb C)=I_R/(S_{R,+}I_R)$ である。
-従って $I_R$ は重さ187以下で生成される。
+従って $I_R$ は重さ168以下で生成される。
 同じ議論を $\mathcal P[X_h:h\in G_A]$ と $A$ に適用すると
 \[
- t_1^{S_A}(A)\le\max\{166,136+54\}=190
+ t_1^{S_A}(A)\le\max\{166,66+54\}=166
 \]
 となり、$A$ の関係イデアルの上界を得る。
 
 $M$ に対しては
 \[
- t_1^{S_A}(M)\le\max\{165,135+54\}=189.
+ t_1^{S_A}(M)\le\max\{165,117+54\}=171.
 \]
 これはまず多項式環 $S_A$ 上の最初の関係の上界である。
 $U=\{u_j\}$、$\mu_j=\deg u_j$ と置き、
@@ -426,14 +437,17 @@ $U=\{u_j\}$、$\mu_j=\deg u_j$ と置き、
  \longrightarrow\ker(F_A\to M)\longrightarrow0
 \]
 がある。最後の全射は、$A$ 係数の関係の係数を $S_A$ へ持ち上げれば得られる。
-$U$ は $S_A$ 上でも最小生成系なので、中央の核は重さ189以下で生成される。
+$U$ は $S_A$ 上でも最小生成系なので、中央の核は重さ171以下で生成される。
 その像により、$M$ の全 $A$ 線形関係も同じ上界で生成される。
-最後に $J=M(-13)$ の表示を取ると、関係の重さも13だけ移動し、上界は202となる。
+最後に $J=M(-13)$ の表示を取ると、関係の重さも13だけ移動し、上界は184となる。
 \end{proof}
 
 \begin{remark}
 系\ref{odd:effective-module-bound}の生成136・関係272は、具体的な小生成系の
 完全性を使わずに得られる停止保証である。本系はその有限範囲の認証を用いて上界を改善する。
+同じ系の $M,J$ の $\mathcal P$ 加群生成上界135、148も独立した停止保証として保持する。
+本系の117、130は、214個による $A$ の $\mathcal P$ 全生成と
+103個による $M$ の $A$ 全生成を組み合わせた帰結である。
 本系の関係上界は重さ58を越える関係式やそのsyzygyの実際の算出ではない。
 指定した232変数による $R$ の全関係イデアルの具体化は、生成性とは別に必要である。
 \end{remark}
@@ -461,12 +475,12 @@ $U$ は $S_A$ 上でも最小生成系なので、中央の核は重さ189以下
  \sum_j\widetilde a_{\lambda j}Y_j,\qquad
  Y_iY_j-P_{ij}(X)\quad(1\le i\le j\le103)
 \]
-で生成される。三種類の重さをそれぞれ190、189、102以下に取れ、
+で生成される。三種類の重さをそれぞれ166、171、102以下に取れ、
 最後の積の数は $\binom{104}{2}=5356$ である。
 
 153偶数生成元のうち、129個は元の $G$ の偶数元であり、残り24個は指定された奇数元二個の積である。
-この24個に対応する変数を消去すれば、元の232変数による全関係族が重さ190以下に得られる。
-その斉次関係族のうち重さ188から190の式を除いても、残りは全関係イデアルを生成する。
+この24個に対応する変数を消去すれば、元の232変数による全関係族が重さ171以下に得られる。
+その斉次関係族のうち重さ169から171の式を除いても、残りは全関係イデアルを生成する。
 \end{proposition}
 \begin{proof}
 表示した全ての式は $R$ で零になる。
@@ -486,11 +500,119 @@ $S_A\to A$ の全射性により同じ重さの $P_{ij}$ が存在する。
 それらの関係で24変数を置き換える操作は重さを保ち、
 残る129偶数変数と103奇数変数による全核を与える。
 
-この全核を $I_R$ とすると、同じ系により $I_R$ は重さ187以下で生成される。
-全関係族が斉次で変数の重さが正なので、$I_R$ の重さ187以下の部分を生成する際には、
-重さ188以上の式は使えない。従って、その高重さ部分を除いても全 $I_R$ が生成される。
+この全核を $I_R$ とすると、同じ系により $I_R$ は重さ168以下で生成される。
+全関係族が斉次で変数の重さが正なので、$I_R$ の重さ168以下の部分を生成する際には、
+重さ169以上の式は使えない。従って、その高重さ部分を除いても全 $I_R$ が生成される。
 \end{proof}
 
 この命題は、全核の構成に必要な入力と十分性を明示するものである。
 $\mathcal F_A$、奇数加群の全関係係数、5356個の積表示をすべて構成する計算は未完了であり、
 重さ58以下の既存関係計算からそれらの完成を推定しない。
+
+\begin{lemma}[正則商からの加群関係の持ち上げ]
+\label{odd:parameter-relation-lifting}
+元の23零錐式のうち、七式
+\[
+ (f_1,\ldots,f_7)=(Q_2,J_{10},Q_3,G_{12},J_{14},J_{16},T_{22})
+\]
+に対応する変数を最初に並べ、必要な非零有理数倍を吸収して
+\[
+ \mathcal P=\mathbb C[Y_1,\ldots,Y_{23}],\qquad
+ \mathfrak q=(Y_1,\ldots,Y_7),\qquad
+ \overline{\mathcal P}=\mathcal P/\mathfrak q
+\]
+と書く。$1\le i\le7$ について、$Y_i$ の $A$ 上の作用は $f_i$ の乗法である。
+$L=A$ または $M$ とし、$L$ の\emph{全次数の}
+$\mathcal P$ 加群生成系 $H=(h_\alpha)$ が既に与えられていると仮定する。
+その自由表示と商での表示の核を
+\[
+\begin{gathered}
+ F_L=\bigoplus_\alpha\mathcal P(-\deg h_\alpha)
+   \twoheadrightarrow L,\qquad K_L=\ker(F_L\to L),\\
+ \overline K_L=\ker(F_L/\mathfrak qF_L\to L/\mathfrak qL)
+\end{gathered}
+\]
+と置く。このとき
+\begin{align}
+ K_A/\mathfrak qK_A&\simeq\overline K_A,
+     \label{eq:even-parameter-relation-lifting}\\
+ 0\longrightarrow\mathbb C(-3)\otimes\bigwedge^3V_7
+ &\longrightarrow K_M/\mathfrak qK_M
+ \longrightarrow\overline K_M\longrightarrow0,
+     \label{eq:odd-parameter-relation-lifting}
+\end{align}
+ただし
+\[
+ V_7=\mathbb C(-8)\oplus\mathbb C(-10)
+      \oplus\mathbb C(-12)^{\oplus2}
+      \oplus\mathbb C(-14)\oplus\mathbb C(-16)\oplus\mathbb C(-22)
+\]
+である。奇数側の左端は35次元で、重さ33から55に支持され、
+$\overline{\mathcal P}_+$ により零となる。
+
+従って偶数側では、$\overline K_A$ の斉次生成系を実際の $K_A$ の元へ
+持ち上げれば、それらは $K_A$ 全体を生成する。
+奇数側では、$\overline K_M$ の斉次生成系の持ち上げに、
+左端35次元の像の斉次基底を $K_M$ へ持ち上げた元を加えれば、
+$K_M$ 全体を生成する。
+\end{lemma}
+\begin{proof}
+$0\to K_L\to F_L\to L\to0$ に
+$-\otimes_{\mathcal P}\overline{\mathcal P}$ を適用する。
+$F_L$ は自由なので、Torの完全列は
+\[
+ 0\longrightarrow
+ \operatorname{Tor}^{\mathcal P}_1(L,\overline{\mathcal P})
+ \longrightarrow K_L/\mathfrak qK_L
+ \longrightarrow\overline K_L\longrightarrow0
+\]
+を与える。形式変数 $Y_1,\ldots,Y_7$ は $\mathcal P$ 上正則だから、
+このTorは $H_1(f_1,\ldots,f_7;L)$ に等しい。
+$L=A$ では七式の正則性により零であり、最初の同型を得る。
+$L=M$ では命題\ref{odd:parameter-koszul}により
+$H_1(f;M)=\mathbb C(-3)\otimes\bigwedge^3V_7$ である。
+その次元は $\binom73=35$、最小重さは $3+8+10+12=33$、
+最大重さは $3+14+16+22=55$ であり、正次数の作用は零である。
+
+記した持ち上げの類は $K_L/\mathfrak qK_L$ を生成する。
+従って、それらが生成する部分加群で $K_L$ を割った商は
+$\mathfrak q$ 倍に等しい。各 $Y_i$ の重さは正なので、
+次数付きNakayama、または重さの帰納からその商は零である。
+偶数側で $F_A$ が最小なら、
+$K_A/\mathcal P_+K_A\simeq
+ \overline K_A/\overline{\mathcal P}_+\overline K_A$
+でもあるため、商の最小関係は同じ重さの最小関係へ持ち上がる。
+奇数側の35次元が全て新しい最小関係になるとは主張しない。
+\end{proof}
+
+\paragraph{実係数の構成に必要な情報。}
+計算では $H$ を有理係数の源多項式として選ぶ。
+商の関係 $\overline\rho=(\overline r_\alpha)\in\overline K_L$ を得たとする。
+係数を $r_\alpha\in\mathcal P$ へ持ち上げると、
+$\sum_\alpha r_\alpha h_\alpha$ は $\sum_{i=1}^7f_iL$ に属する。
+実際の関係を出力するには、有理係数で
+\[
+ \sum_\alpha r_\alpha h_\alpha
+       =\sum_{i=1}^7 f_i\ell_i,\qquad
+ \ell_i=\sum_\alpha q_{i\alpha}(Y)h_\alpha
+\]
+を構成し、
+\[
+ \rho=\left(r_\alpha-\sum_{i=1}^7Y_iq_{i\alpha}\right)_\alpha\in K_L
+\]
+という源での恒等式を検査する必要がある。
+七式が零になる有限表現での非零小行列式は商の基底を認証するが、
+このパラメータ倍の補正係数は与えない。
+商の座標の有理復元と、元の源多項式での恒等式検査を分ける。
+商の関係空間を評価行列から決める場合にも、その次数で評価写像の
+単射性が認証されていることを要する。
+
+奇数側の補正は、$H^0_{\mathfrak a}(M/I_7M)$ の21次元
+（重さ41以下）とは異なる $H_1(f;M)$ の35次元である。
+低次数の評価像1211次元を、実際の商の1232次元の基底に置き換えてはならない。
+また重さ58以下の既存の $R$ の関係が、選んだ $\mathcal P$ 自由表示の
+補正35次元を自動的に張るとはいえない。
+その表示への係数変換を行い、式\eqref{eq:odd-parameter-relation-lifting}の
+左端の像を張ることを別に確認する必要がある。
+本補題の適用には全 $\mathcal P$ 加群生成系 $H$ が先に必要であり、
+低重さ58までの210個の偶数加群代表だけから、その全生成性を仮定しない。
