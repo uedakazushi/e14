@@ -370,8 +370,132 @@ def verify_P_chart(context):
         'conductor': '(q1*q5)*R[P^-1]=(q1*q5,q5*q4*Xi38-420*P*d40)*BQ',
         'with_Z54': 'BQ[Z54]=D direct_sum (q4,q5)*D*Upsilon42; conductor=(q4,q5)*R[P^-1]',
         'finite_base_comparison': 'For the finite bases containing Q4, n is already invertible on P!=0. Writing each added form A_i+B_i*Upsilon42 gives D direct_sum I*Upsilon42 with I=(q1*q5,B_i); its conductor is I*R[P^-1].',
-        'scope': 'Complete local presentations and conductor proofs are in the manuscript. Equality of the entire reduced finite base with R on P!=0 remains undecided.'}
+        'scope': 'Complete local presentations and conductor proofs are in the manuscript. The four-form certificate below proves equality of both finite bases with R on P!=0.'}
 
+
+def verify_P_chart_four_forms():
+    """Direct unit-ideal certificate and explicit four-form generation on P!=0."""
+    x,y,P,n,q2,q5,K,K39,q6,xi,eta=sp.symbols('q1 q4 P n q2 q5 K37 K39 q6 Xi38 Upsilon42')
+    z=5*P/n
+    A3=-x/5;A2=y/25
+    A1=(70*K*n**2+q5*n**3-5880*P**3*x*x+28*P*n*xi)/(1960000*P**3)
+    H=q5/(560*z)
+    b7=(x*eta-y*xi)/(21*n*n)
+    b6=-sp.Rational(5,6)/x*(K/(2*z*n)+21*A2*b7+4*H-112*A1*z*z)
+    b5=(q2+56*A2*z*z-21*A3*b7)/10
+    b4=(H-28*A1*z*z+7*A2*b7-3*A3*b6)/2
+    b3=(-K39/(4*z*n)+21*b4*b7-5*b5*b6)/(70*z*z)
+    A0=(5*b3+5*A3*b5-10*A2*b6+35*A1*b7-q6/(4*z))/(280*z*z)
+    # Q5=A0 on the normalized S-slice a5=1,a4=0.
+    J18=(43243200*b3+12355200*A3*b5-5702400*A2*b6
+         +3326400*(A1+A3*A3)*b7-2419200*(A0+2*A2*A3)*z*z)
+    g211=2*b3*z*z+2*b4*b7+2*b5*b6
+    g213=2*b5*z*z+2*b6*b7
+    g214=2*b6*z*z+b7*b7
+    g215=2*b7*z*z
+    g216=z**4
+    M16=14400*g211+112320*A3*g213-524160*A2*g214+3931200*A1*g215-62899200*A0*g216
+    alpha=10*x*(q2*n*n+42*y*P*P)/n
+
+    def slope(f):
+     p=sp.Poly(sp.expand(f),eta)
+     assert p.degree()<=2
+     return sp.expand(p.nth(1)-alpha*p.nth(2))
+
+    def reduce_n(f):
+     num,den=sp.fraction(sp.together(f))
+     assert den.free_symbols <= {P,x,n}
+     assert len(sp.Poly(den,P,x,n).terms())==1
+     rem=sp.rem(sp.Poly(sp.expand(num),n),sp.Poly(n-2*x**3+y*y,n)).as_expr()
+     return sp.factor(rem),sp.factor(den)
+
+    def zero_mod_n(f):
+     rem,_=reduce_n(f)
+     assert rem==0,rem
+
+    bQ5=slope(A0);bJ18=slope(J18);bM16=slope(M16)
+    F5=(x*K*n*n+2*P*n*n*q2*y+x*n**3*q5/28+sp.Rational(6,5)*P*x*n*xi
+        +252*P**3*x**3-672*P**3*n)
+    F18=(-sp.Rational(59,2)*x*K*n*n+40*P*n*n*q2*y+x*n**3*q5/140
+         +sp.Rational(21,5)*P*x*n*xi+882*P**3*x**3-2968*P**3*n)
+    zero_mod_n(294000000*P**5*bQ5-F5)
+    zero_mod_n(sp.Rational(7,72)*P**3*n*n*bJ18-F18)
+    FM=5*x*K*n*n-2*P*x*n*xi-10*P*n*n*q2*y-420*P**3*x**3+1680*P**3*n
+    zero_mod_n(sp.Rational(35,1248)*P*n**4*bM16-FM)
+    assert sp.expand(FM+sp.Rational(95,99)*F5+sp.Rational(20,99)*F18-n**3*x*q5/28-sp.Rational(43120,99)*P**3*n)==0
+
+    # At x=0, n=-y^2 is a unit; hence the coefficient ideal plus (x) is all D.
+    assert sp.expand((F18-20*F5).subs(x,0).subs(n,-y*y)+10472*P**3*y*y)==0
+    Hstar=sp.Rational(99,2)*K*n*n+sp.Rational(99,140)*n**3*q5+sp.Rational(99,5)*P*n*xi+4158*P**3*x*x
+    assert sp.expand(F18-20*F5+x*Hstar-10472*P**3*n)==0
+    # In the quotient by the coefficient ideal x is now a unit, and x*q5=0
+    # forces q5=0. The remaining two linear equations solve K37 and Xi38.
+    K_star=P*q2*y/x-sp.Rational(616,33)*P**3/(x*n)
+    xi_star=-sp.Rational(5,2)*n*q2*y/x-210*P**2*x*x/n+sp.Rational(56980,99)*P**2/x
+    special={q5:0,K:K_star,xi:xi_star}
+    assert sp.cancel(F5.subs(special,simultaneous=True))==0
+    assert sp.cancel(F18.subs(special,simultaneous=True))==0
+    matrix=sp.Matrix([[sp.diff(F5,K),sp.diff(F5,xi)],[sp.diff(F18,K),sp.diff(F18,xi)]])
+    assert sp.factor(matrix.det())==sp.Rational(198,5)*P*x*x*n**3
+    # The third coefficient becomes a unit: the decisive identity.
+    zero_mod_n(bM16.subs(special,simultaneous=True)-sp.Rational(46592,3)*P**2/n**3)
+    # Give a second short calculation after specialization directly in source
+    # S-coordinates, without using the general M16 coefficient above.
+    A1_star=sp.Rational(17,2250)*n/x-sp.Rational(3,500)*x*x
+    assert sp.cancel(A1.subs(special,simultaneous=True)-A1_star)==0
+
+    # Check the short source expressions independently against the defining
+    # transvectants, before substituting the rational S-slice coordinates.
+    f0,f1,f2,f3,cS,g3,g4,g5,g6,g7,u,w=sp.symbols('f0 f1 f2 f3 cS g3 g4 g5 g6 g7 u w')
+    fS=u**5+f3*u**3*w**2+f2*u**2*w**3+f1*u*w**4+f0*w**5
+    gS=cS**2*u**8+g7*u**7*w+g6*u**6*w**2+g5*u**5*w**3+g4*u**4*w**4+g3*u**3*w**5
+    jshort=(43243200*g3+12355200*f3*g5-5702400*f2*g6
+            +3326400*(f1+f3**2)*g7-2419200*(f0+2*f2*f3)*cS**2)
+    mshort=(14400*(2*g3*cS**2+2*g4*g7+2*g5*g6)
+            +112320*f3*(2*g5*cS**2+2*g6*g7)
+            -524160*f2*(2*g6*cS**2+g7**2)+3931200*f1*(2*g7*cS**2)
+            -62899200*f0*cS**4)
+    assert sp.expand(transvectant(fS**3,gS,5,u,w).subs({u:1,w:0})-jshort)==0
+    assert sp.expand(transvectant(fS,gS**2,5,u,w).subs({u:1,w:0})-mshort)==0
+    # An explicit identity recovers Upsilon42 using Q5,J18,M16 alone after
+    # inverting P*n. All its displayed terms are global source polynomials.
+    q3=sp.Symbol('q3')
+    lam=q2*n**2+42*y*P**2
+    beta=-2*x*xi**2-10*y*lam*xi/n+15*q3*n**3+1050*K*P*n+44100*x**2*P**4/n
+    d40=q5*(y*xi-x*eta)/(420*P)
+    recovery=(sp.Rational(35,1248)*P*n**4*M16
+              +sp.Rational(9310000000,33)*P**5*A0
+              +sp.Rational(35,1782)*P**3*n**2*J18
+              +15*P*n**3*d40+sp.Rational(105,13)*n**4*K39
+              -sp.Rational(4508000,33)*P**5*x*y
+              -sp.Rational(11200,3)*P**3*n**2*x*q2
+              -sp.Rational(17605,3)*P**2*n**3*q6
+              -sp.Rational(43120,99)*P**3*n*eta)
+    recovery_poly=sp.Poly(sp.expand(recovery),eta)
+    assert recovery_poly.degree()<=2
+    zero_mod_n(recovery_poly.nth(1)-alpha*recovery_poly.nth(2))
+    zero_mod_n(recovery_poly.nth(0)-beta*recovery_poly.nth(2))
+    return {
+        'status':'PASS',
+        'source_short_transvectants_verified':True,
+        'source_slice':'a5=1,a4=0,c=5P/n,a3=-q1/5,a2=q4/25,a1=Q4',
+        'coefficient_ideal':'I=(q1*q5,b_Q5,b_J18,b_M16)',
+        'F5':str(F5),'F18':str(F18),'FM':str(FM),
+        'slopes':{'Q5':'F5/(294000000*P^5)',
+                  'J18':'72*F18/(7*P^3*n^2)',
+                  'M16':'1248*FM/(35*P*n^4)'},
+        'direct_unit_certificate':'FM+(95/99)*F5+(20/99)*F18-(n^3/28)*q1*q5=(43120/99)*P^3*n',
+        'independent_elimination_check':{
+            'q1_unit_certificate':'F18-20*F5+q1*Hstar=10472*P^3*n',
+            'Hstar':str(Hstar),'linear_determinant':'198*P*q1^2*n^3/5',
+            'K37':str(K_star),'Xi38':str(xi_star),
+            'last_unit_slope':'46592*P^2/(3*n^3)'},
+        'explicit_Upsilon42_recovery':'(43120/99)*P^3*n*Upsilon42=(35/1248)*P*n^4*M16+(9310000000/33)*P^5*Q5+(35/1782)*P^3*n^2*J18+15*P*n^3*d40+(105/13)*n^4*K39-(4508000/33)*P^5*q1*q4-(11200/3)*P^3*n^2*q1*q2-(17605/3)*P^2*n^3*q6',
+        'full_chart':'R[P^-1]=S3[(P*n)^-1][Q4,Q5,J18,M16]',
+        'four_added_weights':[16,20,18,16],
+        'finite_bases':'Bfin[P^-1]=Bred[P^-1]=R[P^-1]',
+        'remaining_normalization_scope':'P=0 only; some power of P belongs to the global conductor, but its exponent is not computed.',
+        'minimality_scope':'Four existing forms suffice; no minimality among arbitrary choices is asserted.'}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -384,7 +508,8 @@ def main():
               'L26_local_model': verify_L26_chart(),
               'polynomial_fibers': verify_polynomial_fibers(context),
               'finite_birational_base': verify_finite_base(context),
-              'P_chart_normalization': verify_P_chart(context)}
+              'P_chart_normalization': verify_P_chart(context),
+              'P_chart_four_forms': verify_P_chart_four_forms()}
     serialized = json.dumps(result, ensure_ascii=False, indent=2)+'\n'
     if args.output:
         args.output.write_text(serialized)

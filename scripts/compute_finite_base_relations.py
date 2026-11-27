@@ -13,8 +13,17 @@ order.  Quadratic coordinates use the proved faithful T slice and the existing
 reconstruction of Frac(R)/Frac(S3).  The output may be regenerated; it should
 not be committed to the repository.
 
+For the reduced base, 70 Pluecker polynomials, 13 linear equations and one
+quadratic equation are exported in the 42 minimal variables.  The theorem
+identifies the full kernel with their saturation by q1*q5*P*n.  This program
+does not compute the saturation Groebner basis or the normalization.  Output
+polynomials retain factored powers; all numerators are checked by exact
+inverse substitution, and all weights and field identities are verified.
+
 Examples:
   python scripts/compute_finite_base_relations.py --minimal-only
+  python scripts/compute_finite_base_relations.py --minimal-only --integrality14 4 \
+      --output /tmp/integrality14.json
   python scripts/compute_finite_base_relations.py --output /tmp/finite-base.json \
       --summary /tmp/finite-base-summary.json
 """
@@ -218,6 +227,134 @@ def minimal_generators(forms, label, progress=True):
             'scope': 'Every weighted product in the lower retained generators. '
                      'The input finite set defines the algebra; this determines '
                      'its complete minimal generator count, not that of R.'}
+
+
+def integrality14(forms, maximum_v=3, progress=True):
+    """Test monic equations for E14,U14,V14; only V14 may be tested to degree 4."""
+    assert maximum_v in {3, 4}
+    forms = sorted([f for f in forms if f['name'] != 'p57'],
+                   key=lambda f: (f['weight'], f['name']))
+    a_positions = [W.index(16-3*i) for i in range(6)]
+
+    def quintic_degree(polynomial):
+        degrees = {sum(m[i] for i in a_positions) for m in polynomial}
+        assert len(degrees) == 1
+        return degrees.pop()
+
+    degrees = [quintic_degree(f['poly']) for f in forms]
+    a, b, c, _, _, deriv = construct_source()
+    H = (28*a[1]*c**2-7*a[2]*b[7]+3*a[3]*b[6]
+         -2*a[4]*b[5]+2*a[5]*b[4])
+    source_forms = {
+        'V14': a[5]*H,
+        'E14': (10*a[5]**2*b[4]-10*a[4]*a[5]*b[5]+4*a[4]**2*b[6]
+                +5*a[3]*a[5]*b[6]-7*a[3]*a[4]*b[7]+7*a[3]**2*c**2),
+        'U14': (40*a[5]**2*b[4]-40*a[4]*a[5]*b[5]+12*a[4]**2*b[6]
+                +30*a[3]*a[5]*b[6]-21*a[3]*a[4]*b[7]
+                -35*a[2]*a[5]*b[7]+56*a[2]*a[4]*c**2)}
+    positions = a_positions+[W.index(24-3*j) for j in range(7)]
+    targets = {}
+    source_weights = [4]*6+[6]*8+[3]
+    source_ell = list(range(-4, 2))+list(range(-6, 2))+[1]
+    for name, expression in source_forms.items():
+        assert deriv(sp.expand(expression)) == 0
+        for m in sp.Poly(expression, *(a+b+(c,)), domain=sp.QQ).monoms():
+            assert sum(e*w for e, w in zip(m, source_weights)) == 14
+            assert sum(e*w for e, w in zip(m, source_ell)) == 0
+        polynomial = {}
+        for m, coefficient in sp.Poly(
+                expression.subs({c: 1, b[7]: 0}), *(a+b[:7]), domain=sp.QQ).terms():
+            exponent = [0]*13
+            for e, i in zip(m, positions):
+                exponent[i] = e
+            assert sum(e*w for e, w in zip(exponent, W)) == 14
+            polynomial[tuple(exponent)] = sp.QQ.convert(coefficient)
+        assert quintic_degree(polynomial) == 2
+        targets[name] = polynomial
+
+    # The faithful T chart also checks the three exact P-denominator identities.
+    T = ring(','.join('t'+str(w) for w in W), sp.QQ)[0]
+    base = {f['name']: T.from_dict(f['poly']) for f in forms}
+    E, U, V = [T.from_dict(targets[name]) for name in ['E14', 'U14', 'V14']]
+    P, x, y, q5 = [base[name] for name in ['p14', 'q1', 'q4', 'q5']]
+    n = 2*x**3-y**2
+    K = 2*x**2*base['p12']+y*base['p24']
+    assert base['M2'] == 5760*E+1440*U+2880*V
+    assert P*V == q5*n/2800
+    assert P*U == -K/2
+    assert P*E == P*base['M2']/5760+K/8-q5*n/5600
+
+    @lru_cache(None)
+    def monomials(weight, first=0):
+        if weight == 0:
+            return ((),)
+        return tuple((i,)+tail for i in range(first, len(forms))
+                     if forms[i]['weight'] <= weight
+                     for tail in monomials(weight-forms[i]['weight'], i))
+
+    @lru_cache(None)
+    def value(monomial):
+        if not monomial:
+            return {ZERO: sp.QQ.one}
+        return mul(forms[monomial[0]]['poly'], value(monomial[1:]))
+
+    rows = []
+    for name, F in targets.items():
+        maximum = maximum_v if name == 'V14' else 3
+        powers = [{ZERO: sp.QQ.one}, F]
+        for _ in range(2, maximum+1):
+            powers.append(mul(powers[-1], F))
+        for m in range(1, maximum+1):
+            columns = []
+            all_columns = 0
+            for j in range(m):
+                for monomial in monomials(14*(m-j)):
+                    all_columns += 1
+                    if sum(degrees[i] for i in monomial)+2*j != 2*m:
+                        continue
+                    columns.append(mul(value(monomial), powers[j]))
+            target = powers[m]
+            keys = sorted({e for p in columns+[target] for e in p})
+            row_of = {e: i for i, e in enumerate(keys)}
+            entries = defaultdict(dict)
+            for j, p in enumerate(columns+[target]):
+                for exponent, coefficient in p.items():
+                    entries[row_of[exponent]][j] = coefficient
+            matrix = DomainMatrix(dict(entries), (len(keys), len(columns)+1), sp.QQ)
+            _, pivots = matrix.rref(method='GJ')
+            member = len(columns) not in pivots
+            total = len(pivots)
+            lower = total if member else total-1
+            assert reverse_sparse_rank(columns) == lower
+            assert reverse_sparse_rank(columns+[target]) == total
+            expected = {1: (1, 2), 2: (9, 10), 3: (44, 45), 4: (193, 194)}
+            assert not member and (lower, total) == expected[m]
+            row = {'target': name, 'degree': m, 'weight': 14*m,
+                   'all_columns': all_columns, 'quintic_degree': 2*m,
+                   'relevant_columns': len(columns), 'source_monomials': len(keys),
+                   'coefficient_rank': lower, 'rank_with_target': total,
+                   'monic_relation_exists': member}
+            rows.append(row)
+            if progress:
+                print(f'{name}, monic degree {m}: QQ rank {lower}->{total}, '
+                      f'{len(columns)} relevant columns', flush=True)
+    return {
+        'field': 'QQ', 'base': 'Bred with the 42 minimal generators',
+        'target_sources': {name: str(f) for name, f in source_forms.items()},
+        'source_D_and_bigradings_verified': True,
+        'P_denominator_identities_verified': True,
+        'J14_relation': 'J14=5760*E14+1440*U14+2880*V14',
+        'P_times_V14': 'q5*n/2800',
+        'P_times_U14': '-K37/2',
+        'P_times_E14': 'P*J14/5760+K37/8-q5*n/5600',
+        'method': 'All weighted products in the finite defining generators; '
+                  'quintic-degree block; independent reverse QQ ranks. '
+                  'A nonhomogeneous monic relation would give a relation of '
+                  'the same degree by its weight-14m, quintic-degree-2m component.',
+        'results': rows,
+        'monic_degree_lower_bounds': {'V14': maximum_v+1, 'E14': 4, 'U14': 4},
+        'scope': 'No degree >=5 tested; E14 and U14 only through degree 3. '
+                 'No full R kernel is computed.'}
 
 
 def quadratic_coordinates(nullcone, progress=True):
@@ -478,6 +615,10 @@ def main():
     parser.add_argument('--summary', type=Path, help='Small ranks and pole-profile JSON.')
     parser.add_argument('--minimal-only', action='store_true',
                         help='Skip quadratic coefficients; verify exact minimality only.')
+    parser.add_argument('--integrality14', type=int, nargs='?', const=3,
+                        choices=[3, 4],
+                        help='Also exclude monic degrees <=3 for E14,U14,V14; '
+                             'value 4 tests degree 4 for V14 only.')
     parser.add_argument('--quiet', action='store_true')
     args = parser.parse_args()
     start = monotonic()
@@ -499,6 +640,9 @@ def main():
               'source_p57_identity_verified': True,
               'p57_identity': 'p57=175616*q5*K_4_3'}
     summary = dict(result)
+    if args.integrality14:
+        integral = integrality14(reduced, args.integrality14, not args.quiet)
+        result['integrality14'] = summary['integrality14'] = integral
     if not args.minimal_only:
         values, rows = quadratic_coordinates(nullcone, not args.quiet)
         relative = relative_coefficients(values, rows)
