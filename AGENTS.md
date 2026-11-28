@@ -1,14 +1,22 @@
 # e14 の研究・編集指示
 
-2026-11-29 / v1.6
+2026-11-29 / v1.7
 
 ## 入口と目標
 
 最初に `00_research_plan.md`、`README.md`、必要な `notes/research_notes.md` を読む。
 対象は `P=U⊕E6(-1)` 偏極K3曲面、直交補格子は `Q=2U⊕E8(-1)⊕A2(-1)`。
-主目標は保型形式環の具体的有限表示・Borcherds判別式と、周期orbifold・stacky Proj・Looijenga模型の比較である。現在の優先課題は、全グラフの被約境界逆像とcusp fiberの正規性、ambientなscheme fiberとstackの慣性を決めること。全最小E8点の内部比較、二段階変更W2とhの全例外集合S7、全cusp fiberの被約台の正規化は証明済み。
+主目標は保型形式環の構造・Borcherds判別式と、周期orbifold・stacky Proj・Looijenga模型の比較を、公表価値の高い正確な定理として完成することである。現在は新規性と核心証明の監査を最優先とし、欠損の幾何的説明・W2の内在的特徴付け・境界の正規性を限定して進める。全最小E8点の内部比較、二段階変更W2とhの全例外集合S7、全cusp fiberの被約台の正規化は現行稿で証明している。
 主原稿は本文を持つ `papers/e14.tex`。節は `papers/sections/`、文献は `papers/references.bib`。
 原稿の構成は `papers/README.md`、計算・証明書の復元と検算は `scripts/README.md` を参照する。
+
+## 公表計画の運用
+
+- A＝保型形式環・局所コホモロジー・判別形式、B＝modular stacks・コンパクト化の二本を基本とする。現行v0.38は統合稿で、物理的な分割は未実施。分割時はAを `papers/e14.tex`、Bを `papers/e14-compactifications.tex` とし、証明・input・root・文献・案内を整合させる。
+- 既存の有効な証明と数学的に価値ある補論は保持し、本文・査読対象の補論・再現資産の役割を分ける。頁数のために証明を削らず、同じ本文を複製しない。
+- 非多項式性、反射形式のquasi-pullback、stackの代数化、有理型環の多項式性は既知の入力と具体的成果を区別する。Looijenga、Laza–O'Grady、Ascher–DeVleming–Liuとの対象・群・次数・射の比較を行い、quartic K3のHKL予測が既に解決されていることを踏まえる。
+- `odd:small-deficiency-support` の次数追跡、周期比較、全境界での射の延長を優先監査する。新しい全scheme fiber、全最小関係表、Fourier絶対規格化の完了を、既存主定理の公表の一律の条件にしない。
+- 計画上の相対Projによる特徴付け、Hodge cohomologyの説明、E7比較を、証明・仮定確認前に確定した新定理へ昇格させない。分割・数学的再検証・計算再実行・公表承認は別々に報告する。
 
 ## 正確性と共同原稿
 
