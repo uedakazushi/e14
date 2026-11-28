@@ -2,7 +2,7 @@
 
 2026-11-28 / v1.0
 
-主原稿は [e14.tex](e14.tex)。日本語LuaLaTeXの一つの論文として、序論、証明、具体例、残る問題、AI利用声明、参考文献を含む。著者は Kenji Hashimoto、Atsuhira Nagano、Kazushi Ueda。源係数と計算証明書は [certificates/](../certificates/) と [scripts/](../scripts/) に置く。
+主原稿は [e14.tex](e14.tex)。日本語LuaLaTeXの一つの論文として、序論、証明、具体例、残る問題、AI利用声明、参考文献を含む。著者は Kenji Hashimoto、Kazushi Ueda。源係数と計算証明書は [certificates/](../certificates/) と [scripts/](../scripts/) に置く。
 
 ## 読む順序と証明の所在
 

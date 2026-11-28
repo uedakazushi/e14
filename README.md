@@ -1,6 +1,6 @@
 # U⊕E6 偏極K3曲面の保型形式環
 
-Kenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
+Kenji Hashimoto、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 
 2026-11-28 / v1.32。主原稿は **公表準備稿 v0.34**。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
 

@@ -13,7 +13,7 @@
 ## 正確性と共同原稿
 
 - AI statementに生成AIの利用範囲と人間による最終チェックの未実施を明記する。人間による確認が実際に完了したと明示されるまで、この記載を維持する。
-- 原稿に記載された Kenji Hashimoto、Atsuhira Nagano、Kazushi Ueda の著者表示を保持する。編集・保存から共著者の公表承認を推定しない。
+- 原稿に記載された Kenji Hashimoto、Kazushi Ueda の著者表示を保持する。編集・保存から共著者の公表承認を推定しない。
 - 正定値根格子の符号、領域の連結成分を保つ群、stable/full、det character、粗空間とHodge lineを区別する。
 - `H2` はprimitive norm -2、`H6` はprimitive norm -6 かつ divisibility 3 の鏡。全てのnorm -6ベクトルを一括しない。
 - 係数半不変式環の厳密計算と、保型形式環との周期比較を分ける。有限重さの計算から全生成性・全関係式を結論しない。
