@@ -1,0 +1,313 @@
+% !TeX root = ../e14.tex
+% 2026-11-29 / v1.0
+\section{E7境界における曲面の収縮}
+\label{e7bd:section}
+
+本節では $f_7=h|_{\Delta_7}:\Delta_7\to\overline M_7$ を調べる。
+$\pi_7:\Delta_7\to P_7$ は命題\ref{curve:first-exceptional-qfactorial}の
+weighted point blowupとし、$o=[s_2]$ をその中心とする。
+共通のBaily--Borel境界曲線を $J\cong\mathbb P^1_j$ と書く。
+有理型模型の基底曲線 $C$ とは別の曲線である。
+ここで決定する被収縮曲面は $j=0,1728,\infty$ を含む。
+曲面上のscheme fiberと、十一・十二次元のambient射のscheme fiberは区別する。
+
+\subsection{非最小係数の曲面と正規化}
+
+$P_7=\mathbb P(1,3,4,5,6,7,8,9,10,11,13,15)$ の係数表示を
+\begin{align*}
+ F(x)&=x^5+s_8x^3+s_{12}x^2+s_{16}x+s_{20},\\
+ G(x)&=8s_2x^7+s_6x^6+s_{10}x^5+s_{14}x^4+s_{18}x^3
+          +s_{22}x^2+s_{26}x+s_{30}
+\end{align*}
+とする。添字はHodge重さであり、ここでの粗射影空間の重さはその半分である。
+
+\begin{proposition}[E7の非最小曲面]
+\label{e7bd:normalization}
+有限点に $(4,6)$ 非最小点を持つ係数の被約閉部分多様体を $B_7\subset P_7$ とする。
+\begin{align}
+ F(x)&=(x-r)^4(x+4r),\notag\\
+ G(x)&=(x-r)^6\bigl(B(x-r)+b\bigr)
+ \label{e7bd:param}
+\end{align}
+は有限双有理射
+\[
+ N_7:=\mathbb P(B,r,b)=\mathbb P(1,2,3)\longrightarrow B_7
+\]
+を定め、これが正規化である。この射は $o$ の外で同型であり、
+$o$ の逆像は $[1:0:0]$ という一点である。
+$z=b-7Br$ と置くと、affine係数環の像は正確に
+\[
+ \C[B,z,r^2,r^3,zr]\subset\C[B,z,r]
+\]
+である。
+
+$B_7\setminus\{o\}$ の $\overline M_7$ への像は境界曲線 $J$ に含まれ、
+正規化上の境界写像は
+\begin{equation}
+ [B:r:b]\longmapsto[5r:b]\in\mathbb P(2,3),\qquad
+ j=1728\frac{500r^3}{500r^3+27b^2}.
+ \label{e7bd:j-map}
+\end{equation}
+$P_7\setminus B_7$ は最小の $E_7$ 偏極K3模型を与える。
+\end{proposition}
+\begin{proof}
+$F$ はmonic五次式で四次係数が零なので、四重以上の根 $r$ を持つとき
+第一式に一意に書ける。$G$ の次数が高々7であることから第二式も従う。
+係数の重さは全て表示した射影重さと一致する。
+最高係数から $B=8s_2$, $z=s_6$ であり、
+\[
+ s_8=-10r^2,\qquad s_{12}=20r^3,\qquad
+ s_{10}=-21Br^2-6zr
+\]
+を得る。他の係数も $B,z,r^2,r^3,zr$ の多項式なので、表示した像の環となる。
+$r$ はその環上整で、正規化は $\C[B,z,r]$ である。
+$r^2\ne0$ では $r=r^3/r^2$、$z\ne0$ では $r=(zr)/z$ と回復できるため、
+原点以外の非同型部分は $r=z=0$, $B\ne0$ という一本の軌道だけである。
+原点の逆像も原点だけなので、この有限双有理射はProjに降りる。
+
+非最小点を原点に移すと $F=x^5+5rx^4$, $G=Bx^7+bx^6$ となる。
+命題\ref{bdry:threefold-normalization}と同じ一点部分群の極限は
+$F_0=5r\,u^4v$, $G_0=b\,u^6v^2$ であり、不変式の評価は変わらない。
+Hashimoto--Uedaの境界表示\cite[Corollary~3.2]{MR4356167}と
+定理\ref{coarse:bb-closed}により、その像は $[5r:b]\in J$ である。
+残余曲線 $Z^2=Y^3+5rY+b$ の $j$ が表示した式となる。
+$r=b=0$ は $o$ であり、それ以外では境界評価は非零である。
+
+非最小点がなければ、無限遠は $F$ のmonic五次項によって最小の
+$\mathrm{III}^*$ ファイバーとなる。さらに $4F^3$ の次数15は
+$27G^2$ の次数以下14より大きいので、判別式は恒等的に零ではない。
+従って最小解消はK3曲面であり、既存の周期比較によりmodular interiorへ写る。
+\end{proof}
+
+\subsection{strict transformは正規なトーリック曲面である}
+
+\begin{theorem}[境界曲面の正規なstrict transform]
+\label{e7bd:normal-transform}
+$B_7$ の $\Delta_7$ におけるstrict transformを $S_7$ とすると、$S_7$ は正規であり、
+\[
+ S_7\cong\operatorname{Nor}\operatorname{Bl}_{(r^3,b^2)}\mathbb P(1,2,3).
+\]
+右辺は $[1:0:0]$ における重み $(2,3)$ のweighted blowupである。
+$S_7$ と $\pi_7$ の例外因子 $\overline M_8$ の被約交叉は、その境界曲線 $J$ に等しい。
+この交叉の $f_7$ による $J$ への射は同型である。
+\end{theorem}
+\begin{proof}
+$o$ の外では命題\ref{e7bd:normalization}の射は既に同型なので、$o$ の近傍を調べる。
+$s_2=1$、すなわち $B=8$ とし、
+\[
+ \delta=b/56,\qquad t=r-\delta
+\]
+と置く。定理\ref{curve:two-step}で $\lambda=0$ とすると
+$\kappa=1/8$, $t=-s_6/56$ であり、同じ $t$ が現れる。
+$G$ の六次項を除く平行移動後の式は
+\begin{align*}
+ F_*(X)&=(X-\delta)^5+5(t+\delta)(X-\delta)^4,\\
+ G_*(X)&=8(X-\delta)^7+56\delta(X-\delta)^6.
+\end{align*}
+normal coordinatesの非零定数倍を用いれば
+\[
+ [X^4]F_*=5t,\quad [X^3]F_*=-20t\delta-10\delta^2,\quad
+ [X^5]G_*=-168\delta^2,\quad [X^4]G_*=560\delta^3.
+\]
+二番目から三番目の $5/84$ 倍を引けば $-20t\delta$ を得る。
+この座標変更は重さ5の座標に重さ6の座標を加えるものなので、filtrationを保つ。
+他の $F$ 係数は $t\delta^i$ と $\delta^{i+1}$、$G$ 係数は
+$\delta^i$ ($i\ge2$) の定数倍であり、その最低重さはちょうどE8のnormal重さである。
+従って誘導されるfiltered係数環は
+\[
+ \C[t,t\delta,\delta^2,\delta^3],
+ \qquad \operatorname{wt}(t)=2,\quad\operatorname{wt}(\delta)=3
+\]
+である。$t=r-b/56$ は重さ2の変数に重さ3の項を加える変換なので、
+正規化上では $(r,b)$ の重み $(2,3)$ と同じfiltrationになる。
+
+weighted blowup後の像が既に正規であることも確認する。
+$t$ 方向のchartを $t=u^2$, $\delta=u^3v$ と書くと、
+残る $\mu_2$ は $(u,v)$ にともに符号で作用する。
+その不変式環の生成元は
+\[
+ u^2=t,\qquad uv=\delta/t=(t\delta)/t^2,\qquad
+ v^2=\delta^2/t^3
+\]
+であり、全てambient weighted blowupのdegree-zero Rees座標の制限である。
+$\delta$ 方向では $t=u^2v$, $\delta=u^3$ とし、
+$\mu_3$ は $(u,v)$ に同じprimitive characterで作用する。
+不変式環の生成元
+\[
+ u^3=\delta=\delta^3/\delta^2,\qquad
+ u^2v=t,\qquad uv^2=t^2/\delta=t(t\delta)/\delta^2,\qquad
+ v^3=t^3/\delta^2
+\]
+も同じくambient Rees座標から得られる。
+従って正規化された曲面からambient weighted blowupへの射は
+二つのchart上で閉埋め込みであり、その像は $B_7$ のstrict transformに等しい。
+これで $S_7$ の正規性と表示を得る。
+
+その例外曲線は $\mathbf P(2,3)$ であり、式\eqref{e7bd:j-map}の
+$r,b$ のleading coefficientsを取ることで $J$ へ同型に写る。
+E8側では同じleading coefficientsが既知の境界パラメータを与えるので、
+この曲線は正確に $\overline M_8$ の境界 $J$ である。
+\end{proof}
+
+\subsection{全ての境界点のfiberと例外集合}
+
+\begin{proposition}[曲面上のfiber]
+\label{e7bd:fibers}
+$S_7\to J$ の全ての被約幾何学的fiberは $\mathbb P^1$ である。
+$r=0$, $b=0$ のstrict transformをそれぞれ $F_0,F_{1728}$ とすると、
+この\emph{曲面上の射}のscheme fibersは
+\[
+ 3F_0\quad(j=0),\qquad
+ 2F_{1728}\quad(j=1728),\qquad
+ F_j\quad(j\notin\{0,1728\})
+\]
+である。最後のfiberは被約で、$j=\infty$ もこの場合に含まれる。
+ここで $mF$ は曲面上の有効Cartier fiberをWeil因子として表示したものである。
+\end{proposition}
+\begin{proof}
+$N_7=\mathbb P(B,r,b)$ のfanのrayを
+\[
+ v_B=(-2,-3),\qquad v_r=(1,0),\qquad v_b=(0,1)
+\]
+と取る。$o$ のweighted blowupは $v_E=(2,3)$ を挿入する。
+$r^3/b^2$ によるtoric射の格子準同型は $(x,y)\mapsto3x-2y$ であり、
+$v_B,v_E$ の値は零、$v_r,v_b$ の値はそれぞれ3と $-2$ である。
+従って特別な二つのtoric fiberの重複度は3,2である。
+いずれの被約fiberも一本のトーリック曲線 $\mathbb P^1$ である。
+
+$r_0b_0\ne0$ の境界値を固定したfiberの正規化は
+\[
+ [B:\tau]\longmapsto [B:r_0\tau^2:b_0\tau^3]
+\]
+で与えられる $\mathbb P^1$ である。
+$(2,3)$ の変更によって $\tau=0$ でのcuspが正規化され、
+例外方向の stabilizer は $\gcd(2,3)=1$ なので、fiberはその点でも滑らかで被約となる。
+これで全ての場合を得る。
+$S_7$ はnormal surfaceなのでCohen--Macaulayであり、
+曲線からの非零局所parameterで割ったfiberにはembedded componentはない。
+従って上のWeil重複度はscheme fiberそのものを記述する。
+\end{proof}
+
+\begin{theorem}[境界収縮の全例外集合]
+\label{e7bd:exceptional-locus}
+$f_7:\Delta_7\to\overline M_7$ の非同型部分は正確に $S_7$ であり、
+$\overline M_7\setminus J=M_7$ の上では同型である。
+境界点 $j\in J$ のfiberの被約構造は $F_j\cong\mathbb P^1$ である。
+従って全グラフへの射 $h:W_2\to\overline B$ の非同型部分も正確に
+$S_7\subset\Delta_7$ であり、その像は
+\[
+ J\times\{p\}\subset\overline M_8\times|C|=\overline E
+\]
+という一本の曲線である。
+$h$ はその曲線上で $\mathbb P^1$ を収縮し、その外で同型である。
+\end{theorem}
+\begin{proof}
+$\pi_7$ の例外因子の外では、命題\ref{e7bd:normalization}により
+境界へ写る被約集合は正確に $B_7\setminus\{o\}$ である。
+例外因子は $\overline M_8$ であり、その $\overline M_7$ への射は
+定理\ref{coarse:bb-closed}の閉埋め込みである。
+従ってこの因子の中で境界へ写る集合は $J$ だけで、
+定理\ref{e7bd:normal-transform}により既に $S_7$ に含まれている。
+これで $(f_7^{-1}(J))_{\mathrm{red}}=S_7$ を得る。
+
+内部での同型も係数chartで確認できる。
+最小な $E_7\setminus E_8$ 模型では、命題\ref{e8global:regular-off-center}の
+自由な係数商と $a_5=1,a_4=0$ のsliceが実際の $\Spec R$ の開部分を与える。
+その $c=0$ の粗Hodge商が、ここでの $P_7$ の最小係数開集合である。
+従ってこの部分では $f_7$ は局所同型である。
+最小 $E_8$ 点では命題\ref{e8global:all-e8-slices}を使う。
+$\Delta_7$ の局所式は $\lambda=0$、従って $b=0$ であり、
+E8側の法線座標は $\alpha=\epsilon$, $\beta=0$ となる。
+残るHodge重さは $\epsilon$ が $-1$、$e_d$ が $d/2$ で、
+$\mathscr Y_7$ の粗空間の同じ座標と一致する。
+この比較は有限Hodge安定化群を割った後にも同じなので、全ての最小E8点で局所同型となる。
+したがって $M_7$ 上への制限はproperな局所同型で双有理であり、同型である。
+境界上では命題\ref{e7bd:fibers}の全ての被約fiberが正次元なので、
+非同型部分は正確に $S_7$ となる。
+
+系\ref{e8global:global-reduced-fibers}により $h$ は $\Delta_7$ の外で同型である。
+$\overline D_7$ の上のfiberは全て $\Delta_7$ 内にあるので、
+上の同型とfiber記述を合わせると、$J\times\{p\}$ の外では $h$ のfiberは一点である。
+この開集合への制限はproper quasi-finite、従ってfiniteであり、
+normalな標的へのfinite birational射なので同型である。
+$S_7$ 上では各点が正次元fiberに属するので、最後の主張を得る。
+\end{proof}
+
+\begin{remark}[曲面の重複度とambient fiber]
+命題\ref{e7bd:fibers}の重複度3,2は $S_7\to J$ のscheme fiberである。
+定理\ref{e7bd:exceptional-locus}がambient射について決定するのは被約fiberであり、
+$\Delta_7\to\overline M_7$ や $h:W_2\to\overline B$ のfiberに
+曲面に横断的なnilpotent構造が残らないという主張ではない。
+特に特別な $j$ 値では、その追加構造を別に調べる必要がある。
+\end{remark}
+
+\subsection{標準因子の次数と非\texorpdfstring{$\mathbb Q$}{Q}-Gorenstein性}
+
+\begin{corollary}[標準因子は収縮曲線上で正である]
+\label{e7bd:canonical}
+一般の被収縮曲線 $F=F_j\cong\mathbb P^1$ に対して
+\[
+ K_{W_2}\cdot F=29,\qquad K_{\Delta_7}\cdot F=28
+\]
+となる。全ての $j$ に対しては
+\[
+ K_{W_2}\cdot F_j=
+ \begin{cases}
+ 29/3,&j=0,\\
+ 29/2,&j=1728,\\
+ 29,&j\notin\{0,1728\}.
+ \end{cases}
+\]
+$K_{W_2}$ は $h$-ampleな $\mathbb Q$-Cartier因子である。
+$\overline B$ の非 $\mathbb Q$-Gorenstein locusは正確に
+$J\times\{p\}$ であり、$\overline M_7$ も境界 $J$ の全ての点で
+$\mathbb Q$-Gorensteinでない。
+\end{corollary}
+\begin{proof}
+$H=\rho_2^*\mathcal O_{W_{14}}(1)$ を $\mathbb Q$-因子として用いる。
+$W_{14}$ の重さの和は156、第一と第二のnormal重みの和はそれぞれ92,121である。
+滑らかな中心のprimitive weighted blowupのJacobianの次数は
+normal重みの和から1を引いた値なので、一般の例外点でのdiscrepancyは91,120となる。
+第二の中心は第一例外因子に含まれないため、そのpullbackに第二例外因子は加わらない。
+従って、全域で $\mathbb Q$-線形同値
+\[
+ K_{W_2}\sim_{\mathbb Q}-156H+91\Delta_7+120\Delta_8
+\]
+を得る。これは余次元一で確認すれば十分であり、有限商chart上でも同じ等式である。
+
+$F$ は $\rho_2$ によって $p$ へ写るので $H\cdot F=0$ である。
+第一例外因子のnormal $\mathbb Q$-line bundleは $\mathcal O_{P_7}(-1)$ なので、
+$\Delta_7|_{\Delta_7}=-\pi_7^*\mathcal O_{P_7}(1)$ である。
+命題\ref{e7bd:fibers}の一般fiberのパラメータ $[B:\tau]$ では
+$r=r_0\tau^2,b=b_0\tau^3$ であり、$\mathcal O_{P_7}(1)$ の次数は1となる。
+従って $\Delta_7\cdot F=-1$ である。
+$F$ は第二例外因子と、重さ $(2,3)$ の一般の方向で横断的に一点で交わるので
+$\Delta_8\cdot F=1$ である。これより $-91+120=29$ を得る。
+$H_7=\pi_7^*\mathcal O_{P_7}(1)$、$E=\Delta_8|_{\Delta_7}$ とすると、
+$\Delta_7$ 自身は滑らかな点 $o\in P_7$ の同じweighted blowupなので、
+同じJacobian計算から
+\[
+ K_{\Delta_7}\sim_{\mathbb Q}-92H_7+120E.
+\]
+$H_7\cdot F=E\cdot F=1$ より $K_{\Delta_7}\cdot F=28$ を得る。
+
+$S_7\to J$ は曲線へのdominantな射で、normal surfaceの局所環は
+底の離散付値環上torsion-freeなのでflatである。
+命題\ref{e7bd:fibers}により、そのfiber cyclesは
+$3F_0,2F_{1728},F_j$ であり、互いに数値同値である。
+従って表示した全ての次数を得る。
+$K_{W_2}$ の十分可除な正の倍をline bundleとすれば、全ての被約fiber上でampleである。
+有限全射 $X_{\mathrm{red}}\to X$ によるampleness判定と、
+proper射のfiberwise ampleness判定
+\cite[Tags \texttt{0B5V}, \texttt{0D2S}]{StacksProject}
+により、そのline bundleは $h$-ampleである。
+
+もし $\overline B$ が $y\in J\times\{p\}$ の近傍で
+$\mathbb Q$-Gorensteinなら、$h$ のsmallnessにより
+$K_{W_2}=h^*K_{\overline B}$ がその近傍で成り立つ。
+その点上の完全曲線 $F_j$ では右辺の次数は零となり、上の正の次数に矛盾する。
+一方、この曲線の外では $h$ は同型で、$W_2$ は有限商特異点を持つので
+$\mathbb Q$-Gorensteinである。これで非 $\mathbb Q$-Gorenstein locusを得る。
+$f_7$ も曲面 $S_7$ だけを収縮するsmall morphismなので、
+$K_{\Delta_7}\cdot F_j=28,28/3,14$ の同じ議論を適用すれば最後の主張を得る。
+\end{proof}

@@ -1,6 +1,6 @@
 # 計算・証明書の再現案内
 
-2026-11-28 / v1.3
+2026-11-29 / v1.4
 
 本稿の計算は、保存入力の整合性、有限範囲の整数・有理数計算、数学的な停止上界の三層からなる。以下のコマンドはすべて **リポジトリ直下** で実行する。`scripts/` へ移動する必要はない。
 
@@ -23,7 +23,7 @@ C++17 コンパイラは `--native` による任意の高速化だけに必要�
 
 ## modular stack・粗空間・双有理模型の局所計算
 
-次の六本は既存の大きな証明書の展開を必要としない。`verify_variety_local_models.py` はPython標準ライブラリのみ、他はSymPyを使う。
+次の八本は既存の大きな証明書の展開を必要としない。`verify_variety_local_models.py` はPython標準ライブラリのみ、他はSymPyを使う。
 
 ```bash
 python scripts/verify_modular_strata.py
@@ -32,6 +32,8 @@ python scripts/verify_variety_local_models.py
 python scripts/verify_e8_birational.py
 python scripts/verify_curve_endpoints.py
 python scripts/verify_boundary_cartier.py
+python scripts/verify_e7_boundary_contraction.py
+python scripts/verify_cusp_local_models.py
 ```
 
 | checker | 厳密検算する内容 |
@@ -43,7 +45,10 @@ python scripts/verify_boundary_cartier.py
 | `verify_curve_endpoints.py` | 第一blowupの多項式、étale centering、十一個のV_d=ε^(d/2)e_d、pの可除性、qのcharacters・61生成元・fiber ideal |
 | `verify_boundary_cartier.py` | E8/A2の根の二乗和・primitive forms、比27/57とE7のparity類、境界係数・monic三次式・微分・graph ideal、一般cuspのtoric link |
 
-最初の四本はv0.36、最後の二本はv0.37について、2026-11-28に実行してPASSした。整数格子・有限群・多項式恒等式の検算であり、Torelli・代数化・GIT・実在周期点のexact stabilizer・グラフの正規化をコードで証明するものではない。有限次数の単項式列挙を、無限次数のideal生成性の代用にはしない。数学的証明は主原稿の `stk:*`、`loo:*`、`var:*`、`coarse:*`、`e8bir:*`、`curve:*`、`e8global:*`、`bdry:*` を参照する。
+| `verify_e7_boundary_contraction.py` | E7非最小曲面の係数環、filtered normal座標と二つのRees chart、toric fiberの重複度3・2、標準因子の重み和と次数29・28 |
+| `verify_cusp_local_models.py` | F8/F12の不変性、Lunaの二つの重み表、primitive facets、標準類26・28、特殊fiberの不変単項式とArtin長さ4・2 |
+
+最初の四本はv0.36、続く二本はv0.37について2026-11-28に実行してPASSした。最後の二本はv0.38について2026-11-29に独立実行してPASSした。整数格子・有限群・多項式恒等式の検算であり、Torelli・代数化・GIT・実在周期点のexact stabilizer・グラフの正規化をコードで証明するものではない。有限次数の単項式列挙を、無限次数のideal生成性の代用にはしない。数学的証明は主原稿の `stk:*`、`loo:*`、`var:*`、`coarse:*`、`e8bir:*`、`curve:*`、`e8global:*`、`bdry:*`、`e7bd:*`、`cusp:*`、`csl:*` を参照する。
 
 ## 2. 現行入力18件を復元する
 

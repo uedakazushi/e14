@@ -1,5 +1,5 @@
 % !TeX root = ../e14.tex
-% 2026-11-28 / v1.0
+% 2026-11-29 / v1.1
 \section{周期空間全体のグラフと射影的な解消射}
 \label{e8global:section}
 
@@ -9,7 +9,8 @@
 まず内部 $M_6$ の特殊周期点を全て含む模型を構成する。
 有限正規化と閉包を使って二つの因子を境界まで同定し、
 最後に二段階の射影的変更から全グラフへのproper birational射を構成する。
-この射の全ての境界fiberを分類する問題は別に残る。
+その全例外集合と被約収縮fiberは第\ref{e7bd:section}節、
+BB側の境界fiberの正規化と局所scheme構造は第\ref{cusp:section}、\ref{csl:section}節で調べる。
 
 \subsection{正次数不変式による一様な加法群slice}
 
@@ -363,8 +364,10 @@ $\overline M_7\times\{p\}$ へfinite birationalに写る。
 
 この定理は二つの因子の閉包を完全に決めるが、
 $\overline B$ の境界の上にそれ以外の成分が存在しないことは意味しない。
-特に $\overline M_6\setminus M_6$ の上では、
-これらの因子に含まれない低次元fiberが残る可能性がある。
+実際、$\overline M_6\setminus M_6$ の被約逆像には、
+これらの因子に含まれない開部分がある。
+定理\ref{cusp:boundary-normalization}では、その逆像が既約三次元多様体であることと
+正規化を決定する。
 また $\overline E$ と $\overline D_7$ のscheme-theoretic交叉の厚み、
 全グラフの一つまたは複数のweighted blowupによる表示は別の問題である。
 
@@ -670,7 +673,7 @@ $\Q$-factorialでない点の近傍でfiniteなら、normalな標的へのfinite
 従って切断のbasepoint-freenessを、$h$ の有限性や同型性と取り違えない。
 定理\ref{e8global:compactified-divisors}は、収縮後の二つの因子の像を
 $\overline M_7$ と $\overline M_8\times|C|$ として同定している。
-$\Delta_7$ 内の被収縮部分の分類、第一射影
-$\overline B\to\overline M_6$ のcusp上のfiber全体、
-および第二射影のscheme fiberの厚みは、系\ref{e8global:global-reduced-fibers}とは別に残る。
+被収縮部分は定理\ref{e7bd:exceptional-locus}の曲面 $S_7$、
+第一射影の被約cusp fiberの正規化は定理\ref{cusp:fibers}で決定する。
+実際の境界fiberの正規性と、両射影の全scheme fiberの厚みはなお別の問題である。
 \end{remark}

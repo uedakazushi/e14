@@ -1,4 +1,4 @@
-% 日本語LuaLaTeX現行稿。2026-11-28 / v0.37
+% 日本語LuaLaTeX現行稿。2026-11-29 / v0.38
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
@@ -40,7 +40,7 @@
 \newcommand{\GammaO}{\mathrm O^{+}(Q)}
 \title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の保型形式環・判別形式とmodular stacks}
 \author{Kenji Hashimoto \and Kazushi Ueda}
-\date{2026年11月28日\quad v0.37（公表準備稿）}
+\date{2026年11月29日\quad v0.38（公表準備稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -70,10 +70,14 @@ modular interior全体で正規化グラフを構成する。
 $E_8$ のBaily--Borel模型と基底曲線の積になる。
 基底曲線の端点では二段階の重み付き変更と非被約fiberを記述する。
 この二段階変更を射影的に大域化し、全正規化グラフのsmall $\Q$-factorializationを構成する。
-その射には非自明な境界収縮が必要であり、グラフ自体は $\Q$-factorialでない。
+その例外集合は $\mathbb P(1,2,3)$ の一点の重み付きblowupであり、
+共通の境界曲線の各点へ $\mathbb P^1$ が収縮する。
+一般の収縮曲線に対する標準因子の次数は29で、グラフ自体は $\Q$-Gorensteinでない。
 さらに一次元cuspでの $\Q$-Cartier条件から $E_6,E_7$ の係数比 $1:27,1:57$ を導き、
-有理型模型の境界三次元多様体を正規化する。
-境界を含む全グラフの明示的な収縮とstackの慣性、全環の最小関係表の展開、
+有理型模型の境界三次元多様体と、全てのcusp fiberの被約台を正規化する。
+Luna sliceから境界の局所商を計算し、特殊な $j$ 値における有限安定化群と
+scheme fiberの余分な冪零方向を区別する。
+実際の境界fiberの正規性、全グラフのscheme fiberとstackの慣性、全環の最小関係表の展開、
 保型形式の絶対規格化は、それぞれ残る課題である。
 \end{abstract}
 
@@ -349,7 +353,14 @@ $(1,3,4,5,6,7,8,9,10,11,13,15)$ で変更し、次に $|C|$ のstrict transform�
 projective small birational射 $h:W_2\to\overline B$ を与える。
 第二例外因子は $\overline E$ へ同型に写るが、$h$ 自体は同型ではない。
 $W_2$ は $\Q$-factorialであり、$h$ は $\overline B$ の $\Q$-factorializationとなる。
-$\overline B$ 自体は $\Q$-factorialでない。
+$h$ の例外集合は、第一例外因子内の正規曲面
+\[
+ S_7\cong\operatorname{Nor}\operatorname{Bl}_{(r^3,b^2)}
+            \mathbb P(1,2,3)
+\]
+である。これは共通のBB境界の各点へ被約fiber $\mathbb P^1$ を収縮する。
+一般の収縮曲線 $F$ に対して $K_{W_2}\cdot F=29$ であり、
+$\overline B$ 自体は $\Q$-Gorensteinでない。
 \end{theorem}
 証明は定理\ref{e8global:interior-graph}、
 系\ref{e8global:interior-fibers}と
@@ -366,6 +377,47 @@ $D(LF)=(3a+4b)F$ が一様なsliceを与える。
 scheme fiberは一般には非被約であり、
 第\ref{curve:section}節で一般点と端点の厚みを具体的に計算する。
 二段階変更から全グラフへの射の存在と、境界でさらに必要な収縮を区別する。
+例外曲面の同定と標準因子の計算は第\ref{e7bd:section}節で与える。
+
+\subsection{境界fiberと局所商}
+共通のBB境界を $\mathcal C_{\mathrm{BB}}\cong\mathbb P^1_j$ と書き、
+$\pi:\overline B\to\overline M_6$ を第一射影とする。
+$\mathcal C_{\mathrm{BB}}$ と有理型模型の基底曲線 $|C|$ は異なる曲線である。
+\begin{theorem}[全cuspの被約fiberの正規化]
+\label{intro:boundary-fibers}
+$Z=(\pi^{-1}\mathcal C_{\mathrm{BB}})_{\mathrm{red}}$ は既約で、その正規化は
+\[
+ J=\operatorname{Nor}\operatorname{Bl}_{(a^3,b^2)}
+       \mathbb P(1,3,4,6)
+\]
+である。各 $j$ に対して $(\pi^{-1}(j))_{\mathrm{red}}$ は既約曲面であり、
+その正規化は次の通りである。
+\[
+\begin{array}{c|c}
+ j & \text{被約fiberの正規化}\\\hline
+ j\notin\{0,1728\}\ (j=\infty\text{を含む}) & \mathbb P(1,2,3)\\
+ j=0 & \mathbb P(1,3,6)\cong\mathbb P(1,1,2)\\
+ j=1728 & \mathbb P(1,3,4)
+\end{array}
+\]
+射 $J\to\mathbb P^1_j$ のfiberは、$j=0$ で重複度3、
+$j=1728$ で重複度2を持ち、それ以外では被約である。
+これは正規化された境界三次元多様体についてのscheme構造であり、
+ambientな $\pi$ のscheme fiberの完全な記述ではない。
+\end{theorem}
+証明は第\ref{cusp:section}節にある。
+第\ref{csl:section}節では、Lunaのslice定理により、
+負の重み $(1,2,2,3,3,4,4,5,6)$ とそれぞれ三・二・一個の正の方向を持つ
+トーラス商として $E_6,E_7,E_8$ の境界局所環を求める。
+特に $\overline M_6,\overline M_7$ は境界で $\Q$-Gorensteinでない。
+$\Delta_7\to\overline M_7$ の $j=0$ 上のfiberは、その一般点で
+\[
+ K[z,y]/(z^3,zy,y^2)
+\]
+を、一般点の剰余体の有限分離拡大 $K$ の後にArtin局所環として持ち、長さは4である。
+曲面 $S_7$ への制限で見える重複度3だけでは、この余分な冪零方向を検出できない。
+さらに $h$ のfiberも、各収縮曲線の一般点では同じArtin環を持つ
+（系\ref{csl:h-generic-fiber}）。
 
 \subsection{補助結果と構成}
 主結果を具体的な計算に利用するため、境界の部分環・正規化・導手も記述する。
@@ -389,7 +441,8 @@ scheme fiberは一般には非被約であり、
 第\ref{loo:section}節で有理型環を同定し、
 第\ref{var:coarse-strata}節で粗空間の交差とコンパクト化を調べる。
 第\ref{e8bir:section}--\ref{e8global:section}節でweighted blowupとグラフを比較し、
-第\ref{bdry:section}節でcuspの因子と有理型模型の境界を扱った後、係数環の境界模型、Hilbert級数、
+第\ref{bdry:section}--\ref{csl:section}節でcuspの因子、例外曲面、
+境界fiberの正規化と局所商を扱った後、係数環の境界模型、Hilbert級数、
 零錐と有限商の認証を扱う。
 第\ref{bor:section}節でBorcherds積、第\ref{can:section}節で標準加群と奇偶被覆を調べ、
 第\ref{inv:source-presentation}節で全関係の行列式表示を与える。
@@ -485,8 +538,12 @@ Looijenga \cite[Proposition~3.4]{Looijenga2003Arrangements}は、
 本稿ではその一般判定に $E_8\perp A_2$ の短根・長根、
 $E_8\perp A_1$ の根と2-torsion translateを代入し、
 係数比27・57と非 $\Q$-factorial性を計算する。
+境界の局所環にはLuna \cite[III, Section~1, pp.~97--98]{Luna1973}のslice定理を用いる。
+閉軌道であることを係数不変式と軌道の正規形から確認し、
+接表現と有限安定化群は本稿で計算する。
 Cartier指数二の周期点、二因子の三次接触、基底曲線の完全な決定、
-全内部の正規化グラフ、二段階変更による射影的な解消射と境界三次元多様体は、
+全内部の正規化グラフ、二段階変更による射影的な解消射、
+例外曲面の収縮、特殊なcusp fiberと境界三次元多様体は、
 本件の格子と係数に対する具体的な論証として述べる。
 これらの具体的結論の先行性は引き続き確認を要する。
 
@@ -503,6 +560,9 @@ Cartier指数二の周期点、二因子の三次接触、基底曲線の完全�
 \input{sections/curve_endpoint_models}
 \input{sections/e8_global_modification}
 \input{sections/boundary_modifications}
+\input{sections/e7_boundary_contraction}
+\input{sections/cusp_fibers}
+\input{sections/cusp_local_models}
 \input{sections/plucker_models}
 \input{sections/boundary_models}
 \input{sections/hilbert_boundary}
@@ -525,13 +585,16 @@ Cartier指数二の周期点、二因子の三次接触、基底曲線の完全�
 modular interiorの全ての特殊 $E_8$ 点を含む正規化グラフ、
 両方向の不定集合、コンパクト化された二つの因子は決定し、
 二段階weighted modificationによる全グラフのsmall $\Q$-factorializationを構成した。
-また $W_{14}$ 側の全被約fiberも決定した。
-残るのは、第一例外因子内の被収縮部分、$\overline M_6$ 側のcusp上のfiberとscheme構造を
-零次元cuspも含めて明示し、必要なrootと慣性を保持するstackの共通模型へ
-比較を持ち上げることである。
+また $W_{14}$ 側の全被約fiber、第一例外因子内の例外曲面と全被約収縮fiber、
+$\overline M_6$ 側の全cusp fiberの被約台の正規化を決定した。
+残るのは、正規化前の境界fiberの正規性とambientなscheme構造、
+必要なrootと慣性を保持するstackの共通模型である。
+$\Delta_7\to\overline M_7$ と $h$ の特殊fiberの一般点では長さ4・2を得たが、
+重さ1の座標が消える閉点での追加構造と、$\pi$ のscheme fiberは未決定である。
 基底曲線に沿う一様なweighted blowup一回ではfiber次元の跳躍を表せず、
 二段階模型から全グラフへの射にも、非 $\Q$-factorialな $E_7$ 因子の
-境界に沿う非自明な収縮がある。
+境界に沿う非自明な収縮がある。その標準因子の相対次数は正であり、
+全グラフは $\Q$-Gorensteinでない。
 また粗空間の境界までの閉埋め込みから、stacky Projの境界での閉埋め込みや
 全重さの保型形式の制限全射性を推定しない。
 

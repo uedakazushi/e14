@@ -1,12 +1,12 @@
 # 原稿の構成と組版
 
-2026-11-28 / v1.3
+2026-11-29 / v1.4
 
 主原稿は [e14.tex](e14.tex)。日本語LuaLaTeXの一つの論文として、序論、証明、具体例、残る問題、AI利用声明、参考文献を含む。著者は Kenji Hashimoto、Kazushi Ueda。源係数と計算証明書は [certificates/](../certificates/) と [scripts/](../scripts/) に置く。
 
 ## 読む順序と証明の所在
 
-序論の六つの定理は、係数環との同定・有限表示、Borcherds判別式、局所コホモロジーとVeronese部分環、modular stacksとE7/E8部分、粗空間とBB閉埋め込み、グラフ・例外因子・射影的解消射である。各主張の完全な証明へ相互参照を付けている。
+序論の七つの定理は、係数環との同定・有限表示、Borcherds判別式、局所コホモロジーとVeronese部分環、modular stacksとE7/E8部分、粗空間とBB閉埋め込み、グラフ・例外因子・射影的解消射、全cusp fiberの正規化である。各主張の完全な証明へ相互参照を付けている。
 
 | 論理上のまとまり | 分割ソース | 内容 |
 | --- | --- | --- |
@@ -18,6 +18,9 @@
 | 基底曲線の端点と二段階変更 | [curve_endpoint_models](sections/curve_endpoint_models.tex) | qのμ3商と61生成元、pの二段階座標、valuation filtrationによる射影的W2、scheme fiberの厚み |
 | 全内部のグラフと射影的解消射 | [e8_global_modification](sections/e8_global_modification.tex) | 全E8のplinth被覆、内部graph、compactified二因子、正確な双方向の不定集合、W2→BB6、全graphのsmall Q-factorialization、W側の全被約fiber |
 | cuspの因子と境界収縮 | [boundary_modifications](sections/boundary_modifications.tex) | Q-Cartier比27・57、BB6/7の非Q-factorial性、境界三次元多様体の正規化、一般cuspの曲面比較、hの非同型性 |
+| E7境界のsmall収縮 | [e7_boundary_contraction](sections/e7_boundary_contraction.tex) | 非最小曲面の正規化、S7のweighted blowup、hの例外集合と全被約P¹ fiber、Kの次数29と非Q-Gorenstein性 |
+| 全cusp fiber | [cusp_fibers](sections/cusp_fibers.tex) | 実際の被約境界逆像の正規化J14、全cusp fiberの既約性・WPS正規化、特殊jの多重度3・2とambient schemeとの区別 |
+| cuspの局所商 | [cusp_local_models](sections/cusp_local_models.tex) | 閉軌道とLuna slice、有限慣性とtorus重み、非Q-Gorenstein性、Δ7のpositive phaseと長さ4・2 |
 | 粗空間とBB境界 | [coarse_modular_varieties](sections/coarse_modular_varieties.tex) | 三次接触、指数2・非regular例、incidenceによるBB閉埋め込み、共通P¹境界、有理特異点、高い共通Veroneseでのrestriction全射 |
 | 明示的な部分環 | [plucker_models](sections/plucker_models.tex) | scroll・Plücker環、二次関数体拡大、整閉包 |
 | 境界と正規化 | [boundary_models](sections/boundary_models.tex)、[normalization](sections/normalization.tex)、[two_charts](sections/two_charts.tex) | 有限双有理模型、局所完全表示、導手、根基除算・colonの停止保証 |

@@ -2,7 +2,7 @@
 
 Kenji Hashimoto、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 
-2026-11-28 / v1.35。主原稿は **公表準備稿 v0.37**。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
+2026-11-29 / v1.36。主原稿は **公表準備稿 v0.38**。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
 
 **研究を再開するときは [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を最初に読む。** 論文の読者は [主原稿](papers/e14.tex) の序論から入れる。
 
@@ -14,9 +14,11 @@ Kenji Hashimoto、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 | --- | --- | --- |
 | modular stacks | 周期orbifoldは代数的DM stack。stacky Projの内部への射はHodge線束のkernelを除く相対coarse射で、H2のμ2を失いH6のμ2を保つ。rootとcanonical stackによる回復を記述。 | [周期stack比較](papers/sections/modular_stacks.tex) |
 | E7/E8部分 | orbifold上H6の正規化はX7、Sing_red(H6)=X8×BS3。通常X8からは次数6の有限étale射。stacky Projの内部ではY8⊂Y7⊂Y6がCartier因子の列、合成は余次元2 regular immersion。 | [周期部分stack](papers/sections/modular_strata.tex) |
-| Looijenga模型と大域的解消 | H6に極を許す13変数多項式環Tと比較。全最小E8点の内部graph、双方向の不定集合BB8とCを決定。pのE7重みのpoint blowupとCのstrict transformのE8重みのcurve blowupから、正規化全グラフのprojective small Q-factorialization hを構成。グラフ自体は非Q-factorial。 | [有理型環](papers/sections/meromorphic_models.tex)、[全内部と射影的解消](papers/sections/e8_global_modification.tex) |
-| 粗modular varietiesと境界 | BBまでE8⊂E7⊂E6が閉埋め込み、境界は共通P¹。内部はQ-factorialだが、BB6・BB7は一般cuspで非Q-factorial。鏡のQ-Cartier比は1:27・1:57。全グラフの二因子はBB7とBB8×Cで、hには非自明な境界収縮がある。 | [粗空間](papers/sections/coarse_modular_varieties.tex)、[cuspと境界](papers/sections/boundary_modifications.tex) |
-| 端点と境界の具体式 | qではCのidealが61最小生成元。全graphのW側の被約fiberはpでBB7、Cの他の点でBB8。内部の一般横断scheme fiberには長さ2・3の厚みがある。W内の境界三次元多様体の正規化はP(1,3,4,6)、一般cuspの境界graph fiberはP(1,2,3)。 | [端点の二段階模型](papers/sections/curve_endpoint_models.tex)、[境界正規化](papers/sections/boundary_modifications.tex) |
+| Looijenga模型と大域的解消 | H6に極を許す13変数多項式環Tと比較。全最小E8点の内部graph、双方向の不定集合BB8とCを決定。pのE7重みのpoint blowupとCのstrict transformのE8重みのcurve blowupから、正規化全グラフのprojective small Q-factorialization hを構成。例外曲面S7を全境界点へP¹として収縮し、K_W2はh-ample。全グラフはその像で非Q-Gorenstein。 | [有理型環](papers/sections/meromorphic_models.tex)、[全内部と射影的解消](papers/sections/e8_global_modification.tex) |
+| 粗modular varietiesと境界 | BBまでE8⊂E7⊂E6が閉埋め込み、境界は共通P¹。内部はQ-factorialだが、BB6・BB7は全境界で非Q-Gorenstein。鏡のQ-Cartier比は1:27・1:57。全グラフの二因子はBB7とBB8×Cで、hには非自明な境界収縮がある。 | [粗空間](papers/sections/coarse_modular_varieties.tex)、[cuspと境界](papers/sections/boundary_modifications.tex) |
+| 全cusp fiberと例外集合 | hの例外曲面はS7=Nor Bl_(r³,b²)P(1,2,3)。BB側の全被約cusp fiberは既約曲面で、正規化は一般およびj∞でP(1,2,3)、j0でP(1,1,2)、j1728でP(1,3,4)。正規化前の正規性は未決定。 | [例外曲面](papers/sections/e7_boundary_contraction.tex)、[全cusp fiber](papers/sections/cusp_fibers.tex) |
+| 境界の局所環と非被約構造 | Luna sliceの負重みは(1,2,2,3,3,4,4,5,6)、正方向はE6/E7/E8で3/2/1。BB6・BB7は境界で非Q-Gorenstein。Δ7→BB7とhのj0 fiberの一般横断長さは4、j1728では2。曲面S7上の多重度3・2と区別する。 | [cusp局所商](papers/sections/cusp_local_models.tex) |
+| 基底曲線の端点 | qではCのidealが61最小生成元。W側の被約fiberはpでBB7、Cの他の点でBB8。内部の一般横断scheme fiberには長さ2・3の厚みがある。 | [端点の二段階模型](papers/sections/curve_endpoint_models.tex) |
 | 係数表示と有限表示 | Weierstrass係数の半不変式環を `R=A(Γ)` と同定する。Rは232元・最大重さ51で最小生成され、指定した232変数の全核を重さ168以下の整数係数行列式で与える。Aは153元・最大54、MはA上103元・最大51で最小生成される。 | [周期比較](papers/sections/periods.tex)、[全関係の有限表示](papers/sections/source_presentation.tex) |
 | 判別式 | `Θ_(E8⊕E6)/Δ` のBorcherds積 `Φ168` の零因子は `H2+27H6`。H6はノルム−6・divisibility3の原始ベクトルの鏡。係数判別式は非零定数倍で `Φ168²` となる。 | [Borcherds積](papers/sections/borcherds.tex) |
 | 深さとVeronese部分環 | AはCM。Rの中間局所コホモロジーは `H²=C(−3)` だけで、頂点の深さは2、Buchsbaum不変量は66。`R^(r)` が非CMなのはr=1,3。𝒜はBuchsbaum不変量67で、非CMなVeroneseはr=1,3,9、Gorensteinとなるのはr=2,4,6,12。 | [標準加群](papers/sections/canonical.tex)、[局所コホモロジー](papers/sections/odd_bounds.tex) |
@@ -30,7 +32,7 @@ Kenji Hashimoto、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 | 資料 | 役割 |
 | --- | --- |
 | [00_research_plan.md](00_research_plan.md) | 研究の目標・達成基準、現在の重点、具体的な再開方法、保存許可 |
-| [papers/e14.tex](papers/e14.tex) | 日本語LuaLaTeXの公表用主原稿。冒頭に六つの定理と共通記号表 |
+| [papers/e14.tex](papers/e14.tex) | 日本語LuaLaTeXの公表用主原稿。冒頭に七つの定理と共通記号表 |
 | [papers/README.md](papers/README.md) | 論文の構成と分割ソースの案内、組版方法 |
 | [notes/research_notes.md](notes/research_notes.md) | 主張の依存、計算戦略、反例・障害、文献の適用範囲、確認済みの範囲 |
 | [scripts/README.md](scripts/README.md) | 証明書の復元・検算と、再生成の用途別手順 |
@@ -59,10 +61,10 @@ python scripts/restore_certificates.py --output-dir build/certified
 
 ## 次の課題と公表状況
 
-1. 構成済みのsmall Q-factorialization h:W2→正規化全グラフについて、Δ7内の被収縮部分・BB6側のcusp fiber・scheme構造を求める。Δ8≅BB8×Cと、Δ7→BB7の非自明な収縮を区別し、boundary stackの慣性を追跡する。
-2. 六つの序論定理と一次文献の適用を確認し、具体的構成の先行性と公表範囲を確定する。
+1. 全グラフの被約境界逆像Z∂の正規化J14→Z∂が同型かを、BB境界×p近傍のLuna/positive phaseの局所環から判定する。hの特殊閉点とπのscheme fiberを求め、境界のstackと慣性を追跡する。hの一般点で得た長さ4・2を全閉点へ拡張しない。
+2. 七つの序論定理と一次文献の適用を確認し、具体的構成の先行性と公表範囲を確定する。
 3. 混合一次の1260自由関係、determinant部分の最小表示、Fourier–Jacobi絶対規格化を進める。既存の計算資産を再利用する。
 
-主原稿末尾のAI statementに、数学的主張・証明・計算結果および引用文献の人間による最終チェックが未実施である旨を明記する。現行v0.37は、全内部のグラフ・二段階の射影的解消射・境界のQ-Cartier障害と収縮を証明付きで統合した。新しい端点・境界の二checkerは実行してPASSした。既存の四本の局所checkerはv0.36でPASSしたものであり、大規模な全生成・関係計算を含め、今回全てを再実行したとは扱わない。組版の確認範囲は研究ノート第5節を正本とする。
+主原稿末尾のAI statementに、数学的主張・証明・計算結果および引用文献の人間による最終チェックが未実施である旨を明記する。現行v0.38は、全例外曲面・全cusp fiberの被約台の正規化・Luna局所商を証明付きで統合した。新しい局所検算と組版の現在の確認範囲は研究ノート第5節を正本とする。既存の大規模な全生成・関係計算を今回全て再実行したとは扱わない。
 
 本リポジトリはprivateであり、編集・保存を共著者の公表承認や投稿として扱わない。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。証明・詳細todo・計算の正本は本repoに置く。

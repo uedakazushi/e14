@@ -1,0 +1,332 @@
+% !TeX root = ../e14.tex
+% 2026-11-29 / v1.0
+\section{境界のLuna sliceと収縮fiberの冪零方向}
+\label{csl:section}
+
+本節では、係数不変式の還元群表示から境界の局所環を求める。
+解析的な周期領域の局所座標を仮定せず、閉軌道とその法表現を直接計算する。
+その結果は $j=0,1728$ の有限群作用を含み、判別式が零になる $j=\infty$ にも適用できる。
+最後に第一例外因子 $\Delta_7\to\overline M_7$ のscheme fiberを調べる。
+この制限射のfiberと、ambientな $h:W_2\to\overline B$ のfiberは区別する。
+
+\subsection{閉軌道と正確な法表現}
+
+命題\ref{inv:reductive-realization}の記号を用い、
+\[
+ X=\Spec\bigl(\mathcal S[c]/(c^2-\mathfrak g(p))\bigr),\qquad
+ H=\mathrm{SL}_2\times\Gm^{(\lambda)}\times\Gm^{(k)}
+\]
+と置く。$\Gm^{(k)}$ はHodge次数の作用である。
+$(a,b)\ne(0,0)$ に対し、
+\begin{equation}\label{csl:representative}
+ q_{a,b}:\quad
+ \mathfrak f=a u^4v,\qquad \mathfrak g=b u^6v^2,
+ \qquad p=(1,0),\qquad c=0
+\end{equation}
+を取る。その像は共通の被約境界曲線の $[a:b]\in\mathbb P(4,6)$ に対応する。
+
+\begin{lemma}[境界代表の閉軌道]\label{csl:closed-orbit}
+$q_{a,b}$ で非零になる正次数の斉次不変式 $F$ を取れる。
+任意のそのような $F$ に対し、$Hq_{a,b}$ はaffine variety $X_F$ 内で閉じている。
+この主張に $4a^3+27b^2\ne0$ という仮定は不要である。
+\end{lemma}
+\begin{proof}
+Roberts同型の源係数で
+\[
+ F_8=2a_4^2-5a_3a_5,\qquad
+ F_{12}=15b_6^2-35b_5b_7+56b_4b_8
+\]
+と置く。$D(a_i)=(i+1)a_{i+1}$ と $D(b_j)=(j+1)b_{j+1}$ から
+$D(F_8)=D(F_{12})=0$ を直接確認できる。
+両者の $\ell$ 重さは零なので、重さ8,12の $G$ 不変式を与える。
+その $q_{a,b}$ での値は $2a^2,15b^2$ であり、少なくとも一方は非零である。
+
+次に軌道の特殊化を離散付値環上で調べる。
+有限拡大を許し、一般点が $Hq_{a,b}$ に属し特殊点も $X_F$ に属する族を取る。
+$p=0$ では関係式から $c=0$ であり、残る係数の $\lambda$ 重さは全て負である。
+従って正次数不変式はそこで零であり、$X_F$ では $p\ne0$ である。
+従って基底の近傍で $\mathrm{SL}_2$ により $p=(1,0)$ にできる。
+この条件を保つ群を使うと、一般点の係数は
+\[
+ f(x)=s^4a(x-r)^4,\qquad
+ g(x)=s^6b(x-r)^6,\qquad c=0
+\]
+と書ける。ここで $s$ はHodgeスケールである。
+$F$ の重さを $N>0$ とすれば $F=s^NF(q_{a,b})$ だから、$s$ は単元である。
+$a\ne0$ の場合は $f$ の $x^3$ 係数、$b\ne0$ の場合は $g$ の $x^5$ 係数から
+$r$ が付値環に属する。従って特殊点も同じ軌道に属する。
+これで閉性が従う。
+\end{proof}
+
+\begin{theorem}[境界の局所商]\label{csl:slice}
+$q_{a,b}$ の安定化群は
+\[
+ H_{q_{a,b}}=T\times\mu_d,\qquad
+ T=\{(\operatorname{diag}(t,t^{-1}),\lambda=t,k=1)\},
+\]
+であり、$d=2$ if $ab\ne0$、$d=6$ if $a=0$、$d=4$ if $b=0$ である。
+$T$ の $t=-1$ は係数空間全体に自明に作用するので、有効パラメータを $\tau=t^2$ とする。
+法表現は、重さ零の一方向、正の重さ1の三方向、負の重さ
+\begin{equation}\label{csl:e8-marks}
+ -(1,2,2,3,3,4,4,5,6)
+\end{equation}
+の九方向からなる。
+
+$b\ne0$ の場合は次の具体的なsliceを使える：
+\begin{equation}\label{csl:b-slice}
+ p=(1,0),\quad b_5=0,\quad b_6=b,\quad b_8=c^2.
+\end{equation}
+独立な座標と $(\tau,k)$ の重さは次の表の通りである。
+\begin{center}
+\begin{tabular}{c|c|c}
+座標&$\tau$ 重さ&$k$ 重さ\\ \hline
+$a_4-a$&$0$&$4$\\
+$a_5,b_7,c$&$1,1,1$&$4,6,3$\\
+$a_0,a_1,a_2,a_3$&$-4,-3,-2,-1$&$4,4,4,4$\\
+$b_0,b_1,b_2,b_3,b_4$&$-6,-5,-4,-3,-2$&$6,6,6,6,6$
+\end{tabular}
+\end{center}
+表の $k$ 重さは $\mu_d$ に制限して読む。
+$b=0$ の場合は $a_3=0,a_4=a$ を課すsliceを使い、重さ零の座標を $b_6$、
+負の座標を $a_0,a_1,a_2,b_0,\ldots,b_5$ に置き換える。
+それらの $\tau$ 重さはそれぞれ $-4,-3,-2$ と $-6,-5,-4,-3,-2,-1$、
+$k$ 重さはそれぞれ4と6である。
+
+$V_{a,b}$ をこの13次元法表現とすると、$\overline M_6$ の該当する点の
+\'etale局所模型は $V_{a,b}/\!/ (\Gm\times\mu_d)$ である。
+この同定は、$\overline M_7$ と $\overline M_8$ をそれぞれ
+$c=0$ と $c=a_5=0$ の不変式商に同時に対応させる。
+\end{theorem}
+\begin{proof}
+$p=(1,0)$ を固定し、$u=0,v=0$ の異なる二つの根を重複度とともに保つ行列は対角的である。
+$p$ の固定条件から $\lambda=t$、非零の $a,b$ の固定条件から
+$k^4a=a,k^6b=b$ を得る。これが表示した安定化群である。
+
+$X$ は $p\ne0$ で滑らかである。
+実際、$c^2-\mathfrak g(p)$ の係数 $b_j$ に関する微分の少なくとも一つは非零である。
+$q_{a,b}$ では接空間の $b_8$ 方向がこの方程式により消える。
+残る接方向の $T$ 重さは
+\[
+ \operatorname{wt}_t(a_i)=2i-8,\quad
+ \operatorname{wt}_t(b_j)=2j-12,\quad
+ \operatorname{wt}_t(p_u)=0,\quad
+ \operatorname{wt}_t(p_v)=2,\quad
+ \operatorname{wt}_t(c)=2.
+\]
+軌道の接空間は重さ $-2,2,0,0$ の四方向である。
+正の方向では $p_v$、負の方向では $b\ne0$ なら $b_5$、$a\ne0$ なら $a_3$ を除ける。
+零の方向は $p_u$ とHodgeスケールで除く。
+これで表と\eqref{csl:e8-marks}を得る。
+
+具体的には\eqref{csl:b-slice}が軌道に横断し、$b_5$ に対する平行移動の微分は $6b$、
+$b_6$ に対するHodgeスケールの微分は $6b$ で、ともに非零である。
+$a\ne0$ を使うsliceでは対応する微分が $4a$ となる。
+これらのsliceは安定化群で保たれ、表示した座標で線形な作用を持つ。
+補題\ref{csl:closed-orbit}を用いて、Lunaの\'etale slice定理と滑らかな場合の法表現への比較
+\cite[III, \S1, pp.~97--98]{Luna1973}を適用する。
+従って商の\'etale局所模型、特に完備局所環の同型を得る。
+
+最後に $c$ と $\mathfrak f(p)$ の零点条件は $H$ 不変であり、sliceでは正確に
+$c=0,a_5=0$ である。強\'etaleな比較と不変式関手の完全性により、
+二つのincidence閉部分の比較も同時に得る。
+定理\ref{coarse:bb-closed}を使えば、これらは $\overline M_7,\overline M_8$ そのものである。
+\end{proof}
+
+\begin{corollary}[一般の境界点のトーリック模型]\label{csl:toric}
+$ab\ne0$ とし、$\boldsymbol d=(1,2,2,3,3,4,4,5,6)$ と置く。
+境界曲線の局所座標を $z$ とすれば、$\overline M_6$ の局所模型は
+\begin{equation}\label{csl:toric-quotient}
+ \mathbb A^1_z\times
+ \left(\mathbb A^9_{\boldsymbol y}\oplus
+ \mathbb A^3_{A,B,C}\right)/\!/\Gm,
+ \qquad
+ \operatorname{wt}(\boldsymbol y)=-\boldsymbol d,\quad
+ \operatorname{wt}(A,B,C)=(1,1,2).
+\end{equation}
+ここで $A=a_5,B=b_7,C=c^2$ である。
+$\overline M_7$ は $C=0$、$\overline M_8$ は $A=C=0$ に対応する。
+特に $\overline M_8$ はこの境界点で滑らかである。
+この記述は $j=\infty$ の点にも適用できる。
+\end{corollary}
+\begin{proof}
+残る $\mu_2$ は $c$ の符号だけを変えるので、その不変式環は $C=c^2$ を使って書ける。
+これが正の重さを $(1,1,2)$ に変える。
+$A=C=0$ の商では $B$ の重さが1なので、
+$y_iB^{d_i}$ が九つの自由な生成元となる。
+零重さの $z$ と合わせて滑らかな10次元空間を得る。
+\end{proof}
+
+\begin{corollary}[境界では標準因子も $\Q$-Cartierでない]\label{csl:canonical}
+$\overline M_6$ と $\overline M_7$ は共通の境界曲線の全ての点で
+$\Q$-Gorensteinでない。
+$ab\ne0$ の点の局所 $\Q$ 因子類では
+\[
+ [K_{\overline M_6}]=13[\overline M_7],\qquad
+ [K_{\overline M_7}]=28[\overline M_8]
+\]
+であり、右辺はともに非零である。
+\end{corollary}
+\begin{proof}
+\eqref{csl:toric-quotient}とその $C=0$ のトーリック商では、正負の座標がそれぞれ
+少なくとも二つあるので、全ての座標超平面が異なるfacetに対応し、素因子を与える。
+各座標を除いた残りの重さの最大公約数は1なので、対応するrayは原始的である。
+トーリック因子の $\Q$-Cartier条件は、係数ベクトルが指標格子の有理数体への拡大に
+属すること、すなわち重さによる内積が零であることに等しい。
+一つのトーラスで割っているので、局所 $\Q$ 因子類群は階数一で、重さで計算できる。
+標準因子は座標因子の和の負号であり、$\sum d_i=30$ から
+\[
+ [K_{\overline M_6}]=30-(1+1+2)=26,\qquad
+ [K_{\overline M_7}]=30-(1+1)=28.
+\]
+$\overline M_7$ の類は $C$ の重さ2、$\overline M_8$ の $\overline M_7$ 内の類は
+$A$ の重さ1なので、表示した等式を得る。
+いずれも零でないため $\Q$-Cartierでない。
+特殊な $j$ 値の点で標準因子のある正の倍数がCartierなら、その近傍でもCartierであり、
+既に調べた一般の境界点と矛盾する。
+\end{proof}
+
+\begin{remark}[Hodge stackの境界で失われるCartier性]\label{csl:stack-boundary}
+ここで扱うのは、incidence環の全次数を保持したstacky Projの閉部分である。
+任意のコンパクト化された周期orbifoldとの同型を主張するものではない。
+Hodgeフレームを固定してLuna比較を行い、最後のHodge安定化群を残すと、
+その局所模型は
+\[
+ [\,V_{a,b}/\!/\Gm\,/\mu_d\,]
+\]
+となる。一般の境界点では $\mu_2$ が $c$ の符号だけを変え、$c=0$ 上では自明に作用する。
+従って $E_7$ のincidence stackはこの近傍でその粗空間上の $\mu_2$ gerbeである。
+一方、有限\'etale atlas $V_{a,b}/\!/\Gm$ 上でも、$c=0$ の被約因子の
+トーリック類は1であり、$\Q$-Cartierでない。
+同じことが $c=0$ 内の $a_5=0$ にも当てはまる。
+従って内部で証明したCartier flagを、このincidence stackの境界へCartier flagとして
+延長することはできない。全次数の保型形式環の境界での制限全射性とは別の主張である。
+\end{remark}
+
+\subsection{第一例外因子と正のGIT chamber}
+
+$V_7=(c=0)\subset V_{a,b}$ とし、$V_7^+$ を $(a_5,b_7)\ne(0,0)$ の開集合とする。
+以下の商は $\Gm$ に関して正のcharacterのGIT商を取り、さらに $\mu_d$ で割ることを意味する。
+
+\begin{proposition}[第一例外因子の局所収縮模型]\label{csl:positive-phase}
+$\Delta_7\to\overline M_7$ の境界fiberの近傍は、\'etale局所的に
+\begin{equation}\label{csl:phase-map}
+ V_7^+/(\Gm\times\mu_d)\longrightarrow V_7/\!/(\Gm\times\mu_d)
+\end{equation}
+に同型である。
+特に $ab\ne0$ の場合、境界方向の滑らかな一変数を除いた源は
+\[
+ \operatorname{Tot}\!\left(
+ \bigoplus_{d_i\in\boldsymbol d}\mathcal O_{\mathbb P^1}(-d_i)
+ \right)
+\]
+であり、零切断 $\mathbb P^1$ を一点へ収縮する。
+\end{proposition}
+\begin{proof}
+非零の斉次不変式のchartに制限し、係数incidence
+$c=b_8=0,p=(1,0)$ を考える。
+marked fiberが最小である条件は $(a_5,b_7)\ne(0,0)$ である。
+この開集合の係数商を二つの正確なsliceで記述する。
+$a_5\ne0$ では $a_5=1,a_4=0$ に正規化でき、$P_7$ の係数模型を得る。
+平行移動による $a_4$ の変化は $5a_5r$ なので、この正規化は一意である。
+$b_7\ne0$ では $b_7=1,b_6=0$ に正規化でき、平行移動の対応する係数は $7b_7r$ である。
+後者では $\alpha=a_5$ と十一個の $E_8$ 係数 $e_d$ が残り、
+Hodge重さは $(-2,d)$ となる。
+共通の自明な $\mu_2$ を粗空間で除くと重さは $(-1,d/2)$ であり、
+その粗商
+\[
+ \bigl((\mathbb A^{11}_{e_d}\setminus\{0\})\times
+ \mathbb A^1_\alpha\bigr)/\Gm
+\]
+は $P_7$ の点 $o$ のweighted blowupの標準模型である。
+これは重み付き射影stack上の $\mathcal O(-1)$ の全空間の粗空間であり、
+粗重み付き射影空間上の通常の線束を意味しない。
+二つのchartの遷移は同じ平行移動と係数の規格化で与えられ、
+定理\ref{curve:two-step}の $\lambda=0$ の遷移と一致する。
+従って命題\ref{curve:first-exceptional-qfactorial}の $\Delta_7$ と同定される。
+非零不変式のchartに制限しているので、後者で全ての $e_d$ が零になるnullconeは含まれない。
+
+このmarked-minimal条件は群作用で不変であり、Luna sliceへの逆像は正確に $V_7^+$ である。
+強\'etaleな比較をこの開集合に制限して商を取ると\eqref{csl:phase-map}を得る。
+$ab\ne0$ の場合、$\mu_2$ は $V_7$ 全体に自明に作用する。
+二つの正の座標の重さが1なので、残る九つの負の座標は
+表示した負の線束の直和を与える。
+\end{proof}
+
+\begin{theorem}[第一例外因子のscheme fiberの一般点]\label{csl:scheme-fiber}
+$f_7:\Delta_7\to\overline M_7$ とする。
+$ab\ne0$ の境界点、従って $j=\infty$ の点も含めて、$f_7$ のscheme fiberは
+被約な $\mathbb P^1$ である。
+$j=0,1728$ では、被約fiberの一般点でのArtin局所環は、剰余体の有限separable拡大の後に
+それぞれ
+\begin{equation}\label{csl:fiber-artin}
+ \begin{array}{c|c|c}
+ j&\text{一般点の局所環}&\text{長さ}\\ \hline
+ 0&K[z,y]/(z^3,zy,y^2)&4\\
+ 1728&K[z]/(z^2)&2
+ \end{array}
+\end{equation}
+となる。ここで $K$ はその一般点の剰余体の有限拡大である。
+$j=0$ の $y$ は境界の非最小係数曲面に接しない冪零方向である。
+\end{theorem}
+\begin{proof}
+一般の場合、正の座標の一つを1にすると、不変単項式
+$y_i a_5^{d_i}$ または $y_i b_7^{d_i}$ が負の全座標をfiberのidealに含める。
+零重さの境界座標も零になるため、fiberは被約な零切断である。
+
+$j=0$ では $b\ne0,a=0$ のsliceを使い、$c=0$ 上で自明な $\mu_2$ を除く。
+残る $\mu_3$ の生成元を選び直すと、$a_i$ は全て重さ1、$b_j$ は全て重さ0である。
+一般のfiber点では $b_7=1$ とでき、$x=a_5/b_7$ は単元である。
+$\mu_3$ はこの開集合で自由に作用するので、有限\'etale被覆の後にこのchartで計算できる。
+零重さの変数を $z=a_4$ とする。
+負の $b_j$ は $b_jb_7^{d_j}$ によってfiberのidealに入り、
+負の $a_i$ で $d_i\ge2$ のものは $a_i a_5^2b_7^{d_i-2}$ によって入る。
+残る変数 $y=a_3$ はトーラス重さ $-1$、$\mu_3$ 重さ1である。
+この二変数へのfiber idealの像は正確に
+\[
+ (z^3,zy,y^2)
+\]
+である。実際、$z^3$、$zya_5$、$y^2a_5b_7$ は不変式であり、
+$a_5,b_7$ はこのchartで単元である。
+逆に $z,z^2,y$ を単独で含む不変式はない。
+$y$ を線形に含む不変単項式に使える正の因子は一つだけなので、
+$\mu_3$ 重さを打ち消すには $z$ も必要になる。
+従って商の基底は $1,z,z^2,y$ である。
+
+$j=1728$ では $a\ne0,b=0$ のsliceを使う。
+残る有効な $\mu_2$ は $b_j$ に符号、$a_i$ に自明に作用する。
+一般のfiber点で $a_5=1$、$x=b_7/a_5$ を単元とする。
+負の $a_i$ は直ちに消え、負の $b_j$ は
+$b_jb_7a_5^{d_j-1}$ によって消える。全ての $d_j$ は1以上である。
+零重さの $z=b_6$ には $z^2$ の条件だけが残るので、長さ2を得る。
+\end{proof}
+
+\begin{corollary}[$h$ のfiberの一般重複度]\label{csl:h-generic-fiber}
+$h:W_2\to\overline B$ が収縮する各曲線の一般点では、そのscheme fiberの
+Artin局所環は定理\ref{csl:scheme-fiber}の制限射のものと一致する。
+従って一般重複度は、$j\notin\{0,1728\}$ で1、$j=0$ で4、$j=1728$ で2である。
+この主張は各fiberの全ての閉点で被約性や埋め込み成分を決定するものではない。
+\end{corollary}
+\begin{proof}
+被約fiberの一般点では $a_5,b_7$ の両方を非零にできる。
+$a_5=1$ の $P_7$ 模型では $b_7$ はweight-one座標の非零定数倍であるから、
+第一段階のweighted blowupのweight-one chartを使える。
+このchartでは $\lambda=v_2$ であり、$\Delta_7=(\lambda=0)$ である。
+第二段階の中心は $\lambda$ を座標とする曲線なので、$\lambda$ は変更の後も
+$\rho_2^*v_2$ であり、$\Delta_7$ をscheme-theoretically切り出す。
+$h$ の該当する標的点は $W_{14}$ 上の $p$ に写るため、$v_2$ の引き戻しは
+$h$ のfiberのidealに属する。従って一般点ではこのfiberは
+$\Delta_7$ 内にscheme-theoretically含まれる。
+$\overline D_7\cong\overline M_7$ が $\overline B$ の閉部分であることから、
+そのfiberは $f_7$ のfiberと一致する。
+\end{proof}
+
+\begin{remark}[制限射とambient fiberの違い]\label{csl:fiber-scope}
+境界の非最小係数曲面上では、$j=0$ のfiberの一般重複度は3である。
+\eqref{csl:fiber-artin}で $y=0$ を課すと $K[z]/(z^3)$ となり、この値を回復する。
+従って曲面への制限だけからambientな $\Delta_7$ のfiberの重複度を結論してはいけない。
+系\ref{csl:h-generic-fiber}は $h$ のfiberの一般点では $\Delta_7$ の法方向も
+scheme-theoretically消えることを示す。
+ただしweight-one座標が零になる閉点を含めた法方向の冪零構造、
+特殊fiberの全ての閉点での埋め込み成分、実際の $\pi$ 境界fiberの正規性は、
+本節の一般点のArtin環からは従わない。
+\end{remark}

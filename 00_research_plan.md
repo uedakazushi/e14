@@ -1,6 +1,6 @@
 # U⊕E6 偏極K3曲面の保型形式環：研究方針
 
-2026-11-28 / v1.35
+2026-11-29 / v1.36
 
 ## 1. 研究固有の目標と現在の重点
 
@@ -31,9 +31,10 @@
 | 有理型環とweighted blowup | H6に極を許す環はLooijengaの既知の13変数多項式環T。t1 chartの一点pのstacky weighted blowup（重み2,6,8,10,12,14,16,18,20,22,26,30）の開部分を、Rのstacky Projのn≠0部分と同定。正則環への線形系にはP(1,3)型の基底曲線がある。 | `loo:polynomial-ring`, `loo:weighted-blowup`, `loo:base-curve` |
 | 粗空間とBBコンパクト化 | M8⊂M7⊂M6はBB境界まで閉埋め込み。還元群のincidence商の正規性とYu–Zhengの有限延長を使用。三者は有理・有理特異点を持ち、被約境界は共通のP¹。内部はQ-factorialだがμ4周期点ではCartier指数2、codim2 idealは13最小生成元。 | `coarse:bb-closed`, `coarse:cusps`, `var:rational-singularities`, `var:mu4-counterexample` |
 | 全内部と射影的な双有理グラフ | pure-bidegree invariantのloweringから全最小E8を覆うplinth sliceを構成。内部グラフはCartier flagの(2,3) filtrationの変更の粗空間。両方向の不定集合はBB8とC。全グラフの二因子はBB7とBB8×C。W側の全被約fiberはpでBB7、Cの他の点でBB8、C外で一点。 | `e8global:interior-graph`, `e8global:compactified-divisors`, `e8global:global-indeterminacy` |
-| 二段階の大域的解消射 | pのE7重みのpoint blowup、Cのstrict transformのE8重みのcurve blowupから正規射影的W2を構成。正則形式の高い共通次数からμ:W2→BB6とprojective small birational h:W2→全グラフを得る。第二例外因子はBB8×Cへ同型、第一例外因子はBB7へ非自明に収縮する。hはQ-factorializationで、グラフ自体は非Q-factorial。 | `curve:global-candidate`, `e8global:projective-resolution`, `e8global:second-exceptional-isomorphism`, `e8global:global-reduced-fibers`, `e8global:qfactorialization`, `bdry:two-step-obstruction` |
+| 二段階の大域的解消射と例外曲面 | pのE7重みとC1のE8重みの二段階変更W2から、全グラフへのprojective small Q-factorialization hを構成。例外集合はS7=Nor Bl_(r³,b²)P(1,2,3)で、全境界点へ被約P¹を収縮する。一般収縮曲線でK_W2·F=29、全グラフは非Q-Gorenstein。 | `e8global:projective-resolution`, `e8global:qfactorialization`, `e7bd:section` |
 | 端点とscheme fiber | qの粗局所模型はA⁶×(A⁶/μ3)、Cのidealは61最小生成元。内部graphの被約fiberはpでM7、他でM8。一般E8上の横断scheme fiberの長さはC一般点で2、qで3。p近傍は二段階の厳密多項式座標で記述。 | `curve:q-ideal`, `curve:two-step`, `curve:fiber-thickness` |
-| 境界の因子と三次元多様体 | 一般一次元cuspでE6の二鏡のQ-Cartier比は1:27、E7では1:57。BB6・BB7は非Q-factorial、BB8はWPS。W内の境界三次元多様体の正規化はP(1,3,4,6)、境界graphはNor Bl_(a³,b²)。一般cuspの曲面比較はP(1,1,2)の(1,3)変更とP(1,2,3)への収縮。 | `bdry:qcartier-ratio`, `bdry:e7-nonqfactorial`, `bdry:threefold-normalization`, `bdry:cusp-surfaces` |
+| 境界の正規化と全cusp fiber | 鏡のQ-Cartier比はE6で1:27、E7で1:57。全グラフの被約境界逆像の正規化はJ14=Nor Bl_(a³,b²)P(1,3,4,6)。全cusp fiberは既約曲面で、正規化は一般およびj∞でP(1,2,3)、j0でP(1,1,2)、j1728でP(1,3,4)。J14上の多重度は3・2。 | `bdry:qcartier-ratio`, `bdry:e7-nonqfactorial`, `cusp:boundary-normalization`, `cusp:fibers`, `cusp:multiplicities` |
+| 境界の局所商とscheme fiber | 閉軌道とLuna sliceから負重み(1,2,2,3,3,4,4,5,6)、E6/E7/E8の正方向3/2/1を求める。BB6・BB7は境界で非Q-Gorenstein。Δ7→BB7とhのj0 fiberは一般横断長さ4、j1728では2であり、S7上の多重度3とは区別する。 | `csl:section` |
 | 周期比較 | 適合small cone、相対Weierstrass回復、H2/H6の同変比較、Hartogs延長によって `R≅A(Γ)`。stable/fullとHodge lineを区別する。 | `per:ring-comparison`, `bor:projective-groups` |
 | 生成元と全有限表示 | Rは232元・最大51、Aは153元・最大54、MはA上103元・最大51で最小生成。全関係上界はR168、A166、M171、J=q5Mでは184。整数行列式で全核を指定する。 | `odd:minimal-generators-and-relation-bounds`, `inv:source-border-determinants`, `odd:source-module-determinants` |
 | 全生成の計算的入力 | 偶数395成分87128次元、奇数297成分80282次元の全有限判定を保存証明書で認証。構造上界136/135と既知58以下の非分解性を合わせる。低奇数の評価像1211と実商1232次元は同一視しない。 | `inv:direct-even-generation-certified`, `odd:direct-generation-certified` |
@@ -47,21 +48,21 @@
 
 ## 3. 優先順位と具体的な着手方法
 
-### 優先1：境界収縮の例外集合とstackの共通模型
+### 優先1：境界fiberの実際の局所環とstackの共通模型
 
-`e8_global_modification.tex`、`curve_endpoint_models.tex`、`boundary_modifications.tex` を先に読む。全最小E8点のplinth slice、全modular interiorのグラフ、両方向の不定集合、境界までの二因子、射影的な二段階変更W2と全グラフのprojective small Q-factorialization hは証明済みであり、W側の全被約fiberも境界を含めて決定した。元の「局所変更を特殊E8点へ貼る」課題は解決した。今は、存在を得たhの非自明な境界収縮を明示することを中心に置く。
+`e7_boundary_contraction.tex`、`cusp_fibers.tex`、`cusp_local_models.tex` を先に読み、構成の入力には `e8_global_modification.tex`、`curve_endpoint_models.tex`、`boundary_modifications.tex` を参照する。全最小E8点の内部比較、二段階W2とh、全例外集合S7、hの全被約収縮fiber、BB側の全cusp fiberの次元・既約性・正規化まで得られた。元の「境界収縮の存在と台を決める」課題は解決した。次は有限全単射な正規化と実際のscheme構造の差を明らかにする。
 
-第一例外因子Δ7はE7の有理型重み付き射影空間の一点weighted blowupであり、h|Δ7はBB7へ写る。Δ7はQ-factorial、BB7は一般cuspで非Q-factorialなので、正次元fiberが必ず存在する。hの非同型部分はΔ7内に限られる。一方、第二例外因子Δ8はBB8×Cへ同型に写る。この区別を出発点とし、Δ7内の非最小係数と境界三次元多様体B14の正規化P(1,3,4,6)を使って、被収縮部分・scheme fiber・二因子との交叉を求める。一般cuspのP(1,1,2)とP(1,2,3)を結ぶ曲面計算は入力として利用できるが、十二次元ambient graph全体の同定を代用しない。
+最優先は、Z∂=(π⁻¹BB境界)_redの正規化n:J14→Z∂が同型かを判定することである。nはCの外と例外曲線の被約部分上では同型だが、これだけでは正規性を保証しない。とくにBB境界×p近傍で、係数sliceからhの像の局所環を求め、J14のtorus表示と比較する。Lunaのトーラス商とΔ7のpositive phaseが使える。必要なら導手を計算し、全グラフの正規性から高余次元の境界部分の正規性を推定しない。
 
-次に特別なj値と零次元cuspを調べる。既知の共通BB境界P¹と不定曲線C≅P¹は異なる曲線であり、同一視しない。境界のQ-Cartier条件はE6で1:27、E7で1:57である。二段階W2を全グラフと同型とする方法はこの非Q-factorial性で排除されるため、収縮を含む模型として進める。
+次にh:W2→全グラフとπ:全グラフ→BB6のscheme fiberを計算する。Δ7→BB7については、j0の一般横断Artin代数C[z,y]/(z³,zy,y²)の長さ4とj1728の長さ2を得た。S7→P¹とJ14→P¹の多重度3・2、W側の内部横断長さ2・3とは別の射である。一般の収縮点では第一weight-one chartのv2=λがΔ7の法方向を切るので、hの一般横断長さも同じ1・4・2となる（`csl:h-generic-fiber`）。次はweight-one座標が零になる閉点の局所idealと、πのscheme fiberを求める。零次元cusp j∞も係数Luna模型では含まれるが、算術的なtoroidal境界stackを同定したとは扱わない。
 
-stack側では、内部のCartier flagと法線重み(2,3)を保持し、Hodge frameによる相対coarse化とroot・canonical操作を追跡する。P(2,3)→P(1,3)はpのroot2で、積への射にkernel inertiaがある。coarse graphとstacky weighted blowupを同一視せず、境界stackの埋め込み・慣性、base ideal全体の非被約構造、全次数のrestriction全射性は独立した課題とする。
+stack側では、内部のCartier flagと法線重み(2,3)、Hodge frameの相対coarse化、root・canonical操作を保持する。境界ではGm安定化群を持つ係数Artin商と、Hodgeの有限慣性を持つstacky Projを区別する。compactified flagのCartier性は内部から延長できず、全次数のrestriction全射性も独立に確認する。P(1,3,6)≅P(1,1,2)というcoarse同型や、P(2,3)→P(1,3)の粗同型からstackの同型を推論しない。
 
-一般入力はBaily–Borel・Milne・Geraschenko–Satriano・Looijenga・Yu–Zheng・Boutot/Grebである。具体的構成の新規性は未確認。checkerは整数格子・有限群・多項式恒等式を検算するもので、Torelli・代数化・GITの一般理論や全グラフの正規性の機械証明ではない。
+一般入力はBaily–Borel・Milne・Geraschenko–Satriano・Looijenga・Yu–Zheng・Boutot/Greb・Lunaである。具体的構成の新規性は未確認。新しい局所式と重みの検算は一般定理や全グラフの形式証明とは区別する。K_W2·F=29から全グラフが非Q-Gorensteinとなるため、対象のQ-Cartier性を確認せずにcrepant性を論じない。
 
 ### 優先2：公表稿の確認
 
-序論の六つの定理から証明へ進み、群と重さ、外部定理の仮定、証明書の対象範囲を照合する。非多項式性はShvartsman–Vinberg・Wang、neat群やSiegelの非CM例はTsuyumine、共変式のCM判定はVan den Berghの既知結果として扱う。Nagano–UedaのU偏極、Hashimoto–UedaのU⊕E8偏極との方法上の関係を明示し、本格子の具体的な結果の先行性は別に確認する。編集・計算・公表承認を混同しない。
+序論の七つの定理から証明へ進み、群と重さ、外部定理の仮定、証明書の対象範囲を照合する。非多項式性はShvartsman–Vinberg・Wang、neat群やSiegelの非CM例はTsuyumine、共変式のCM判定はVan den Berghの既知結果として扱う。Nagano–UedaのU偏極、Hashimoto–UedaのU⊕E8偏極との方法上の関係を明示し、本格子の具体的な結果の先行性は別に確認する。編集・計算・公表承認を混同しない。
 
 原稿の構成は [papers/README.md](papers/README.md)、実行手順は [scripts/README.md](scripts/README.md)、最新の点検と未実施事項は [研究ノート第5節](notes/research_notes.md#5-計算組版の確認範囲) を参照する。公表稿に作業日誌や全コマンド一覧を追加せず、本文には必要な証明と再現資産への参照を置く。
 
