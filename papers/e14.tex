@@ -1,7 +1,7 @@
-% 日本語LuaLaTeX現行稿。2026-11-28 / v0.34
+% 日本語LuaLaTeX現行稿。2026-11-28 / v0.35
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
 \usepackage[margin=24mm]{geometry}
 \usepackage{booktabs,longtable,array}
 \usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
@@ -38,9 +38,9 @@
 \newcommand{\Ga}{\mathbb G_a}
 \newcommand{\GammaS}{\widetilde{\mathrm O}^{+}(Q)}
 \newcommand{\GammaO}{\mathrm O^{+}(Q)}
-\title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の保型形式環と判別形式}
+\title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の保型形式環・判別形式とmodular stacks}
 \author{Kenji Hashimoto \and Kazushi Ueda}
-\date{2026年11月28日\quad v0.34（公表準備稿）}
+\date{2026年11月28日\quad v0.35（公表準備稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -58,7 +58,13 @@ Cohen--Macaulayでないのは $r=1,3$ の場合に限られる。
 determinant指標を含む環についても、全Veronese部分環の
 Cohen--Macaulay性とGorenstein性を決定する。
 境界の正規化・導手、純八次部分の完全表示、固定係数次数の加群を具体的な応用として扱う。
-全環の最小関係表の展開と保型形式の絶対規格化は、得られた有限表示とは別の課題として残る。
+さらに周期orbifoldの代数化と、Hodge線束の安定化群を残すstacky Projへの射を記述する。
+$U\perp E_7(-1)$、$U\perp E_8(-1)$ の周期部分stackは、
+orbifold側とstacky Proj側で異なる慣性と埋め込みを持つ。
+Looijengaの有理型多項式環と比較し、$E_7$ 因子の一般点を含む
+開集合において重み付きblowupを明示する。
+大域的なstackの双有理比較、全環の最小関係表の展開、
+保型形式の絶対規格化は、それぞれ残る課題である。
 \end{abstract}
 
 \tableofcontents
@@ -207,6 +213,50 @@ Gorensteinであることは $r\in\{2,4,6,12\}$ と同値である。
 $\mathcal A$ の二つの欠損は内部次数の順序により導来圏で分裂する。
 この追加の議論から、斉次なパラメータに限らずBuchsbaum性が従う。
 
+\subsection{modular stacksと隣接する周期部分空間}
+周期orbifoldを $\mathscr X_6=[\D/\Gamma]$ と書き、
+自明指標環のstacky ProjをBaily--Borel内部へ制限したものを $\mathscr Y_6$ とする。
+この二つは同一のstackではない。
+\begin{theorem}[周期stack、Hodge線束、格子の増大]
+\label{intro:modular-stacks}
+$\mathscr X_6$ は滑らかなseparated代数的Deligne--Mumford stackの解析化である。
+自然な射 $q:\mathscr X_6\to\mathscr Y_6$ は、各点の安定化群のうち
+Hodge線束に自明に作用する部分を除くrelative coarse space morphismである。
+$H_2$ の一般点の $\mu_2$ は除かれ、$H_6$ の一般点の $\mu_2$ は保たれる。
+
+$P_j=U\perp E_j(-1)$ の周期stackを $\mathscr X_j$ とすると、
+$H_6$ の被約像の正規化は $\mathscr X_7$ であり、
+その被約特異部分は滑らかな閉部分stack
+$\mathscr Z_8\simeq\mathscr X_8\times BS_3$ である。
+一方、Hodge線束によるrelative coarse spaceを取った後には
+\[
+ \mathscr Y_8\lhook\joinrel\longrightarrow
+ \mathscr Y_7\lhook\joinrel\longrightarrow\mathscr Y_6
+\]
+はそれぞれCartier因子の閉埋め込みとなり、合成は余次元二のregular immersionである。
+全ての主張はmodular interiorに関するものである。
+\end{theorem}
+代数化は既知のBaily--Borel理論と有限levelによる商から従う。
+保型形式環との比較は命題\ref{stk:relative-coarse}、
+根stackとcanonical stackによる再構成は系\ref{stk:reconstruction}に記す。
+格子の増大の群論と閉部分stackの証明は、
+定理\ref{stk:e-strata-theorem}と命題\ref{stk:enhancement-closed}にある。
+特に $E_8$ の一般点の法線では $S_3\times\mu_2$ が作用し、
+Hodge線束のkernelである $S_3$ の商の座標は次数2,3の $u,v$ となる。
+$H_2$ の像は $4u^3+27v^2=0$、$H_6$ の像は $v=0$ である。
+
+Looijengaの既知の有理型保型形式環は本稿の多項式環 $T$ と一致し、
+その重さは
+\[
+ 1,4,6,7,9,10,12,13,15,16,18,21,24
+\]
+である。
+定理\ref{loo:weighted-blowup}では、$t_1\ne0$ chartの原点における
+重さ $(2,6,8,10,12,14,16,18,20,22,26,30)$ のstacky weighted blowupの開部分が、
+$E_7$ 因子の一般点を含む $\mathscr P(R)$ の開集合と同型であることを証明する。
+全体の比較には $\mathbb P(1,3)$ 型の基底曲線と $E_8$ locus、
+Baily--Borel境界の処理が残る。これらの具体的な記述の新規性は未確認である。
+
 \subsection{補助結果と構成}
 主結果を具体的な計算に利用するため、境界の部分環・正規化・導手も記述する。
 特に $q=q_5\in M$ に対して
@@ -223,8 +273,10 @@ $\mathcal A$ の二つの欠損は内部次数の順序により導来圏で分�
 これらの証明と計算入力を本文後半にまとめる。
 
 本稿は、周期比較、係数代数、判別式と環の構造、具体的な部分表示の順に構成する。
-まず第\ref{grp:section}--\ref{sec:periods}節で群と幾何学を定める。
-第\ref{inv:section}節から係数代数を構成し、境界模型、Hilbert級数、
+まず第\ref{grp:section}--\ref{sec:periods}節で群と幾何学を定め、
+第\ref{stk:section}--\ref{stk:e-strata}節で二つのmodular stackと格子の増大を比較する。
+第\ref{inv:section}節で係数代数を構成し、
+第\ref{loo:section}節で有理型環とweighted blowupを比較した後、境界模型、Hilbert級数、
 零錐と有限商の認証を扱う。
 第\ref{bor:section}節でBorcherds積、第\ref{can:section}節で標準加群と奇偶被覆を調べ、
 第\ref{inv:source-presentation}節で全関係の行列式表示を与える。
@@ -297,10 +349,27 @@ Buchsbaumのパラメータ欠損による特徴付けは既知であり
 局所コホモロジーとVeroneseの具体的な同定を扱う。
 比較する群・格子と文献の適用範囲は後節で詳述する。
 
+modular stackの代数化はBaily--Borel \cite{BailyBorel1966}と
+automorphic bundleの代数性 \cite{Milne1990Canonical}の既知の帰結である。
+Hodge線束が見ている巡回安定化群とweighted projective stackの関係は
+Abramovich--Hassett \cite{AbramovichHassett2011}の枠組みに属し、
+rootとcanonical stackからの再構成にはGeraschenko--Satriano
+\cite[Theorem 1]{GeraschenkoSatriano2017}を適用する。
+Hashimoto--Ueda \cite[Theorem 1.1]{MR4356167}のorbifold比較は余次元一での同型であり、
+root stackだけでは鏡の交点の全慣性を回復しないという同論文の留保を保持する。
+Looijenga \cite[Section 10]{Looijenga2003Arrangements}の多項式環は
+$E_6$ の場合には $H_6$ に極を許す環であり、本稿の全正則環とは異なる。
+本稿ではその既知の環を係数sliceと同定し、局所weighted blowupを
+十二個の座標恒等式で記述する。多項式性自体を新しい結果とは主張しない。
+
+
 \input{sections/groups}
 \input{sections/geometry}
 \input{sections/periods}
+\input{sections/modular_stacks}
+\input{sections/modular_strata}
 \input{sections/invariants}
+\input{sections/meromorphic_models}
 \input{sections/plucker_models}
 \input{sections/boundary_models}
 \input{sections/hilbert_boundary}
@@ -316,7 +385,17 @@ Buchsbaumのパラメータ欠損による特徴付けは既知であり
 \section{残る問題}
 \label{sec:remaining}
 自明指標環の最小生成族と全関係の行列式表示は得られた。
-ここでは、それをさらに利用しやすくする三つの問題を挙げる。
+ここでは、modular stackの比較を完成する問題と、有限表示をさらに利用しやすくする問題を挙げる。
+
+
+\paragraph{境界までのstackの比較。}
+modular interiorにおける $\mathscr Y_8\subset\mathscr Y_7\subset\mathscr Y_6$ と、
+$E_7$ 因子の一般点を含むweighted blowupは得られた。
+しかし $\Proj R$、$\Proj T$ の全域を一回のweighted blowupで結ぶとは主張していない。
+命題\ref{loo:base-curve}の基底曲線とrank二の $E_8$ arrangementを結び付け、
+Looijengaの共通変更を具体的な中心・重み・収縮として記述することが次の課題である。
+特にBaily--Borel境界の自己交差・慣性と、制限写像
+$A(\Gamma_6)\to A(\Gamma_7)\to A(\Gamma_8)$ の境界での像を別に調べる必要がある。
 
 \paragraph{疎な関係式と最小自由分解。}
 定理\ref{inv:source-border-determinants}の表示は全核を指定するが、

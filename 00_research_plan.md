@@ -1,20 +1,22 @@
 # U⊕E6 偏極K3曲面の保型形式環：研究方針
 
-2026-11-28 / v1.32
+2026-11-28 / v1.33
 
 ## 1. 研究固有の目標と現在の重点
 
 `P=U⊕E6(-1)`、`Q=P^⊥=2U⊕E8(-1)⊕A2(-1)`、`Γ=Õ⁺(Q)` とする。二つの中心目標は、自明指標環 `R=A(Γ)` の具体的な有限表示と、係数判別式のBorcherds積表示である。偶数部分 `A`、奇数部分 `M`、determinant指標を含む全環 `𝒜` を区別する。
 
-現在の重点は、得られた結果を共著者と読者が検証できる公表稿にすることである。最小232元の全生成、整数行列式による全関係の指定、判別式の非零定数倍までの同定は原稿の定理として得られている。混合関係の疎な全係数展開・最小化、det部分の最小表示、Fourier絶対規格化は残る。これらの追加計算と、既存定理の公表準備を区別する。
+現在の重点は、周期orbifold・正則保型形式環のstacky Proj・Looijengaの有理型多項式環の比較を、格子増大と具体的な双有理模型で完成することである。既存の有限表示と判別式の成果は保持し、共著者と読者が検証できる公表稿として整える。最小232元の全生成、整数行列式による全関係の指定、判別式の非零定数倍までの同定は原稿の定理として得られている。混合関係の疎な全係数展開・最小化、det部分の最小表示、Fourier絶対規格化は残る。これらの追加計算と、既存定理の公表準備を区別する。
 
-著者は Kenji Hashimoto、Kazushi Ueda。主原稿は本文を持つ [papers/e14.tex](papers/e14.tex) であり、一つの論文として維持する。証明・具体例を保持し、序論では係数表示・判別式・局所コホモロジーの三主題を先に示す。具体的構成の新規性と共著者の公表承認は未確定である。人間による数学的主張・証明・計算結果・引用文献の最終チェックは未実施であり、主原稿のAI statementに明記する。
+著者は Kenji Hashimoto、Kazushi Ueda。主原稿は本文を持つ [papers/e14.tex](papers/e14.tex) であり、一つの論文として維持する。証明・具体例を保持し、序論では係数表示・判別式・局所コホモロジーに加え、二種類のmodular stackとE7/E8部分stackの関係を示す。具体的構成の新規性と共著者の公表承認は未確定である。人間による数学的主張・証明・計算結果・引用文献の最終チェックは未実施であり、主原稿のAI statementに明記する。
 
 ### 達成基準
 
 - 群、Hodge重さ、指標、二つの被覆を固定した正確な主定理と十分な証明。
 - 全生成性の有限帰着と計算証明書、関係イデアルの完全性の数学的証明。
 - 判別因子の支持・重複度・Borcherds入力と、規格化の未決定部分の区別。
+- 周期orbifoldの代数化、Hodge線束による相対coarse化、E7/E8部分の群・慣性・正規化を含む正確な比較。
+- Looijengaの有理型多項式環の群・極・重みの固定、weighted blowupの成立する開集合と大域的未解決箇所の区別。
 - 先行研究の仮定と参照版を確認したIntroduction、再開・再検算できる軽量な現行資料。
 
 ## 2. 到達点と保証の種類
@@ -23,6 +25,9 @@
 
 | 対象 | 現在の結論 | 主稿の定理・命題ラベル |
 | --- | --- | --- |
+| 周期orbifoldとstacky Proj | [D/Γ]をneat levelから滑らかなseparated DM stackとして代数化。modular interior上のqはdual Hodge frameの相対coarse射で、Hodge characterのkernelを除く。H2のμ2は消え、H6のμ2は残る。rootとcanonical stackで回復できる。 | `stk:algebraicity`, `stk:relative-coarse`, `stk:reconstruction` |
+| E7/E8部分stack | orbifold上H6の正規化はX7、Sing_red(H6)=X8×BS3は滑らかな余次元2の閉stack。X8からの射は次数6、X7上の逆像はX8×Bμ2で次数3。相対coarse後はY8⊂Y7⊂Y6がCartier因子の列で、合成は余次元2 regular immersion。境界は含まない。 | `stk:e-strata-theorem`, `stk:e-normal-bundle`, `stk:enhancement-closed` |
+| 有理型環とweighted blowup | H6に極を許す環はLooijengaの既知の13変数多項式環T。t1 chartの一点pのstacky weighted blowup（重み2,6,8,10,12,14,16,18,20,22,26,30）の開部分を、Rのstacky Projのn≠0部分と同定。正則環への線形系にはP(1,3)型の基底曲線がある。 | `loo:polynomial-ring`, `loo:weighted-blowup`, `loo:base-curve` |
 | 周期比較 | 適合small cone、相対Weierstrass回復、H2/H6の同変比較、Hartogs延長によって `R≅A(Γ)`。stable/fullとHodge lineを区別する。 | `per:ring-comparison`, `bor:projective-groups` |
 | 生成元と全有限表示 | Rは232元・最大51、Aは153元・最大54、MはA上103元・最大51で最小生成。全関係上界はR168、A166、M171、J=q5Mでは184。整数行列式で全核を指定する。 | `odd:minimal-generators-and-relation-bounds`, `inv:source-border-determinants`, `odd:source-module-determinants` |
 | 全生成の計算的入力 | 偶数395成分87128次元、奇数297成分80282次元の全有限判定を保存証明書で認証。構造上界136/135と既知58以下の非分解性を合わせる。低奇数の評価像1211と実商1232次元は同一視しない。 | `inv:direct-even-generation-certified`, `odd:direct-generation-certified` |
@@ -36,19 +41,27 @@
 
 ## 3. 優先順位と具体的な着手方法
 
-### 優先1：公表稿の確認
+### 優先1：E8と基底曲線を含む大域的な比較
 
-序論の三つの主定理から証明へ進み、群と重さ、外部定理の仮定、証明書の対象範囲を照合する。非多項式性はShvartsman–Vinberg・Wang、neat群やSiegelの非CM例はTsuyumine、共変式のCM判定はVan den Berghの既知結果として扱う。Nagano–UedaのU偏極、Hashimoto–UedaのU⊕E8偏極との方法上の関係を明示し、本格子の具体的な結果の先行性は別に確認する。編集・計算・公表承認を混同しない。
+`modular_stacks.tex`、`modular_strata.tex`、`meromorphic_models.tex` を順に読む。interiorの代数化・相対coarse化とY8⊂Y7⊂Y6は証明済みである。局所weighted blowupは `v_d=z^d s_d`、`R_n=S_n` の開集合で確定した。次は `inv:boundary-surface-image` のρ(T)=C[A,AB,B²,B³]、ρ(R_+)=0を使い、基底曲線C≅P(1,3)とE8 rank二arrangementの対応を調べる。
+
+具体的には、c=a5=0,b7≠0のE8 sliceで正則環とTの双有理写像を計算し、Cの一般点とp=[1:0]での付値・idealを特定する。Looijengaの共通変更を、境界上の変更→arrangement blowup→収縮として追い、必要なweighted centerを決める。単独point blowupが全体を与えるとは仮定しない。最後にBaily–Borel cuspの写像と慣性を検査する。Y7/Y8のinterior閉埋め込みから境界の閉埋め込みや全次数付き環の全射性を推定しない。
+
+新しい定理の一般入力はBaily–Borel・Milne・Geraschenko–Satriano・Looijengaであり、具体的な格子・局所座標計算の新規性は未確認。二つの新checkerは有限群・多項式恒等式だけを検証し、Torelliや代数化の証明を機械的に検証するものではない。
+
+### 優先2：公表稿の確認
+
+序論の四つの定理から証明へ進み、群と重さ、外部定理の仮定、証明書の対象範囲を照合する。非多項式性はShvartsman–Vinberg・Wang、neat群やSiegelの非CM例はTsuyumine、共変式のCM判定はVan den Berghの既知結果として扱う。Nagano–UedaのU偏極、Hashimoto–UedaのU⊕E8偏極との方法上の関係を明示し、本格子の具体的な結果の先行性は別に確認する。編集・計算・公表承認を混同しない。
 
 原稿の構成は [papers/README.md](papers/README.md)、実行手順は [scripts/README.md](scripts/README.md)、最新の点検と未実施事項は [研究ノート第5節](notes/research_notes.md#5-計算組版の確認範囲) を参照する。公表稿に作業日誌や全コマンド一覧を追加せず、本文には必要な証明と再現資産への参照を置く。
 
-### 優先2：混合関係の疎な係数を構成する
+### 優先3：混合関係の疎な係数を構成する
 
 `inv:mixed-one-free-certified` の210自由基底から、42生成元との1470個の積をT7座標へQQで展開し、残る1260列を源恒等式として検査する。その後A_g上で最小化する。P8上のBetti数162対162と最高シフト82/142は既知であり、微分行列の検査条件として使う。混合二次は先に735基底を構成する必要があり、混合三次以降へ自由性を仮定しない。
 
 全Rでは全5356奇数積、純八次32元342関係、P23上の214最小生成元を再利用する。重さ168の全単項式は215,958,656,370個あるため、二重次数・有限商・加群構造で圧縮する。商の関係をパラメータ倍まで持ち上げ、QQで復元した係数を源で検査する。M側では35次元のTor1補正が必要であり、低商H0の21次元と区別する。詳細は研究ノート第2節を正本とする。
 
-### 優先3：determinant部分と規格化
+### 優先4：determinant部分と規格化
 
 `bor:source-full-cover` の冗長な有限表示から、境界極の加群・全Hilbert級数を使って最小族を抽出する。重さ8・10・13のliftとΦ168の規格化は、残差二形式とcusp座標を固定してFourier–Jacobi係数を比較する。U⊕E8への特殊化ではHashimoto–Ueda、Sakai、Clingher–Malmendier–Williamsの参照版を確認する。裸の係数式の一致をHodge lineや全周期比較の証明に置き換えない。
 

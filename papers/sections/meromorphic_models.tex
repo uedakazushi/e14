@@ -1,0 +1,248 @@
+% !TeX root = ../e14.tex
+% 2026-11-28 / v1.0
+\section{有理型保型形式と重み付き射影模型}
+\label{loo:section}
+
+\subsection{Looijengaの多項式環とHodge重さ}
+$\mathcal H_6\subset\D$ を $H_6$ の逆像、
+$\D^\circ=\D\setminus\mathcal H_6$ とする。
+本節では自明指標、群 $\Gamma=\widetilde{\mathrm O}^{+}(Q)$、
+式\eqref{grp:automorphic-convention}のHodge重さを用いる。
+\[
+ R^{\mathrm{mer}}=\bigoplus_{k\in\mathbb Z}
+ H^0(\D^\circ,\lambda^{\otimes k})^\Gamma
+\]
+は $H_6$ にのみ極を許す保型形式環とする。
+この定義に現れる正則性・境界での延長は
+Looijenga \cite[Corollary 7.5 and Section 10, Corollary 10.1]{Looijenga2003Arrangements}
+のarrangement補集合の規約による。全ての $(-6)$-鏡を取り除くのではない。
+
+\begin{theorem}[既知の多項式性と本稿の係数座標]
+\label{loo:polynomial-ring}
+本稿の $T$ は次数付き環として $R^{\mathrm{mer}}$ と同型である。
+すなわち
+\[
+ R^{\mathrm{mer}}=
+ \mathbb C[t_1,t_4,t_6,t_7,t_9,t_{10},t_{12},t_{13},t_{15},
+ t_{16},t_{18},t_{21},t_{24}],
+ \qquad\deg t_w=w.
+\]
+従って、そのstacky Projは
+\[
+ \mathfrak P_{14}:=\operatorname{Proj}^{\mathrm{st}}R^{\mathrm{mer}}
+ =\mathbb P(1,4,6,7,9,10,12,13,15,16,18,21,24)
+\]
+という重み付き射影スタックである。
+右辺の次数はHodge重さそのものであり、共通因子による割り算は行っていない。
+\end{theorem}
+\begin{proof}
+$T_{3,3,4}=U\perp E_6(-1)$ を無限遠の境界曲線として固定した
+$E_{14}$ 特異点
+\[
+ z^2-y^3-x^8=0
+\]
+を用いる。変数の重さは $(x,y,z)=(3,8,12)$、方程式の重さは24である。
+Jacobi代数は $\mathbb C[x,y]/(x^7,y^2)$ で、基底単項式
+$x^jy^i$ ($0\le j\le6$, $0\le i\le1$) の変形係数の重さは
+$24-3j-8i$ となる。唯一の負重さは $-2$ で、残る十三の正重さが表示したリストである。
+正重さ変形は $c=1,b_7=0$ に正規化した本稿の $T$ 座標に一致する。
+
+LooijengaのSection 10では境界格子の埋め込みを点ごとに固定するため、
+一つの周期領域上の算術群はこの埋め込みを固定するstable群となる。
+$k(3,3,4)=6$ で、同Corollary 10.1の条件 $3+3+4-6\le11$ を満たす。
+同系とその直後のhypersurfaceの場合の記述により、正重さ変形の基底が
+arrangementに沿う極を許した保型形式環のスペクトルとなる。
+この場合の臨界arrangementは、指定した $\mathrm{IV}^*$ ファイバーが
+$\mathrm{III}^*$ または $\mathrm{II}^*$ に増大する場所である。
+本稿の係数では $c=0$、格子では原始ノルム $-6$、divisibility $3$ の鏡、
+従って正確に $\mathcal H_6$ である。
+
+係数からも、$c\ne0$ で加法群を $b_7=0$ により除き、残るトーラスで
+$c=1$ とすると、式\eqref{inv:t-coordinates}の十三の独立座標を得る。
+残留する有効トーラスの重さは上記のHodge重さである。
+これがLooijengaの環と本稿の $T$ の具体的な同定を与える。
+\end{proof}
+
+\begin{remark}[全直交群とorbifoldを区別する]
+全直交群 $\mathrm O^+(Q)$ の自明指標を使うと、中心 $-1$ の作用により
+上の環の偶数部分だけを取ることになる。
+また、定理\ref{loo:polynomial-ring}は保型形式環の同型であり、
+$[\D^\circ/\Gamma]$ と $\mathfrak P_{14}$ の開部分とのstack同型を主張しない。
+例えば $(-2)$-反射はHodge線上で自明に作用するため、
+その慣性は通常の自明指標環のstacky Projからは回復できない。
+\end{remark}
+
+\subsection{二つのコンパクト化の間の射}
+$X^{\mathrm{BB}}=\Proj R$、$X=\Gamma\backslash\D$、
+$X^\circ=\Gamma\backslash\D^\circ$ と置く。
+Looijenga \cite[Theorem 7.4 and Corollary 7.5]{Looijenga2003Arrangements}
+の構成は、粗空間について
+\[
+ X^{\mathrm{BB}}\ \longleftarrow\ X^{\Sigma(\mathcal H_6)}
+ \ \longleftarrow\ \widetilde X^\circ
+ \ \longrightarrow\ \Proj T
+\]
+という比較を与える。
+最初の射はBaily--Borel境界上の変更、次はarrangementのblowup、
+最後は適切な半豊富な線束による収縮である。
+全て $X^\circ$ 上では元の同型を保つ。
+この一般定理だけから、左端またはそのstacky Projが右端の一回の
+weighted blowupであるとは結論できない。
+以下では本稿の二つのsliceを使い、$E_7$ 因子の一般点を含む開集合について
+weighted blowupを完全に記述する。
+
+\subsection{\texorpdfstring{$E_7$}{E7} 因子に沿う明示的なweighted blowup}
+\label{loo:weighted-chart}
+重み付き射影スタック $\mathfrak P_{14}$ の $t_1\ne0$ は通常のアフィン空間
+$U_1\simeq\mathbb A^{12}$ である。
+その座標を $u_w=t_w/t_1^w$ ($w>1$)、原点を $p$ とする。
+次の二つの多項式を作る：
+\begin{align*}
+ f_u(x)&=x^5+u_4x^4+u_7x^3+u_{10}x^2+u_{13}x+u_{16},\\
+ g_u(x)&=x^8+u_6x^6+u_9x^5+u_{12}x^4+u_{15}x^3
+              +u_{18}x^2+u_{21}x+u_{24}.
+\end{align*}
+$\delta=u_4/5$ と置き、同時に $x\mapsto x-\delta$ と変換して
+\begin{align*}
+ f_u(x-\delta)&=x^5+v_8x^3+v_{12}x^2+v_{16}x+v_{20},\\
+ g_u(x-\delta)&=x^8+8v_2x^7+v_6x^6+v_{10}x^5+v_{14}x^4
+                         +v_{18}x^3+v_{22}x^2+v_{26}x+v_{30}
+\end{align*}
+で $v_d$ を定める。ここで
+\[
+ \mathcal W=(2,6,8,10,12,14,16,18,20,22,26,30).
+\]
+$v_2=-u_4/5$ なので、この変換は逆の平行移動で戻せる多項式座標変換である。
+
+\begin{theorem}[局所収縮のweighted blowup表示]
+\label{loo:weighted-blowup}
+命題\ref{inv:local-contraction}の写像を上記の $v_d$ 座標で書くと
+\begin{equation}\label{loo:monomial-blowup}
+ v_d=z^d s_d\qquad(d\in\mathcal W)
+\end{equation}
+となる。従って
+\[
+ \mathfrak B=
+ \left[(\mathbb A^1_z\times(\mathbb A^{12}_{s}\setminus\{0\}))/\Gm\right],
+ \qquad\lambda\cdot(z,s_d)=(\lambda^{-1}z,\lambda^d s_d)
+\]
+から $U_1$ への写像は、$p$ における重さ $\mathcal W$ のstacky weighted blowupである。
+その例外因子は $\mathbb P(\mathcal W)$ で、一般の慣性群は $\mu_2$ である。
+粗空間のweighted blowupの原始重みは
+\[
+ (1,3,4,5,6,7,8,9,10,11,13,15)
+\]
+となる。さらに $n=2q_1^3-q_4^2$ の開集合では
+\[
+ (\operatorname{Proj}^{\mathrm{st}}R)_{n\ne0}
+ \simeq [\Spec S_n/\Gm]\subset\mathfrak B.
+\]
+この開集合は $E_7$ 因子の一般点を含む。
+\end{theorem}
+\begin{proof}
+式\eqref{inv:transition}と $u_w=z^wt_w$ を使い、
+$x$ の重さ3のスケール変換も含めて係数を比較すると
+\begin{align*}
+ f_u(x)&=z^{20}h_8\bigl((x-z^2s_2)/z^4\bigr),\\
+ g_u(x)&=z^{30}h_{12}\bigl((x-z^2s_2)/z^4\bigr)
+\end{align*}
+となる。
+第一式の $x^4$ 係数は $-5z^2s_2$ だから $\delta=-z^2s_2$ である。
+従って同時に $x\mapsto x-\delta$ と変換すると
+式\eqref{loo:monomial-blowup}を全ての $d$ について得る。
+これは $z=0$ にも成り立つ多項式恒等式である。
+
+この商表示と射はweighted blowupの標準的なトーリック表示であり、
+$z\ne0$ では $z=1$ に一意に正規化でき、原点を除く $U_1$ と同型になる。
+$z=0$ 上では正重さ座標の商 $\mathbb P(\mathcal W)$ を得る。
+全ての $d$ の最大公約数が2なので、例外因子の一般点には $\mu_2$ が残る。
+$e_d=d/2$、$\zeta=z^2$ と置くと、粗空間は、重み $e_d$ の同じ商模型の粗空間と同型であり、
+その射は $v_d=\zeta^{e_d}s_d$ で表される原始重みのweighted blowupである。
+スタックの方はその例外因子に沿う二乗根の情報を持ち、
+この二つを同一視しない。
+
+本稿で証明した $R_n=S_n$ により最後の同型を得る。
+$S$ 座標では $q_1=-5s_8$, $q_4=25s_{12}$ なので
+\[
+ n=-250s_8^3-625s_{12}^2.
+\]
+これは $z=0$ 上で恒等的に零ではなく、$n\ne0$ なら $s$ は零でない。
+従って表示した開集合が $\mathfrak B$ に入り、例外因子の一般点を含む。
+\end{proof}
+
+\begin{remark}[対象の範囲]
+上の定理は係数模型と自明指標環のstacky Projの開集合に関する結果である。
+$[\D/\Gamma]$ の全ての慣性を含むweighted blowup表示ではない。
+また $c=a_5=0$ の $E_8$ の場所とBaily--Borel境界はこの開集合の外にあり、
+大域的なstackの比較には別途解析が必要である。
+\end{remark}
+
+\subsection{例外因子と隣接する二つの多項式環}
+\label{loo:adjacent-rings}
+例外因子の重みには特異点論的な意味がある。
+$E_{13}$ 特異点 $z^2-y^3-x^5y=0$ では
+$(x,y,z)=(4,10,15)$、方程式の重さは30である。
+Jacobi代数の基底として
+\[
+ 1,x,\ldots,x^8,\qquad y,xy,x^2y,x^3y
+\]
+を取れる。実際、$x^4y=0$, $y^2=-x^5/3$ から $x^9=0$ が従い、
+この十三元がGr\"obner基底による標準単項式となる。
+係数重さは $30-4j$ ($0\le j\le8$) と
+$20-4j$ ($0\le j\le3$) で、唯一の負重さ $-2$ を除くと
+正確に $\mathcal W$ を得る。
+Looijengaの $T_{2,4,5}=U\perp E_7(-1)$ の場合を適用すれば、
+$\mathbb P(\mathcal W)$ は $U\perp E_7(-1)$ 偏極について
+臨界 $E_8$ 鏡に極を許す保型形式環のstacky Projでもある。
+したがってこの例外因子に現れる多項式環は、$E_7$ の全正則保型形式環ではない。
+
+同様に $E_{12}$ の式 $z^2-y^3-x^7=0$ では変数重さが
+$(6,14,21)$、方程式重さが42であり、Jacobi基底は
+$x^jy^i$ ($0\le j\le5$, $0\le i\le1$) である。
+$T_{2,3,7}=U\perp E_8(-1)$ の場合には臨界arrangementが空であるから、
+正の係数重さ
+\[
+ 4,10,12,16,18,22,24,28,30,36,42
+\]
+は全正則保型形式環の多項式生成元の重さとなる。
+これはHashimoto--Ueda \cite{MR4356167} の環とも整合する。
+従って三つの模型は同じ操作で得られるが、許す極の意味が異なる：
+\[
+\begin{array}{c|c|c}
+\text{境界格子}&\text{極を許す臨界arrangement}&\text{多項式環の変数数}\\\hline
+U\perp E_6(-1)&E_7\text{ への増大}&13\\
+U\perp E_7(-1)&E_8\text{ への増大}&12\\
+U\perp E_8(-1)&\text{空}&11
+\end{array}
+\]
+後二者の群はそれぞれの直交補格子のstable群で、中心 $-1$ を含む。
+そのため全てのHodge重さが偶数であることと、
+射影スタックの一般の $\mu_2$ 慣性は両立する。
+これらの環の比較も、全ての周期orbifoldの慣性を保つ埋め込みの証明とは区別する。
+
+\subsection{大域的な比較に残る基底曲線}
+\begin{proposition}\label{loo:base-curve}
+次数付き包含 $R\subset T$ で定まる有理写像
+$\mathfrak P_{14}\dashrightarrow\operatorname{Proj}^{\mathrm{st}}R$ の
+与えられた斉次線形系の基底集合は、曲線
+\[
+ C=\operatorname{Proj}^{\mathrm{st}}\mathbb C[A,AB,B^2,B^3],
+ \qquad\deg A=1,\quad\deg B=3
+\]
+を含む。この曲線はスタックとして $\mathbb P(1,3)$ と同型で、
+上記の点 $p$ は $[A:B]=[1:0]$ に対応する。
+\end{proposition}
+\begin{proof}
+命題\ref{inv:boundary-surface-image}の環準同型 $\rho$ は
+$\rho(T)=\mathbb C[A,AB,B^2,B^3]$ と $\rho(R_+)=0$ を与える。
+従って全ての正重さの $R$ の元はこの曲線上で消える。
+正規化 $\mathbb C[A,B]$ は、$A\ne0$ では $B=(AB)/A$、
+$B^2\ne0$ では $B=B^3/B^2$ により、原点以外で元の環と同じである。
+従ってpunctured coneの $\Gm$ 商は $\mathbb P(1,3)$ である。
+$B=0$ での係数は $t_1=A$、他の $t_w=0$ となり、最後の主張を得る。
+\end{proof}
+この命題は、有理写像の任意の延長の不可能性を主張するものではない。
+しかし一つの点 $p$ だけを調べても、大域的な比較の線形系の基底集合を
+処理したことにはならないことを示す。
+$E_8$ のrank二のarrangementとこの曲線との対応、
+Baily--Borel境界を含めた共通解消とそのstack構造を、残る課題として区別する。

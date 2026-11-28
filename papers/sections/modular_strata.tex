@@ -1,0 +1,336 @@
+% !TeX root = ../e14.tex
+% 2026-11-28 / v1.0
+\section{\texorpdfstring{$E_7,E_8$}{E7,E8} の周期部分stackと正規化}
+\label{stk:e-strata}
+ここでは群を含めて部分stackを同定する。
+$N=2U\perp E_8(-1)$ とし、$A_2(-1)$ の基底を
+$\alpha^2=\beta^2=-2$、$(\alpha,\beta)=1$ と選ぶ。
+\[
+ v=\alpha-\beta,\qquad r=\alpha+\beta,\qquad
+ Q_6=N\perp A_2(-1),\quad Q_7=v^\perp=N\perp\Z r,
+ \quad Q_8=N.
+\]
+従って $v^2=-6$、$\divis(v)=3$、$r^2=-2$ であり、
+$Q_7\perp\Z v\subset Q_6$ の指数は2である。
+これらは標準的な原始埋め込み
+$U\perp E_6(-1)\subset U\perp E_7(-1)\subset U\perp E_8(-1)$
+の直交補格子である。
+対応する領域を $\D_8\subset\D_7\subset\D_6$ とし、
+\[
+ \Gamma_j=\widetilde{\mathrm O}^{+}(Q_j),\qquad
+ \mathscr X_j=[\D_j/\Gamma_j]\quad(j=6,7,8)
+\]
+と置く。$A_{Q_7}\cong\Z/2$、$A_{Q_8}=0$ なので
+$\Gamma_7=\mathrm O^+(Q_7)$、$\Gamma_8=\mathrm O^+(N)$ である。
+$\Gamma_7,\Gamma_8$ の中心 $-1$ をこの定義では除かない。
+以下の結論は周期領域の内部に関するものであり、コンパクト化の境界までの
+閉埋め込みを主張するものではない。
+
+\begin{proposition}[二つの領域の安定化群]
+\label{stk:e-normalizers}
+上記の埋め込みに対して
+\begin{align}
+ \operatorname{Stab}_{\Gamma_6}(\D_7)&\cong\Gamma_7,
+ &g&\longmapsto g\perp\operatorname{id}_{\Q v},\label{stk:e7-stabilizer}\\
+ \operatorname{Stab}_{\Gamma_6}(\D_8)&=
+ \Gamma_8\times W(A_2),
+ &W(A_2)&\cong S_3.\label{stk:e8-stabilizer}
+\end{align}
+式\eqref{stk:e7-stabilizer}の中心 $-1\in\Gamma_7$ の像は $-s_v$ である。
+また $\operatorname{Stab}_{\Gamma_7}(\D_8)=\Gamma_8\times\mu_2$ であり、
+この $\mu_2$ は $r$ の反射である。
+\end{proposition}
+\begin{proof}
+$\D_7$ を保つ元は $v$ を $\pm v$ に送る。
+$v/3\bmod Q_6$ は位数3の判別群の生成元なので、stable条件により符号は正である。
+$Q_6$ は $Q_7\perp\Z v$ に $(r+v)/2$ を加えたoverlatticeである。
+任意の $g\in\mathrm O(Q_7)$ は $r/2\bmod Q_7$ を固定するため、
+$v$ を固定する有理等長変換は $Q_6$ を保つ。
+さらに $v/3\bmod Q_6$ を固定するのでstableである。
+これが第一式と中心に関する主張を示す。
+
+$\D_8$ を保つ元はその有理線形包 $N_\Q$ と直交補格子 $A_2(-1)$ を保つ。
+$N$ はunimodularなので群は直積に分かれ、stable条件は
+$A_2(-1)$ 上の等長変換が判別群に自明に作用する条件になる。
+$\mathrm O(A_2)$ は位数12で、その判別群作用の核は根反射で生成される
+$W(A_2)\cong S_3$ である。最後の主張も
+$Q_7=N\perp\Z r$ の直交直和から従う。
+\end{proof}
+
+\begin{lemma}[$H_6$ 鏡の交差]
+\label{stk:long-mirror-intersections}
+$\D_6$ の一点を通る相異なる $H_6$ 鏡は0本、1本、または3本である。
+2本以上を通る場合、それらは $Q_6$ の直交直和因子
+$A_2(-1)$ の三つの長ベクトルの鏡であり、その共通部分は
+$\D_8$ の $\Gamma_6$-translateである。
+相異なる $\D_8$ のtranslateは $\D_6$ の内部では交わらない。
+\end{lemma}
+\begin{proof}
+一点のperiodと直交する実空間は負定値である。
+相異なる鏡を与えるprimitiveベクトル $v_i$ の符号を、
+$v_i/3\bmod Q_6$ が同じ非零類 $a\in A_{Q_6}$ となるように選ぶ。
+相異なる二本について $m=(v_1,v_2)$ と置く。
+負定値性から $|m|<6$、divisibilityから $m\in3\Z$ である。
+判別双線形形式について
+\[
+ \frac m9\equiv (a,a)\equiv-\frac23\pmod\Z
+\]
+なので $m\equiv3\pmod9$、従って $m=3$ である。
+そこで
+\[
+ a_1=\frac{v_1-v_2}{3},\qquad
+ a_2=\frac{v_1+2v_2}{3}
+\]
+はともに $Q_6$ に属し、$a_1^2=a_2^2=-2$、$(a_1,a_2)=1$ を満たす。
+これらの張る $A_2(-1)$ を $K$ と書く。
+任意の $x\in Q_6$ に対して $p=(x,a_1)$、$q=(x,a_2)$ と置けば、
+$3\mid(x,v_1),(x,v_2)$ から $p\equiv q\pmod3$ を得る。
+従って $K_\Q$ への直交射影は
+\[
+ -\frac{2p+q}{3}a_1-\frac{p+2q}{3}a_2\in K
+\]
+に属する。ゆえに $Q_6=K\perp K^\perp$ であり、
+$K^\perp$ は符号 $(2,10)$ の偶unimodular格子、従って $N$ である。
+この直和分解は一つの $\mathrm O^+(Q_6)$ 軌道をなし、
+$\mathrm O^+(Q_6)=\Gamma_6\times\{\pm1\}$ より $\Gamma_6$ の一軌道をなす。
+ベクトル $-v_1-v_2$ もprimitiveで平方 $-6$、divisibility3を持ち、
+同じ判別群の類 $a$ に属するので、三本目の鏡を与える。
+
+同じ点を通る $n$ 本の相異なる鏡をこのように向き付けると、Gram行列は
+$3J_n-9I_n$ になる。$n=3$ では全一ベクトルが核に属するため、
+負定値性から $v_1+v_2+v_3=0$ であり、その張る空間は二次元である。
+$n=4$ ではGram行列が正の固有値3を持つので不可能である。
+従って鏡はちょうど三本であり、異なる $\D_8$ のtranslateは交わらない。
+\end{proof}
+
+\begin{theorem}[自然な余次元1・2部分stack]
+\label{stk:e-strata-theorem}
+$\mathscr H_6=[H_6/\Gamma_6]\subset\mathscr X_6$ をreduced divisorとする。
+\begin{enumerate}
+\item 自然な射 $i_7\colon\mathscr X_7\to\mathscr X_6$ は
+有限非分岐であり、$\mathscr H_6$ の正規化を与える。
+\item $\mathscr Z_8=(\operatorname{Sing}\mathscr H_6)_{\mathrm{red}}$ は
+滑らかな余次元2の閉部分stackで、
+\begin{equation}
+ \mathscr Z_8\cong\mathscr X_8\times BS_3.
+ \label{stk:e8-closed-stack}
+\end{equation}
+自然な射 $\mathscr X_8\to\mathscr X_6$ は
+\[
+ \mathscr X_8\longrightarrow\mathscr X_8\times BS_3
+ \lhook\joinrel\longrightarrow\mathscr X_6
+\]
+と分解し、第一の射は次数6の有限\'etale射である。
+\item $i_7^{-1}(\mathscr Z_8)\cong\mathscr X_8\times B\mu_2$
+は $\mathscr X_7$ の滑らかな閉因子であり、
+$\mathscr Z_8$ への射は $\mu_2\subset S_3$ により誘導される
+次数3の有限\'etale射である。
+\end{enumerate}
+特に $i_7$ は $\mathscr Z_8$ 上では閉埋め込みではない。
+また通常の $E_8$ modular stack $\mathscr X_8$ から
+$\mathscr X_6$ への上の自然な射も閉埋め込みではない。
+\end{theorem}
+\begin{proof}
+まず固定された負のノルムを持つ格子ベクトルの鏡は局所有限である。
+実際、領域のcompact集合上では各period正平面の直交補空間の
+負定値形式と固定Euclid形式との比較定数を一様に取れるので、
+そのcompact集合を通る鏡のprimitiveベクトルのEuclid長は有界になる。
+格子の離散性から本数は有限である。
+従って $\mathscr X_7\to\mathscr X_6$ をatlas $\D_6$ で引き戻すと、
+相異なる鏡の互いに素な和からその局所有限な和集合への写像を得る。
+各枝は閉埋め込みであるから、これは有限非分岐で、
+reducedな和集合の正規化である。
+命題\ref{stk:e-normalizers}がその源を $\mathscr X_7$ と同定する。
+
+補題\ref{stk:long-mirror-intersections}により、$H_6$ のsingular locusは
+互いに交わらない $\D_8$ のtranslateの和集合である。
+その一点の局所方程式は、接方向を除けば三つの相異なる直線の積である。
+したがってreduced singular locusは滑らかである。
+この和集合を $\Gamma_6$ で割り、
+命題\ref{stk:e-normalizers}を用いると
+\[
+ \mathscr Z_8=[\D_8/(\Gamma_8\times S_3)]
+ =\mathscr X_8\times BS_3
+\]
+を得る。$S_3$ は $\D_8$ 上自明に作用する。
+$\Gamma_8\subset\Gamma_8\times S_3$ は指数6なので、第二項の射は有限\'etaleである。
+
+固定した $\D_7$ の中では、$\D_8$ を定める根は平方 $-2$、divisibility2を持つ。
+この型の鏡は互いに交わらない。
+実際、交点が存在すれば独立な根 $r_1,r_2$ について
+$|(r_1,r_2)|<2$ である一方、判別群 $A_{Q_7}\cong\Z/2$ の
+非零類の平方が $-1/2$ であるため
+$(r_1,r_2)\equiv2\pmod4$ となり矛盾する。
+安定化群は $\Gamma_8\times\mu_2$ なので、その像は
+$\mathscr X_8\times B\mu_2$ という滑らかな閉因子である。
+$\mu_2$ は三つの長鏡の一つの安定化群であり、$S_3$ における指数は3である。
+これは $i_7$ の $\mathscr Z_8$ による基底変換で、第三項を得る。
+閉埋め込みについての否定は、次数3および6の有限\'etale基底変換から従う。
+\end{proof}
+
+\begin{remark}[代数性と幾何学的な意味]
+上の証明は解析的商stack上で直接行ったものである。
+有限指数neat部分群による代数化の下で、これらの射も代数的である。
+実際、neat levelでの源と標的は滑らかな準射影算術商であり、
+周期領域の包含が誘導する正則写像は
+命題\ref{stk:algebraicity}で用いたBorelの代数性定理で代数的となる。
+有限性・非分岐性・閉埋め込みと上の直積表示は解析化後に確認でき、
+有限群の降下によって述べた代数的部分stackを得る。
+
+ここで必要なのは群を保った包含である。
+$\Gamma_7,\Gamma_8$ の中心 $-1$ を除いたeffective orbifoldを代入すると、
+その中心は $\mathscr X_6$ の法方向には非自明に作用するので、
+上の自然な射をそのまま降下させることはできない。
+また $\mathscr X_8\times BS_3$ の余分な $S_3$ は
+$U\perp E_8$ 偏極自体の自己同型群ではなく、
+$U\perp E_6$ の周期orbifoldが保持する直交 $A_2$ のWeyl群である。
+\end{remark}
+
+\begin{proposition}[法束と安定化群]
+\label{stk:e-normal-bundle}
+$\lambda_j$ を $\mathscr X_j$ のHodge線束とする。
+$\mathscr Z_8\cong\mathscr X_8\times BS_3$ の法束は
+\[
+ N_{\mathscr Z_8/\mathscr X_6}
+ \cong\lambda_8^\vee\otimes\mathrm{Std}_{S_3}
+\]
+である。$\mathscr X_8\times B\mu_2\subset\mathscr X_7$ の法束は
+$\lambda_8^\vee\otimes\mathrm{sgn}_{\mu_2}$ である。
+非常に一般の $\mathscr Z_8$ の点では、周囲のinertiaは
+$\mu_2\times S_3$、$\mathscr X_7$ 上の枝のinertiaは
+$\mu_2\times\mu_2$、$\mathscr X_8$ 自体のinertiaは $\mu_2$ となる。
+\end{proposition}
+\begin{proof}
+period line $L=H^{2,0}$ において領域の接空間は
+$\operatorname{Hom}(L,L^\perp/L)$ である。
+$N\subset Q_6$ に対する法空間は
+$\operatorname{Hom}(L,A_2\otimes\C)$ なので第一式を得る。
+第二式も $N\subset N\perp\Z r$ に対する同じ計算である。
+非常に一般の $N$ のperiodの安定化群は $\{\pm1\}$ なので、
+前の命題の直積表示からinertiaの主張を得る。
+\end{proof}
+
+\begin{remark}[係数模型・保型形式環への含意]
+本稿のWeierstrass係数では $E_7$ locusは $c=0$、
+$E_8$ locusは $c=a_5=0$ であり、後者では最小性から $b_7\ne0$ が必要である。
+これらの係数条件だけでは、上で計算したinertiaや正規化を判定できない。
+とくに $\mathscr Z_8$ の法方向の $S_3$ を商に取ると二変数の不変式環が得られ、
+粗空間では三枝が一つに見える場合がある。
+
+保型形式の制限写像は $A(\Gamma_6)\to A(\Gamma_7)\to A(\Gamma_8)$ を与える。
+$\Gamma_7,\Gamma_8$ が中心 $-1$ を含むため、奇数重さの形式の制限は零である。
+$A(\Gamma_8)$ は重さ
+$4,10,12,16,18,22,24,28,30,36,42$ の多項式環である
+\cite[Introduction and Theorem 1.1]{MR4356167}。
+しかし制限準同型の全射性は、周期部分stackの存在からは従わない。
+内部のstacky Projについては、以下でHodge frameの粗空間を使って
+閉埋め込みを別に証明する。Baily--Borel境界を含む閉埋め込みは未確定である。
+\end{remark}
+
+\subsection{stacky Projの内部では閉じた部分stackになる}
+\label{stk:closed-strata}
+
+$P_j=U\perp E_j(-1)$、$Q_j=P_j^\perp$ とし、
+$\Gamma_j=\widetilde{\mathrm O}^{+}(Q_j)$、
+$\mathscr X_j=[\D_{Q_j}/\Gamma_j]$ と書く。
+$j=7,8$ では判別形式の自己同型群が自明なので、
+$\Gamma_j=\mathrm O^+(Q_j)$ である。
+各Hodge線束を $\lambda_j$、そのframe粗空間によるstackを
+$\mathscr Y_j$ とする。
+従って $\mathscr Y_j$ は
+$\mathscr P(A(\Gamma_j))$ のBaily--Borel内部である。
+
+以下では、定理\ref{stk:e-strata-theorem}の格子計算の結論を用いる。
+すなわち $H_6$ の被約像 $\mathscr H_6\subset\mathscr X_6$ の正規化は
+$\mathscr X_7$ であり、その特異部分は
+滑らかな閉部分stack
+\[
+ \mathscr Z_8\simeq\mathscr X_8\times BS_3
+\]
+である。$H_6$ の通過する鏡は、$\mathscr Z_8$ の外では一本、
+$\mathscr Z_8$ 上ではちょうど三本である。
+
+\begin{proposition}[二つの閉部分stack]
+\label{stk:enhancement-closed}
+dual Hodge frameのrelative coarse spaceを取ると、自然な射は
+\[
+ \mathscr Y_8\lhook\joinrel\longrightarrow
+ \mathscr Y_7\lhook\joinrel\longrightarrow\mathscr Y_6
+\]
+という閉埋め込みになる。
+$\mathscr Y_7$ の像は $\mathscr H_6$ の被約像
+$D_6^{\mathscr Y}\subset\mathscr Y_6$ であり、effective Cartier divisorである。
+$\mathscr Y_8$ の閉埋め込みは余次元二のregular immersionであり、
+$\mathscr Y_7$ の中ではCartier因子である。
+この主張はBaily--Borel内部での主張であって、
+コンパクト化の境界や保型形式環のrestrictionの全次数の全射性を含まない。
+\end{proposition}
+\begin{proof}
+まず $\mathscr Z_8\hookrightarrow\mathscr X_6$ をdual Hodge frameへbase changeする。
+これは閉埋め込みである。有限群の不変部分を取る関手は標数零でexactなので、
+tameなframe stackの粗空間を取った後も閉埋め込みを得る。
+また $S_3$ はHodge線束に自明に作用するから、
+$\mathscr Z_8$ のframe粗空間は $\mathscr X_8$ のframe粗空間 $T_8$ と同じである。
+従って $T_8\hookrightarrow T_6$ は $\Gm$ 同変な閉埋め込みであり、
+商を取って $\mathscr Y_8\hookrightarrow\mathscr Y_6$ を得る。
+次元はそれぞれ10,12である。
+regular immersionであることもframe上で確認できる。
+$\mathscr Z_8$ の点のambient stabilizerは $G_8\times S_3$ であり、
+dual Hodge frameを固定する部分群は $K_8\times S_3$、
+$K_8=\ker(G_8\to\operatorname{GL}(\lambda_8))$ である。
+$K_8$ は $\mathscr Z_8$ に対する二次元法線に自明に作用する。
+実際、その作用はHodge characterの逆数である。
+一方 $S_3$ は法線の標準表現に作用し、接方向とframe方向に自明に作用する。
+有限群の同変線形化によって、frame粗空間の完備局所環は
+\[
+ \bigl(\C[[t_1,\ldots,t_{10},a]]^{K_8}\bigr)[[u,v]]
+\]
+の形となり、閉部分のidealは $(u,v)$ である。
+これはregular sequenceであるから、余次元二のregular immersionを得る。
+この性質はframeの $\Gm$ 商へ降下する。
+ここでは法束のglobalな直和分解は主張していない。
+
+次に $\mathscr X_7\to\mathscr H_6$ の正規化射をframeへ移す。
+有限群商と正規化は可換である。
+実際、被約環 $B$ とその有限正規化 $\overline B$ に有限群 $K$ が作用するとき、
+$\overline B^K$ は $B^K$ の全商環内の整閉包である。
+これは整性、整閉性、全商環の有限群不変部分から直接従う。
+従って $\mathscr Y_7\to D_6^{\mathscr Y}$ は有限正規化射となる。
+
+$D_6^{\mathscr Y}$ がnormalであることを局所的に確認する。
+一本の鏡しか通らない点では、滑らかな鏡の有限群商なのでnormalである。
+三本通る点では、命題\ref{stk:a2-local}の $S_3$ がHodge characterのkernelに含まれる。
+その三本のreduced unionの不変環は
+\[
+ \left(\frac{\C[x_1,x_2,x_3]}
+ {(x_1+x_2+x_3,\,x_1x_2x_3)}\right)^{S_3}
+ =\C[u].
+\]
+接方向とframe方向を加えても滑らかであり、
+残る有限群による商はnormalである。
+高いPicard数を持つ点でも、有限群の同変線形化と
+三本の鏡を与える $S_3$ への段階的な商により同じ議論が適用される。
+ゆえに $D_6^{\mathscr Y}$ は全域でnormalで、正規化射は同型である。
+
+Cartier性には、鏡の法線の向きを利用する。
+全ての法線 $v_i$ を、$v_i/3\bmod Q_6$ が同じ非零判別群成分となるように取る。
+stable群はこれらを符号を変えずに置換する。
+dual Hodge frameを固定した局所chartで、通過する一本または三本の線形式
+$\prod_i(Z,v_i)$ はHodge characterのkernelに不変であり、
+鏡のreduced unionを定義する非零因子である。
+不変部分のexact性から、frame粗空間上でもその像を定義する主idealとなる。
+従って $\Gm$ 商を取った $D_6^{\mathscr Y}$ はeffective Cartierである。
+
+最後に、$\mathscr Z_8\subset\mathscr H_6$ なので
+$\mathscr Y_8$ の閉埋め込みは $\mathscr Y_7=D_6^{\mathscr Y}$ を経由する。
+上の局所式では $D_6^{\mathscr Y}$ が $v=0$、その中の
+$\mathscr Y_8$ が $u=0$ なので、$\mathscr Y_8\hookrightarrow\mathscr Y_7$ もCartier因子である。
+\end{proof}
+
+\begin{remark}[環の全射性との区別]
+この閉埋め込みの証明は、frame上の有限群不変式を局所化して行った。
+特に $A(\Gamma_6)\to A(\Gamma_8)$ の全射性を仮定していない。
+重さ4の $Q_8$ の形式など、ambientに同じ重さの形式がない場合でも、
+Baily--Borel内部の局所化による閉埋め込みと矛盾しない。
+\end{remark}
+

@@ -1,6 +1,6 @@
 # 計算・証明書の再現案内
 
-2026-11-28 / v1.0
+2026-11-28 / v1.1
 
 本稿の計算は、保存入力の整合性、有限範囲の整数・有理数計算、数学的な停止上界の三層からなる。以下のコマンドはすべて **リポジトリ直下** で実行する。`scripts/` へ移動する必要はない。
 
@@ -20,6 +20,19 @@ mkdir -p build/checks build/generated
 `build/` と `.venv/` は Git の追跡対象外である。圧縮入力・証明書は `certificates/` に保持し、展開物、再計算結果、ログをそこへ混在させない。TeX の組版は repo 直下の `latexmk` を使う。
 
 C++17 コンパイラは `--native` による任意の高速化だけに必要である。`source_quotient_kernel.py` が `CXX`（未指定なら `g++`）を使い、共有ライブラリを `build/native/` に作る。`--compact` は native 実装の圧縮格納を選ぶ。`--exact-blas` は演算前に整数範囲と内積上界を検査した binary64 演算による高速化であり、全生成の最終 checker は整数演算を用いる。
+
+## modular stackの局所計算
+
+次の二本はSymPyのみを使い、既存の大きな証明書の展開を必要としない。
+
+```bash
+python scripts/verify_modular_strata.py
+python scripts/verify_modular_blowup.py
+```
+
+前者はA2の12元の直交群・6元のstable群、三本のH6鏡と枝の安定化群、Gram行列、次数2・3不変式、H2のcusp方程式とH6の式を厳密計算する。後者は十二個の `v_d=z^d s_d` 恒等式、標的座標の多項式逆変換、E14/E13/E12の正重さ、例外因子上のnと基底曲線の係数を検証する。いずれも2026-11-28に実行してPASSした。
+
+これらは有限群と多項式恒等式の検算であり、周期orbifoldの代数化、Torelli、globalな部分stackの同定、大域コンパクト化を機械的に検証するものではない。証明は主原稿の `stk:*`、`loo:*` を参照する。
 
 ## 2. 現行入力18件を復元する
 

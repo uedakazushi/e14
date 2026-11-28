@@ -1,0 +1,274 @@
+% !TeX root = ../e14.tex
+% 2026-11-28 / v1.0
+\section{周期orbifoldと保型形式環のstacky Proj}
+\label{stk:section}
+
+本節では、周期領域の商stackと、次数付き保型形式環から作るstackを区別する。
+代数化と一般的な再構成には既知の定理を用い、
+本格子における二つの鏡の作用と余次元二の局所模型を具体的に計算する。
+ここでの結果は係数環の有限生成計算に依存しない。
+定理\ref{per:ring-comparison}を用いると、以下の保型形式環を
+本稿で計算した $R$ に置き換えられる。
+
+\subsection{有限levelによる代数化}
+
+解析的商stackを
+\[
+ \mathscr X^{\mathrm{an}}=[\D/\Gamma],\qquad
+ \Gamma=\widetilde{\mathrm O}^{+}(Q)
+\]
+と書く。$\lambda$ はperiod line $\C Z$ のHodge線束であり、
+重さ $k$ の形式は $\lambda^{\otimes k}$ の切断に対応する。
+粗空間を $X=\Gamma\backslash\D$、Baily--Borelコンパクト化を
+$\overline X^{\mathrm{BB}}$ と書く。
+
+\begin{proposition}[周期商stackの代数化]
+\label{stk:algebraicity}
+$\mathscr X^{\mathrm{an}}$ は、$\C$ 上滑らかでseparatedな有限型
+Deligne--Mumford stack $\mathscr X$ の解析化である。
+$X$ はその準射影的な粗空間であり、Hodge線束も代数的に定義できる。
+この構成は補助的なneat部分群の選択によらない。
+\end{proposition}
+\begin{proof}
+有限指数のneat部分群を取り、その $\Gamma$ 内のcoreを取ることで、
+neatかつ正規な有限指数部分群 $\Gamma'\triangleleft\Gamma$ を選ぶ。
+neat性により $\Gamma'$ は $\D$ に自由に作用する。
+Baily--Borelの定理\cite{BailyBorel1966}により
+$X'=\Gamma'\backslash\D$ は滑らかな準射影多様体である。
+有限群 $G=\Gamma/\Gamma'$ の作用は代数的である。
+実際、各作用は $X'$ の正則自己同型であり、
+局所対称多様体への正則写像の代数性
+\cite[Chapter II, Theorem 1.1]{Milne1990Canonical}
+を適用できる。従って
+\[
+ \mathscr X=[X'/G]
+\]
+は所望の代数stackであり、解析化は商stackの推移性によって
+$[\D/\Gamma]$ に同型である。
+Hodge線束は $X'$ 上の代数的なautomorphic line bundle
+\cite[Chapter III, Sections 2--5]{Milne1990Canonical}
+を $G$ 同変に降下して得る。
+二つのneat正規部分群には共通のneat正規部分群が存在する。
+対応する有限level写像と商の推移性により、代数化と線束は互換的である。
+\end{proof}
+
+\begin{remark}[effective quotientと中心]
+\label{stk:full-group}
+本格子では $-1\notin\Gamma$ であり、$\Gamma$ の $\D$ への作用はeffectiveである。
+命題\ref{bor:projective-groups}より
+\[
+ [\D/\mathrm O^{+}(Q)]
+ \simeq [\D/\Gamma]\times B\mu _2 .
+\]
+したがって両者の粗空間が等しくても、商stackは等しくない。
+全直交群の自明指標環は偶数重さ部分であるが、
+重さ $2k$ を保つか $k$ へ付け替えるかによってstacky Projのgeneric inertiaも変わる。
+通常の $\Proj$ のVeronese不変性をstacky Projへそのまま移してはいけない。
+\end{remark}
+
+\subsection{Hodge線束を見ているstabilizerだけを残す写像}
+
+$R=A(\Gamma)$ とし、
+\[
+ \mathscr P(R)=[(\Spec R\setminus V(R_{>0}))/\Gm],\qquad
+ \mathscr Y=\mathscr P(R)\times_{\Proj R}X
+\]
+と定める。Baily--Borelの定理により
+$\Proj R=\overline X^{\mathrm{BB}}$ である。
+$\mathscr Y$ はその内部に制限したstackであり、境界は含まない。
+
+\begin{proposition}[dual Hodge frameの粗空間による比較]
+\label{stk:relative-coarse}
+Hodge線束と保型形式の評価から自然な射
+\[
+ q:\mathscr X\longrightarrow\mathscr Y
+\]
+が定まり、これはrelative coarse space morphismである。
+すなわち $\lambda$ のdual frame stack $\mathscr T=(\lambda^\vee)^\times$ の
+粗空間を $T_{\lambda}$ とすると、
+\[
+ \mathscr Y\simeq[T_{\lambda}/\Gm],\qquad
+ q:[\mathscr T/\Gm]\longrightarrow[T_{\lambda}/\Gm]
+\]
+となる。点 $x\in\mathscr X$ のstabilizerを $G_x$ とし、
+そのHodge線束への作用を
+$\chi_x:G_x\to\Gm$ と書けば、
+\[
+ \operatorname{Aut}_{\mathscr Y}(q(x))\simeq\operatorname{im}\chi_x,
+ \qquad
+ \ker(G_x\to\operatorname{Aut}_{\mathscr Y}(q(x)))=\ker\chi_x.
+\]
+特に、$q$ が同型となる最大の開部分は、全stabilizerがHodge線束へ忠実に作用する部分である。
+\end{proposition}
+\begin{proof}
+有限群商の局所表示 $[U/G]$ を取り、Hodge線束を同変に自明化する。
+点を固定する群のfiberへの作用を $\chi$ とすれば、
+dual frame上では $G$ はfiberに $\chi^{-1}$ で作用するので、
+frame stackは $[U\times\Gm/G]$ であり、
+その粗空間は有限群の幾何学的商 $(U\times\Gm)/G$ である。
+frameの拡大作用は粗空間に降下する。
+その $\Gm$ 商は局所的に
+\[
+ [\,(U/\ker\chi)/\operatorname{im}\chi\,]
+\]
+である。これによりstabilizerの式とrelative coarseの主張が従う。
+ここでkernelは点によって増大するので、$q$ を一定の有限群によるgerbeと呼ぶことはできない。
+
+この構成とsection ringの関係も確認する。
+十分可除な $N>0$ に対して $\lambda^N$ は粗空間上へ降下し、
+Baily--Borelコンパクト化上のample line bundle $L$ に延長する。
+粗空間への射を $p$ とし、$\mathcal F_k=p_*\lambda^k$ とおく。
+frameの粗空間は
+\[
+ T_{\lambda}=\operatorname{Spec}_X\!\left(\bigoplus_{k\in\Z}\mathcal F_k\right).
+\]
+この延長に必要なcoherenceを明示する。
+有限群商上のcovariant moduleによる表示から、$\mathcal F_k$ はreflexiveである。
+本格子ではrank oneであり、中心を持つ後述の $Q_7,Q_8$ では
+奇数 $k$ の場合に零となるが同じ議論が使える。
+$j:X\hookrightarrow\overline X^{\mathrm{BB}}$ と置く。
+境界は余次元11以上で、$\overline X^{\mathrm{BB}}$ はnormalなので、
+大開上のreflexive sheafの延長定理\cite[Tag 0EBJ]{StacksReflexive}
+により $\overline{\mathcal F}_k=j_*\mathcal F_k$ はcoherentかつreflexiveである。
+大開上で成立する周期性をreflexiveに延長すれば
+\[
+ \overline{\mathcal F}_{k+N}=\overline{\mathcal F}_k\otimes L
+\]
+を得る。解析化したreflexive sheafにも余次元二以上のHartogs延長が成り立ち、
+projective空間上のGAGAと合わせて
+$R_k=H^0(\overline X^{\mathrm{BB}},\overline{\mathcal F}_k)$ となる。
+これはこの場合のKoecher原理とも整合する。
+$L$ の切断で局所化し、ample line bundleに関するsection moduleの通常の復元を用いると、
+$T_{\lambda}$ は $\Spec R\setminus V(R_{>0})$ の $X$ 上の開部分に同型となる。
+その $\Gm$ 商を取れば $\mathscr Y$ を得る。
+局所的なstabilizerの忠実性とweighted projective stackへの復元の一般原理は
+\cite[Proposition 2.3.10, Corollary 2.4.4]{AbramovichHassett2011}と整合する。
+\end{proof}
+
+\begin{corollary}[二種類の鏡に沿う異なる作用]
+\label{stk:two-mirrors}
+$H_2$ の一般点における $q$ の横断模型は
+\[
+ [\mathbb A^1_t/\mu _2]\longrightarrow\mathbb A^1_{t^2},
+\]
+$H_6$ の一般点における模型は
+\[
+ [\mathbb A^1_t/\mu _2]\xrightarrow{\ \sim\ }
+ [\mathbb A^1_t/\mu _2]
+\]
+である。いずれも $\mu _2$ は $t\mapsto-t$ として作用し、
+省略した11個の接方向は自明である。
+従って $[\D/\Gamma]$ と $\mathscr Y$ は同型でない。
+\end{corollary}
+\begin{proof}
+補題\ref{bor:reflective-vectors}によって、
+$H_2$ に対応する $s_r\in\Gamma$ は $Z\in r^\perp$ を固定する。
+したがってHodge線束のcharacterは自明であり、$q$ はこの $\mu _2$ を消す。
+$H_6$ ではstableな代表は $-s_v$ であり、
+$Z\in v^\perp$ を $-Z$ に移すのでHodge線束上のcharacterは忠実である。
+両者とも射影的な横断座標を $-1$ 倍する。
+一般点ではこれ以外のstabilizerを持たないので命題\ref{stk:relative-coarse}を適用する。
+\end{proof}
+
+\subsection{root stackとcanonical stackによる回復}
+
+$D_2,D_6\subset X$ を鏡の被約像とする。
+有限商特異点を持つ空間またはstackのcanonical smooth stackを
+上付き $\mathrm{can}$ で表す。
+rootの前後に現れるcanonical stackは、余次元二以上の有限商特異点に対応する。
+
+\begin{corollary}[周期orbifoldの再構成]
+\label{stk:reconstruction}
+粗空間と二つの被約鏡から
+\[
+ \mathscr X\simeq
+ \left(\sqrt[(2,2)]{(D_2,D_6)/X^{\mathrm{can}}}\right)^{\mathrm{can}}
+\]
+を得る。
+また、$D_2^{\mathscr Y}$ を $H_2$ の $\mathscr Y$ における被約像とすると、
+\[
+ \mathscr X\simeq
+ \left(\sqrt[2]{D_2^{\mathscr Y}/\mathscr Y^{\mathrm{can}}}\right)^{\mathrm{can}}.
+\]
+rootの式では各因子をcanonical stack上へproper transformしている。
+\end{corollary}
+\begin{proof}
+$\mathscr X$ は滑らか、separated、tameで、generic stabilizerは自明である。
+粗空間射の余次元一のramificationは、
+補題\ref{bor:reflective-vectors}とその射影的固定超平面の議論から
+$D_2,D_6$ の各指数2だけである。
+Geraschenko--Satriano \cite[Theorem 1]{GeraschenkoSatriano2017}
+を粗空間射へ適用すると第一式を得る。
+同定理はtargetがstackのrelative coarse morphismにも適用される。
+命題\ref{stk:relative-coarse}と系\ref{stk:two-mirrors}により
+$q$ の余次元一のramificationは $D_2^{\mathscr Y}$ の指数2だけなので、第二式を得る。
+\end{proof}
+
+この式はBaily--Borelの\emph{内部}での主張であり、
+その境界までのsmooth orbifoldコンパクト化を主張していない。
+また、root stackの後のcanonical stackを省略すると、
+鏡の交点における非巡回stabilizerを一般には回復できない。
+
+\subsection{\texorpdfstring{$U\perp E_8(-1)$}{U⊥E8(−1)} 部分における余次元二の局所模型}
+
+$N=2U\perp E_8(-1)$ とおき、$Q=N\perp A_2(-1)$ とする。
+$\D_N\subset\D$ は余次元二の部分領域である。
+
+\begin{proposition}[$A_2$ の局所商]
+\label{stk:a2-local}
+$\D_N$ の一般点で、$\mathscr X$ のstabilizerとHodge characterは
+\[
+ G=S_3\times\mu _2,\qquad
+ \chi:G\longrightarrow\mu _2\subset\Gm
+\]
+であり、$\chi$ は第二成分への射影である。
+接方向10次元を省くと、$q$ の局所模型は
+\[
+ [\mathbb A^2/(S_3\times\mu _2)]
+ \longrightarrow[\mathbb A^2_{u,v}/\mu _2],
+ \qquad (u,v)\longmapsto(u,-v)
+\]
+である。右辺の作用表示は残る $\mu _2$ の作用を意味する。
+座標 $u,v$ は法線座標に関して次数 $2,3$ の基本対称式であり、
+この局所模型で二つの鏡の像は
+\[
+ D_2^{\mathscr Y}:\ 4u^3+27v^2=0,
+ \qquad
+ D_6^{\mathscr Y}:\ v=0
+\]
+となる。
+\end{proposition}
+\begin{proof}
+$W(A_2)\simeq S_3$ は判別群に自明に作用するので $\Gamma$ に含まれ、
+$N$ とHodge線束を点ごとに固定する。
+さらに $\zeta=(-\mathrm{id}_N,\mathrm{id}_{A_2})\in\Gamma$ は
+$\D_N$ を点ごとに固定し、Hodge線束を $-1$ 倍する。
+一般のperiodでは、$N$ 上でperiodを固定する有理直交変換は
+射影的に $\pm1$ だけである。
+$N$ がunimodularであることから、残る $A_2$ 上の作用は
+判別群に自明な $W(A_2)$ に限られ、上の群が全stabilizerとなる。
+
+法線表現を
+$\{(x_1,x_2,x_3)\in\C^3:x_1+x_2+x_3=0\}$ と同一視すると、
+$S_3$ は座標置換、$\zeta$ は全座標の符号反転である。
+$u=x_1x_2+x_2x_3+x_3x_1$、$v=x_1x_2x_3$ とすれば、
+対称多項式の基本定理から
+$\bigl(\C[x_1,x_2,x_3]/(x_1+x_2+x_3)\bigr)^{S_3}=\C[u,v]$
+であり、$\zeta$ は $u$ を固定し $v$ を反転する。
+命題\ref{stk:relative-coarse}を適用すれば商stackの式を得る。
+
+$(-2)$ 根の鏡は $x_i=x_j$ であり、
+三次式 $T^3+uT-v$ の判別式からその像は
+$4u^3+27v^2=0$ である。
+$(-6)$, divisibility $3$ の鏡は $x_i=0$ であり、その和の像は $v=0$ である。
+\end{proof}
+
+特にこの点の $\mathscr X$ のinertiaは位数12、
+$\mathscr Y$ のinertiaは位数2である。
+通常のweighted projective stackおよび任意の一変数次数のstacky Projは、
+全stabilizerが $\Gm$ の有限部分群であるため巡回群である。
+従ってこの非巡回stabilizerは、両定義を同一視できない独立の障害となる。
+determinant characterも加えた場合でも、
+$S_3$ の交換子群 $A_3$ はHodgeとdeterminantの両characterのkernelに残る。
+character付きの形式を加えることだけでは、全orbifold inertiaを回復できない。
+

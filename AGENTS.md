@@ -1,12 +1,12 @@
 # e14 の研究・編集指示
 
-2026-11-28 / v1.2
+2026-11-28 / v1.3
 
 ## 入口と目標
 
 最初に `00_research_plan.md`、`README.md`、必要な `notes/research_notes.md` を読む。
 対象は `P=U⊕E6(-1)` 偏極K3曲面、直交補格子は `Q=2U⊕E8(-1)⊕A2(-1)`。
-主目標は保型形式環の有限生成元・関係式と生成元の具体的構成、discriminant の Borcherds 積表示である。
+主目標は保型形式環の具体的有限表示・Borcherds判別式と、周期orbifold・stacky Proj・Looijenga模型の比較である。現在の優先課題はE8・基底曲線・cuspを含む大域的双有理比較。
 主原稿は本文を持つ `papers/e14.tex`。節は `papers/sections/`、文献は `papers/references.bib`。
 原稿の構成は `papers/README.md`、計算・証明書の復元と検算は `scripts/README.md` を参照する。
 
@@ -16,6 +16,9 @@
 - 原稿に記載された Kenji Hashimoto、Kazushi Ueda の著者表示を保持する。編集・保存から共著者の公表承認を推定しない。
 - 正定値根格子の符号、領域の連結成分を保つ群、stable/full、det character、粗空間とHodge lineを区別する。
 - `H2` はprimitive norm -2、`H6` はprimitive norm -6 かつ divisibility 3 の鏡。全てのnorm -6ベクトルを一括しない。
+- 周期stack Xj、Hodge線束による相対coarse stack Yj、粗空間、コンパクト化を区別する。frameはdual frame `(λ∨)×` を用いる。interiorの閉埋め込みを境界や全次数の制限全射性へ拡張しない。
+- H6のorbifold上の正規化はX7、Sing_red(H6)=X8×BS3。通常X8の自然な射を閉埋め込みと書かない。Y8⊂Y7⊂Y6はinteriorでの閉埋め込みである。
+- Looijengaの多項式環TはH6に極を許す。E7局所weighted blowupの重みを半分にする操作は粗空間に限り、stackのμ2を消さない。大域的に一回のpoint blowupと仮定しない。
 - 係数半不変式環の厳密計算と、保型形式環との周期比較を分ける。有限重さの計算から全生成性・全関係式を結論しない。
 - 共通記法は `R=A(Γ)`、`A=R_even`、`M=R_odd`、`𝒜=R⊕M_det`。奇偶被覆とdeterminant被覆を区別する。全核を指定する行列式表示は既に得られており、未実施の疎な全係数展開・最小化と混同しない。
 - 証明済み、外部定理を入力とする帰結、追加仮定付き、未証明、計算による確認を明示し、新規性の未確認を保持する。

@@ -2,7 +2,7 @@
 
 Kenji Hashimoto、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 
-2026-11-28 / v1.32。主原稿は **公表準備稿 v0.34**。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
+2026-11-28 / v1.33。主原稿は **公表準備稿 v0.35**。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
 
 **研究を再開するときは [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を最初に読む。** 論文の読者は [主原稿](papers/e14.tex) の序論から入れる。
 
@@ -12,6 +12,9 @@ Kenji Hashimoto、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 
 | 主題 | 現行稿の結論 | 証明の入口 |
 | --- | --- | --- |
+| modular stacks | 周期orbifoldは代数的DM stack。stacky Projの内部への射はHodge線束のkernelを除く相対coarse射で、H2のμ2を失いH6のμ2を保つ。rootとcanonical stackによる回復を記述。 | [周期stack比較](papers/sections/modular_stacks.tex) |
+| E7/E8部分 | orbifold上H6の正規化はX7、Sing_red(H6)=X8×BS3。通常X8からは次数6の有限étale射。stacky Projの内部ではY8⊂Y7⊂Y6がCartier因子の列、合成は余次元2 regular immersion。 | [周期部分stack](papers/sections/modular_strata.tex) |
+| Looijenga模型 | H6に極を許す環を13変数多項式環Tと同定。Rのstacky Projの開部分を、E7因子の一般点を含む明示的stacky weighted blowupの開部分として記述。全体の比較にはP(1,3)型基底曲線・E8・cuspの解析が残る。 | [有理型環と双有理模型](papers/sections/meromorphic_models.tex) |
 | 係数表示と有限表示 | Weierstrass係数の半不変式環を `R=A(Γ)` と同定する。Rは232元・最大重さ51で最小生成され、指定した232変数の全核を重さ168以下の整数係数行列式で与える。Aは153元・最大54、MはA上103元・最大51で最小生成される。 | [周期比較](papers/sections/periods.tex)、[全関係の有限表示](papers/sections/source_presentation.tex) |
 | 判別式 | `Θ_(E8⊕E6)/Δ` のBorcherds積 `Φ168` の零因子は `H2+27H6`。H6はノルム−6・divisibility3の原始ベクトルの鏡。係数判別式は非零定数倍で `Φ168²` となる。 | [Borcherds積](papers/sections/borcherds.tex) |
 | 深さとVeronese部分環 | AはCM。Rの中間局所コホモロジーは `H²=C(−3)` だけで、頂点の深さは2、Buchsbaum不変量は66。`R^(r)` が非CMなのはr=1,3。𝒜はBuchsbaum不変量67で、非CMなVeroneseはr=1,3,9、Gorensteinとなるのはr=2,4,6,12。 | [標準加群](papers/sections/canonical.tex)、[局所コホモロジー](papers/sections/odd_bounds.tex) |
@@ -25,7 +28,7 @@ Kenji Hashimoto、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 | 資料 | 役割 |
 | --- | --- |
 | [00_research_plan.md](00_research_plan.md) | 研究の目標・達成基準、現在の重点、具体的な再開方法、保存許可 |
-| [papers/e14.tex](papers/e14.tex) | 日本語LuaLaTeXの公表用主原稿。冒頭に三つの主定理と共通記号表 |
+| [papers/e14.tex](papers/e14.tex) | 日本語LuaLaTeXの公表用主原稿。冒頭に四つの定理と共通記号表 |
 | [papers/README.md](papers/README.md) | 論文の構成と分割ソースの案内、組版方法 |
 | [notes/research_notes.md](notes/research_notes.md) | 主張の依存、計算戦略、反例・障害、文献の適用範囲、確認済みの範囲 |
 | [scripts/README.md](scripts/README.md) | 証明書の復元・検算と、再生成の用途別手順 |
@@ -54,10 +57,10 @@ python scripts/restore_certificates.py --output-dir build/certified
 
 ## 次の課題と公表状況
 
-1. 三つの主定理と一次文献の適用を共著者が確認し、具体的構成の先行性と公表範囲を確定する。
-2. 混合一次の210自由基底から1260自由関係の係数をQQで復元し、A_g上で最小化する。既存の全奇数積と純八次表示を利用する。
-3. determinant部分の最小表示と、残差二形式・cusp座標を固定したFourier–Jacobi規格化を進める。
+1. E8 sliceとP(1,3)型基底曲線を比較し、Looijengaの共通変更を具体的なweighted center・収縮で記述する。interiorの比較とBaily–Borel境界を区別する。
+2. 四つの序論定理と一次文献の適用を確認し、具体的構成の先行性と公表範囲を確定する。
+3. 混合一次の1260自由関係、determinant部分の最小表示、Fourier–Jacobi絶対規格化を進める。既存の計算資産を再利用する。
 
-主原稿末尾のAI statementに、数学的主張・証明・計算結果および引用文献の人間による最終チェックが未実施である旨を明記する。v0.34は声明の改訂のみであり、v0.33の組版・計算確認を今回の再実行とはしない。
+主原稿末尾のAI statementに、数学的主張・証明・計算結果および引用文献の人間による最終チェックが未実施である旨を明記する。v0.35ではmodular stackの比較、E7/E8部分、Looijenga模型を証明付きで追加し、格子・局所商とweighted blowupの二つの厳密checkerを実行した。既存の大規模な全生成・関係計算を再実行したとは扱わない。組版の確認範囲は研究ノート第5節を正本とする。
 
 本リポジトリはprivateであり、編集・保存を共著者の公表承認や投稿として扱わない。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。証明・詳細todo・計算の正本は本repoに置く。

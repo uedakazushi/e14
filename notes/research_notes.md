@@ -1,12 +1,18 @@
 # E14：現在有効な研究ノート
 
-2026-11-28 / v0.33。入口は [研究方針](../00_research_plan.md)。
+2026-11-28 / v0.35。入口は [研究方針](../00_research_plan.md)。
 証明の正本は [主原稿](../papers/e14.tex) とその分割節。ここには論文に重複しない着手情報、障害、検証範囲を置く。
 
 ## 1. 主張の依存と次の作業
 
 | 主張 | 状態・依存 | 主原稿の参照 |
 | --- | --- | --- |
+| 周期stackの代数化と比較 | BB・Milneによるneat levelの代数化、dual Hodge frameの粗空間、BB大開上のreflexive延長から証明。qのkernelはHodge characterのkernel | `stk:algebraicity`, `stk:relative-coarse` |
+| root/canonicalによる回復 | GS2017 Theorem1を相対coarse射へ適用。H2にはroot2が必要、H6の慣性は既存Yに残る。最後のcanonical操作を省略しない | `stk:reconstruction`, `stk:a2-local` |
+| E7/E8のorbifold部分 | H6鏡は各点で0/1/3本。X7はH6正規化、Z8=Sing_red H6=X8×BS3はsmooth closed。通常X8→Z8はfinite étale degree6、X7上の逆像はX8×Bμ2でdegree3 | `stk:long-mirror-intersections`, `stk:e-strata-theorem` |
+| E7/E8のstacky Proj部分 | tame invariantsのexact性と三枝のS3商からY8⊂Y7⊂Y6をinteriorで証明。二段階ともCartier、合成はcodim2 regular immersion。全次数のrestriction全射性は不要 | `stk:enhancement-closed` |
+| Looijenga多項式環とweighted blowup | H6に極を許すTの多項式性は既知。十二座標のv_d=z^d s_dとR_n=S_nからE7一般点を含むstacky weighted blowupを証明。coarse重みはd/2、stackにはμ2が残る | `loo:polynomial-ring`, `loo:weighted-blowup` |
+| 大域比較の障害 | ρ(T)=C[A,AB,B²,B³]、ρ(R_+)=0からP(1,3)型基底曲線。p一点のblowupだけで全域比較を完了とはしない。E8とcuspの対応は未解決 | `loo:base-curve` |
 | stable/fullの射影商一致と偶数部分 | 格子による証明。群・重さの規約を独立点検済み | `bor:projective-groups`, `grp:even-part` |
 | 指標は自明とdetの二つ | GHS2009の条件をrank₂=14、rank₃=13で確認。Γ₀は完全群 | `bor:characters` |
 | H2/H6各一鏡軌道、det被覆の分岐 | Eichler criterionと反射の直接計算。H6はdivisibility 3に限定 | `bor:mirror-orbits` とBorcherds節前半 |
@@ -60,6 +66,8 @@
 形式証明器は使っていない。証明本文、範囲を明示した重点的論理点検、有限計算の成功はそれぞれ別の保証である。
 
 ### 現在の核心
+
+modular interiorの二種類のstackとE7/E8部分の比較は、有限生成元の計算に依存しない論証で得た。次の中心課題はLooijenga模型との大域的な双有理比較であり、E8 sliceとP(1,3)型基底曲線を接続する。主原稿の新しい三節を先に読み、以下の係数環・有限表示の既存成果を利用する。
 
 周期比較が完成したため、係数環の計算は保型形式環の計算として解釈できる。
 既知232元の生成環は全Rに等しく、その生成族は最小で最大重さ51である。全136/135・係数総次数29/28の有限判定は独立整数検算を通過した。Aの153元・最大54、Mの103元・最大51も全次数で最小であり、指定した生成族による全関係上界は168・166・171・184となる。全関係は `inv:source-border-determinants` の行列式で指定済みであり、現在の計算課題はそれを疎に展開・最小化することである。Aの全関係≤166、Mの全A関係≤171、平方を含む5356個の奇数積≤102から256変数表示を作り、追加24偶数元を消去して232変数へ降ろす。全Rに対する各重さの全関係・syzygyの明示計算は58以下に限る。全5356奇数積は構成済みで、純八次全環の32元342関係の最小表示も得た。混合一次ではT7自由210・最小P8 Betti数162対162、A_gの42元に対する関係上界130を得た。具体的な1260自由関係の係数を復元・最小化することが直近の作業となる。行列式による全核の指定と、疎な最小関係表の全展開を区別する。有限QQモデルの七式基底と、四式から十一式までの別経路の基底を持ち上げ・乗法の検査に使う。低評価像1211と実N7≤58の1232次元の区別を保持する。中間環のS2化と全Rの深さ2を混同せず、構造結果と有限表示の公表準備を、関係の最小化とは別に進める。
@@ -601,6 +609,18 @@ Baily–Borelコンパクト化全体からの射の存在は現在の局所計�
 t-chartの正重みの和156と係数判別式の重さ336は `−156+336/2=12` を満たす。
 これは整合性の確認であり、全分岐因子や正規化の証明を代用しない。
 
+### modular stackの比較と大域化に使う入力
+
+証明の正本は [周期stack](../papers/sections/modular_stacks.tex)、[E7/E8部分](../papers/sections/modular_strata.tex)、[有理型模型](../papers/sections/meromorphic_models.tex)。一般の代数化とroot/canonical再構成は既知理論の帰結、格子・局所座標は本文に直接証明し、新規性は未確認とする。
+
+- **群とframe。** X6=[D6/Γ6]はeffective、X7・X8は中心−1を含む。dual frame `(λ∨)×` の粗空間をGmで割るとYjになる。kernelは点ごとに変わるため、qを一定群のgerbeによるrigidificationとは呼ばない。全直交群とstable群、元のHodge重さと半分にした次数を混同しない。
+- **E8の局所式。** Q6=N⊕A2(−1)、Γ6内のnormalizerはΓ8×S3。法束はλ8∨⊗Std。Hodge kernelのS3商は(u,v)=(e2,e3)、残るμ2は(u,v)↦(u,−v)。H2像は4u³+27v²=0、H6像はv=0。Z8はorbifold上H6のSing_redであり、Y6上のH6像の特異部分とは異なる。
+- **交点分類。** 同じ判別群類に向けたH6法線のGramは3J−9I。三本は和0、四本は正固有値を持ち不可能。このため相異なるE8 flatsは内部で交わらず、Z8=X8×BS3は正規化だけでなく実際の閉部分stackになる。
+- **weighted chart。** t1≠0 chartで二つの多項式をx↦x−u4/5で同時にcenterすると、v_d=z^d s_d、d=(2,6,8,10,12,14,16,18,20,22,26,30)。n=−250s8³−625s12²の開でR_n=S_n。z=0はE7因子の一般点を含み、その例外因子P(d)はE7のE8鏡に極を許す模型。R7全正則環とは違う。
+- **残る大域課題。** ρ(T)=C[A,AB,B²,B³]のpunctured coneは正規化C[A,B]と同じで、deg(A,B)=(1,3)。よってC=P(1,3)はR_+の基底曲線で、p=[1:0]は一点に過ぎない。全基底集合がCだけであることも、全体がpの一回のblowupであることも証明していない。次はc=a5=0,b7≠0のE8 sliceでρと比較し、Cの一般点・p・cuspを分けて付値と中心idealを求める。
+
+interiorではY8⊂Y7⊂Y6は閉埋め込みだが、graded restriction R6→R8はweight4で既に全射でない。大域ringの低次非全射と、局所化後の内部閉埋め込みを区別する。E8の正則多項式環の重さ(4,10,12,16,18,22,24,28,30,36,42)と、E14/E13の有理型環を比較に使う。
+
 ## 4. 一次資料の使い方
 
 | 一次資料 | 実際に用いる箇所・範囲 |
@@ -612,6 +632,10 @@ t-chartの正重みの和156と係数判別式の重さ336は `−156+336/2=12` 
 | Gritsenko–Hulek–Sankaran2009 | Proposition3.3(i)のEichler criterion。2Uを含むこと、normと判別類を固定することが必要。指標にはTheorem1.7/Corollary1.8を用い、rank₂=14、rank₃=13とKneser条件を確認。 |
 | Borcherds1998 | Theorem13.3。入力の重さ、指標、divisor、無限積。 |
 | Ma2019 | Theorem1.1、Example3.13。unimodular周囲格子でtheta contractionがΘ_Kとの積になる。 |
+| Baily–Borel1966 / Milne1990 | [BB出版者](https://annals.math.princeton.edu/1966/84-3/p11)、[Milne著者修正版](https://www.jmilne.org/math/xnotes/AA.pdf) Chapter II Theorem1.1・Chapter III Sections2–5。neat算術商・level作用とautomorphic bundleの代数性。一般定理の帰結として扱う。 |
+| Geraschenko–Satriano2017 | [著者PDF](https://www.math.uwaterloo.ca/~msatrian/papers/bottom-up.pdf) Theorem1、printed p.6470。targetがstackの場合も含むrelative coarse射のroot/canonical分解。smooth separated tame・trivial generic inertiaの仮定をX6で確認。 |
+| Abramovich–Hassett2011 / Stacks0EBJ | [AH著者PDF](https://www.math.brown.edu/bhassett/papers/projective/slcmodEMS2.pdf) Proposition2.3.10・Corollary2.4.4のuniformizing line。 [Tag0EBJ](https://stacks.math.columbia.edu/tag/0EBJ)でnormal BBの大開からのreflexive延長を確認。 |
+| Looijenga2003Arrangements | [著者PDF](https://webspace.science.uu.nl/~looij101/ivarrdmj2a.pdf) Theorem7.4・Corollary7.5、Section10 Corollary10.1と直後のhypersurfaceの場合。番号は著者公開版。E14/E13/E12の正重さ基底、stable群、臨界arrangement=H6/E8/空を照合。一般定理から一回のweighted blowupを推測しない。 |
 | Bruinier2014 | Theorem1.2、Theorem4.2(ii)。2Uを含む本格子でspecial divisorを持つ形式の逆定理とintegral principal part。 |
 | Wang2021 | Theorem4.3および分類。rank(E8⊕A2)=10なので多項式環ではない。 |
 | Wang2024 | Theorems4.6/5.1/6.2(b)。Jacobi積のWeyl因子、準引き戻しの指標、Coxeter条件。 |
@@ -646,7 +670,13 @@ Greuel–Laplagne–Seelisch, *Normalization of rings*, Journal of Symbolic Comp
 
 確認日：2026-11-28。以下は現行入力に結び付いた検証範囲であり、作業履歴ではない。全ての計算を公表整理のたびに再実行しているわけではない。実行手順は [scripts/README.md](../scripts/README.md) に集約する。
 
-### 今回の公表準備で再確認した範囲
+### v0.35のmodular stack部分の確認範囲
+
+有限neat levelによる代数化、dual frameとsection ringの比較、E7/E8のnormalizer・三鏡交差のGram証明、tame invariantsを使う内部閉埋め込みを論理点検した。root/canonical定理の仮定とLooijengaの一次本文を照合した。`verify_modular_strata.py` と `verify_modular_blowup.py` は実行して全項目PASS。十二座標の恒等式、群の位数12/6、鏡3本、基本不変式とJacobi重みを確認した。代数化・Torelli・大域コンパクト化をスクリプトで確認したものではない。全稿の人間による最終確認・形式証明器による検証は未実施である。
+
+以下の大規模な全生成checker、18入力hash、既存係数環の検算状態はv0.33で確認された現行資産の保証であり、v0.35で再実行したとはしない。
+
+### 既存の係数環・公表準備部分の確認範囲
 
 | 区分 | 実施した確認 | 限界 |
 | --- | --- | --- |
@@ -659,7 +689,7 @@ Greuel–Laplagne–Seelisch, *Normalization of rings*, Journal of Symbolic Comp
 
 偶数の再検算は280モデル・220個のQQ代数・8112座標、奇数は264モデル・204個のQQ代数・7920座標を用いた。所要時間はこの環境でそれぞれ約438秒・426秒。Python 3.12.14、SymPy 1.14.0、NumPy 2.5.5、python-flint 0.9.0を使用した。checkerの有理モデル構築は生成器と共有するが、保存された有理認証も再検査し、語・minorの最終検算は整数で行う。
 
-全5356奇数積、P23の214最小加群生成族、純八次の全表示、混合一次の210自由基底の各個別checkerは、この公表整理では再実行していない。これらは入力hashの整合性を確認し、下記の既存の検証状態を保持した。`source_determinants --verify-through 40` と `determinant_generators --verify-through 195` も今回は未再実行である。
+全5356奇数積、P23の214最小加群生成族、純八次の全表示、混合一次の210自由基底の各個別checkerは、この公表整理では再実行していない。これらはv0.33で入力hashの整合性を確認し、下記の既存の検証状態を保持した。`source_determinants --verify-through 40` と `determinant_generators --verify-through 195` も今回は未再実行である。
 
 分割前のinvariants本文は、空白・コメントを除く連結内容の一致を確認し、144ラベル・67証明を全て保持した。主原稿の冗長な結果紹介を序論の三つの主定理へ置き換え、証明本文と具体例は各節へ残した。
 
@@ -707,9 +737,9 @@ Greuel–Laplagne–Seelisch, *Normalization of rings*, Journal of Symbolic Comp
 
 ### 現行稿の組版状態
 
-主稿v0.33をLuaLaTeX・latexmkで204頁に組版し、436ラベル・34参考文献の未定義参照がないこと、PDFとSyncTeXがbuild/へ出力されることを確認した。overfull・underfull、欠落文字の警告はなく、1・2・4・5・6・7・80・193・203・204頁を個別に描画して、序論、表、数式、修正段落、参考文献の配置に崩れがないことを目視した。全204頁の目視確認とは区別する。
+主稿v0.35をLuaLaTeX・latexmkで216頁に組版し、461ラベル・40件の引用文献に未定義参照や重複ラベルがないこと、PDFとSyncTeXがbuild/へ出力されることを確認した。最終ログにoverfull・underfull・欠落文字の警告はない。1・7・8・27–35・40–43・215・216頁の計18頁を描画して、著者表示、序論、追加した三節、数式・表・参考文献の配置を目視した。このうち1・28・34・41頁は個別画像でも確認した。全216頁の目視確認とは区別する。現行資料の68個のMarkdown相対参照は、保持するrepo treeと追加ファイルに対して存在を確認した。
 
-使用環境ではLuaHBTeX 1.18.0に既存のLaTeX依存を補い、フォーマットとフォントキャッシュを再生成して組版した。namerefのlabel再定義警告とLuaTeXja/arrayのpatch警告が残るが、組版は正常終了し、上記の表・数式・参照表示に影響は認めなかった。環境固有のTeX依存・フォント・キャッシュはrepoへ収録しない。VS Code UIでの操作と形式証明器による確認は未実施である。
+使用環境ではLuaHBTeX 1.18.0に既存のLaTeX依存を補い、フォーマット・フォントmap・キャッシュを用意して組版した。namerefのlabel再定義警告、LuaTeXja/arrayのpatch警告、mathrsfsの4.5ptから5ptへのサイズ代替警告が残るが、組版は正常終了し、確認した頁の表示に崩れは認めなかった。環境固有のTeX依存・フォント・キャッシュはrepoへ収録しない。VS Code UIでの操作と形式証明器による確認は未実施である。
 
 ## 6. small coneの必要性と正しい選択
 
