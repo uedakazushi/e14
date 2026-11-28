@@ -1,0 +1,427 @@
+% !TeX root = ../e14.tex
+% 2026-11-28 / v1.0
+\section{基底曲線の端点と二段階の重み付き変更}
+\label{curve:section}
+
+本節では $W=\Proj T$、$C\subset\mathfrak P_{14}$ を
+命題\ref{loo:base-curve}の曲線、$p=[1:0]$, $q=[0:1]\in C$ とする。
+粗曲線 $|C|$ 上の同じ記号の点も $p,q$ と書く。
+前節の一般 $E_8$ 点の近傍を保ったまま、逆向きの重み付き変更を
+二つの端点まで具体化する。$p$ では最初に一点の変更を行うことが必要であり、
+$q$ では有限群の作用を保持することが必要である。
+以下のfiberの次元と被約構造を、scheme-theoretic fiberの重複度と区別する。
+
+\subsection{正規化グラフの二つの例外因子}
+
+\begin{proposition}[一点上のfiberの次元増大]
+\label{curve:fiber-jump}
+$\psi:W\dashrightarrow\overline M_6$ のグラフの閉包の正規化を $Z$ とし、
+射影を $\pi:Z\to\overline M_6$, $\rho:Z\to W$ とする。
+次が成り立つ。
+\begin{enumerate}
+\item $Z$ は、$\rho$ によって $p$ に収縮され、$\pi$ によって
+$\overline M_7$ へ双有理に写る素因子 $D_7$ を持つ。
+\item $Z$ は $|C|$ を支配する別の素因子 $D_8$ を持ち、
+その一般の局所模型は $M_8\times |C|$ である。
+\item $\dim\rho^{-1}(p)=11$ であり、$|C|$ の一般点上のfiberの次元は10である。
+\end{enumerate}
+従って $\rho$ は、滑らかな曲線 $|C|$ に沿う一回の、局所的に一定な
+正の法線重みを持つweighted blowupではない。
+\end{proposition}
+\begin{proof}
+定理\ref{loo:weighted-blowup}の $n\ne0$ の開集合では、
+$M_6$ から $W$ への有理写像は射であり、$M_7$ の稠密開集合を $p$ に写す。
+この開集合のグラフは正規なので、$Z$ の同じ開部分に一致する。
+その中の $M_7$ の閉包を $D_7$ とすると、これは次元11の素因子である。
+$\pi$ はproperであり、$\pi(D_7)$ は $M_7$ の稠密開集合を含むから
+$\overline M_7$ に等しく、その上で双有理である。
+
+定理\ref{e8bir:coarse-graph}の例外因子の閉包を $D_8$ とする。
+各一般 $E_8$ 点上の例外曲線は $|C|$ に同型に写るので、
+$D_8$ は $|C|$ を支配する次元11の素因子である。
+$\rho(D_7)=\{p\}$ なので、二つの素因子は異なる。
+$Z$ は既約な12次元多様体であり、$\rho$ は双有理だから、
+各fiberおよび $\rho^{-1}(|C|)$ の次元は高々11である。
+$D_7$ は $p$ 上のfiberの次元が11であることを示す。
+$D_8$ とfiber次元定理は、$|C|$ の一般点上のfiberの次元が10であることを示す。
+
+$t_1=1$ のchartでは、\S\ref{loo:weighted-chart}の中心化した座標を用いると
+$|C|$ は $v_2$ 軸である。実際、$C$ の式に対して $x\mapsto x+B$ とすると
+$f=x^5$, $g=x^8+8Bx^7$ となる。
+従って $W$ と $|C|$ は $p$ でともに滑らかで、その余次元は11である。
+この滑らかな対の正の法線重みによるweighted blowupの $p$ 上のfiberは
+10次元の重み付き射影空間となるため、上で得た次元11と両立しない。
+\end{proof}
+
+\begin{remark}
+命題\ref{curve:fiber-jump}は $D_7,D_8$ が存在することを述べる。
+境界上を含む全ての例外因子を分類したという主張ではない。
+また、命題\ref{e8bir:not-one-point}と併せると、$p$ 一点だけの変更と、
+曲線 $|C|$ だけの一様なweighted blowupは、どちらもグラフ全体を表さない。
+\end{remark}
+
+\subsection{もう一つの端点に残る三次の慣性}
+
+集合 $\mathcal E$ を式\eqref{e8bir:coefficient-model}の十一個の重さとし、
+$n_d=d/2$ と置く。五つの $F$ 係数の重さは
+$d=28-6i$ ($0\le i\le4$)、六つの $G$ 係数の重さは
+$d=42-6j$ ($0\le j\le5$) である。
+
+\begin{proposition}[$q$ を含む重み付き商模型]
+\label{curve:q-quotient}
+$q=[0:1]$ の近傍では、\'etale局所的に $\mathfrak P_{14}$ は
+\[
+ [\mathbb A^{12}_{A,v_d}/\mu_3]
+\]
+と書ける。$\zeta\in\mu_3$ は $A$ と五つの $F$ 方向の $v_d$ に
+$\zeta$ で作用し、六つの $G$ 方向の $v_d$ を固定する。
+$C$ は全ての $v_d$ の零点である。
+
+この近傍への共通模型は、前節の一般 $E_8$ の開条件のもとで、
+法線重み
+\[
+ (2,5,6,8,9,11,12,14,15,18,21)
+\]
+のweighted blowupの $\mu_3$ 同変商として記述される。
+具体的に $v_d=\epsilon^{n_d}e_d$ とし、
+\[
+ \zeta:(A,\epsilon,e_d)\longmapsto(\zeta A,\zeta^{-1}\epsilon,e_d),
+ \qquad
+ t:(A,\epsilon,e_d)\longmapsto(A,t^{-1}\epsilon,t^{n_d}e_d)
+\]
+と作用させた商の対応する開部分である。
+\end{proposition}
+\begin{proof}
+$t_6\ne0$ 上で、重さ3の補助座標 $b$ を
+$b^2=-16t_6/7$ によって導入する。この二次被覆は\'etaleである。
+$b\ne0$ なのでHodgeスケールで $b=1$ に正規化でき、残る群は $\mu_3$ となる。
+$C$ の $B=1/8$ の枝を含む近傍を選ぶ。
+そこで $x\mapsto x+1/8$ と平行移動すると、
+\[
+ F=A x^5+\sum_{i=0}^4v_{28-6i}x^i,\qquad
+ G=x^8+x^7+\sum_{j=0}^5v_{42-6j}x^j
+\]
+となる。$x^6$ 係数は $t_6=-7/16$ により零である。
+これら十二個の係数は独立な座標である。
+$\mu_3$ は $x$ を固定し、$F$ 係数の元の重さは $16-3i\equiv1\pmod3$、
+$G$ 係数の重さは $24-3j\equiv0\pmod3$ なので、表示した作用を得る。
+
+式\eqref{e8bir:polynomial-target}で $g=1$ とし、$\epsilon=r^2$ と置く。
+残るblowupトーラスの三次の部分群を標的の $\mu_3$ と
+$\zeta=\tau^2$ によって同定すると、$A=a$、
+$\epsilon\mapsto\zeta^{-1}\epsilon$ であり、$e_d$ は固定される。
+平行移動後の式は厳密に $v_d=\epsilon^{n_d}e_d$ である。
+$F$ 方向では $n_d\equiv2\pmod3$、$G$ 方向では
+$n_d\equiv0\pmod3$ なので、標的の作用と整合する。
+有効Hodgeトーラスの作用は表示した $t$ の作用となる。
+これは $A=0$ においても同じweighted blowupの同変商であり、
+定理\ref{e8bir:coarse-graph}の $g\ne0$ のchartに一致する。
+\end{proof}
+
+\begin{corollary}[粗曲線の非regularな埋め込み]
+\label{curve:q-ideal}
+$W$ の $q$ における形式的局所模型は
+\[
+ \mathbb A^6\times
+ \bigl(\mathbb A^6/\mu_3(1,1,1,1,1,1)\bigr)
+\]
+であり、$|C|$ は第二因子の一本の座標軸の像である。
+そのidealの高さは11、最小生成元の個数は61である。
+従って $|C|\hookrightarrow W$ は $q$ でregular immersionでない。
+\end{corollary}
+\begin{proof}
+六つの固定座標を $y_1,\ldots,y_6$、重さ1の座標を
+$A,z_1,\ldots,z_5$ とする。不変式環は、$y_j$ と六変数の
+三次単項式で生成される。曲線のidealは六つの $y_j$ と、
+$A^3$ 以外の三次単項式で生成される。
+三次単項式の総数は $\binom83=56$ であり、そのうち55個がidealに入る。
+これらと $y_j$ の類は $I/\mathfrak m I$ で独立なので、最小生成数は
+$6+55=61$ である。次元差は $12-1=11$ である。
+\end{proof}
+
+\subsection{一点の変更の後に曲線を変更する}
+
+$U=(t_1\ne0)\subset W$ とし、\S\ref{loo:weighted-chart}の座標
+$v_d$ を用いる。$p$ における重み
+\[
+ (1,3,4,5,6,7,8,9,10,11,13,15)
+\]
+のcoarse weighted blowupを $B_1\to U$ とする。
+重さ1の $v_2$ に対応するchartは通常のアフィン空間であり、
+\[
+ \lambda=v_2,\qquad s_d=v_d/\lambda^{d/2}\quad(d>2)
+\]
+を座標とする。$|C|$ のstrict transform $C'$ は $s_d=0$ という滑らかな曲線である。
+このchartに次の二式を付随させる：
+\begin{align}
+ \widehat F(X)&=X^5+\sum_{i=0}^3s_{20-4i}X^i,\notag\\
+ \widehat G(X)&=\lambda X^8+8X^7+\sum_{j=0}^6s_{30-4j}X^j.
+ \label{curve:first-blowup-polynomials}
+\end{align}
+
+\begin{theorem}[$p$ における二段階の局所模型]
+\label{curve:two-step}
+$C'$ の $\lambda=0$ の点の\'etale近傍に、十一個の法線座標 $V_d$ ($d\in\mathcal E$)
+を選べる。その座標では、正規化グラフの一般の $D_7\cap D_8$ の近傍は
+$B_1$ の $C'$ に沿う重み $n_d=d/2$ のweighted blowupの開部分である。
+従って、$p$ への射は局所的に、重みがそれぞれ
+\[
+ (1,3,4,5,6,7,8,9,10,11,13,15),
+ \qquad
+ (2,5,6,8,9,11,12,14,15,18,21)
+\]
+である一点と曲線の二段階のweighted blowupに分解する。
+この局所模型で $D_7$ と $D_8$ はそれぞれ $\lambda=0$, $\epsilon=0$ であり、
+一般の交点で横断的に交わる。
+\end{theorem}
+\begin{proof}
+まず $t$ を
+\[
+ 28\lambda t^2+56t+s_6=0
+\]
+の $C'$ 上で $t=0$ となる\'etaleな解として選び、
+$\kappa=(8+8\lambda t)^{-1}$ と置く。
+左辺の $t$ 微分は $C'$ 上で56なので、この解は\'etale局所的に存在する。
+平行移動 $X\mapsto X+t$ は $\widehat G$ の $X^6$ 係数を零にし、
+その $X^7$ 係数を $\kappa^{-1}$ にする。
+\begin{align}
+ V_{28-6i}&=\kappa^{10-2i}[X^i]\widehat F(X+t)
+       &&(0\le i\le4),\notag\\
+ V_{42-6j}&=\kappa^{15-2j}[X^j]\widehat G(X+t)
+       &&(0\le j\le5)
+ \label{curve:second-normal-coordinates}
+\end{align}
+と定める。$C'$ 上では全て零であり、$V_4=5\kappa^2t$ は
+$s_6$ に関して非零の一次項を持つ。
+他の十個は、それぞれ対応する $s_d$ の非零定数倍を一次項に持つ。
+従って $\lambda,V_d$ は\'etale座標である。
+
+次に式\eqref{e8bir:polynomial-target}の $a=1$ chartで
+$\epsilon=r^2$, $b=g^2$, $k=\epsilon^2e_4/5$ と置く。
+$F_U$ の四次係数を除く平行移動を行うと
+\[
+ \lambda=\frac b8-b^2k=b\kappa,
+ \qquad \kappa=\frac18-bk
+\]
+となる。$b=0$ の近傍では $\kappa$ は単元である。
+$F$ の $X^i$ 係数は $b^{10-2i}$、$G$ の $X^j$ 係数は
+$b^{15-2j}$ で割り切れるので、この写像は $B_1$ の表示したchartに延長する。
+厳密にはそのpullbackは
+\begin{align*}
+ \widehat F(X)
+ &=\kappa^{-10}\left((\kappa^2X-k)^5
+   +\epsilon^2e_4(\kappa^2X-k)^4
+   +\sum_{i=0}^3\epsilon^{14-3i}e_{28-6i}(\kappa^2X-k)^i\right),\\
+ \widehat G(X)
+ &=\kappa^{-15}\left(b(\kappa^2X-k)^8+(\kappa^2X-k)^7
+   +\sum_{j=0}^5\epsilon^{21-3j}e_{42-6j}(\kappa^2X-k)^j\right)
+\end{align*}
+である。ここで $t=k/\kappa^2$ とすれば上の二次方程式を満たし、
+$8+8\lambda t=\kappa^{-1}$ となる。
+従って式\eqref{curve:second-normal-coordinates}を代入すると、全ての $d$ について
+\[
+ \boxed{\ V_d=\epsilon^{d/2}e_d\ }
+\]
+を得る。これは近似式ではなく多項式係数の恒等式である。
+
+$b\mapsto\lambda$ の微分は $b=0$ で $1/8$ なので、基底方向も\'etaleに交換できる。
+残る有効Hodgeトーラスは
+$\epsilon\mapsto u^{-1}\epsilon$, $e_d\mapsto u^{d/2}e_d$ と作用し、
+$\lambda$ を固定する。従ってこの表示は、$C'$ の法線重み $d/2$ の
+weighted blowupの商表示である。
+定理\ref{e8bir:coarse-graph}の開条件を保持すれば、これが正規化グラフの該当部分になる。
+$b=0$ と $\lambda=0$ は同値であり、$D_8$ は $\epsilon=0$ なので最後の主張も従う。
+\end{proof}
+
+\begin{remark}[局所模型と大域的同定の区別]
+定理\ref{curve:two-step}では一般 $E_8$ 点の開条件を保持する。
+二段階の変更の全ての例外fiber、特にそのBaily--Borel境界に対応する点まで
+$\overline M_6$ への射が延長することは、この局所座標の恒等式だけからは従わない。
+また、命題\ref{curve:q-quotient}の $\mu_3$ を忘れて
+粗曲線を滑らかな正則中心として扱ってはいけない。
+\end{remark}
+
+\subsection{曲線全体に沿う射影的な変更}
+
+第一段階の $B_1\to U$ を $W\setminus\{p\}$ 上の恒等射と貼り合わせ、
+$W_1\to W$ と書く。これは $p$ を上記の十二重みで変更する大域的な
+normal projective varietyである。
+具体的には $p$ に台を持つ重み付きmonomial ideal filtrationを
+$p$ の外で単位idealとして延長し、そのRees代数のrelative Projを取ればよい。
+$C$ の粗曲線のstrict transformを $C_1\subset W_1$ とする。
+これは $|C|$ と同型である。$p$ の上ではweight-one chartの $s_d=0$ であり、
+それ以外では第一段階の射が同型である。
+
+\begin{theorem}[二段階の射影的なweighted modification]
+\label{curve:global-candidate}
+命題\ref{curve:fiber-jump}の素因子 $D_8$ のprimitiveなdivisorial valuationを
+$\nu=\operatorname{ord}_{D_8}$ とし、$K(W_1)=K(W)$ 上のvaluationとみなす。
+$C_1$ と交わる開集合 $U'$ 上で
+\[
+ \mathcal I_m(U')=
+ \{f\in\mathcal O_{W_1}(U'):\nu(f)\ge m\}
+ \qquad(m\ge0)
+\]
+とし、$C_1$ の外では $\mathcal I_m=\mathcal O_{W_1}$ とする。
+これらはcoherent idealの乗法的filtrationをなし、
+$\bigoplus_{m\ge0}\mathcal I_mT^m$ は局所有限生成である。
+
+そのnormalized relative Proj
+\[
+ W_2=\operatorname{Proj}_{W_1}
+ \overline{\bigoplus_{m\ge0}\mathcal I_mT^m}
+ \longrightarrow W_1
+\]
+はnormal projective varietyであり、$C_1$ の外で同型である。
+$W_2$ は有限商特異点を持ち、従って $\mathbb Q$-factorialである。
+特に二つの例外因子の被約strict transformは $\mathbb Q$-Cartierである。
+$C_1$ に沿う局所模型は以下の通りである。
+\begin{enumerate}
+\item $t_1\ne0$ のweight-one chartでは、
+式\eqref{curve:second-normal-coordinates}の\'etale座標に関して
+\[
+ \mathcal I_m=(V^a:\textstyle\sum_{d\in\mathcal E}(d/2)a_d\ge m).
+\]
+これは $\lambda=0$ に限らず、同chartの $C_1$ 全体に沿って成立する。
+\item $q$ を含む $B\ne0$ のchartでは、命題\ref{curve:q-quotient}の
+$\mu_3$ 同変座標上の同じmonomial filtrationを不変式環へ降下したものになる。
+\end{enumerate}
+この記述には最小Weierstrass模型、$q_1\ne0$、$e_4e_{10}\ne0$ などの条件を付けない。
+従って第二例外因子の各被約幾何学的fiberには、
+\[
+ \mathbf P(2,5,6,8,9,11,12,14,15,18,21)
+\]
+の全体が現れる。$W_2$ と正規化グラフの共通開部分での同型は
+定理\ref{curve:two-step}と命題\ref{curve:q-quotient}に一致する。
+$W_2$ から $\overline M_6$ への射は定理\ref{e8global:projective-resolution}で構成する。
+\end{theorem}
+\begin{proof}
+$\nu$ の $W_1$ 上の中心は $C_1$ の一般点である。
+実際、第一段階の変更は $|C|$ の一般点上で同型であり、
+定理\ref{e8bir:coarse-graph}の例外因子がその点に中心を持つ。
+十一個の重み $d/2$ の最大公約数は1であり、一般の $E_8$ 係数上で
+有効Hodgeトーラスを除けば $\epsilon$ はこの因子の一様化変数となる。
+従ってそのvaluationはprimitiveである。
+
+まず $t_1\ne0$ のchartを考える。
+定理\ref{curve:two-step}で用いた方程式の $t$ 微分は
+$C_1$ 上で常に56であり、$\kappa=1/8$ である。
+従ってそこで構成した座標は $\lambda$ の値を制限せず、同chartの $C_1$ 全体を
+\'etale局所的に覆う。
+その一般点で $V_d=\epsilon^{d/2}e_d$ である。
+非零の重み付き斉次多項式は十一個の $e_d$ の重み付き射影空間の稠密開集合上で
+恒等的に零にはならないので、valuationは正確に最小のmonomial重みである。
+
+この判定は $C_1$ の特殊点でも同じidealを与える。
+実際、表示したmonomial idealを $J_m$ とすると、\'etale座標で必要なら完備化した
+$\mathcal O/J_m$ は、重みが $m$ 未満の有限個の法線単項式を基底として、
+曲線方向の座標環上の有限自由加群になる。
+従って特殊点だけに台を持つtorsionはない。
+函数の $J_m$ を法とする類が曲線の一般点で零なら、その類は既に零である。
+よって $\nu(f)\ge m$ は同じidealへの所属と同値である。
+完備化の忠実平坦性により、この判定は元の局所環でも成立する。
+
+$q$ のchartでも、有限群で割る前に同じ議論を適用できる。
+$\mu_3$ はmonomial重みを保つので、valuation idealは
+不変式環との交わりであり、表示した同変filtrationの降下に一致する。
+以上のchartは $C_1$ を覆う。重なり上ではいずれも同じ $\nu$ による条件であるから、
+idealは一致し、coherent ideal sheafとして貼り合わさる。
+
+滑らかなchart上のRees代数は
+\[
+ V_dT^j\qquad(d\in\mathcal E,\ 1\le j\le d/2)
+\]
+で局所有限生成である。$q$ ではこの代数の有限群不変部分を取るため、
+そこでも有限生成である。有限型の複素代数の正規化は有限であり、
+relative Projは $W_1$ 上projectiveである。$C_1$ の外ではRees代数が
+$\mathcal O[T]$ なので、射は同型になる。
+
+これらのmonomial filtrationのrelative Projは、全ての $e_d$ を許した
+weighted blowupの通常の商模型である。
+中心上では $\epsilon=0$, $(e_d)\ne0$ となり、表示した重み付き射影空間全体が現れる。
+$q$ の追加の $\mu_3$ は $e_d$ を固定するので、被約fiberの粗空間を変えない。
+この構成では一般 $E_8$ の開条件で係数を除いていない。
+既存の共通開集合との一致は、そこでの同じmonomial式から従う。
+
+最後に特異点を確認する。滑らかな曲線をmonomial法線重みで変更した各chartは、
+一つの非零 $e_d$ を1に正規化することによって、滑らかなchartの有限巡回群商となる。
+$q$ のchartでは $\mu_3$ は全ての $e_d$ を固定するので、
+この正規化後も残留巡回群と可換な対角作用を持つ。
+従ってそこも滑らかなchartの有限群商である。
+$C_1$ の外では $W_1$ と同型であり、$W_1$ 自体も重み付き射影空間と
+滑らかな点のweighted blowupの有限商chartで覆われる。
+ゆえに $W_2$ は全域で有限商特異点を持つ。
+有限商特異点は $\mathbb Q$-factorialなので、最後の主張を得る。
+\end{proof}
+
+\begin{proposition}[第一例外因子のstrict transform]
+\label{curve:first-exceptional-qfactorial}
+$W_1\to W$ の例外因子は
+\[
+ P_7=\mathbf P(1,3,4,5,6,7,8,9,10,11,13,15)
+\]
+である。その $W_2$ におけるstrict transform $\widetilde P_7$ は、
+$P_7$ のweight-one座標点 $o=[1:0:\cdots:0]$ における、
+法線座標\eqref{curve:second-normal-coordinates}で定める十一重みの
+weighted point blowupである。
+特に $\widetilde P_7$ は $\mathbb Q$-factorialである。
+\end{proposition}
+\begin{proof}
+第一段階は滑らかな点のprimitive weighted blowupなので、その例外因子は $P_7$ である。
+$C_1$ がこの例外因子と交わる点は $o$ だけである。
+weight-one chartでは $P_7=(\lambda=0)$、$C_1=(V_d=0)$ で、
+$\lambda$ と $V_d$ は独立な\'etale座標である。
+第二段階のfiltrationに $\lambda$ は現れないので、$\lambda=0$ 上の変更は
+十一個の $V_d$ のweighted point blowupに等しい。
+ここでは $t=-s_6/56$, $\kappa=1/8$ であるため、$V_d$ は
+$o$ を含む通常のアフィンchartの多項式座標変換でもある。
+
+$o$ の外では $\widetilde P_7\to P_7$ は同型であり、$P_7$ は有限商特異点を持つ。
+$o$ の上では、滑らかなアフィン空間のweighted point blowupの各chartが
+滑らかなアフィン空間の有限巡回群商になる。
+従って $\widetilde P_7$ は全域で有限商特異点を持ち、$\mathbb Q$-factorialである。
+\end{proof}
+
+\subsection{scheme-theoretic fiberの厚み}
+
+\begin{proposition}[一般点での長さ二と端点での長さ三]
+\label{curve:fiber-thickness}
+一般の $E_8$ 点を固定し、$e_4\ne0$ の開集合を取る。
+$|C|\setminus\{p,q\}$ の点上の $\rho$ のfiberは、その $E_8$ 部分の一般点で
+横断方向に長さ二の非被約構造を持つ。
+$q$ 上では横断的な局所環とfiber idealは
+\[
+ \C[x,y,z]/(xy-z^3),\qquad
+ I_q=(x,y^2,yz,z^2)
+\]
+であり、fiberの横断長さは三である。
+一方、一般の $D_7\cap D_8$ の近傍で $p$ 上のfiberは被約な $D_7$ である。
+\end{proposition}
+\begin{proof}
+$A\ne0$ の一般の $C$ 点では有限群は自由に作用しており、
+$v_d=\epsilon^{n_d}e_d$ の最小重みは $n_4=2$ である。
+$e_4$ が単元なので、基底曲線方向を固定したfiber idealは
+$\epsilon^2$ で生成される。
+
+$q$ では、Hodgeトーラスを一般 $E_8$ の開集合上で除いた後の横断模型は
+$\mathbb A^2_{A,\epsilon}/\mu_3(1,-1)$ である。
+$x=A^3$, $y=\epsilon^3$, $z=A\epsilon$ とすれば、表示した $A_2$ 型の環を得る。
+命題\ref{curve:q-quotient}の標的の不変式は、六つの $G$ 係数と、
+$A$ および五つの $F$ 係数の三次単項式で生成される。
+後者の各単項式に含まれる $F$ 係数の個数を $k$ とすると、
+$k=0,1,2,3$ に応じてpullbackはそれぞれ
+$x$, $z^2$, $zy$, $y^2$ の倍数となる。
+$G$ 係数は $y^2$ の倍数である。
+$e_4$ が単元なので、$A^3$, $A^2v_4$, $Av_4^2$, $v_4^3$ は
+これら四つの生成元を実際に与える。従ってfiber idealは正確に $I_q$ であり、
+商は $\C[y,z]/(y,z)^2$、長さは三である。
+
+$p$ の $a=1$ chartでは
+\[
+ U_4=-\frac58b+\epsilon^2b^2e_4,
+ \qquad U_6=-\frac7{16}b^2.
+\]
+他の全ての $U_w$ ($w>1$) も $b$ で割り切れ、
+$U_4/b$ は $b=0$ の近傍で単元である。
+従って $p$ 上のfiber idealは $(b)=(\lambda)$ であり、被約である。
+\end{proof}

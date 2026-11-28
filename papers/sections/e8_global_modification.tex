@@ -1,0 +1,594 @@
+% !TeX root = ../e14.tex
+% 2026-11-28 / v1.0
+\section{周期空間全体のグラフと射影的な解消射}
+\label{e8global:section}
+
+本節では、命題\ref{e8bir:geometric-slice}の $q_1\ne0$ という条件を除き、
+全ての最小 $E_8$ 模型を覆う。
+結論は粗空間への射とその正規化グラフについてのものである。
+まず内部 $M_6$ の特殊周期点を全て含む模型を構成する。
+有限正規化と閉包を使って二つの因子を境界まで同定し、
+最後に二段階の射影的変更から全グラフへのproper birational射を構成する。
+この射の全ての境界fiberを分類する問題は別に残る。
+
+\subsection{正次数不変式による一様な加法群slice}
+
+命題\ref{inv:finite}の環を
+\[
+ B_0=\C[a_0,\ldots,a_5,b_0,\ldots,b_8],\qquad
+ B=B_0[c]/(c^2-b_8)
+\]
+と書く。下降作用素 $L$ は $B_0$ 上だけで用いる。
+$L$ を $c$ のある環 $B$ の正則導分として延長する必要はない。
+
+\begin{lemma}[正次数不変式が与えるplinth cover]
+\label{e8global:plinth-cover}
+$y\in\Spec B$ に対して、正次数の $R$ の元が少なくとも一つ非零とする。
+このとき $y$ で非零となる偶数重さの不変式 $F\in R$ を、
+$B_0$ における $a$-次数 $a$ と $b$-次数 $b$ がそれぞれ一定になるように選べる。
+$m=3a+4b>0$ と置けば
+\begin{equation}
+ p_F=\frac{LF}{mF},\qquad Dp_F=1,\qquad
+ \deg_k(p_F)=0,\quad \deg_\ell(p_F)=-1
+ \label{e8global:uniform-plinth}
+\end{equation}
+が成り立つ。従って、$K=\ker(D|_B)$ とすると
+\[
+ B[F^{-1}]=K[F^{-1}][p_F].
+\]
+\end{lemma}
+\begin{proof}
+非零の正次数形式を必要なら二乗すると偶数重さになる。
+$R^{\mathrm{ev}}\subset B_0$ の同定のもとで、その元を
+$a$-次数と $b$-次数に従って分解する。
+$D$ と $\ell$ はこの分解を保つので、各成分も $R$ に属する。
+少なくとも一つは $y$ で非零であり、それを $F$ とする。
+定数ではないので $a+b>0$ である。
+
+$B_0$ 上の $\mathfrak{sl}_2$ の作用では
+$[D,L]=H$ で、$\ell(F)=0$ より $HF=(3a+4b)F$ である。
+従って $DF=0$ から $D(LF)=mF$ が従う。
+この等式を $b_8=c^2$ で $B$ へ移せば
+式\eqref{e8global:uniform-plinth}を得る。
+$L$ は $k$-重さを保ち $\ell$-重さを一つ下げるので、二つの重さも得られる。
+
+任意の係数 $v$ に対して
+\[
+ \widehat v=\sum_{r\ge0}\frac{(-p_F)^r}{r!}D^rv
+\]
+は有限和であり、$D\widehat v=0$ である。
+逆のTaylor展開で元の係数を $\widehat v,p_F$ から回復できるので、
+表示した多項式環の分解を得る。
+\end{proof}
+
+\begin{lemma}[最小な増大点における非零不変式]
+\label{e8global:nonzero-invariant}
+$c=0$ の最小な $E_7$ 模型、および $c=a_5=0$, $b_7\ne0$ の最小な $E_8$ 模型は、
+補題\ref{e8global:plinth-cover}の非零条件を満たす。
+従ってそれらは正則不変式環の不安定頂点へ写らない。
+\end{lemma}
+\begin{proof}
+命題\ref{inv:reductive-realization}の還元群表示を使い、係数点を
+\[
+ X=\Spec\bigl(\mathcal S[c]/(c^2-\mathfrak g(p))\bigr),
+ \qquad p=(1,0),\quad c=0
+\]
+に入れる。全ての正次数不変式が零なら、この点はnullconeに属する。
+Hilbert--Mumford判定
+\cite[Introduction]{BateHerpelMartinRoehrle2017}により、
+座標変更の後に一点部分群
+$\bigl(\operatorname{diag}(t^a,t^{-a}),t^b\bigr)$、$a\ge0$ を選び、
+全ての非零座標の重さを正にできる。その重さは
+\[
+ \operatorname{wt}(a_i)=(2i-5)a-3b,\quad
+ \operatorname{wt}(b_j)=(2j-8)a-4b,\quad
+ \operatorname{wt}(p_u)=b-a,\quad
+ \operatorname{wt}(p_v)=a+b
+\]
+である。
+
+まず $p_u=0$ と仮定する。$p_v\ne0$ だから $b>-a$ である。
+$E_7\setminus E_8$ の場合は $\mathfrak f(p)\ne0$ なので $a_0\ne0$ であり、
+$-5a-3b>0$、すなわち $b<-5a/3$ を得る。これは $a\ge0$ と矛盾する。
+$E_8$ の場合は $\mathfrak g$ が $p$ で単純零点を持つ。
+したがってこの座標では $b_0=0$, $b_1\ne0$ であり、
+$-6a-4b>0$、すなわち $b<-3a/2$ となって同じく矛盾する。
+ゆえに $p_u\ne0$ であり、$b>a$ である。
+$a=0$ なら全ての $a_i,b_j$ の重さは負となり、非零の
+$\mathfrak f$ または $\mathfrak g$ の存在に反するので $a>0$ である。
+
+$b>a$ のもとで正の重さを持てる $a_i$ は $a_5$ だけ、
+$b_j$ は $b_7,b_8$ だけである。従って
+\[
+ \mathfrak f=A\ell^5,\qquad \mathfrak g=\ell^7m
+\]
+と書け、$\ell(p)\ne0$ である。
+$\mathfrak g(p)=c^2=0$ なので $m(p)=0$ であり、
+$\ell$ の零点は標識点 $p$ と異なる有限点である。
+そこで $f,g$ の消失次数は少なくとも5と7となり、最小性に反する。
+$E_8$ の場合にはさらに $\mathfrak f(p)=0$ より $A=0$ となるが、
+同じ非最小性の結論は変わらない。
+従ってnullconeには属さず、所望の非零不変式が存在する。
+\end{proof}
+
+\begin{proposition}[全ての最小 $E_8$ 点を覆う座標]
+\label{e8global:all-e8-slices}
+命題\ref{e8bir:geometric-slice}の結論は、$a_4\ne0$ という仮定を除いて成立する。
+すなわち任意の最小 $E_8$ 点は、$\Spec R$ の開部分への自由な
+$\Ga\rtimes\Gm^{(\ell)}$ 商で表され、横断slice $b_7=1,b_6=0$ は\'etaleである。
+残るHodge商の座標は式\eqref{e8bir:coefficient-model}であり、
+$\alpha,\gamma,e_d$ の重さはそれぞれ $-2,-3,d$ である。
+\end{proposition}
+\begin{proof}
+補題\ref{e8global:nonzero-invariant}と\ref{e8global:plinth-cover}により
+$F$ と $p_F$ を選び、係数を中心化する。
+$E_8$ 点では $c=a_5=0$ なので $\widehat b_7=b_7\ne0$ であり、
+その $\ell$-重さは1である。
+
+この点で非零の負の $\ell$-重さの中心化係数 $\widehat v$ が存在する。
+もし存在しなければ、平行移動後の式は
+\[
+ f=a_4x^4,\qquad g=b_7x^7+b_6x^6
+\]
+となり、$x=0$ に $(4,6)$ 非最小点を持つからである。
+$\ell(\widehat v)=-s<0$ とし、
+$h=(\widehat b_7)^s\widehat v\in R[F^{-1}]$ と置く。
+$h$ は指定した点で非零である。
+必要なら $F$ の冪を掛けて分母を払う。
+
+$h\ne0$ では $\widehat b_7$ が可逆になり、その重さは1なので
+\[
+ K[F^{-1},h^{-1}]
+   =R[F^{-1},h^{-1}][\widehat b_7^{\pm1}].
+\]
+従ってこの開集合で二つの群を順に割る操作は自由な幾何学的商であり、
+得られる商は $\Spec R[F^{-1},h^{-1}]$ そのものである。
+
+元の係数を $b_7=1,b_6=0$ にする横断条件の軌道方向のJacobianは
+\[
+ \begin{pmatrix}7&0\\8c^2&1\end{pmatrix}
+\]
+であり、行列式は常に7である。
+従って指定した点の近傍でこのsliceから商への射は\'etaleである。
+重さの計算は命題\ref{e8bir:geometric-slice}と同じであり、
+$a_4$ の非零性を使わない。
+\end{proof}
+
+\subsection{全てのE7点での収縮と粗空間への降下}
+
+\begin{proposition}[$E_8$ の外での正則性]
+\label{e8global:regular-off-center}
+自然な有理写像
+\[
+ \phi:M_6\dashrightarrow W_{14}=\Proj T
+\]
+は $M_6\setminus M_8$ 上で正則であり、$M_7\setminus M_8$ を
+$p=[t_1]\in|C|$ へ写す。
+この主張に既存の局所条件 $n\ne0$ は必要ない。
+\end{proposition}
+\begin{proof}
+$c\ne0$ では $T$ 座標により正則である。
+$c=0$, $a_5\ne0$ の最小模型では、前の証明で重さ1の単元
+$\widehat b_7$ を $a_5$ に置き換える。
+負の $\ell$-重さの中心化係数が全て零なら
+\[
+ f=a_5x^5+a_4x^4,\qquad g=b_7x^7+b_6x^6
+\]
+となり、$x=0$ が非最小になるので、前と同じく自由な商の開集合を得る。
+ここでは $a_4=0,a_5=1$ の横断sliceを選べ、そのJacobianの行列式は5である。
+残るHodge商は式\eqref{inv:s-coordinates}の $(z,s_d)$ 座標で記述される。
+
+定理\ref{loo:weighted-blowup}の多項式恒等式
+$v_d=z^ds_d$ はこのslice全体で成立する。
+したがって $t_1\ne0$ のアフィンchartへの射を与え、
+$c=0$、すなわち $z=0$ は原点 $p$ に写る。
+これらの局所射は元の有理写像と共通の稠密開集合で一致するので貼り合わさる。
+\end{proof}
+
+\begin{theorem}[内部全体での粗グラフの正規化]
+\label{e8global:interior-graph}
+命題\ref{e8bir:intrinsic-filtration}のfiltrationから
+\[
+ \mathscr B=\operatorname{Norm}\!\left(
+   \operatorname{Proj}_{\mathscr Y_6}
+        \bigoplus_{m\ge0}\mathcal I_m T^m\right)
+\]
+を作り、その粗空間を $B$ とする。
+この変更は $\mathscr Y_6$ に対してrepresentableである。
+自然な射 $\pi:B\to M_6$ とともに、射
+\[
+ \rho:B\longrightarrow W_{14}
+\]
+が存在し、$(\pi,\rho)$ は $M_6\times W_{14}$ における
+$\phi$ のグラフの閉包の正規化を与える。
+これは $M_8$ の全ての特殊周期点を含む。
+
+$\pi$ の被約例外因子を $E$ とすると、二つの射は同型
+\begin{equation}
+ E\xrightarrow{\sim}M_8\times|C|
+ \label{e8global:exceptional-product}
+\end{equation}
+を与える。
+\end{theorem}
+\begin{proof}
+命題\ref{e8global:all-e8-slices}の\'etale座標上で、
+stacky weighted blowup $(\alpha,\gamma)=(r^2a,r^3g)$ を取る。
+定理\ref{e8bir:weighted-resolution}の十三の多項式式は
+$e_d$ の値によらず成立し、$U_1=a$, $U_6=-7g^4/16$ により共通零点を持たない。
+従って全てのこれらの局所模型から $W_{14}$ への射がある。
+
+滑らかな係数chart上では、このstacky weighted blowupの粗空間は、
+重み $(2,3)$ のfiltrationの正規化されたrelative Projである。
+これは二つの標準トーリックchart、または重み付け単項式の整閉Rees環から確認できる。
+標的 $W_{14}$ はvarietyなので、射はこの粗空間へ一意に降下する。
+この段階では $\mathfrak P_{14}$ への降下を主張しない。
+
+正規化は\'etale基底変更と可換なので、得られた射は $\mathscr B$ の局所射である。
+それらは $\mathscr Y_8$ の外の共通稠密開集合で同じ有理写像と一致する。
+$\mathscr B$ は正規で $W_{14}$ はseparatedなので、重なりで一致する。
+命題\ref{e8global:regular-off-center}の射と合わせて
+$\mathscr B\to W_{14}$ が得られ、粗空間の普遍性により $\rho$ を得る。
+
+$B$ は正規で、$\pi$ はproperかつbirationalであり、$M_8$ の外で同型である。
+各 $x\in M_8$ のfiberを調べる。
+係数chartで非零の $e_d$ を一つ固定してHodgeトーラスを除くと、
+残るstabilizerは有限巡回群であり、法線 $(\alpha,\gamma)$ には
+Hodge characterの重さ $(-2,-3)$ で作用する。
+したがって重み付き射影方向の粗空間 $|\mathbb P(2,3)|$ への作用は自明である。
+従って $\pi^{-1}(x)_{\mathrm{red}}\cong\mathbb P^1$ であり、
+$\rho$ のこのfiberへの制限は式\eqref{e8bir:exceptional-map}の粗写像、
+すなわち $|C|$ への同型である。
+
+ゆえに $(\pi,\rho)$ はproperで、その全ての幾何学的fiberは有限である。
+その像はグラフの閉包なので、この像への射はfiniteかつbirationalである。
+$B$ は正規であるからグラフの正規化に同型となる。
+特に当初粗空間をalgebraic spaceとして構成しても、
+schemeへの有限射によって $B$ がvarietyであることが従う。
+
+最後に $E$ は局所的に滑らかな中心と重み付き射影直線の積の有限商なので正規である。
+上で調べたfiberの同型により
+$E\to M_8\times|C|$ はproperかつquasi-finiteであり、finiteかつbirationalとなる。
+標的の積は正規なので、これは式\eqref{e8global:exceptional-product}の同型である。
+\end{proof}
+
+\begin{corollary}[不定集合と基底曲線上の被約fiber]
+\label{e8global:interior-fibers}
+$\phi$ の $M_6$ 内の不定集合は正確に $M_8$ である。
+$M_7$ の $B$ におけるstrict transform $\widetilde M_7$ は $M_7$ に同型で、
+\[
+ \widetilde M_7\cap E=M_8\times\{p\}
+\]
+が被約部分空間として成り立つ。
+また $\rho$ の $|C|$ 上の被約fiberは
+\begin{equation}
+ (\rho^{-1}(q))_{\mathrm{red}}\cong
+ \begin{cases}
+ M_7,&q=p,\\
+ M_8,&q\in|C|\setminus\{p\}
+ \end{cases}
+ \label{e8global:reduced-fibers}
+\end{equation}
+である。
+\end{corollary}
+\begin{proof}
+$\phi$ が $x\in M_8$ でも正則なら、グラフの正規化上の射は
+$\pi^{-1}(x)$ で一定になるはずである。
+定理\ref{e8global:interior-graph}ではこのfiberは $|C|$ へ同型に写るので矛盾する。
+命題\ref{e8global:regular-off-center}と合わせて不定集合を得る。
+
+$\gamma=0$ のstrict transformは重み付き方向 $[a:g]=[1:0]$ に対応する。
+局所トーリックchartからそれは正規であり、$\mathscr Y_7$ への射は
+proper birationalで全ての幾何学的fiberが一点である。
+従ってこの射はquasi-finite、ゆえにfiniteである。
+標的 $\mathscr Y_7$ は正規なので、\'etale chart上で
+finite birational射の通常の正規性判定を適用して同型を得る。
+粗空間でも $\widetilde M_7\cong M_7$ となり、例外因子との被約交叉は
+$M_8\times\{p\}$ である。
+
+$c\ne0$ の点の像は $|C|$ の外にある。
+実際、$C$ では全ての正次数の $R$ の形式が零になるのに対し、
+内部の周期点では少なくとも一つが非零である。
+$M_7\setminus M_8$ は全て $p$ に写り、
+$E\cong M_8\times|C|$ 上の射は第二射影である。
+これにより式\eqref{e8global:reduced-fibers}を得る。
+\end{proof}
+
+\begin{remark}[scheme fiberと境界の区別]
+被約fiberという限定は必要である。
+一般の $C$ の点の座標 $v_d=\epsilon^{d/2}e_d$ では、
+例えば $e_4\ne0$ のとき $v_4=\epsilon^2e_4$ なので、
+fiberのidealは一般に非被約な厚みを持つ。
+また本節の $M_7,M_8$ は内部であり、式\eqref{e8global:reduced-fibers}を
+そのままBaily--Borelコンパクト化のfiberへ置き換えない。
+境界の上での追加成分、基底idealの非被約構造、
+およびstackを標的とする射の慣性は別に調べる必要がある。
+\end{remark}
+
+\subsection{コンパクト化されたグラフの二つの因子}
+
+$\overline B$ を、$\overline M_6\times W_{14}$ における
+自然な双有理対応のグラフの閉包の正規化とする。
+複素数体上の射影多様体の正規化は有限なので、
+\[
+ \nu:\overline B\longrightarrow\overline M_6\times W_{14}
+\]
+はその像への有限射である。
+$\overline M_6$ の内部へ制限すると、定理\ref{e8global:interior-graph}の $B$ を得る。
+
+\begin{theorem}[例外因子と鏡の閉包の大域的同定]
+\label{e8global:compactified-divisors}
+$E$ および $\widetilde M_7$ の $\overline B$ 内の被約閉包を
+$\overline E$ および $\overline D_7$ とすると、$\nu$ は同型
+\[
+ \overline E\xrightarrow{\sim}\overline M_8\times|C|,
+ \qquad
+ \overline D_7\xrightarrow{\sim}\overline M_7\times\{p\}
+\]
+を与える。
+これらは $\overline B$ の閉因子であり、被約交叉は
+\[
+ (\overline E\cap\overline D_7)_{\mathrm{red}}
+ \cong\overline M_8\times\{p\}
+\]
+となる。
+\end{theorem}
+\begin{proof}
+定理\ref{e8global:interior-graph}より、$E$ は
+$M_8\times|C|$ へ同型に写る。
+有限射 $\nu$ のもとでその被約既約閉包 $\overline E$ の像は
+$\overline M_8\times|C|$ であり、制限射はfiniteかつbirationalである。
+定理\ref{coarse:bb-closed}より $\overline M_8$ は正規であり、
+$|C|\cong\mathbb P^1$ も滑らかなので積は正規である。
+正規な整多様体へのfinite birational射は同型だから、第一の同定を得る。
+この議論では $\overline E$ の正規性を先に仮定する必要はない。
+
+同様に $\widetilde M_7\cong M_7$ の閉包は
+$\overline M_7\times\{p\}$ へfinite birationalに写る。
+標的は正規なので第二の同定を得る。
+
+二つの同定により $\overline M_8$ から $\overline B$ への二つの閉埋め込みが得られる。
+これらは内部 $M_8$ 上で、式\eqref{e8global:reduced-fibers}の交叉により一致する。
+源は被約で $\overline B$ はseparatedなので、稠密開集合での一致は全体での一致を与える。
+一方、交叉の像は積の中の
+\[
+ (\overline M_8\times|C|)\cap
+ (\overline M_7\times\{p\})
+ =\overline M_8\times\{p\}
+\]
+に含まれ、各因子からの射は同型である。
+従って他の被約交叉成分はなく、主張した交叉を得る。
+\end{proof}
+
+この定理は二つの因子の閉包を完全に決めるが、
+$\overline B$ の境界の上にそれ以外の成分が存在しないことは意味しない。
+特に $\overline M_6\setminus M_6$ の上では、
+これらの因子に含まれない低次元fiberが残る可能性がある。
+また $\overline E$ と $\overline D_7$ のscheme-theoretic交叉の厚み、
+全グラフの一つまたは複数のweighted blowupによる表示は別の問題である。
+
+\begin{corollary}[双方向の大域的不定集合]
+\label{e8global:global-indeterminacy}
+自然な双有理対応の両方向について
+\[
+ \operatorname{Indet}(\overline M_6\dashrightarrow W_{14})=\overline M_8,
+ \qquad
+ \operatorname{Indet}(W_{14}\dashrightarrow\overline M_6)=|C|
+\]
+が成り立つ。
+\end{corollary}
+\begin{proof}
+前者の不定集合は閉集合であり、系\ref{e8global:interior-fibers}により
+$M_8$ を含むので、その閉包 $\overline M_8$ を含む。
+命題\ref{coarse:cusps}により $\overline M_6$ の境界は全て
+$\overline M_8$ に含まれる。従って $\overline M_8$ の外は
+$M_6\setminus M_8$ に含まれ、命題\ref{e8global:regular-off-center}により写像は正則である。
+これで前者を得る。後者は命題\ref{e8bir:actual-indeterminacy}で証明済みである。
+\end{proof}
+
+\subsection{二段階の射影的変更からの大域的解消射}
+
+定理\ref{curve:global-candidate}の射影的な二段階変更を
+\[
+ \rho_2:W_2\longrightarrow W_1\longrightarrow W_{14}
+\]
+と書く。$W_2$ における第一例外因子のstrict transformを $\Delta_7$、
+第二例外因子を $\Delta_8$ とし、いずれも被約因子とする。
+これらは $W_2$ 上の $\Q$-Cartier因子である。
+本節の $\overline D_7,\overline E\subset\overline B$ とは源が異なる。
+
+\begin{lemma}[第一例外因子上に残る唯一の基底点]
+\label{e8global:first-exceptional-basepoint}
+第一のweighted blowupの例外因子
+\[
+ \mathbb P(1,3,4,5,6,7,8,9,10,11,13,15)
+\]
+において、$R$ の正次数形式から共通例外因子を除いて得る線形系の
+被約基底集合は、重さ1の座標 $s_2$ だけが非零となる一点である。
+これはstrict transform $C_1$ との交点に一致する。
+\end{lemma}
+\begin{proof}
+この例外因子では $z=0$ とし、係数模型を
+\[
+ f=x^5+s_8x^3+s_{12}x^2+s_{16}x+s_{20},\qquad
+ g=8s_2x^7+s_6x^6+\cdots+s_{30}
+\]
+と書く。すなわち $a_5=1,a_4=c=0$ である。
+正次数不変式が全て零なら、補題\ref{e8global:nonzero-invariant}の
+Hilbert--Mumford計算は、最小性との矛盾を用いる直前までそのまま使える。
+従って $f=A\ell^5$, $g=\ell^7m$ である。
+$f$ の先頭係数が1で四次係数が零なので $f=x^5$ であり、
+$g$ の次数が高々7なので $g=B x^7$ となる。
+例外因子では全ての $s_d$ を同時に零にはできないため、$s_2\ne0$ である。
+
+逆に、この点は一点部分群のパラメータを $a=3,b=4$ と取ると
+$a_5,b_7,p_u$ の重さがそれぞれ $3,2,1$ となるのでnullconeに属する。
+従って指定した一点が正確な被約基底集合である。
+定理\ref{curve:two-step}の座標では $C_1$ は全ての法線座標が零の軸であり、
+第一例外因子との交点はまさにこの点である。
+\end{proof}
+
+\begin{theorem}[二段階weighted modificationによる射の大域的解消]
+\label{e8global:projective-resolution}
+自然な逆有理写像 $W_{14}\dashrightarrow\overline M_6$ は
+$W_2$ 上で射
+\[
+ \mu:W_2\longrightarrow\overline M_6
+\]
+に延長する。
+従って $\overline B$ へのproper birational射
+\[
+ h:W_2\longrightarrow\overline B,
+ \qquad (\mu,\rho_2)=\nu\circ h
+\]
+が存在する。
+この主張は、$h$ が同型であることや、境界上の全fiberを決定したことを意味しない。
+\end{theorem}
+\begin{proof}
+$N>0$ を十分可除かつ十分大きい偶数とし、$l=N/2$ と置く。
+次の条件を同時に満たすように選ぶ：
+\begin{enumerate}
+\item $\mathcal O_{W_{14}}(N)$ と $\mathcal O_{\overline M_6}(N)$ はline bundleで、
+後者の完全線形系は $\overline M_6$ を閉埋め込みする。
+\item $l\Delta_7,l\Delta_8$ はCartier因子である。
+\item $R_N\to A(\Gamma_8)_N$ は全射で、$A(\Gamma_8)_N$ は
+$\overline M_8$ 上でbasepoint-freeである。
+\item $N$ は $R$ の有限個の斉次生成元の重さの公倍数である。
+\end{enumerate}
+第三条件は系\ref{coarse:restriction-eventual}と $E_8$ の多項式環の表示による。
+ほかの条件も有限個の可除性条件とample line bundleの十分高い冪の性質である。
+
+$F\in R_N\subset T_N$ を $W_{14}$ 上の切断とみなし、
+\[
+ \mathcal L_N=\rho_2^*\mathcal O_{W_{14}}(N)
+       \otimes\mathcal O_{W_2}(-l\Delta_7-l\Delta_8)
+\]
+のrational sectionとして例外因子を除く。
+これが正則であることを全ての例外chartで確認する。
+
+第一のblowupでは $t_1=1$ のchartの $u_w$ 座標を使う。
+式\eqref{inv:transition}と $F$ の斉次性により
+\begin{equation}
+ F(u)=z^N F_S(z,s)=\zeta^l F_S(z,s),\qquad \zeta=z^2.
+ \label{e8global:first-factor}
+\end{equation}
+ここで $F_S$ は $R\subset S$ による多項式である。
+$N$ は偶数で全ての $s_d$ の重さは偶数なので、$F_S$ の $z$ の指数も全て偶数である。
+従って $F_S$ は $\zeta,s_d$ の多項式であり、
+原始重み $d/2$ の全てのweighted chartにおいて、第一例外因子の
+少なくとも $l$ 倍を除いた切断が正則になる。
+
+第二例外因子を調べる。
+式\eqref{e8bir:coefficient-model}へ $F$ を代入した多項式を
+$F_E(\alpha,\beta,e)$ と書く。ここで $\beta=\gamma^2$ であり、
+$F$ は偶数重さなので $\gamma$ の偶数冪だけを含む。
+$C_1$ の $t_1\ne0$ のchartで、定理\ref{curve:two-step}の記法
+$\lambda=b\kappa$、$\epsilon=r^2$ を用いると
+\begin{align}
+ F(U)&=(\epsilon b)^l F_E(\epsilon,\epsilon^3b,e),\notag\\
+ \frac{F(U)}{\lambda^l\epsilon^l}
+  &=\kappa^{-l}F_E(\epsilon,\epsilon^3b,e),\qquad
+ \kappa=\frac18-\frac15b\epsilon^2e_4.
+ \label{e8global:p-factor}
+\end{align}
+第一式は $U_w=(rg)^wt_w$ と $F$ の次数 $N$ から得る厳密な恒等式である。
+$\kappa$ は $\epsilon=0$ 上で $1/8$ なので、第二例外因子の近傍で単元である。
+また $\lambda=b\kappa$ の $b$ に関する微分は $\epsilon=0$ 上で $1/8$ であり、
+$b$ と $\lambda$ の交換はその全体に沿って\'etaleに行える。
+したがって右辺は $b=0$ でも、$e_d$ が非最小な境界模型を与える場合でも正則である。
+
+もう一方の端点 $q$ を含むchartでは第一例外因子は存在しない。
+命題\ref{curve:q-quotient}の $g=1$ の座標で
+\begin{equation}
+ \frac{F(U)}{\epsilon^l}
+   =F_E(\epsilon A,\epsilon^3,e)
+ \label{e8global:q-factor}
+\end{equation}
+となり、これも全係数について正則である。
+この式は有限群作用と同変で、$\mathcal L_N$ は実際のline bundleになるように
+$N$ を選んだので、粗chartにも正則な切断として降下する。
+これらは初めから同じrational sectionの局所表示なので重なりで一致する。
+よって全ての $F\in R_N$ が $\mathcal L_N$ の大域切断を与える。
+
+次に共通零点がないことを示す。
+二つの例外因子の外では、命題\ref{loo:base-curve-exact}より
+$R_+$ の共通零点はなく、$N$ の可除性により $R_N$ も同様である。
+第一例外因子のstrict transformから第二例外因子を除いた部分では、
+式\eqref{e8global:first-factor}の先頭項と
+補題\ref{e8global:first-exceptional-basepoint}により共通零点はない。
+
+第二例外因子上では、式\eqref{e8global:p-factor}と
+\eqref{e8global:q-factor}の先頭項は単元を除いて
+\[
+ F_E(0,0,e)
+\]
+である。これは $R_N\to A(\Gamma_8)_N$ の制限である。
+この同定は最小な一般係数上では周期比較によって成立し、
+両辺が十一係数 $e_d$ の斉次多項式なので全係数空間で成立する。
+従って第三の選択条件により、第二例外因子の
+\emph{全て}の点、すなわち $e_d$ がBaily--Borel境界を表す点でも共通零点はない。
+
+ゆえに得られた切断は射 $W_2\to\mathbb P(R_N^\vee)$ を定める。
+共通の稠密開集合では元の周期写像と一致し、
+$\overline M_6\subset\mathbb P(R_N^\vee)$ は閉なので、
+この射は $\mu:W_2\to\overline M_6$ を与える。
+$(\mu,\rho_2)$ の像は自然なグラフの閉包である。
+$W_2$ は正規で、この射はbirationalだから正規化 $\overline B$ を一意に経由する。
+$W_2$ は射影的で $\overline B$ はseparatedなので、得られた $h$ はproperである。
+共通の稠密開集合で同型であることからbirationalでもある。
+\end{proof}
+
+\begin{corollary}[第二例外因子は全体が保存される]
+\label{e8global:second-exceptional-isomorphism}
+定理\ref{e8global:projective-resolution}の射は同型
+\[
+ (\mu,\rho_2)|_{\Delta_8}:
+ \Delta_8\xrightarrow{\sim}\overline M_8\times|C|
+\]
+を与える。従って $h|_{\Delta_8}:\Delta_8\to\overline E$ も同型である。
+一方、$h:W_2\to\overline B$ は同型ではない。
+\end{corollary}
+\begin{proof}
+定理\ref{curve:global-candidate}の局所模型によれば、
+$\Delta_8\to C_1\cong|C|$ の各被約fiberは全ての十一係数を持つ
+重み付き射影空間
+\[
+ \mathbb P(2,5,6,8,9,11,12,14,15,18,21)
+\]
+である。$q$ の有限群商のchartでも、
+命題\ref{curve:q-quotient}の作用は $e_d$ を固定するため、この粗fiberは変わらない。
+式\eqref{e8global:p-factor}と\eqref{e8global:q-factor}の先頭項は
+共通の単元を除いて $F_E(0,0,e)$ である。
+従って各fiberへの $\mu$ の制限は、十分高いVeroneseによる
+この重み付き射影空間と $\overline M_8$ の既知の同型そのものである。
+この議論は $e_d$ が境界点を表す場合にも成立する。
+
+ゆえに $(\mu,\rho_2)|_{\Delta_8}$ はproperで全fiberが有限であり、
+$\overline M_8\times|C|$ へのfinite birational射となる。
+標的は正規なので同型である。
+$h(\Delta_8)$ は内部の $E$ の閉包 $\overline E$ であり、
+定理\ref{e8global:compactified-divisors}の同型と比較すると
+$h|_{\Delta_8}$ も同型となる。
+
+最後に、命題\ref{curve:first-exceptional-qfactorial}により
+$\Delta_7$ は全域で $\Q$-factorialである。
+一般の $E_7$ 点では既知の比較と一致するので、
+$h|_{\Delta_7}$ は $\overline D_7\cong\overline M_7$ へのproper birational射である。
+この像は
+命題\ref{bdry:e7-nonqfactorial}により境界で $\Q$-factorialでない。
+従って命題\ref{bdry:two-step-obstruction}を適用すると、
+既知の比較を延長する $h$ は同型になり得ない。
+\end{proof}
+
+\begin{remark}[境界で必要になる非自明な収縮]
+定理\ref{e8global:projective-resolution}は、二段階weighted modificationから
+Baily--Borel模型への\emph{射の存在}を示す。
+第一例外因子のstrict transformは $E_7$ の有理型重み付き射影模型をさらに変更したもので、
+その正則保型形式による射では非自明な境界収縮が実際に必要になる。
+実際、$\Delta_7\to\overline M_7$ が境界の
+$\Q$-factorialでない点の近傍でfiniteなら、normalな標的へのfinite birational射なので
+そこで同型となり、$\Delta_7$ の $\Q$-factorial性に反する。
+従って切断のbasepoint-freenessを、$h$ の有限性や同型性と取り違えない。
+定理\ref{e8global:compactified-divisors}は、収縮後の二つの因子の像を
+$\overline M_7$ と $\overline M_8\times|C|$ として同定している。
+全ての被収縮部分や境界fiberの分類は、この結論とは別に残る。
+\end{remark}

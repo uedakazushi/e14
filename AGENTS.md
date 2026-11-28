@@ -1,12 +1,12 @@
 # e14 の研究・編集指示
 
-2026-11-28 / v1.4
+2026-11-28 / v1.5
 
 ## 入口と目標
 
 最初に `00_research_plan.md`、`README.md`、必要な `notes/research_notes.md` を読む。
 対象は `P=U⊕E6(-1)` 偏極K3曲面、直交補格子は `Q=2U⊕E8(-1)⊕A2(-1)`。
-主目標は保型形式環の具体的有限表示・Borcherds判別式と、周期orbifold・stacky Proj・Looijenga模型の比較である。現在の優先課題は、一般E8・基底曲線で得た二方向のweighted blowupを特殊E8点とcuspへ大域化すること。
+主目標は保型形式環の具体的有限表示・Borcherds判別式と、周期orbifold・stacky Proj・Looijenga模型の比較である。現在の優先課題は、射影的な二段階weighted modificationから正規化グラフへの射hについて、必ず存在する境界収縮の例外集合・scheme fiberとstackの慣性を決めること。全最小E8点の内部比較とhの存在は証明済み。
 主原稿は本文を持つ `papers/e14.tex`。節は `papers/sections/`、文献は `papers/references.bib`。
 原稿の構成は `papers/README.md`、計算・証明書の復元と検算は `scripts/README.md` を参照する。
 
@@ -18,8 +18,8 @@
 - `H2` はprimitive norm -2、`H6` はprimitive norm -6 かつ divisibility 3 の鏡。全てのnorm -6ベクトルを一括しない。
 - 周期stack Xj、Hodge線束による相対coarse stack Yj、粗空間、コンパクト化を区別する。frameはdual frame `(λ∨)×` を用いる。粗空間のBB閉埋め込みはincidence商の正規性から別に証明済み。interiorのstack閉埋め込みをboundary stackや全次数の制限全射性へ拡張しない。
 - H6のorbifold上の正規化はX7、Sing_red(H6)=X8×BS3。通常X8の自然な射を閉埋め込みと書かない。Y8⊂Y7⊂Y6はinteriorでの閉埋め込みである。
-- 粗空間は内部でQ-factorialだが、M7⊂M6とM8⊂M7は一般にはCartierでない。μ4周期点の指数2・13生成元の反例を保持する。BB全体のrational singularitiesと内部のquotient singularitiesを区別する。
-- Looijengaの多項式環TはH6に極を許す。E7局所weighted blowupの重みを半分にする操作は粗空間に限り、stackのμ2を消さない。E8のstack重み(2,3)とgeneric coarse重み(1,3)、C一般点側の11重みを区別する。被約base locusと実際の不定集合はC全体だが、base idealのscheme構造とglobal graphは未確定。自然な周期同定に対応する逆写像はC全点で不定なので、p一点だけのweighted blowupでは大域比較を実現できない。
+- 粗空間は内部でQ-factorialだが、M7⊂M6とM8⊂M7は一般にはCartierでない。μ4周期点の指数2・13生成元の反例を保持する。BB全体のrational singularitiesと内部のquotient singularitiesを区別する。BB6・BB7は一般一次元cuspで非Q-factorial、鏡のQ-Cartier比はそれぞれ1:27・1:57である。
+- Looijengaの多項式環TはH6に極を許す。E7局所weighted blowupの重みを半分にする操作は粗空間に限り、stackのμ2を消さない。E8のstack重み(2,3)とgeneric coarse重み(1,3)、C一般点側の11重みを区別する。逆写像の不定集合はC全体、順方向はBB8。二段階の正規射影的W2から全グラフへのproper birational射hを構成済みだが、境界で非自明な収縮があり同型ではない。第二例外因子はBB8×Cへ同型、第一例外因子はBB7へ収縮する。全境界fiber・base ideal全体のscheme構造は未確定。
 - 係数半不変式環の厳密計算と、保型形式環との周期比較を分ける。有限重さの計算から全生成性・全関係式を結論しない。
 - 共通記法は `R=A(Γ)`、`A=R_even`、`M=R_odd`、`𝒜=R⊕M_det`。奇偶被覆とdeterminant被覆を区別する。全核を指定する行列式表示は既に得られており、未実施の疎な全係数展開・最小化と混同しない。
 - 証明済み、外部定理を入力とする帰結、追加仮定付き、未証明、計算による確認を明示し、新規性の未確認を保持する。

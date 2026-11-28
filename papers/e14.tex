@@ -1,4 +1,4 @@
-% 日本語LuaLaTeX現行稿。2026-11-28 / v0.36
+% 日本語LuaLaTeX現行稿。2026-11-28 / v0.37
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
@@ -40,7 +40,7 @@
 \newcommand{\GammaO}{\mathrm O^{+}(Q)}
 \title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の保型形式環・判別形式とmodular stacks}
 \author{Kenji Hashimoto \and Kazushi Ueda}
-\date{2026年11月28日\quad v0.36（公表準備稿）}
+\date{2026年11月28日\quad v0.37（公表準備稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -64,9 +64,16 @@ orbifold側とstacky Proj側で異なる慣性と埋め込みを持つ。
 粗空間ではBaily--Borelコンパクト化まで閉埋め込みの列となり、
 三つの射影多様体は有理特異点を持つ。
 ただし内部の特殊点でCartier指数二と非regularな余次元二埋め込みが現れる。
-Looijengaの有理型多項式環への双有理対応では、基底曲線を完全に決定し、
-$E_7$ と一般の $E_8$ の近傍の重み付きblowupを明示する。
-特殊な $E_8$ 点と境界を含む大域的なstackの双有理比較、全環の最小関係表の展開、
+Looijengaの有理型多項式環への双有理対応では、両方向の不定集合を決定し、
+modular interior全体で正規化グラフを構成する。
+その二つの因子の閉包は、それぞれ $E_7$ のBaily--Borel模型と
+$E_8$ のBaily--Borel模型と基底曲線の積になる。
+基底曲線の端点では二段階の重み付き変更と非被約fiberを記述する。
+この二段階変更を射影的に大域化し、全正規化グラフへのproper birational射を構成する。
+その射には非自明な境界収縮が必要である。
+さらに一次元cuspでの $\Q$-Cartier条件から $E_6,E_7$ の係数比 $1:27,1:57$ を導き、
+有理型模型の境界三次元多様体を正規化する。
+境界を含む全グラフの明示的な収縮とstackの慣性、全環の最小関係表の展開、
 保型形式の絶対規格化は、それぞれ残る課題である。
 \end{abstract}
 
@@ -259,10 +266,12 @@ Looijengaの既知の有理型保型形式環は本稿の多項式環 $T$ と一
 $E_7$ 因子の一般点を含む $\mathscr P(R)$ の開集合と同型であることを証明する。
 命題\ref{loo:base-curve-exact}では、Hilbert--Mumford判定により
 この線形系の被約基底集合が正確に $C\cong\mathbb P(1,3)$ となることを示す。
-第\ref{e8bir:section}節では、一般の $E_8$ 近傍で
+第\ref{e8bir:section}節では、$E_8$ の係数近傍で
 重さ $(2,3)$ のstacky weighted blowupから有理型模型への射を構成する。
 例外方向の射は $[a:g]\mapsto[a:g^2/8]$ であり、粗空間では同型となる。
-特殊な $E_8$ 点とBaily--Borel境界を含む全域での貼り合わせは残る。
+第\ref{e8global:section}節では正次数不変式によるplinth coverを使って
+全ての最小 $E_8$ 点を覆い、粗空間への射を内部全体で貼り合わせる。
+stackを標的とする射の全慣性と境界上の追加の変更は区別する。
 これらの具体的な記述の新規性は未確認である。
 
 \subsection{粗modular varietiesとコンパクト化}
@@ -277,6 +286,13 @@ $\overline M_j=\Proj A(\Gamma_j)$ をそのBaily--Borelコンパクト化とす�
 \]
 を与える。三つの射影多様体は有理で、有理特異点を持つ。
 内部ではいずれも $\Q$-factorialである。
+被約Baily--Borel境界は三者で共通の一本の $\mathbb P^1$ である。
+一方、$\overline M_6$ と $\overline M_7$ はその一般境界点で
+$\Q$-factorialではない。$\overline M_6$ で
+$a\overline D_2+b\overline D_6$ がこの場所で $\Q$-Cartierとなることは
+$b=27a$ と同値である。
+$\overline M_7$ では、divisibility~1の根の鏡の閉包 $\overline D_{7,1}$ に対し、
+$a\overline D_{7,1}+b\overline M_8$ の対応する条件は $b=57a$ である。
 
 一般の $E_8$ 点の横断的な粗座標 $(u,w)$ では、
 短根鏡の像 $D_2$、長根鏡の像 $D_6=M_7$、$M_8$ は
@@ -295,6 +311,57 @@ Baily--Borelの有限延長を組み合わせた定理\ref{coarse:bb-closed}に�
 整数等長変換 $J^2=-1$ を使った命題\ref{var:mu4-counterexample}である。
 全重さで保型形式の制限が全射となるとは限らないが、
 十分高い共通Veroneseでは全射となる（系\ref{coarse:restriction-eventual}）。
+境界の $\Q$-Cartier判定はLooijengaの一般定理を用い、
+$E_8\perp A_2$ の根のRiemann形式を計算する
+定理\ref{bdry:qcartier-ratio}による。
+
+\subsection{双有理グラフと二種類の例外因子}
+$W_{14}=\Proj T$、$|C|\cong\mathbb P^1$ とし、
+$p\in|C|$ を $[t_1]$ に対応する点とする。
+\begin{theorem}[グラフ・例外因子・射影的な解消射]
+\label{intro:global-graph}
+自然な双有理対応の不定集合は
+\[
+ \operatorname{Indet}(\overline M_6\dashrightarrow W_{14})
+   =\overline M_8,\qquad
+ \operatorname{Indet}(W_{14}\dashrightarrow\overline M_6)=|C|
+\]
+である。内部 $M_6$ 上の正規化グラフは、Cartier flag
+$\mathscr Y_8\subset\mathscr Y_7\subset\mathscr Y_6$ の法線重み $(2,3)$ の
+intrinsic filtrationによる変更の粗空間である。
+これは特殊な $E_8$ 周期点も全て含む。
+
+全射影グラフの正規化を $\overline B$ とすると、その中に閉因子
+\[
+ \overline D_7\cong\overline M_7,\qquad
+ \overline E\cong\overline M_8\times|C|
+\]
+があり、$W_{14}$ への射は前者を $p$ に送り、後者では第二射影となる。
+その被約交叉は $\overline M_8\times\{p\}$ である。
+内部グラフの $|C|$ 上の被約fiberは、$p$ では $M_7$、
+それ以外では $M_8$ となる。
+
+$W_{14}$ の点 $p$ を重み
+$(1,3,4,5,6,7,8,9,10,11,13,15)$ で変更し、次に $|C|$ のstrict transformを
+法線重み $(2,5,6,8,9,11,12,14,15,18,21)$ で変更した
+正規射影多様体を $W_2$ とする。
+自然な逆周期写像は射 $\mu:W_2\to\overline M_6$ に延長し、
+proper birational射 $h:W_2\to\overline B$ を与える。
+第二例外因子は $\overline E$ へ同型に写るが、$h$ 自体は同型ではない。
+\end{theorem}
+証明は定理\ref{e8global:interior-graph}、
+系\ref{e8global:interior-fibers}と
+定理\ref{e8global:compactified-divisors}にある。
+二段階変更の構成と射の延長は定理\ref{curve:global-candidate}と
+定理\ref{e8global:projective-resolution}、非同型性は
+命題\ref{bdry:two-step-obstruction}による。
+第二例外因子全体の同型は系\ref{e8global:second-exceptional-isomorphism}に示す。
+正次数の純二重次数不変式 $F$ に対する
+$D(LF)=(3a+4b)F$ が一様なsliceを与える。
+最後の二因子の境界までの同定は、有限正規化と像の正規性を用いる。
+scheme fiberは一般には非被約であり、
+第\ref{curve:section}節で一般点と端点の厚みを具体的に計算する。
+二段階変更から全グラフへの射の存在と、境界でさらに必要な収縮を区別する。
 
 \subsection{補助結果と構成}
 主結果を具体的な計算に利用するため、境界の部分環・正規化・導手も記述する。
@@ -315,8 +382,10 @@ Baily--Borelの有限延長を組み合わせた定理\ref{coarse:bb-closed}に�
 まず第\ref{grp:section}--\ref{sec:periods}節で群と幾何学を定め、
 第\ref{stk:section}--\ref{stk:e-strata}節で二つのmodular stackと格子の増大を比較する。
 第\ref{inv:section}節で係数代数を構成し、
-第\ref{loo:section}--\ref{e8bir:section}節で有理型環とweighted blowupを比較し、
-第\ref{var:coarse-strata}節で粗空間の交差とコンパクト化を扱った後、境界模型、Hilbert級数、
+第\ref{loo:section}節で有理型環を同定し、
+第\ref{var:coarse-strata}節で粗空間の交差とコンパクト化を調べる。
+第\ref{e8bir:section}--\ref{e8global:section}節でweighted blowupとグラフを比較し、
+第\ref{bdry:section}節でcuspの因子と有理型模型の境界を扱った後、係数環の境界模型、Hilbert級数、
 零錐と有限商の認証を扱う。
 第\ref{bor:section}節でBorcherds積、第\ref{can:section}節で標準加群と奇偶被覆を調べ、
 第\ref{inv:source-presentation}節で全関係の行列式表示を与える。
@@ -407,8 +476,14 @@ $E_6$ の場合には $H_6$ に極を許す環であり、本稿の全正則環�
 有理特異点の保存はBoutot \cite{Boutot1987}の既知の定理であり、
 本稿で用いるgood quotientへの適用は
 Greb \cite[Theorem~4.3]{Greb2011}の一次資料でも確認できる。
+Looijenga \cite[Proposition~3.4]{Looijenga2003Arrangements}は、
+一次元cuspでの鏡のRiemann形式による $\Q$-Cartier判定を与える。
+本稿ではその一般判定に $E_8\perp A_2$ の短根・長根、
+$E_8\perp A_1$ の根と2-torsion translateを代入し、
+係数比27・57と非 $\Q$-factorial性を計算する。
 Cartier指数二の周期点、二因子の三次接触、基底曲線の完全な決定、
-$E_8$ 近傍の二方向の重み付き変更は、本件の格子と係数に対する具体的な論証として述べる。
+全内部の正規化グラフ、二段階変更による射影的な解消射と境界三次元多様体は、
+本件の格子と係数に対する具体的な論証として述べる。
 これらの具体的結論の先行性は引き続き確認を要する。
 
 
@@ -419,8 +494,11 @@ $E_8$ 近傍の二方向の重み付き変更は、本件の格子と係数に�
 \input{sections/modular_strata}
 \input{sections/invariants}
 \input{sections/meromorphic_models}
-\input{sections/e8_birational}
 \input{sections/coarse_modular_varieties}
+\input{sections/e8_birational}
+\input{sections/curve_endpoint_models}
+\input{sections/e8_global_modification}
+\input{sections/boundary_modifications}
 \input{sections/plucker_models}
 \input{sections/boundary_models}
 \input{sections/hilbert_boundary}
@@ -439,13 +517,16 @@ $E_8$ 近傍の二方向の重み付き変更は、本件の格子と係数に�
 ここでは、modular stackの比較を完成する問題と、有限表示をさらに利用しやすくする問題を挙げる。
 
 
-\paragraph{特殊点と境界までの双有理比較。}
-modular interiorにおけるCartier flag、粗空間のBaily--Borel閉埋め込み、
-基底曲線の被約台、一般の $E_8$ 近傍のweighted blowupは得られた。
-残るのは $q_1=0$ を含む特殊な $E_8$ 点での係数sliceの比較と、
-Baily--Borel境界のarrangement変更の具体化である。
-第\ref{e8bir:section}節の射を内在的なfiltrationから得る変更へ貼り合わせ、
-必要なrootと慣性も含めた共通模型を構成する必要がある。
+\paragraph{境界での収縮とstackの慣性。}
+modular interiorの全ての特殊 $E_8$ 点を含む正規化グラフ、
+両方向の不定集合、コンパクト化された二つの因子は決定し、
+二段階weighted modificationから全グラフへのproper birational射を構成した。
+残るのは、この射の境界における例外集合とscheme-theoretic fiberを
+零次元cuspも含めて明示し、必要なrootと慣性を保持するstackの共通模型へ
+比較を持ち上げることである。
+基底曲線に沿う一様なweighted blowup一回ではfiber次元の跳躍を表せず、
+二段階模型から全グラフへの射にも、非 $\Q$-factorialな $E_7$ 因子の
+境界に沿う非自明な収縮がある。
 また粗空間の境界までの閉埋め込みから、stacky Projの境界での閉埋め込みや
 全重さの保型形式の制限全射性を推定しない。
 

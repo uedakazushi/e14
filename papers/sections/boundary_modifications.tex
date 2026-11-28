@@ -1,0 +1,456 @@
+% !TeX root = ../e14.tex
+% 2026-11-28 / v1.0
+\section{一次元cuspでの因子と有理型模型の境界}
+\label{bdry:section}
+
+本節は通常の粗空間を扱う。
+第一に、内部の $\Q$-factorial性がBaily--Borel境界で失われることを示す。
+第二に、有理型模型の中でこの境界の上に位置する三次元部分多様体を
+具体的に正規化する。以下の局所Cartier判定では
+Looijenga \cite[Section~3, Proposition~3.4]{Looijenga2003Arrangements}を用いる。
+この定理と、本節で行う根格子の計算は区別する。
+
+\subsection{cuspにおけるQ-Cartier判定と係数27}
+
+$\overline D_2,\overline D_6\subset\overline M_6$ を
+$D_2,D_6$ の被約閉包とする。
+標準等方平面 $J\subset2U$ を固定し、正定値格子
+\[
+ K=(J^\perp/J)(-1)=E_8\perp A_2
+\]
+を用いる。$q_E,q_A$ は二つの直和因子の正定値二次形式を表す。
+
+\begin{theorem}[境界で許される二つの鏡の比]
+\label{bdry:qcartier-ratio}
+$a,b\in\Q$ とする。
+一次元Baily--Borel境界の一般点の近傍で
+$a\overline D_2+b\overline D_6$ が $\Q$-Cartierとなるための必要十分条件は
+\[
+ b=27a
+\]
+である。特に $\overline D_6=\overline M_7$ も
+$\overline D_2$ も、その一般境界点で $\Q$-Cartierではない。
+従って $\overline M_6$ はこの場所で $\Q$-factorialでない。
+\end{theorem}
+\begin{proof}
+$J$ を含む鏡の法線は、$J$ 成分と $K(-1)$ 成分を用いて
+\[
+ v=r+m e_1+n e_2
+\]
+と書ける。$v^2=r^2$ である。
+$H_2$ の場合、$r$ は $E_8$ または $A_2$ の根で、
+どちらも $K$ 内でdivisibility~1を持つ。
+parabolicな整数平行移動は $m,n$ を任意の整数だけ変えるので、
+各根の方向 $\{r,-r\}$ に一つの楕円的な鏡の軌道がある。
+そのRiemann形式を与える線形形式は
+$\ell_r(x)=(r,x)$ と正規化できる。
+
+$H_6$ では $v$ のdivisibilityが3なので、
+$m,n\in3\Z$ で、$r$ の $E_8$ 成分は $3E_8$ に属する。
+その成分が非零なら正定値ノルムは少なくとも18であり、
+$r$ のノルム6に反する。
+従って $r$ は $A_2$ 内のノルム6、divisibility~3の六つのベクトルである。
+単純根を $\alpha,\beta$ とすれば、符号を除いて
+\[
+ 2\alpha+\beta,\quad \alpha+2\beta,\quad\alpha-\beta
+\]
+である。平行移動による $m,n$ の変化も $3\Z$ なので、
+この場合も各方向につき一つの軌道であり、正規化した形式は
+\[
+ \ell_r(x)=(r,x)/3
+\]
+となる。分母3はdivisorの重複度ではなく、
+楕円曲線へのprimitiveな準同型を得るための正規化である。
+
+根系を $\Phi(E_8),\Phi(A_2)$ と書き、根の符号を一度だけ数えて二乗和を取ると
+\begin{align*}
+ Q_2&=\sum_{r\in\Phi(E_8)/\{\pm1\}}(r,-)^2
+       +\sum_{r\in\Phi(A_2)/\{\pm1\}}(r,-)^2
+       =30q_E+3q_A,\\
+ Q_6&=\sum_{r\text{ long}/\{\pm1\}}(r/3,-)^2=q_A.
+\end{align*}
+実際、各和はWeyl群不変なので対応する既約根格子の二次形式の定数倍である。
+traceを取れば、$E_8$ はノルム2の120対から $240/8=30$、
+$A_2$ はノルム2の3対から $6/2=3$、
+long方向はノルム $2/3$ の3対から $2/2=1$ を得る。
+
+Looijengaの判定によれば、この境界での $\Q$-Cartier性は
+鏡の重複度を付したRiemann形式の和が $q_E+q_A$ に比例することと同値である。
+周期領域から粗空間への写像は $H_2,H_6$ のいずれでも一般に分岐次数2であるから、
+粗因子を引き戻すと二つの係数に共通の2が掛かる。
+この共通因子を除いて、条件は
+\[
+ 30a\,q_E+(3a+b)q_A\quad\text{が}\quad q_E+q_A
+ \quad\text{に比例すること}
+\]
+である。これは $30a=3a+b$ と同値であり、主張を得る。
+有限の算術安定化群による商は、この $\Q$-Cartier判定を変えない。
+必要なら有限levelで計算した局所方程式のnormを取ればよい。
+\end{proof}
+
+\begin{remark}
+係数27は、定理\ref{bor:explicit-product}のBorcherds積の因子
+$H_2+27H_6$ と一致する。
+本節の計算はcuspでの必要条件を根格子から独立に与える。
+一方、そのBorcherds積の平方は自明characterの形式であり、
+粗空間上で $\overline D_2+27\overline D_6$ を
+Hodge $\Q$-line bundleの因子として大域的に与える。
+\end{remark}
+
+\begin{proposition}[隣接する二つのcompactificationの違い]
+\label{bdry:e7-nonqfactorial}
+$\overline M_8$ を $\overline M_7$ の因子とみると、
+その一般一次元境界点で $\Q$-Cartierではない。
+より正確に、$D_{7,1}$ の被約閉包を $\overline D_{7,1}$ とすれば、
+$a\overline D_{7,1}+b\overline M_8$ がこの場所で $\Q$-Cartierとなる条件は
+$b=57a$ である。
+従って $\overline M_7$ も境界で $\Q$-factorialでない。
+これに対して $\overline M_8$ は全域で $\Q$-factorialである。
+\end{proposition}
+\begin{proof}
+$Q_7$ の同じcuspでは、正定値直交商は $E_8\perp A_1$ である。
+$\overline M_8$ に対応するノルム $-2$、divisibility~2の法線について、
+$E_8$ 成分は $2E_8$ に属する。
+非零ならノルムは少なくとも8なので、この成分は零である。
+残る $A_1$ の根 $r$ に対し、primitiveな楕円的線形形式は $(r,-)/2$ である。
+そのRiemann形式は $q_{A_1}/2$ である。
+ノルム $-2$ の一般の法線を $r+m e_1+n e_2$ と書くと、
+$A_1$ 方向の平行移動は $(m,n)$ を $2\Z^2$ だけ変える。
+divisibility~2は $(m,n)\equiv(0,0)\pmod2$ に対応する。
+残る三つの非零剰余類はdivisibility~1であり、
+楕円曲線の三つの非零2-torsion点に対応するtranslateを与える。
+translateはRiemann形式を変えないから、$D_{7,1}$ に対する和は
+\[
+ 30q_E+\frac32q_{A_1}
+\]
+である。従って同じLooijengaの判定は
+$30a=(3a+b)/2$、すなわち $b=57a$ を与える。
+特に $\overline M_8$ だけのRiemann形式は $E_8$ 方向で零なので、
+非退化形式には比例せず、$\Q$-Cartierでない。
+最後の主張は、Hashimoto--Uedaの同定
+\[
+ \overline M_8\simeq
+ \mathbb P(2,5,6,8,9,11,12,14,15,18,21)
+\]
+による。重み付き射影空間の各標準chartは滑らかなaffine空間の有限巡回群商であり、
+局所Weil因子の適当な倍数はCartierである。
+\end{proof}
+
+\begin{proposition}[一次元cuspで残る二方向]
+\label{bdry:semitoric-support}
+$H_6$ arrangementに対するLooijengaの一次元cuspでのsupport subspaceは
+\[
+ L_J=J^\perp\cap\bigcap_{H\supset J}H
+     =J\perp E_8(-1)
+\]
+である。従って対応するsemitoric変更の境界は、unipotent商の段階では
+modular curveの上の相対次元2のabelian torsorである。
+粗算術商ではさらに有限の格子安定化群で割るので、
+その幾何学的ファイバー自体がabelian surfaceであるとは主張しない。
+\end{proposition}
+\begin{proof}
+定理\ref{bdry:qcartier-ratio}で列挙したlong根は $A_2\otimes\Q$ を張る。
+従ってそれら全ての直交空間を $J^\perp$ 内で交差すると、
+正確に $J\perp E_8(-1)$ が残る。
+Looijenga \cite[Section~3, especially pp.~12--14]{Looijenga2003Arrangements}
+の構成では、$J^\perp/L_J$ の階数が残るabelian torsorの相対次元である。
+ここではその階数が2である。
+\end{proof}
+
+\subsection{有理型模型の中の境界三次元多様体}
+
+$W_{14}=\Proj T$ とする。$W_{14}$ 内の被約閉部分多様体 $B_{14}$ を、
+有限点 $x=r$ で $\ord_r f\ge4$, $\ord_r g\ge6$ となる係数の集合とする。
+$g$ はmonicな八次式なので、そのような点は高々一つである。
+
+\begin{proposition}[境界の正規化と共通のmodular curve]
+\label{bdry:threefold-normalization}
+重み $(1,3,4,6)$ の座標 $(A,r,a,b)$ を用いて
+\begin{align}
+ f(x)&=A(x-r)^5+a(x-r)^4,\notag\\
+ g(x)&=(x-r)^8+8r(x-r)^7+b(x-r)^6
+ \label{bdry:threefold-param}
+\end{align}
+と置くと、その係数は有限双有理射
+\[
+ \nu:N_{14}:=\mathbb P(1,3,4,6)\longrightarrow B_{14}\subset W_{14}
+\]
+を定め、これが $B_{14}$ の正規化である。
+$\nu^{-1}(|C|)$ は $a=b=0$ であり、その粗曲線は $|C|$ へ同型に写る。
+$\nu$ はこの曲線の外で同型である。
+
+逆周期写像 $\psi:W_{14}\dashrightarrow\overline M_6$ の境界の逆像は
+被約集合として $B_{14}\setminus|C|$ である。
+正規化上での境界への写像は
+\[
+ N_{14}\dashrightarrow\mathbb P(4,6)\simeq\mathbb P^1_j,
+ \qquad[A:r:a:b]\longmapsto[a:b]
+\]
+であり、楕円曲線の通常の $j$ 座標では
+\[
+ j=1728\frac{4a^3}{4a^3+27b^2}
+\]
+となる。
+\end{proposition}
+\begin{proof}
+$(x-r)^4\mid f$, $(x-r)^6\mid g$ と次数の制約から
+$f=(x-r)^4(A(x-r)+a)$ と書ける。
+$g$ がmonicで $x^7$ 係数が零である条件を課すと、
+第二式も正確に\eqref{bdry:threefold-param}となる。
+各係数の重さは $T$ の重さと一致する。
+
+係数環の像を $B_0\subset\C[A,r,a,b]$ とする。
+最高係数から
+\[
+ A=t_1,\qquad a=t_4+5Ar,\qquad b=t_6+28r^2
+\]
+なので、$\C[A,r,a,b]=B_0[r]$ である。
+また $g^{(5)}(r)=0$ は、定数の先頭係数を割ると
+$r$ に関するmonicな三次方程式である。
+従って $r$ は $B_0$ 上整で、この環拡大は有限である。
+任意の幾何学的点でmonic八次式 $g$ の六重以上の根は一つしかないから、
+$r$ と、従って $A,a,b$ は像から一意に定まる。
+ゆえに有限射は双有理で、源が正規なので正規化である。
+原点の逆像も原点だけであるため、同じ主張がProjへ降りる。
+
+既知の基底曲線の表示と比較すると、その逆像は $a=b=0$ である。
+この曲線上の式は $f=A(x-r)^5$,
+$g=(x-r)^8+8r(x-r)^7$ なので、$C$ の既存のパラメータと一致する。
+曲線外で同型であることも直接確認できる。
+$s=x-r$ と置き、微小変化を取ると
+\begin{align*}
+ \delta f&=\delta A\,s^5+(\delta a-5A\delta r)s^4-4a\delta r\,s^3,\\
+ \delta g&=(\delta b-56r\delta r)s^6-6b\delta r\,s^5.
+\end{align*}
+$(a,b)\ne(0,0)$ なら微分の核は零である。
+従って、この開集合では有限かつradicialな射がunramifiedであり、
+その被約像への同型である。
+
+境界への写像を計算するため、非最小点を $x=0$ へ平行移動する。
+reductive表示の1PS
+$(\operatorname{diag}(t,t^{-1}),t)$ を作用させると、
+$a_4,b_6,p_u$ の重さは零で、それ以外に現れる
+$a_5,b_7,b_8,c$ は正の重さを持つ。
+従って極限は
+\[
+ f_0=a u^4v,\qquad g_0=b u^6v^2,
+ \qquad p=(1,0),\qquad c=0
+\]
+となる。任意の $R$ の元の評価はこの極限で変わらない。
+一方、$E_8$ 模型 $f=a x^4$, $g=x^7+b x^6$ も同じ1PS極限を持つ。
+Hashimoto--Ueda \cite[Corollary~3.2]{MR4356167} の境界表示と
+定理\ref{coarse:bb-closed}により、その像は共通の境界曲線の点 $[a:b]$ である。
+同文献で $g$ の $x^6$ 係数を $7b$ と書く規約に対しては、
+ここではその実際の係数を $b$ としている。
+
+$a=b=0$ の場合は命題\ref{loo:base-curve-exact}の基底曲線である。
+それ以外では境界評価は非零である。
+$B_{14}$ の外では、有限点に $(4,6)$ 非最小点がなく、
+無限遠は $c=1$ による最小の $\mathrm{IV}^*$ ファイバーである。
+また $g^2$ の次数16は $f^3$ の次数以下15より大きいので判別式は恒等的に零でない。
+従って最小解消はK3曲面で、既存の周期比較によりその像はmodular interiorにある。
+これで境界の逆像の主張を得る。
+最後に非最小点の局所式で $y=s^2Y,z=s^3Z$ と置けば
+$s=0$ 上の残余曲線は $Z^2=Y^3+aY+b$ となり、表示した $j$ を得る。
+\end{proof}
+
+\begin{remark}[境界三次元多様体の非正規性]
+$A\ne0$ のchartで、$a=b=0$ における上の微分は
+$\delta A=0$, $\delta r=1$, $\delta a=5A$, $\delta b=56r$
+という非零の核を持つ。
+従って $B_{14}$ は少なくとも $|C|\cap\{A\ne0\}$ の全ての点で非正規である。
+この非正規性を無視して、$B_{14}$ 自身を重み付き射影空間と書いてはいけない。
+\end{remark}
+
+\begin{corollary}[境界上のグラフの正規化]
+\label{bdry:boundary-graph}
+$B_{14}\dashrightarrow\mathbb P^1_j$ のグラフの正規化は
+\[
+ \operatorname{Nor}\operatorname{Bl}_{(a^3,b^2)}N_{14}
+\]
+である。ここで $a^3,b^2$ はともに重さ12であり、idealは
+対応する $\mathcal O_{N_{14}}(12)$ の線形系のbase idealを意味する。
+これは $N_{14}$ の標準有限商chartで、$a=b=0$ に沿う
+法線重み $(2,3)$ の変更を取って有限群で割ることに対応する。
+この表示は $C$ の二つの特殊点を含むが、十二次元のambient graph全体の
+解消を主張するものではない。
+\end{corollary}
+\begin{proof}
+粗modular curveへの写像は $[a^3:b^2]$ で与えられるので、
+$N_{14}$ 上のグラフの閉包はこの二元idealのblowupである。
+その正規化はmonomialな法線重み $(2,3)$ のweighted blowupである。
+有限双有理な $\nu$ と積を取ると、二つのグラフの閉包の間にも
+有限双有理射が得られる。従ってそれらの正規化は一致する。
+\end{proof}
+
+\begin{remark}[一般cusp上の二次元fiber]
+$(a,b)$ を一般の非零の楕円曲線係数に固定すると、
+残るHodge安定化群は $\mu_2$ で、$A,r$ の両方に符号で作用する。
+従って $B_{14}\setminus|C|$ から一次元cuspへの一般fiberは
+$\mathbb A^2/\{\pm1\}$ である。
+これは命題\ref{bdry:semitoric-support}の残る二方向に対応するが、
+semitoric模型のcompactなfiberそのものではなく、arrangementの変更と収縮を
+経た有理型模型上のfiberである。
+\end{remark}
+
+\begin{proposition}[一般cusp上の二つの射影曲面]
+\label{bdry:cusp-surfaces}
+命題\ref{bdry:boundary-graph}の正規化されたグラフから
+$\mathbb P^1_j$ への射の一般fiberは $\mathbb P(1,2,3)$ である。
+一方、$H_6$ のsemitoric変更の一般一次元cusp上の被約fiberは
+$S=\mathbb P(1,1,2)$ である。
+その上のarrangement変更と収縮は、曲面のレベルで
+\[
+ S\ \longleftarrow\ \operatorname{Bl}^{(1,3)}_{[1:0:0]}S
+ \ \longrightarrow\ \mathbb P(1,2,3)
+\]
+となる。右の射は $H_6$ のstrict transformである一本の曲線を収縮する。
+この曲面の比較は、ambientな十二次元空間の全グラフを決定するものではない。
+\end{proposition}
+\begin{proof}
+一般の $[a_0:b_0]$ を固定する。
+境界三次元多様体の正規化内でそのfiberの閉包は
+$a^3b_0^2=b^2a_0^3$ であり、その正規化は
+\[
+ a=a_0\lambda^2,\qquad b=b_0\lambda^3,
+ \qquad \deg\lambda=2
+\]
+で与えられる。従って $(A,\lambda,r)$ の重みは $(1,2,3)$ である。
+normalized graphの例外fiber $\mathbb P(2,3)$ は $j$ 曲線へ同型に写るから、
+固定した一般の $j$ 上では中心の各点の上に一つの点しか残らない。
+よってこのfiberは上の有限な正規化そのものである。
+
+semitoric側を計算する。
+標準的なunipotent整数格子は $J\otimes(E_8\perp A_2)$ であり、
+$E_8$ 方向を収縮した後のabelian surfaceは $E\otimes A_2$ である。
+ここで $E$ は指定した一般のcuspの楕円曲線である。
+\[
+ E\otimes A_2\cong\{(x_1,x_2,x_3)\in E^3:x_1+x_2+x_3=0\}
+\]
+と書くと、残るWeyl群 $W(A_2)=S_3$ は三点を置換する。
+その商はAbel--Jacobi写像のfiber $|3\cdot0|\cong\mathbb P^2$ である。
+$E_8$ の有限安定化群は収縮済みの方向だけに作用する。
+一般の $j$ では、さらに $\mathrm{SL}_2(\Z)$ の中心 $-1$ が
+$E$ の反転として作用する。
+$H^0(E,\mathcal O_E(3\cdot0))$ の基底 $1,x,y$ を使えば、
+この作用は $[U:V:Z]\mapsto[U:V:-Z]$ である。
+従って粗商は $S=\mathbb P(U,V,W)$、$W=Z^2$、重み $(1,1,2)$ となる。
+
+三つのlong-rootの線形形式は $x_1,x_2,x_3$ であるから、
+楕円的arrangementは $x_i=0$ の和であり、その三成分の交点は原点だけである。
+$S_3$ 商上では、これは $|3\cdot0|$ の中の
+零点を含むdivisorの直線 $Z=0$ となり、原点は $3\cdot0=[1:0:0]$ に写る。
+原点の形式的な楕円対数座標で $S_3$ 不変式の次数は2,3であり、
+反転をさらに割ると、arrangement blowupの粗重みは $(1,3)$ になる。
+Looijenga \cite[Proposition~3.3]{Looijenga2003Arrangements} のarrangement変更は
+この局所blowupを与える。
+
+この比較が同じ係数を与えることも確認できる。
+非最小点の $(4,6)$ 因子を除いた模型は
+\[
+ z^2=y^3+ay+b+x(Ay+8r)+x^2
+\]
+である。$w=x+(Ay+8r)/2$, $u=w-z$, $v=w+z$ とすると
+\[
+ uv=(Ay+8r)^2/4-(y^3+ay+b).
+\]
+従って三つの成分 $u=0$ が残余楕円曲線 $x=0$ と交わる点は、
+直線 $2z=Ay+8r$ と $E$ の三つの交点である。
+一般の係数では三つの根 $y_i$ は相異なり、これらの曲線は
+$y=y_i$, $z=x+(Ay_i+8r)/2$ という三つの切断である。
+有理楕円曲面上でこれらは互いに交わらない $(-1)$-曲線となり、
+同じ $\mathrm{IV}^*$ 成分に交わる。
+従ってその差の二類は $E_6$ と直交する $A_2$ を生成する。
+各切断を零切断とファイバーから補正し、さらに $E_6$ 成分を直交射影で除くと、
+交点形式の符号を反転した正定値形式に関して、
+$\mathrm{IV}^*$ の交点行列から自己内積 $2/3$、相互内積 $-1/3$ の
+三つのweightを得る。これらは和が零で $A_2^*$ を生成する。
+それらを $E$ へ制限した値が三交点そのものである。
+従って個々の交点を用いると $\operatorname{Hom}(A_2^*,E)=E\otimes A_2$ を得る。
+交点の差だけを用いて、指数3のweight latticeとroot latticeを同一視してはいけない。
+$|3\cdot0|$ の線形座標を定数倍して選べば、
+粗空間間の有理写像は
+\[
+ \mathbb P(U,V,W)\dashrightarrow\mathbb P(A,\lambda,r),
+ \qquad [U:V:W]\longmapsto[V:W:UW]
+\]
+である。左右の重みはそれぞれ $(1,1,2)$ と $(1,2,3)$ で、
+$W\ne0$ では同じ $\mathbb A^2/\{\pm1\}$ 座標を与える。
+$[1:0:0]$ のchartで $V=t\xi$, $W=t^3\zeta$ と置くと、
+標的座標は $[\xi:t\zeta:\zeta]$ となるため、重み $(1,3)$ のblowupで延長する。
+$W=0$ のstrict transformは $[1:0:0]$ へ収縮される。
+
+この収縮はfanでも直接確認できる。
+$S$ のfanの三本のrayを
+\[
+ v_U=(-1,-2),\qquad v_V=(1,0),\qquad v_W=(0,1)
+\]
+と取る。$[1:0:0]$ での重み $(1,3)$ のblowupは
+$v_E=(1,3)$ を挿入するstar subdivisionである。
+$W=0$ のstrict transformを収縮すると $v_W$ を除くfanになり、
+\[
+ 3v_U+v_V+2v_E=0
+\]
+から、その射影曲面は $\mathbb P(3,1,2)$ である。
+収縮される曲線は $H_6$ のstrict transformであり、
+その補集合と新しい例外曲線はそれぞれ
+$\mathbb A^2/\{\pm1\}$ と $|C|$ に対応する。
+これは前半で求めた $\mathbb P(1,2,3)$ の記述と一致する。
+\end{proof}
+
+\subsection{二段階の解消射に残る境界収縮}
+
+\begin{proposition}[二段階の解消射は境界で非自明に収縮する]
+\label{bdry:two-step-obstruction}
+定理\ref{curve:global-candidate}の二段階模型 $W_2$ と、
+定理\ref{e8global:projective-resolution}のproper birational射
+\[
+ h:W_2\longrightarrow\overline B
+\]
+を用いる。第一例外因子のstrict transform $\Delta_7$ は、
+$\overline D_7\cong\overline M_7$ へproper birationalに写る。
+$h$ は同型ではなく、$\overline M_7$ の一般一次元境界点に対応する
+$\overline D_7$ の点の上で、$\Delta_7$ 内に正次元のfiberを持つ。
+\end{proposition}
+\begin{proof}
+$\overline B$ の中で、一般の $E_7$ 点を $p$ に送る因子の
+被約既約閉包は $\overline D_7$ である。
+正規化はグラフの閉包への有限射なので、
+$\overline D_7\to\overline M_7\times\{p\}$ は有限双有理である。
+標的は定理\ref{coarse:bb-closed}により正規だから、これは同型である。
+これは定理\ref{e8global:compactified-divisors}の同定とも一致する。
+既知の $E_7$ 局所比較により $h|_{\Delta_7}$ の像は
+$\overline D_7$ の稠密開集合を含み、proper性から像全体は $\overline D_7$ である。
+この制限はその稠密開集合で同型なのでbirationalでもある。
+
+一方、最初のweighted blowupの例外因子は
+\[
+ E_1=\mathbb P(1,3,4,5,6,7,8,9,10,11,13,15)
+\]
+である。$C$ 上では、定理\ref{loo:weighted-blowup}の座標が
+$v_2=r$, $v_d=0$ ($d>2$) となる。
+従って $C$ のstrict transformは $E_1$ と
+重さ1の座標だけが非零の滑らかな点 $[1:0:\cdots:0]$ で横断する。
+第二の変更後の $\Delta_7$ は、この滑らかな点における
+重み $(2,5,6,8,9,11,12,14,15,18,21)$ のweighted blowupである。
+これはその点のsimplicialなtoric coneのstar subdivisionで、
+新しいconeも全てsimplicialである。変更しない部分も元の重み付き射影空間であるから、
+$\Delta_7$ は全域で $\Q$-factorialである。
+これは命題\ref{curve:first-exceptional-qfactorial}でも確認した。
+
+命題\ref{bdry:e7-nonqfactorial}により、$\overline D_7\cong\overline M_7$ は
+一般一次元境界点 $y$ で $\Q$-factorialでない。
+もし $h|_{\Delta_7}$ の $y$ 上のfiberが零次元なら、proper性と
+fiber次元の上半連続性により、$y$ のある開近傍上でこの射はquasi-finiteとなる。
+従ってその近傍上でfinite birationalであり、標的の正規性から同型になる。
+これは $\Delta_7$ の $\Q$-factorial性と矛盾する。
+ゆえにこのfiberは正次元であり、特に $h$ は同型ではない。
+\end{proof}
+
+\begin{remark}
+二段階のweighted modificationは逆周期写像を大域的な射に解消するが、
+正規化グラフを得るには上記の非自明な境界収縮を経る。
+この命題はその収縮の存在と位置を保証する。
+全ての境界fiberの次元・scheme構造と、零次元cuspでの詳細な収縮模型は
+なお別の問題である。
+\end{remark}

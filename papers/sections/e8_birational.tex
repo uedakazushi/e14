@@ -1,12 +1,13 @@
 % !TeX root = ../e14.tex
-% 2026-11-28 / v1.0
+% 2026-11-28 / v1.1
 \section{\texorpdfstring{$E_8$}{E8} 近傍での重み付き変更と基底曲線}
 \label{e8bir:section}
 
-本節では、$E_8$ 部分の稠密開集合を含む\'etale近傍で
-有理型模型への写像を解消する。
+本節では、まず $E_8$ 部分の稠密開集合を含む\'etale近傍で
+有理型模型への写像を解消し、その多項式座標を固定する。
 法線の重みはstack上では $(2,3)$、一般の粗空間上では $(1,3)$ となる。
-全てのspecial $E_8$ 点やBaily--Borel境界を含む大域的な解消とは区別する。
+第\ref{e8global:section}節ではこの座標を全ての最小 $E_8$ 点へ拡張する。
+本節の一般の粗座標の表示と、特殊点での有限群商は区別する。
 
 \subsection{正則環に入る実際の係数slice}
 \label{e8bir:etale-slice}
@@ -350,7 +351,7 @@ $\alpha T,\alpha T^2,\gamma T,\gamma T^2,\gamma T^3$ で生成されることか
 この命題のrelative Projは元のstackに対してrepresentableな重み付き変更である。
 追加の慣性を持つ前半のstacky weighted blowupそのものとは区別する。
 この命題は重み付き変更そのものの大域的な定義を与える。
-本節の明示写像を全てのspecial $E_8$ 点で同じ変更から構成できることや、
-Baily--Borel境界を含む射の存在までは主張していない。
-これらには、$q_1\ne0$ 以外を覆う係数sliceとその周期比較、
-および境界上のarrangement変更の追加解析が必要である。
+本節の明示写像を全ての最小 $E_8$ 点で同じ変更から構成できることは、
+第\ref{e8global:section}節で正次数不変式によるsliceを使って証明する。
+Baily--Borel境界ではこのCartier flag自体を同じ形で延長できず、
+第\ref{bdry:section}節の $\Q$-Cartier障害とarrangement変更を考慮する必要がある。
