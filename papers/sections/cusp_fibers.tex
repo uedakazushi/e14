@@ -12,7 +12,7 @@ Baily--Borel側の全ての境界点の上にあるfiberの台とその正規化
 
 共通の被約Baily--Borel境界を
 \[
- B_{\rm BB}:=(\overline M_6\setminus M_6)_{\rm red}
+ B_{\mathrm{BB}}:=(\overline M_6\setminus M_6)_{\mathrm{red}}
  \cong\mathbb P(4,6)\cong\mathbb P^1_j
 \]
 と書き、全グラフの第一射影を
@@ -33,7 +33,7 @@ $\overline\rho:\overline B\to W_{14}$ とする。
 \label{cusp:boundary-normalization}
 被約閉部分多様体
 \[
- Z_\partial:=(\overline\pi^{-1}(B_{\rm BB}))_{\rm red}
+ Z_\partial:=(\overline\pi^{-1}(B_{\mathrm{BB}}))_{\mathrm{red}}
  \subset\overline B
 \]
 は既約な三次元多様体である。その正規化は
@@ -46,11 +46,11 @@ $\overline\rho:\overline B\to W_{14}$ とする。
 この射は $\overline\rho$ による像が $|C|$ の外にある部分で同型である。
 また、$J_{14}\to N_{14}$ の被約例外因子は
 \[
- E_\partial\cong |C|\times B_{\rm BB}
+ E_\partial\cong |C|\times B_{\mathrm{BB}}
 \]
 であり、$n$ はこれを
-$(\overline E\cap Z_\partial)_{\rm red}
-\cong B_{\rm BB}\times|C|$ へ同型に写す。
+$(\overline E\cap Z_\partial)_{\mathrm{red}}
+\cong B_{\mathrm{BB}}\times|C|$ へ同型に写す。
 \end{theorem}
 
 先に、この正規化の具体的な商表示を与える。
@@ -70,7 +70,7 @@ $\mathbb A^5$ の座標を $(A,r,\varepsilon,u,v)$ とし、開集合
 \end{array}
 \]
 滑らかなDeligne--Mumford stack $[U/\Gm^2]$ の粗空間は $J_{14}$ である。
-射 $J_{14}\to N_{14}$ および $f:J_{14}\to B_{\rm BB}$ は
+射 $J_{14}\to N_{14}$ および $f:J_{14}\to B_{\mathrm{BB}}$ は
 \begin{equation}
  a=\varepsilon^2u,\qquad b=\varepsilon^3v,
  \qquad
@@ -79,7 +79,7 @@ $\mathbb A^5$ の座標を $(A,r,\varepsilon,u,v)$ とし、開集合
 \end{equation}
 で与えられる。
 特に $f$ はflatであり、$\varepsilon=0$ の粗空間は
-$|C|\times B_{\rm BB}$ である。
+$|C|\times B_{\mathrm{BB}}$ である。
 \end{lemma}
 \begin{proof}
 $(u,v)$ の少なくとも一方は非零なので、点の安定化群では $\tau$ は有限位数を持つ。
@@ -114,18 +114,18 @@ $\varepsilon=0$ では作用が $(A,r)$ と $(u,v)$ に分かれ、粗空間は
 
 \begin{proof}[定理\ref{cusp:boundary-normalization}の証明]
 $B_{14}\setminus|C|$ 上の境界グラフの
-$B_{\rm BB}\times W_{14}$ における被約閉包を $\Gamma_\partial$ とする。
+$B_{\mathrm{BB}}\times W_{14}$ における被約閉包を $\Gamma_\partial$ とする。
 命題\ref{bdry:threefold-normalization}と系\ref{bdry:boundary-graph}により、
 $J_{14}$ は $\Gamma_\partial$ の正規化でもある。
 補題\ref{cusp:torus-model}より、その台は開グラフと
-$B_{\rm BB}\times|C|$ の和である。
+$B_{\mathrm{BB}}\times|C|$ の和である。
 
 一方、系\ref{e8global:global-reduced-fibers}によると、
 $\overline\rho$ は $|C|$ の外で同型である。
 $c\in|C|$ の上では、その被約fiberは
 $c=p$ なら $\overline M_7$、それ以外なら $\overline M_8$ であり、
 第一射影はそれぞれのBaily--Borel閉埋め込みである。
-両者の被約境界は共通の $B_{\rm BB}$ に同型に写る。
+両者の被約境界は共通の $B_{\mathrm{BB}}$ に同型に写る。
 従って有限射 $\nu=(\overline\pi,\overline\rho)$ の
 $Z_\partial$ への制限の像は正確に $\Gamma_\partial$ であり、
 各幾何学的fiberは一点である。
@@ -144,16 +144,16 @@ $\overline E\cong\overline M_8\times|C|$ と比較すると、
 開グラフが三次元であることから次元の主張も従う。
 \end{proof}
 
-\subsection{特別な $j$ 値を含む全fiber}
+\subsection{特別な\texorpdfstring{$j$}{j}値を含む全fiber}
 
 \begin{theorem}[cusp fiberの正規化]
 \label{cusp:fibers}
-全ての $y\in B_{\rm BB}$ に対して
+全ての $y\in B_{\mathrm{BB}}$ に対して
 \[
- F_y:=(\overline\pi^{-1}(y))_{\rm red}
+ F_y:=(\overline\pi^{-1}(y))_{\mathrm{red}}
 \]
 は既約な射影曲面である。
-その正規化は $f^{-1}(y)_{\rm red}$ であり、次の表で与えられる。
+その正規化は $f^{-1}(y)_{\mathrm{red}}$ であり、次の表で与えられる。
 \[
 \begin{array}{c|c|c}
  j(y)&\text{正規化の自然な座標}&\operatorname{Nor}(F_y)\\\hline
@@ -166,9 +166,9 @@ $\overline E\cong\overline M_8\times|C|$ と比較すると、
 正規化射は $F_y\setminus\overline E$ で同型であり、
 被約交叉は
 \[
- (F_y\cap\overline E)_{\rm red}\cong |C|,
+ (F_y\cap\overline E)_{\mathrm{red}}\cong |C|,
  \qquad
- (F_y\cap\overline D_7)_{\rm red}=\{(y,p)\}
+ (F_y\cap\overline D_7)_{\mathrm{red}}=\{(y,p)\}
 \]
 となる。正規化された曲面では第一の曲線は $\varepsilon=0$ であり、
 この曲線上でも正規化射の制限は同型である。
@@ -196,7 +196,7 @@ $\varepsilon$ の符号だけを変える。
 これらは全て正規な既約曲面である。
 
 有限全射 $n:J_{14}\to Z_\partial$ のfiberへの制限は、
-被約化後も $f^{-1}(y)_{\rm red}\to F_y$ という有限全射を与える。
+被約化後も $f^{-1}(y)_{\mathrm{red}}\to F_y$ という有限全射を与える。
 源は既約であり、$\varepsilon\ne0$ の稠密な開集合では
 定理\ref{cusp:boundary-normalization}により同型である。
 従って $F_y$ も既約で、この射はその正規化である。
@@ -207,7 +207,7 @@ $\overline D_7\cong\overline M_7\times\{p\}$ から従う。
 
 \begin{proposition}[正規化された境界射の多重fiber]
 \label{cusp:multiplicities}
-$S_0=f^{-1}(0)_{\rm red}$、$S_{1728}=f^{-1}(1728)_{\rm red}$ とする。
+$S_0=f^{-1}(0)_{\mathrm{red}}$、$S_{1728}=f^{-1}(1728)_{\mathrm{red}}$ とする。
 $J_{14}$ 上のWeil因子として
 \[
  f^*[0]=3S_0,\qquad f^*[1728]=2S_{1728}
@@ -246,9 +246,9 @@ $\overline\pi$ の全境界fiberの次元・既約性・正規化を決定して
 $\overline B$ が正規であることも、その高余次元の閉部分多様体 $Z_\partial$ の正規性を含意しない。
 
 命題\ref{cusp:multiplicities}の三と二は
-$f:J_{14}\to B_{\rm BB}$ のscheme fiberの多重度である。
+$f:J_{14}\to B_{\mathrm{BB}}$ のscheme fiberの多重度である。
 これを十二次元の射 $\overline\pi$ のscheme fiberの厚みと同一視することはできない。
-後者には $B_{\rm BB}\subset\overline M_6$ の横断idealも関与するため、
+後者には $B_{\mathrm{BB}}\subset\overline M_6$ の横断idealも関与するため、
 別に局所環を計算する必要がある。
 また $\mathbb P(1,3,6)\cong\mathbb P(1,1,2)$ は粗多様体の同型であり、
 対応する重み付き射影stackの同型ではない。

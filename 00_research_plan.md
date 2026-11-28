@@ -52,7 +52,7 @@
 
 `e7_boundary_contraction.tex`、`cusp_fibers.tex`、`cusp_local_models.tex` を先に読み、構成の入力には `e8_global_modification.tex`、`curve_endpoint_models.tex`、`boundary_modifications.tex` を参照する。全最小E8点の内部比較、二段階W2とh、全例外集合S7、hの全被約収縮fiber、BB側の全cusp fiberの次元・既約性・正規化まで得られた。元の「境界収縮の存在と台を決める」課題は解決した。次は有限全単射な正規化と実際のscheme構造の差を明らかにする。
 
-最優先は、Z∂=(π⁻¹BB境界)_redの正規化n:J14→Z∂が同型かを判定することである。nはCの外と例外曲線の被約部分上では同型だが、これだけでは正規性を保証しない。とくにBB境界×p近傍で、係数sliceからhの像の局所環を求め、J14のtorus表示と比較する。Lunaのトーラス商とΔ7のpositive phaseが使える。必要なら導手を計算し、全グラフの正規性から高余次元の境界部分の正規性を推定しない。
+最優先は、Z∂=(π⁻¹BB境界)_redの正規化n:J14→Z∂が同型かを判定することである。nはCの外と被約例外因子（各cusp fiber内では曲線）上では同型だが、これだけでは正規性を保証しない。とくにBB境界×p近傍で、係数sliceからhの像の局所環を求め、J14のtorus表示と比較する。Lunaのトーラス商とΔ7のpositive phaseが使える。必要なら導手を計算し、全グラフの正規性から高余次元の境界部分の正規性を推定しない。
 
 次にh:W2→全グラフとπ:全グラフ→BB6のscheme fiberを計算する。Δ7→BB7については、j0の一般横断Artin代数C[z,y]/(z³,zy,y²)の長さ4とj1728の長さ2を得た。S7→P¹とJ14→P¹の多重度3・2、W側の内部横断長さ2・3とは別の射である。一般の収縮点では第一weight-one chartのv2=λがΔ7の法方向を切るので、hの一般横断長さも同じ1・4・2となる（`csl:h-generic-fiber`）。次はweight-one座標が零になる閉点の局所idealと、πのscheme fiberを求める。零次元cusp j∞も係数Luna模型では含まれるが、算術的なtoroidal境界stackを同定したとは扱わない。
 

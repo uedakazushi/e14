@@ -631,9 +631,9 @@ t-chartの正重みの和156と係数判別式の重さ336は `−156+336/2=12` 
 - **境界収縮の全例外集合と標準因子。** E7非最小曲面はF=(x−r)^4(x+4r), G=(x−r)^6(B(x−r)+b)で、正規化N7=P(1,2,3)。z=b−7Brによる像の環はC[B,z,r²,r³,zr]で、oの外で正規。Δ7内のstrict transform S7はNor Bl_(r³,b²)N7として既に正規である。これがhの全非同型部分で、BB境界×pへ全被約fiber P¹を収縮する。K_W2∼Q−156H+91Δ7+120Δ8、一般FでΔ7·F=−1,Δ8·F=1よりK_W2·F=29。K_Δ7·F=28はpositive phaseの負の九線束の次数和30とも一致する。S7のfiber cycles3F0,2F1728,Fjから特殊次数29/3,29/2を得る。K_W2はh-ampleで、全グラフの非Q-Gorenstein locusは正確にBB境界×p。証明は `e7bd:normal-transform`, `e7bd:exceptional-locus`, `e7bd:canonical`。
 - **有理型模型の境界。** W内の有限(4,6) locus B14の正規化はN14=P(1,3,4,6)。f=A(x−r)⁵+a(x−r)⁴、g=(x−r)⁸+8r(x−r)⁷+b(x−r)⁶。rは56r³+6t6r+t9=0を満たすので有限。a=b=0がCへ同型に写り、その外で正規化は同型。逆周期写像のBB境界の逆像はB14\C、境界座標は[a:b]、j=1728·4a³/(4a³+27b²)。B14自体はCの一般点で非正規である。
 - **実際の境界逆像と全cusp fiberの正規化。** Z∂=(π⁻¹BB境界)_redは既約三次元多様体で、J14=Nor Bl_(a³,b²)N14→Z∂は有限双有理かつ幾何学的点上で全単射。Cの外で同型であり、被約例外因子はBB境界×Cへ同型に写る。全fiberの被約台は既約曲面で、その正規化はj∉{0,1728}（∞を含む）でP(1,2,3)、j0でP(1,3,6)≅P(1,1,2)、j1728でP(1,3,4)。J14→P¹上の多重度は3,2、それ以外は被約である。実際のZ∂とそのfiberの正規性は未証明。一般semitoric fiber (E⊗A2)/S3/±1=P(1,1,2)から(1,3)変更と一本の収縮でP(1,2,3)を得る既存の曲面比較は保持する。証明は `cusp:boundary-normalization`, `cusp:fibers`, `cusp:multiplicities` と `bdry:cusp-surfaces`。
-- **Luna局所商と有限慣性。** F8=2a4²−5a3a5、F12=15b6²−35b5b7+56b4b8は閉軌道代表q(a,b)で非零となる正次数不変式を与える。p=(1,0), b5=0,b6=bのslice（b0ならa3=0,a4=a）を使う。法表現は零方向1、負の九重み−(1,2,2,3,3,4,4,5,6)、正方向3。E7でc0、E8でさらにa50を課す。Hodge残余群は一般μ2、j0でμ6、j1728でμ4。一般μ2はcのみ反転するので、粗E6の正重みは(1,1,2)、E7は(1,1)、E8は(1)。局所Q因子類でK_BB6=13[BB7]、K_BB7=28[BB8]は非零で、特殊点へも非Q-Gorenstein性が続く。係数模型はj∞も含むが、算術境界stackの構成を代用しない。
+- **Luna局所商と有限慣性。** F8=2a4²−5a3a5、F12=15b6²−35b5b7+56b4b8は閉軌道代表q(a,b)で少なくとも一方が非零となる正次数不変式を与える。p=(1,0), b5=0,b6=bのslice（b0ならa3=0,a4=a）を使う。法表現は零方向1、負の九重み−(1,2,2,3,3,4,4,5,6)、正方向3。E7でc0、E8でさらにa50を課す。Hodge残余群は一般μ2、j0でμ6、j1728でμ4。一般μ2はcのみ反転するので、粗E6の正重みは(1,1,2)、E7は(1,1)、E8は(1)。局所Q因子類でK_BB6=13[BB7]、K_BB7=28[BB8]は非零で、特殊点へも非Q-Gorenstein性が続く。係数模型はj∞も含むが、算術境界stackの構成を代用しない。
 - **Δ7のscheme fiber。** marked-minimal条件(a5,b7)≠0の係数商はΔ7と一致し、Lunaのpositive phaseで記述できる。ab≠0では境界方向を除いてTot(⊕O_P¹(−d_i))なのでfiberは被約P¹。j0ではμ3不変単項式から一般横断Artin環K[z,y]/(z³,zy,y²)（長さ4）、j1728ではK[z]/(z²)（長さ2）を得る。Kは一般点剰余体の有限分離拡大。j0のyはS7に横断的であり、y0を課すと曲面上の多重度3に戻る。hのfiber一般点ではv2=λがΔ7を切るため同じArtin環となる。weight-one座標が零の閉点とπのscheme fiberは未決定。証明は `csl:positive-phase`, `csl:scheme-fiber`, `csl:h-generic-fiber`。
-- **再開時の区別。** 共通BB境界P¹とCは別の曲線。stacky P(2,3)→P(1,3)のroot2、積へのkernel inertiaは粗graphには残らない。incidence環のstacky Projの境界ではCartier flagが破れるが、全自動形式環のcompactified stackの閉埋め込みや全重さrestriction全射性は独立の問題。次はZ∂の導手または正規性と、Δ7法線を含むambient fiber idealを求める。
+- **再開時の区別。** 共通BB境界P¹とCは別の曲線。stacky P(2,3)→P(1,3)のroot2、積へのkernel inertiaは粗graphには残らない。incidence環のstacky Projの境界ではCartier flagが破れるが、全自動形式環のcompactified stackの閉埋め込みや全重さrestriction全射性は独立の問題。次はZ∂の導手または正規性と、weight-one座標が零になる閉点でのΔ7法線を含むambient fiber idealを求める。
 
 ### 補助例：Cartier指数7の周期点
 
@@ -770,7 +770,9 @@ E7非最小曲面の正規化、二つのRees chartによるstrict transformの�
 
 ### 現行稿の組版状態
 
-現行v0.38のLuaLaTeX・latexmk組版とPDF確認を実行中である。結果確定後に頁数・参照数・表示確認範囲を置き換える。PDFとSyncTeXの出力先はbuild/であり、Gitでは追跡しない。
+現行v0.38をLuaLaTeX・latexmkで組版し、269頁のPDFとSyncTeXの生成、およびlatexmkの正常終了を確認した。570個のlabelに重複・未解決参照はなく、44件の引用キーは45件の文献項目で解決する。本文・案内の相対リンク85件とTeXのinput・文献参照に欠落はなかった。最終ログにはoverfull/underfull、欠字、未定義参照、PDF bookmarkの警告はない。既存のnamerefのlabel再定義通知とmathrsfsの4.5ptから5ptへの代替通知は残る。
+
+最終PDFの1、10--12、82--95、266、268--269頁（計21頁）を画像化して確認し、新しい序論定理、三つの追加節、局所重み・正規化・Artin局所環の表、残る問題、文献欄に欠落やはみ出しは見られなかった。91、94頁は個別画像でも確認した。全269頁を一頁ずつ視認したわけではない。新しい二本の局所検算はPASSしたが、以前の大規模計算は今回再実行していない。これらは数学的証明の形式検証や人間による最終確認を意味しない。PDFとSyncTeXの出力先はbuild/であり、Gitでは追跡しない。
 
 
 ## 6. small coneの必要性と正しい選択
