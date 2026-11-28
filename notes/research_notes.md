@@ -841,7 +841,7 @@ E7非最小曲面の正規化、二つのRees chartによるstrict transformの�
 
 ### 現行稿の組版状態
 
-公表稿A/B v0.40を2026-11-29にLuaLaTeX・latexmkで独立して組版し、A208頁、B79頁のPDFとSyncTeXを生成した。Aは446 label・37引用、Bは165 label・19引用を解決し、各稿に未定義・重複labelはない。両稿の最終ログにはoverfull/underfull、欠字、未定義参照・引用、bookmarkの警告はない。既存のnamerefのlabel置換通知とmathrsfsの4.5ptから5ptへの代替通知は残る。Bから引用するAの12個の定理・命題番号は最終auxと照合した。相手のauxファイルに依存しない固定版の文献引用を用いる。頁別のPDF表示は確認中であり、全頁の視認済みとはしない。PDF・SyncTeX・中間生成物はbuild/で生成し、Gitでは追跡しない。
+公表稿A/B v0.40を2026-11-29にLuaLaTeX・latexmkで独立して組版し、A208頁、B79頁のPDFとSyncTeXを生成した。Aは446 label・37引用、Bは165 label・19引用を解決し、各稿に未定義・重複labelはない。両稿の最終ログにはoverfull/underfull、欠字、未定義参照・引用、bookmarkの警告はない。既存のnamerefのlabel置換通知とmathrsfsの4.5ptから5ptへの代替通知は残る。Bから引用するAの12個の定理・命題番号は最終auxと照合した。相手のauxファイルに依存しない固定版の文献引用を用いる。Aの1・5–8・17・26・45・134・149・207–208頁、Bの1・4–13・67–72・78–79頁の計31頁を画像で確認した。表題・補論番号・文献表記の体裁修正後は両稿を再組版し、Aの1・45・149・207–208頁とBの1・78–79頁を再び画像で確認した。全頁の視認・全数学証明の再監査・人間の最終確認とは区別する。README・方針・ノート・原稿案内・計算案内・AGENTSの相対Markdownリンク99件の参照先は、ローカルと保存先のtreeに照合して欠落がない。PDF・SyncTeX・中間生成物はbuild/で生成し、Gitでは追跡しない。
 
 この実行環境ではhostのTeX検索データベースが不完全なため、既存のTeX Live・LuaTeX-jaのローカルoverlayとlualatex formatを環境変数で指定する。通常の完全なTeX Live / MacTeXではrepoのlatexmk設定をそのまま使う。環境依存のoverlayやキャッシュを研究資産へ追加しない。
 

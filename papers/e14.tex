@@ -2,7 +2,7 @@
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \input{styles/common}
-\title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の保型形式環とCohen--Macaulay欠損}
+\title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の\texorpdfstring{\\}{ }保型形式環とCohen--Macaulay欠損}
 \author{Kenji Hashimoto \and Kazushi Ueda}
 \date{2026年11月29日\quad v0.40（公表準備稿）}
 \begin{document}
@@ -84,7 +84,7 @@ Buchsbaum性及びVeronese部分環を扱う。
 有限体上の非零小行列式は有理数上の独立性の証明書として用い、
 周期比較や全次数の消失定理とは区別する。
 
-補論\ref{inv:plucker-models}以降には、本文から参照する局所完全表示・導手と、
+\ref{inv:plucker-models}以降には、本文から参照する局所完全表示・導手と、
 独立に利用できる小さい部分環及び加群の計算を置く。
 これらの補論も証明の一部であり、必要な論証を計算コードへ委ねない。
 全関係の有限表示は疎な最小関係表の全展開を意味しない。
@@ -135,6 +135,8 @@ $U\perp E_8(-1)$ への特殊化は、隣接する既知の環の係数規格化
 
 
 \appendix
+\renewcommand{\thetheorem}{\Alph{section}.\arabic{theorem}}
+\renewcommand{\theequation}{\Alph{section}.\arabic{equation}}
 \input{sections/plucker_models}
 \input{sections/boundary_models}
 \input{sections/pure_octic}
