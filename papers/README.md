@@ -1,19 +1,21 @@
 # 原稿の構成と組版
 
-2026-11-28 / v1.1
+2026-11-28 / v1.2
 
 主原稿は [e14.tex](e14.tex)。日本語LuaLaTeXの一つの論文として、序論、証明、具体例、残る問題、AI利用声明、参考文献を含む。著者は Kenji Hashimoto、Kazushi Ueda。源係数と計算証明書は [certificates/](../certificates/) と [scripts/](../scripts/) に置く。
 
 ## 読む順序と証明の所在
 
-序論の四つの定理は、係数環との同定・有限表示、Borcherds判別式、局所コホモロジーとVeronese部分環、modular stacksとE7/E8部分である。各主張の完全な証明へ相互参照を付けている。
+序論の五つの定理は、係数環との同定・有限表示、Borcherds判別式、局所コホモロジーとVeronese部分環、modular stacksとE7/E8部分、粗空間とBB閉埋め込みである。各主張の完全な証明へ相互参照を付けている。
 
 | 論理上のまとまり | 分割ソース | 内容 |
 | --- | --- | --- |
 | 周期空間と係数模型 | [groups](sections/groups.tex)、[geometry](sections/geometry.tex)、[periods](sections/periods.tex) | 群・Hodge重さ、small cone、Weierstrass模型の回復、H2/H6の局所周期比較 |
 | 周期stackと部分stack | [modular_stacks](sections/modular_stacks.tex)、[modular_strata](sections/modular_strata.tex) | 代数化、dual Hodge frameによる相対coarse化、root/canonical再構成、E7正規化とE8のS3慣性、stacky Proj内部の閉埋め込み |
 | 係数環の定義 | [invariants](sections/invariants.tex) | 導分、還元群による表示、局所slice、低重さの具体式 |
-| 有理型環と双有理模型 | [meromorphic_models](sections/meromorphic_models.tex) | Looijengaの多項式環、12座標のweighted blowup、E13/E12との比較、P(1,3)型基底曲線 |
+| 有理型環と双有理模型 | [meromorphic_models](sections/meromorphic_models.tex) | Looijengaの多項式環、12座標のweighted blowup、E13/E12との比較、Hilbert–Mumfordによる正確な被約基底曲線 |
+| E8と基底曲線の双有理比較 | [e8_birational](sections/e8_birational.tex) | q1開の幾何学的商、stack重み(2,3)、coarse重み(1,3)、C側の11重み、実際の不定性、内在的filtration |
+| 粗空間とBB境界 | [coarse_modular_varieties](sections/coarse_modular_varieties.tex) | 三次接触、指数2・非regular例、incidenceによるBB閉埋め込み、共通P¹境界、有理特異点、高い共通Veroneseでのrestriction全射 |
 | 明示的な部分環 | [plucker_models](sections/plucker_models.tex) | scroll・Plücker環、二次関数体拡大、整閉包 |
 | 境界と正規化 | [boundary_models](sections/boundary_models.tex)、[normalization](sections/normalization.tex)、[two_charts](sections/two_charts.tex) | 有限双有理模型、局所完全表示、導手、根基除算・colonの停止保証 |
 | Hilbert級数と生成判定 | [hilbert_boundary](sections/hilbert_boundary.tex)、[generation](sections/generation.tex)、[quotients](sections/quotients.tex) | 境界極の加群、零錐、有限次数上界、偶数の全生成証明書 |

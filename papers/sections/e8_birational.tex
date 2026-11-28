@@ -1,0 +1,356 @@
+% !TeX root = ../e14.tex
+% 2026-11-28 / v1.0
+\section{\texorpdfstring{$E_8$}{E8} 近傍での重み付き変更と基底曲線}
+\label{e8bir:section}
+
+本節では、$E_8$ 部分の稠密開集合を含む\'etale近傍で
+有理型模型への写像を解消する。
+法線の重みはstack上では $(2,3)$、一般の粗空間上では $(1,3)$ となる。
+全てのspecial $E_8$ 点やBaily--Borel境界を含む大域的な解消とは区別する。
+
+\subsection{正則環に入る実際の係数slice}
+\label{e8bir:etale-slice}
+源係数環を $B$、加法群の微分を $D$、残るトーラスの重みを $\ell$ とする。
+既存の形式 $q_1=2a_4^2-5a_3a_5$ に対して
+\[
+ D(a_3a_4-5a_2a_5)=2q_1,\qquad Dq_1=0.
+\]
+従って
+\begin{equation}\label{e8bir:honest-slice}
+ p=\frac{a_3a_4-5a_2a_5}{2q_1},\qquad Dp=1
+\end{equation}
+は $B[q_1^{-1}]$ 上の実際の加法群sliceである。
+$\ell(p)=-1$、$p$ の保型重さは0である。
+係数 $v$ に対して $\widehat v=\exp(-pD)v$ と置くと、
+$\widehat v$ は $D$ 不変で、元の $\ell$ 重さを保つ。
+
+\begin{proposition}[一般の $E_8$ を含む\'etale係数座標]
+\label{e8bir:geometric-slice}
+$c=a_5=0$, $b_7\ne0$ の最小 $E_8$ 模型で $a_4\ne0$ を満たす点では、
+適当な不変主開集合上で $\Ga\rtimes\Gm^{(\ell)}$ の商は幾何学的な自由商であり、
+$\Spec R$ の開部分に一致する。
+その商への横断slice $b_7=1,b_6=0$ は\'etaleである。
+残るHodgeトーラスで割ると、$\mathscr Y_6$ の $E_8$ の稠密開集合を含む
+\'etale座標として
+\begin{align}
+ F(x)&=\alpha x^5+\sum_{i=0}^{4}e_{28-6i}x^i,\notag\\
+ G(x)&=\gamma^2x^8+x^7+\sum_{j=0}^{5}e_{42-6j}x^j
+ \label{e8bir:coefficient-model}
+\end{align}
+を用いられる。
+ここで $\alpha=a_5$, $\gamma=c$ のHodge重さは $-2,-3$、
+$e_d$ の重さは添字
+\[
+ d\in\mathcal E=(4,10,12,16,18,22,24,28,30,36,42)
+\]
+である。この座標で $\mathscr Y_8$ は $\alpha=\gamma=0$、
+$\mathscr Y_7$ は $\gamma=0$ となる。
+\end{proposition}
+\begin{proof}
+$K=\ker D$ と置く。式\eqref{e8bir:honest-slice}のslice定理は
+直接 $\exp(-pD)$ を展開することによって
+\[
+ B[q_1^{-1}]=K[q_1^{-1}][p]
+\]
+を与える。従ってこの開集合では加法群の商は自由な幾何学的商である。
+$E_8$ 点では $\widehat b_7=b_7\ne0$ であり、$\ell(\widehat b_7)=1$。
+この点で非零となる負の $\ell$ 重さの $\widehat v$ が存在する。
+実際、それらが全て零なら、平行移動後の式は
+$F=a_4x^4$, $G=b_7x^7+b_6x^6$ となり、$x=0$ で $(4,6)$ 非最小点を持つ。
+これは最小性に反する。
+
+そのような $\widehat v$ の重さを $-m$、$m>0$ とし、
+$h=(\widehat b_7)^m\widehat v\in R[q_1^{-1}]$ と置く。
+$h\ne0$ の開集合では $\widehat b_7$ が可逆で、その重さが1なので
+$\Gm^{(\ell)}$ の商も自由である。
+具体的に
+\[
+ K[q_1^{-1},h^{-1}]
+ \simeq R[q_1^{-1},h^{-1}][\widehat b_7^{\pm1}]
+\]
+と書ける。必要なら $h$ の $q_1$ 分母を払って通常の主開集合とする。
+
+$b_7=1,b_6=0$ における加法群と $\ell$-トーラスの軌道接方向は
+\[
+ \begin{pmatrix}D b_6&\ell\cdot b_6\\D b_7&\ell\cdot b_7\end{pmatrix}
+ =\begin{pmatrix}7&0\\8c^2&1\end{pmatrix}
+\]
+で、行列式は7である。
+従ってこの二条件は自由商への\'etaleな横断sliceを与える。
+これは $c\ne0$ で平行移動の方程式を大域的に一意に解けるという主張ではない。
+
+$b_7$ の $\ell$ 重さと保型重さはそれぞれ1と6なので、
+$b_7=1$ に正規化した座標の保型重さは元の重さから $6\ell$ を引いた値となる。
+$a_i,b_j,c$ に適用すると、それぞれ $28-6i$, $42-6j$, $-3$ であり、
+表示した式と重さを得る。
+最小 $E_8$ 点で $q_1=2a_4^2\ne0$ となる部分は稠密開である。
+本稿の周期比較と命題\ref{stk:relative-coarse}により、最後にHodgeトーラスを割れば
+$\mathscr Y_6$ の指定した内部開部分との比較になる。
+\end{proof}
+
+\subsection{重み (2,3) による写像の解消}
+\label{e8bir:resolution}
+式\eqref{e8bir:coefficient-model}の法線に対し
+\[
+ \alpha=r^2a,\qquad\gamma=r^3g
+\]
+と置き、$(a,g)\ne(0,0)$ とする。
+blowup用トーラス $\tau$ とHodgeトーラス $\eta$ は
+\begin{align*}
+ \tau:(r,a,g,e_d)&\longmapsto(\tau^{-1}r,\tau^2a,\tau^3g,e_d),\\
+ \eta:(r,a,g,e_d)&\longmapsto(\eta^{-1}r,a,g,\eta^de_d)
+\end{align*}
+と作用する。
+これらの商は前節の\'etale係数模型上のstacky weighted blowupである。
+$B_*=g^2/8$ と置き、次の二式の係数を $U_w$ とする：
+\begin{align}
+ F_U(x)&=a(x-B_*)^5+
+ \sum_{i=0}^{4}r^{28-6i}g^{20-4i}e_{28-6i}(x-B_*)^i,\notag\\
+ G_U(x)&=(x-B_*)^8+g^2(x-B_*)^7+
+ \sum_{j=0}^{5}r^{42-6j}g^{30-4j}e_{42-6j}(x-B_*)^j,\notag\\
+ F_U(x)&=\sum_{i=0}^{5}U_{16-3i}x^i,\qquad
+ G_U(x)=x^8+\sum_{j=0}^{6}U_{24-3j}x^j.
+ \label{e8bir:polynomial-target}
+\end{align}
+$G_U$ の $x^7$ 係数は $-8B_*+g^2=0$ である。
+
+\begin{theorem}[一般の $E_8$ 近傍での有理型模型への射]
+\label{e8bir:weighted-resolution}
+式\eqref{e8bir:polynomial-target}は上のstacky weighted blowupから
+$\mathfrak P_{14}$ への射を定め、$\gamma\ne0$ では
+元の有理型保型形式の写像と一致する。
+十三の $U_w$ は全て多項式で、共通零点を持たない。
+$U_w$ の二つのトーラスに関するcharacterは
+\[
+ \operatorname{wt}_{\eta}(U_w)=0,
+ \qquad\operatorname{wt}_{\tau}(U_w)=2w
+\]
+である。したがって標的トーラスへの準同型は $(\eta,\tau)\mapsto\tau^2$ となる。
+例外因子 $r=0$ 上で射は $E_8$ の接方向の係数に依存せず、
+基底曲線 $C\simeq\mathbb P(1,3)$ への射
+\begin{equation}\label{e8bir:exceptional-map}
+ \mathbb P(2,3)\longrightarrow\mathbb P(1,3),
+ \qquad[a:g]\longmapsto[a:g^2/8]
+\end{equation}
+を与える。これは $p=[1:0]$ に沿う二乗根stackの射であり、
+粗空間の射は同型である。
+\end{theorem}
+\begin{proof}
+$\gamma\ne0$ では $q=1/(8\gamma^2)$ とし、既存の $T$ 座標を用いる。
+係数 $t_w$ の共通重み付きスケールを $rg$ とすると
+\[
+ U_w=(rg)^w t_w.
+\]
+実際、$c$-chartでの式を $k_F,k_G$ と書けば
+\begin{align*}
+ (rg)^{16}k_F(x/(rg)^3)
+ &=r^{28}g^{20}F\bigl((x-g^2/8)/(r^6g^4)\bigr),\\
+ (rg)^{24}k_G(x/(rg)^3)
+ &=r^{42}g^{30}G\bigl((x-g^2/8)/(r^6g^4)\bigr).
+\end{align*}
+$\alpha=r^2a$, $\gamma=r^3g$ を代入すると、これは正確に
+式\eqref{e8bir:polynomial-target}である。
+全ての $r,g$ の指数が非負なので全域に多項式として延長する。
+さらに
+\[
+ U_1=a,\qquad U_6=-\frac7{16}g^4
+\]
+であり、$(a,g)\ne(0,0)$ なら共通零点はない。
+各単項式の重さを調べれば二つのcharacterの式を得るので、
+重み付き射影stackへの射が存在する。
+
+$r=0$ では二式は
+\[
+ a(x-g^2/8)^5,\qquad
+ (x-g^2/8)^8+g^2(x-g^2/8)^7
+\]
+になる。これは命題\ref{loo:base-curve}の写像 $\rho$ に
+$A=a$, $B=g^2/8$ を代入したものである。
+従って接方向の十一係数は全て消え、式\eqref{e8bir:exceptional-map}を得る。
+
+$C=\mathbb P(1,3)$ の $p$ は重さ3の座標 $B$ の零因子である。
+その二乗根を取る商表示では群は
+$\{(s,t)\in\Gm^2:t^2=s^3\}$ となる。
+この群は $\tau\mapsto(\tau^2,\tau^3)$ により $\Gm$ と同型であり、
+$A,g$ の重さは $2,3$ となる。
+これは式\eqref{e8bir:exceptional-map}を二乗根stackの射と同定する。
+特に粗空間上では同型で、$p$ でのみ余分な $\mu_2$ が現れる。
+\end{proof}
+
+\begin{remark}[stackのグラフとの違い]
+$r=g=0$, $a\ne0$ ではblowupトーラスの $\tau=-1$ がstabilizerとなり、
+$\mathscr Y_6$ への射でも $\mathfrak P_{14}$ への射でも自明に写る。
+従ってこのstacky weighted blowupの積への射はこの場所でrepresentableでない。
+そのまま $\mathscr Y_6\times\mathfrak P_{14}$ 内の閉グラフであると主張してはいけない。
+以下の正規化されたグラフの同定は粗空間について行う。
+\end{remark}
+
+\subsection{一般の粗空間におけるグラフの正規化}
+
+\begin{theorem}[粗空間の重み $(1,3)$ と具体的なblowupイデアル]
+\label{e8bir:coarse-graph}
+$E_8$ の一般点をさらに小さく\'etale局所化すると、
+$\mathscr Y_6$ は $[V\times\mathbb A^2_{\alpha,\gamma}/\mu_2]$ と書ける。
+$V$ は $E_8$ の接方向の滑らかな十次元の開集合で、
+$\mu_2$ は $V,\alpha$ を固定し $\gamma$ を反転する。
+粗空間の法線座標を $\alpha,\beta=\gamma^2$ とすると、
+有理型模型の粗空間への有理写像のグラフの正規化は
+\[
+ \operatorname{Bl}_{(\alpha^3,\beta)}
+       (V\times\mathbb A^2_{\alpha,\beta})
+\]
+の対応する開部分である。
+これは法線の重み $(1,3)$ のweighted blowupに等しい。
+例外因子の各幾何学的ファイバーは基底曲線の粗空間へ同型に写る。
+\end{theorem}
+\begin{proof}
+命題\ref{e8bir:geometric-slice}の座標で $e_4e_{10}\ne0$ を仮定し、
+Hodge重さ2の可逆函数 $e_{10}/e_4^2$ を1に正規化する。
+残る群は $\mu_2$ であり、全 $e_d$ は偶数重さなのでこれに固定される。
+法線上の作用は表示したものになる。必要な $q_1,h$ の非零条件で開集合を取る。
+
+式\eqref{e8bir:polynomial-target}では全ての $r,g$ の指数が偶数である。
+$\epsilon=r^2$, $b=g^2$ と置くと
+\[
+ \alpha=\epsilon a,\qquad\beta=\epsilon^3b
+\]
+となる。従って粗空間上では重み $(1,3)$ のweighted blowupからの射に降下する。
+このweighted blowupはイデアル $(\alpha^3,\beta)$ の通常のblowupである。
+実際、その二つのchartは
+\[
+ \mathbb C[\alpha,t],\quad\beta=\alpha^3t,
+ \qquad
+ \mathbb C[\alpha,\beta,s]/(\alpha^3-\beta s)
+\]
+である。後者は孤立した $A_2$ 特異点だけを持つ正規環なので、
+blowup全体は正規である。
+
+得られた射を元の空間へのblowup射と組み合わせ、積への射を取る。
+これはproperで、$\alpha=\beta=0$ の外では元のグラフに一致する。
+中心上の例外ファイバーの粗空間は $\mathbb P^1$ であり、
+式\eqref{e8bir:exceptional-map}の粗空間への射は同型だから、
+積への射の全ファイバーは有限である。
+従ってその像であるグラフの閉包への射はfiniteかつbirationalとなる。
+源が正規であることから、グラフの正規化そのものである。
+\end{proof}
+
+\subsection{基底曲線の一般点から見たweighted blowup}
+
+\begin{proposition}[曲線を中心とする逆方向の重み]
+\label{e8bir:curve-weighted-blowup}
+$C\simeq\mathbb P(1,3)$ の $p=[1:0]$ と $[0:1]$ を除く部分では、
+標的の\'etale近傍を取ると、上の共通模型から $\Proj T$ への射は
+曲線 $C$ に沿う法線の重み
+\[
+ (2,5,6,8,9,11,12,14,15,18,21)
+\]
+のweighted blowupの開部分になる。
+その例外因子のファイバーは、$E_8$ の正則保型形式環の重さを半分にした
+重み付き射影空間の対応する開部分である。
+この重み付き射影空間全体は $E_8$ のBaily--Borel粗コンパクト化に同型であるが、
+本節の開集合がその全ファイバーを含むとは主張しない。
+\end{proposition}
+\begin{proof}
+$a=1$ と正規化した粗座標で $b=g^2\ne0$, $\epsilon=r^2$ と置く。
+標的は $t_1\ne0$ の通常のアフィンchartであり、
+式\eqref{e8bir:polynomial-target}より
+$U_6=-7b^2/16$ となる。
+従って $U_6\ne0$ で平方根
+\[
+ b^2=-16U_6/7
+\]
+を入れることは\'etaleな基底変更である。
+この基底変更のうち、指定した $C$ の枝の近傍を選ぶ。
+二つの標的多項式を $x\mapsto x+b/8$ と平行移動すると、
+第二式の $x^7,x^6$ 係数は $b,0$ になる。
+残る十一の係数を $b$ の可逆な冪で割り、
+第一式の $x^i$ 係数を $v_{28-6i}$ ($0\le i\le4$)、
+第二式の $x^j$ 係数を $v_{42-6j}$ ($0\le j\le5$) と書く。
+具体的な除数はそれぞれ $b^{10-2i}$ と $b^{15-2j}$ である。
+逆の平行移動で戻せるため、$(b,v_d)$ は\'etale近傍上の座標で、
+$C$ は全ての $v_d$ の共通零点である。
+式\eqref{e8bir:polynomial-target}は厳密に
+\[
+ v_d=\epsilon^{d/2}e_d\qquad(d\in\mathcal E)
+\]
+となる。残る有効トーラスの作用は
+$\epsilon\mapsto\lambda^{-1}\epsilon$、
+$e_d\mapsto\lambda^{d/2}e_d$、$b\mapsto b$ である。
+これが主張したweighted blowupの商表示である。
+本節では元の $q_1,h$ の開条件を保っているので、
+例外因子の全コンパクト化を得たと主張してはいない。
+\end{proof}
+
+\subsection{逆有理写像の実際の不定点集合}
+
+\begin{proposition}[基底曲線上の全ての点での不定性]
+\label{e8bir:actual-indeterminacy}
+粗空間の逆有理写像
+\[
+ \psi:\Proj T\dashrightarrow\Proj R
+\]
+の最大の定義域の補集合は、正確に基底曲線の粗空間 $|C|$ である。
+すなわち、この曲線上では斉次表示の共通因子を取り除くことによって
+写像を延長することもできない。
+\end{proposition}
+\begin{proof}
+命題\ref{loo:base-curve-exact}により、$|C|$ の外では
+次数付き包含 $R\subset T$ の写像が定義される。
+任意の $q\in|C|$ を固定し、式\eqref{e8bir:exceptional-map}でこれに写る
+重み付き方向 $[a:g]$ を選ぶ。
+命題\ref{e8bir:geometric-slice}の開集合内に、
+異なる二つの一般の $E_8$ 点 $x_1,x_2$ を取る。
+それぞれの点で $r\to0$ とする弧を取り、$E_8$ の接方向の係数はその点の値に固定する。
+$r\ne0$ で $\gamma\ne0$ となるように選べる。
+例えば $q=p$ では $a=1$, $g=r$ とすればよい。
+$[0:1]$ では $a=r$, $g=1$ を使い、その他では $a,g$ を非零定数に固定できる。
+
+定理\ref{e8bir:weighted-resolution}により二つの標的の弧はともに $q$ に収束する。
+$r\ne0$ の一般点は最小 $E_6$ 模型の開集合にあるので、
+Looijenga比較の共通開上で $\psi$ は元の周期点を返す。
+従って $\Proj R$ における二つの極限は、それぞれ $x_1,x_2$ である。
+もし $\psi$ が $q$ の近傍で正則に延長すれば、
+これらの極限はともに $\psi(q)$ に等しくなる。
+$\Proj R$ のseparatednessと $x_1\ne x_2$ に反するので、延長は存在しない。
+\end{proof}
+
+\begin{corollary}[一点の変更だけでは解消できない]
+\label{e8bir:not-one-point}
+自然な周期同定に対応する $\psi$ の解消は、$|C|$ の全ての点の上で
+変更を行う必要がある。
+特に $p$ 一点だけを中心とするweighted blowupを $\Proj R$ と同一視して、
+そのblowup射でこの自然な双有理比較を実現することはできない。
+\end{corollary}
+\begin{proof}
+$q\in|C|$ の近傍で変更が同型なら、解消上の射をその近傍へ戻すことにより
+$\psi$ が正則に延長する。命題\ref{e8bir:actual-indeterminacy}に反する。
+\end{proof}
+
+\subsection{flagから定まる大域的なfiltration}
+
+\begin{proposition}[重み付き変更の定義の独立性]
+\label{e8bir:intrinsic-filtration}
+内部のCartier flag $\mathscr Y_8\subset \mathscr Y_7\subset \mathscr Y_6$ に対し、
+局所方程式を $\mathscr Y_7=(\gamma)$、$\mathscr Y_8=(\alpha,\gamma)$ と選ぶ。
+\[
+ \mathcal I_m=\bigl(\alpha^i\gamma^j:2i+3j\ge m\bigr)
+ \quad(m\ge0)
+\]
+は局所方程式の選択によらず、$\mathscr Y_6$ 上のcoherent ideal filtrationを定める。
+従ってそのRees代数の正規化されたrelative Projは内部で大域的に定義できる。
+\end{proposition}
+\begin{proof}
+別の方程式は $\gamma'=w\gamma$, $\alpha'=u\alpha+v\gamma$ と書け、
+$u,w$ は単元である。重さ2の $\alpha$ を重さ3の $\gamma$ で置き換える項は
+重さを下げない。従って全ての $\mathcal I_m$ はこの変換で保たれる。
+逆変換でも同じ議論を適用して等号を得る。
+有限生成性は、局所的なRees代数が
+$\alpha T,\alpha T^2,\gamma T,\gamma T^2,\gamma T^3$ で生成されることから従う。
+\end{proof}
+この命題のrelative Projは元のstackに対してrepresentableな重み付き変更である。
+追加の慣性を持つ前半のstacky weighted blowupそのものとは区別する。
+この命題は重み付き変更そのものの大域的な定義を与える。
+本節の明示写像を全てのspecial $E_8$ 点で同じ変更から構成できることや、
+Baily--Borel境界を含む射の存在までは主張していない。
+これらには、$q_1\ne0$ 以外を覆う係数sliceとその周期比較、
+および境界上のarrangement変更の追加解析が必要である。

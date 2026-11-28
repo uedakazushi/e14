@@ -1,6 +1,6 @@
 # U⊕E6 偏極K3曲面の保型形式環：研究方針
 
-2026-11-28 / v1.33
+2026-11-28 / v1.34
 
 ## 1. 研究固有の目標と現在の重点
 
@@ -8,7 +8,7 @@
 
 現在の重点は、周期orbifold・正則保型形式環のstacky Proj・Looijengaの有理型多項式環の比較を、格子増大と具体的な双有理模型で完成することである。既存の有限表示と判別式の成果は保持し、共著者と読者が検証できる公表稿として整える。最小232元の全生成、整数行列式による全関係の指定、判別式の非零定数倍までの同定は原稿の定理として得られている。混合関係の疎な全係数展開・最小化、det部分の最小表示、Fourier絶対規格化は残る。これらの追加計算と、既存定理の公表準備を区別する。
 
-著者は Kenji Hashimoto、Kazushi Ueda。主原稿は本文を持つ [papers/e14.tex](papers/e14.tex) であり、一つの論文として維持する。証明・具体例を保持し、序論では係数表示・判別式・局所コホモロジーに加え、二種類のmodular stackとE7/E8部分stackの関係を示す。具体的構成の新規性と共著者の公表承認は未確定である。人間による数学的主張・証明・計算結果・引用文献の最終チェックは未実施であり、主原稿のAI statementに明記する。
+著者は Kenji Hashimoto、Kazushi Ueda。主原稿は本文を持つ [papers/e14.tex](papers/e14.tex) であり、一つの論文として維持する。証明・具体例を保持し、序論では係数表示・判別式・局所コホモロジーに加え、二種類のmodular stack、粗modular varieties、E7/E8部分とコンパクト化の関係を示す。具体的構成の新規性と共著者の公表承認は未確定である。人間による数学的主張・証明・計算結果・引用文献の最終チェックは未実施であり、主原稿のAI statementに明記する。
 
 ### 達成基準
 
@@ -16,7 +16,8 @@
 - 全生成性の有限帰着と計算証明書、関係イデアルの完全性の数学的証明。
 - 判別因子の支持・重複度・Borcherds入力と、規格化の未決定部分の区別。
 - 周期orbifoldの代数化、Hodge線束による相対coarse化、E7/E8部分の群・慣性・正規化を含む正確な比較。
-- Looijengaの有理型多項式環の群・極・重みの固定、weighted blowupの成立する開集合と大域的未解決箇所の区別。
+- Looijengaの有理型多項式環の群・極・重みの固定、二方向のweighted blowupの成立範囲と大域的未解決箇所の区別。
+- 粗空間のBB閉埋め込み・特異点・Cartier指数と、stackの対応する性質を区別した定理。
 - 先行研究の仮定と参照版を確認したIntroduction、再開・再検算できる軽量な現行資料。
 
 ## 2. 到達点と保証の種類
@@ -28,6 +29,8 @@
 | 周期orbifoldとstacky Proj | [D/Γ]をneat levelから滑らかなseparated DM stackとして代数化。modular interior上のqはdual Hodge frameの相対coarse射で、Hodge characterのkernelを除く。H2のμ2は消え、H6のμ2は残る。rootとcanonical stackで回復できる。 | `stk:algebraicity`, `stk:relative-coarse`, `stk:reconstruction` |
 | E7/E8部分stack | orbifold上H6の正規化はX7、Sing_red(H6)=X8×BS3は滑らかな余次元2の閉stack。X8からの射は次数6、X7上の逆像はX8×Bμ2で次数3。相対coarse後はY8⊂Y7⊂Y6がCartier因子の列で、合成は余次元2 regular immersion。境界は含まない。 | `stk:e-strata-theorem`, `stk:e-normal-bundle`, `stk:enhancement-closed` |
 | 有理型環とweighted blowup | H6に極を許す環はLooijengaの既知の13変数多項式環T。t1 chartの一点pのstacky weighted blowup（重み2,6,8,10,12,14,16,18,20,22,26,30）の開部分を、Rのstacky Projのn≠0部分と同定。正則環への線形系にはP(1,3)型の基底曲線がある。 | `loo:polynomial-ring`, `loo:weighted-blowup`, `loo:base-curve` |
+| 粗空間とBBコンパクト化 | M8⊂M7⊂M6はBB境界まで閉埋め込み。還元群のincidence商の正規性とYu–Zhengの有限延長を使用。三者は有理・有理特異点を持ち、被約境界は共通のP¹。内部はQ-factorialだがμ4周期点ではCartier指数2、codim2 idealは13最小生成元。 | `coarse:bb-closed`, `coarse:cusps`, `var:rational-singularities`, `var:mu4-counterexample` |
+| E8・基底曲線の双有理比較 | R_+の被約基底集合と実際の逆写像の不定集合はC=P(1,3)。q1≠0のE8 sliceでstack重み(2,3)、一般coarseでBl_(α³,β)の重み(1,3)。C一般点側では法線重み(2,5,6,8,9,11,12,14,15,18,21)のweighted blowup。 | `loo:base-curve-exact`, `e8bir:geometric-slice`, `e8bir:coarse-graph`, `e8bir:curve-weighted-blowup`, `e8bir:actual-indeterminacy` |
 | 周期比較 | 適合small cone、相対Weierstrass回復、H2/H6の同変比較、Hartogs延長によって `R≅A(Γ)`。stable/fullとHodge lineを区別する。 | `per:ring-comparison`, `bor:projective-groups` |
 | 生成元と全有限表示 | Rは232元・最大51、Aは153元・最大54、MはA上103元・最大51で最小生成。全関係上界はR168、A166、M171、J=q5Mでは184。整数行列式で全核を指定する。 | `odd:minimal-generators-and-relation-bounds`, `inv:source-border-determinants`, `odd:source-module-determinants` |
 | 全生成の計算的入力 | 偶数395成分87128次元、奇数297成分80282次元の全有限判定を保存証明書で認証。構造上界136/135と既知58以下の非分解性を合わせる。低奇数の評価像1211と実商1232次元は同一視しない。 | `inv:direct-even-generation-certified`, `odd:direct-generation-certified` |
@@ -41,17 +44,19 @@
 
 ## 3. 優先順位と具体的な着手方法
 
-### 優先1：E8と基底曲線を含む大域的な比較
+### 優先1：特殊なE8点と境界を含む双有理模型の大域化
 
-`modular_stacks.tex`、`modular_strata.tex`、`meromorphic_models.tex` を順に読む。interiorの代数化・相対coarse化とY8⊂Y7⊂Y6は証明済みである。局所weighted blowupは `v_d=z^d s_d`、`R_n=S_n` の開集合で確定した。次は `inv:boundary-surface-image` のρ(T)=C[A,AB,B²,B³]、ρ(R_+)=0を使い、基底曲線C≅P(1,3)とE8 rank二arrangementの対応を調べる。
+`modular_stacks.tex`、`modular_strata.tex`、`meromorphic_models.tex`、`e8_birational.tex`、`coarse_modular_varieties.tex` を読む。一般E7のpoint blowup、基底曲線の完全な被約台、一般E8とC一般点から見た二方向のweighted blowup、BB粗空間の閉埋め込みと共通境界は証明済みである。元の比較問題のうち、E8全特殊点での射の貼り合わせとBB境界での具体的なarrangement変更が残る。
 
-具体的には、c=a5=0,b7≠0のE8 sliceで正則環とTの双有理写像を計算し、Cの一般点とp=[1:0]での付値・idealを特定する。Looijengaの共通変更を、境界上の変更→arrangement blowup→収縮として追い、必要なweighted centerを決める。単独point blowupが全体を与えるとは仮定しない。最後にBaily–Borel cuspの写像と慣性を検査する。Y7/Y8のinterior閉埋め込みから境界の閉埋め込みや全次数付き環の全射性を推定しない。
+具体的には、まず `e8bir:intrinsic-filtration` のI_m=(α^iγ^j:2i+3j≥m)を出発点に、q1=0の最小E8模型を覆う係数sliceを構成する。正次数のpure-bidegree不変式Fに対しsl2 lowering LからD(LF)=mFを得る方法が候補で、m=3a+4b>0とF非零の確保、トーラス自由商、periodとの対応を各々証明する。既存q1開の証明を形式的に全域へ延長しない。
 
-新しい定理の一般入力はBaily–Borel・Milne・Geraschenko–Satriano・Looijengaであり、具体的な格子・局所座標計算の新規性は未確認。二つの新checkerは有限群・多項式恒等式だけを検証し、Torelliや代数化の証明を機械的に検証するものではない。
+次にCの二つの特殊点p=[1:0]・[0:1]と共通BB境界P¹での正規化グラフを求める。一般点側の座標はE8法線(α,β=γ²)、ideal(α³,β)、C側はv_d=ε^(d/2)e_dである。stackの例外曲線P(2,3)→P(1,3)はpのroot2で、積への射にkernel inertiaがあるため、stacky blowupそのものを閉グラフと呼ばない。境界を含むcoarse閉埋め込みは既に確定したが、boundary stackの埋め込み・Cartier性、base idealの非被約構造、全次数のrestriction全射は別問題である。
+
+新しい定理の一般入力はBaily–Borel・Milne・Geraschenko–Satriano・Looijenga・Yu–Zheng・Boutot/Grebであり、具体的構成の新規性は未確認。checkerは有限群・整数格子・多項式恒等式だけを検証し、Torelli・代数化・GITの一般定理を機械的に検証するものではない。
 
 ### 優先2：公表稿の確認
 
-序論の四つの定理から証明へ進み、群と重さ、外部定理の仮定、証明書の対象範囲を照合する。非多項式性はShvartsman–Vinberg・Wang、neat群やSiegelの非CM例はTsuyumine、共変式のCM判定はVan den Berghの既知結果として扱う。Nagano–UedaのU偏極、Hashimoto–UedaのU⊕E8偏極との方法上の関係を明示し、本格子の具体的な結果の先行性は別に確認する。編集・計算・公表承認を混同しない。
+序論の五つの定理から証明へ進み、群と重さ、外部定理の仮定、証明書の対象範囲を照合する。非多項式性はShvartsman–Vinberg・Wang、neat群やSiegelの非CM例はTsuyumine、共変式のCM判定はVan den Berghの既知結果として扱う。Nagano–UedaのU偏極、Hashimoto–UedaのU⊕E8偏極との方法上の関係を明示し、本格子の具体的な結果の先行性は別に確認する。編集・計算・公表承認を混同しない。
 
 原稿の構成は [papers/README.md](papers/README.md)、実行手順は [scripts/README.md](scripts/README.md)、最新の点検と未実施事項は [研究ノート第5節](notes/research_notes.md#5-計算組版の確認範囲) を参照する。公表稿に作業日誌や全コマンド一覧を追加せず、本文には必要な証明と再現資産への参照を置く。
 

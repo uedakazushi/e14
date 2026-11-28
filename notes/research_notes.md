@@ -1,6 +1,6 @@
 # E14：現在有効な研究ノート
 
-2026-11-28 / v0.35。入口は [研究方針](../00_research_plan.md)。
+2026-11-28 / v0.36。入口は [研究方針](../00_research_plan.md)。
 証明の正本は [主原稿](../papers/e14.tex) とその分割節。ここには論文に重複しない着手情報、障害、検証範囲を置く。
 
 ## 1. 主張の依存と次の作業
@@ -12,7 +12,9 @@
 | E7/E8のorbifold部分 | H6鏡は各点で0/1/3本。X7はH6正規化、Z8=Sing_red H6=X8×BS3はsmooth closed。通常X8→Z8はfinite étale degree6、X7上の逆像はX8×Bμ2でdegree3 | `stk:long-mirror-intersections`, `stk:e-strata-theorem` |
 | E7/E8のstacky Proj部分 | tame invariantsのexact性と三枝のS3商からY8⊂Y7⊂Y6をinteriorで証明。二段階ともCartier、合成はcodim2 regular immersion。全次数のrestriction全射性は不要 | `stk:enhancement-closed` |
 | Looijenga多項式環とweighted blowup | H6に極を許すTの多項式性は既知。十二座標のv_d=z^d s_dとR_n=S_nからE7一般点を含むstacky weighted blowupを証明。coarse重みはd/2、stackにはμ2が残る | `loo:polynomial-ring`, `loo:weighted-blowup` |
-| 大域比較の障害 | ρ(T)=C[A,AB,B²,B³]、ρ(R_+)=0からP(1,3)型基底曲線。p一点のblowupだけで全域比較を完了とはしない。E8とcuspの対応は未解決 | `loo:base-curve` |
+| 粗空間とBBコンパクト化 | M8⊂M7⊂M6はBB境界まで閉埋め込み。還元群のincidence商の正規性とYu–Zhengの有限延長を使用。三者は有理・有理特異点を持ち、被約境界は共通のP¹。内部はQ-factorialだがμ4周期点ではCartier指数2、codim2 idealは13最小生成元。 | `coarse:bb-closed`, `coarse:cusps`, `var:rational-singularities`, `var:mu4-counterexample` |
+| E8・基底曲線の双有理比較 | R_+の被約基底集合と実際の逆写像の不定集合はC=P(1,3)。q1≠0のE8 sliceでstack重み(2,3)、一般coarseでBl_(α³,β)の重み(1,3)。C一般点側では法線重み(2,5,6,8,9,11,12,14,15,18,21)のweighted blowup。 | `loo:base-curve-exact`, `e8bir:geometric-slice`, `e8bir:coarse-graph`, `e8bir:curve-weighted-blowup`, `e8bir:actual-indeterminacy` |
+| 粗空間の交差とrestriction | 一般E8でD2:(4u³+27w=0),D6:(w=0)。i7*D2=D7,1+3M8はQ-Weil因子の等式。全重さの形式制限は全射でないが、十分高い共通Veroneseでは全射 | `var:triple-contact`, `var:divisor-restriction`, `coarse:restriction-eventual` |
 | stable/fullの射影商一致と偶数部分 | 格子による証明。群・重さの規約を独立点検済み | `bor:projective-groups`, `grp:even-part` |
 | 指標は自明とdetの二つ | GHS2009の条件をrank₂=14、rank₃=13で確認。Γ₀は完全群 | `bor:characters` |
 | H2/H6各一鏡軌道、det被覆の分岐 | Eichler criterionと反射の直接計算。H6はdivisibility 3に限定 | `bor:mirror-orbits` とBorcherds節前半 |
@@ -67,7 +69,7 @@
 
 ### 現在の核心
 
-modular interiorの二種類のstackとE7/E8部分の比較は、有限生成元の計算に依存しない論証で得た。次の中心課題はLooijenga模型との大域的な双有理比較であり、E8 sliceとP(1,3)型基底曲線を接続する。主原稿の新しい三節を先に読み、以下の係数環・有限表示の既存成果を利用する。
+modular interiorの二種類のstackとE7/E8部分の比較は、有限生成元の計算に依存しない論証で得た。一般E8のsliceとP(1,3)型基底曲線は二方向のweighted blowupで接続でき、coarse BB閉埋め込みと共通境界も確定した。次の中心課題はこの射を特殊E8点とBB境界へ貼り合わせることである。主原稿のstack・有理型模型・E8・粗空間の各節を先に読み、以下の係数環・有限表示の既存成果を利用する。
 
 周期比較が完成したため、係数環の計算は保型形式環の計算として解釈できる。
 既知232元の生成環は全Rに等しく、その生成族は最小で最大重さ51である。全136/135・係数総次数29/28の有限判定は独立整数検算を通過した。Aの153元・最大54、Mの103元・最大51も全次数で最小であり、指定した生成族による全関係上界は168・166・171・184となる。全関係は `inv:source-border-determinants` の行列式で指定済みであり、現在の計算課題はそれを疎に展開・最小化することである。Aの全関係≤166、Mの全A関係≤171、平方を含む5356個の奇数積≤102から256変数表示を作り、追加24偶数元を消去して232変数へ降ろす。全Rに対する各重さの全関係・syzygyの明示計算は58以下に限る。全5356奇数積は構成済みで、純八次全環の32元342関係の最小表示も得た。混合一次ではT7自由210・最小P8 Betti数162対162、A_gの42元に対する関係上界130を得た。具体的な1260自由関係の係数を復元・最小化することが直近の作業となる。行列式による全核の指定と、疎な最小関係表の全展開を区別する。有限QQモデルの七式基底と、四式から十一式までの別経路の基底を持ち上げ・乗法の検査に使う。低評価像1211と実N7≤58の1232次元の区別を保持する。中間環のS2化と全Rの深さ2を混同せず、構造結果と有限表示の公表準備を、関係の最小化とは別に進める。
@@ -617,9 +619,21 @@ t-chartの正重みの和156と係数判別式の重さ336は `−156+336/2=12` 
 - **E8の局所式。** Q6=N⊕A2(−1)、Γ6内のnormalizerはΓ8×S3。法束はλ8∨⊗Std。Hodge kernelのS3商は(u,v)=(e2,e3)、残るμ2は(u,v)↦(u,−v)。H2像は4u³+27v²=0、H6像はv=0。Z8はorbifold上H6のSing_redであり、Y6上のH6像の特異部分とは異なる。
 - **交点分類。** 同じ判別群類に向けたH6法線のGramは3J−9I。三本は和0、四本は正固有値を持ち不可能。このため相異なるE8 flatsは内部で交わらず、Z8=X8×BS3は正規化だけでなく実際の閉部分stackになる。
 - **weighted chart。** t1≠0 chartで二つの多項式をx↦x−u4/5で同時にcenterすると、v_d=z^d s_d、d=(2,6,8,10,12,14,16,18,20,22,26,30)。n=−250s8³−625s12²の開でR_n=S_n。z=0はE7因子の一般点を含み、その例外因子P(d)はE7のE8鏡に極を許す模型。R7全正則環とは違う。
-- **残る大域課題。** ρ(T)=C[A,AB,B²,B³]のpunctured coneは正規化C[A,B]と同じで、deg(A,B)=(1,3)。よってC=P(1,3)はR_+の基底曲線で、p=[1:0]は一点に過ぎない。全基底集合がCだけであることも、全体がpの一回のblowupであることも証明していない。次はc=a5=0,b7≠0のE8 sliceでρと比較し、Cの一般点・p・cuspを分けて付値と中心idealを求める。
+- **E8と基底曲線。** q1≠0ではp=(a3a4−5a2a5)/(2q1), Dp=1から実際のGa商を得る。負のell重さの非零係数とb7を使いトーラス自由商も確保する。slice b7=1,b6=0は行列式7でétale。α=a5,γ=cの重み−2,−3に対しα=r²a,γ=r³gと置くと、13個の標的座標U_w=(rg)^w t_wは全て多項式で、U1=a,U6=−7g⁴/16が共通零点を排除する。例外方向P(2,3)→C, [a:g]↦[a:g²/8]はpのroot2であり、coarseでは同型である。
+- **二方向のcoarse graph。** 一般E8でβ=γ²とすると正規化グラフはBl_(α³,β)、法線重み(1,3)。C一般点でa=1,b=g²≠0,ε=r²とし、標的からétale平方根b²=−16U6/7を取って平行移動すると、11個の法線座標がv_d=ε^(d/2)e_dとなる。逆側はCを中心とするweights(2,5,6,8,9,11,12,14,15,18,21)のweighted blowupの開部分。全例外ファイバーのWPSはBB8だが、証明した開部分は全BB8を含まない。詳証は [E8の節](../papers/sections/e8_birational.tex) に置く。
+- **完全な被約基底集合と不定性。** reductive模型で1PSを(a≥0,b)とするとc≠0からb>0、g(p)=c²からp_u≠0、従ってb>a。許される係数はfのi=5とgのj=7,8のみで、逆は(a,b)=(4,5)で全重み正。これがρ(T)=C[A,AB,B²,B³]の曲面を全てのnullconeと同定する。異なるE8中心から同一C点への弧を使うと、coarse逆写像はCのどの点でも延長できない。自然な周期同定をp一点だけのweighted blowupで実現することは不可能と分かる。base idealの非被約構造は別途未計算。
+- **粗空間の重要な相違。** 内部はQ-factorial。一般E8ではD2とD6が三次接触するが、μ4周期点では局所鎖A⁵×(A⁷/±1)⊃A⁵×(A⁶/±1)⊃A⁵×(A⁵/±1)となる。両因子のCartier指数2、codim2 idealの13生成元は実在する反例である。単なる抽象quotient例ではなく、N上J²=−Iの整数等長変換から周期点を構成している。詳証は [粗空間の節](../papers/sections/coarse_modular_varieties.tex) に置く。
+- **BB正規像と特異点。** incidence source Z7=(c=0),Z8=(c=f(p)=0)の正次数局所化はp≠0を強制し、smooth vector bundleになる。還元群の完全性と正規性から粗閉像はnormal、Yu–Zhengのfinite BB extensionからBB7/8そのものと同定できる。Z8のaffine全体はp=0に別成分を持つので、affine正規性を仮定する方法は使えない。全BBのrational singularitiesはsmooth sourceへのBoutot/Grebの適用であり、非CMなSpec Rの頂点とは別問題。境界のQ-factorial性は未主張。
+- **残る大域課題。** Cartier flagからI_m=(α^iγ^j:2i+3j≥m)は内在的に定義できるが、その変更から全域で有理型模型への射が出ることはまだ証明していない。q1=0の最小E8点を覆うplinth sliceには、pure-bidegree Fのsl2 lowering LFを使う候補がある（D(LF)=(3a+4b)F）。F非零、quotientの自由性、period比較を各々確保する必要がある。Cのpと[0:1]、共通BB境界P¹も分けて調べる。stacky weighted blowupはp上で積への射にkernel inertiaを持つので、representableな閉グラフと同一視しない。
 
-interiorではY8⊂Y7⊂Y6は閉埋め込みだが、graded restriction R6→R8はweight4で既に全射でない。大域ringの低次非全射と、局所化後の内部閉埋め込みを区別する。E8の正則多項式環の重さ(4,10,12,16,18,22,24,28,30,36,42)と、E14/E13の有理型環を比較に使う。
+
+### 補助例：Cartier指数7の周期点
+
+主稿の指数2の例に加え、Hashimoto–Ueda模型のt42だけが非零となるK3曲面 `z²=y³+x⁷+1` は別の障害例を与える。有限ファイバーは最小、無限遠はII*で、(x,y,z)↦(ζ7x,ζ3y,−z)は位数42、dx∧dy/zへの作用は原始42乗根である。φ(42)=12とNS⊃U⊕E8からrank T=12、NS=U⊕E8を得る。N内の有理(1,1)ベクトルは零なので、Hodge characterを固定する等長変換gはim(g−1)⊂N_Q∩ω^⊥=0となり、安定化群のHodge characterは単射である。従って有限安定化群は可換で、位数42の作用のcentralizer Q(ζ42)に入る。その体のroots of unityはμ42なので全安定化群もμ42である。
+
+S3商の法線(u,v)における重みは−2,−3。中心μ2を除いてw=v²とすると、残るμ21は法線(u,w)に重み−1,−3、十の接方向に重み(2,5,6,8,9,11,12,14,15,18)で作用する。余次元一に分岐はない。w=0の像のCartier指数は7である。実際、n倍の局所方程式を被覆へ戻すと単元×w^nでなければならず、原点でのcharacterから21が3nを割る必要がある。w^7は不変なので7で十分である。
+
+E8 idealにはu^(21−3b)w^b (b=0,…,7)という八つの独立な最小生成元が残る。法線の重み付き次数21は最小の正の不変次数なのでこれらは分解できず、接変数を持つ項からpure normal monomialは作れない。従ってこちらもcodim2 regular immersionではない。この補助論証は主稿へ重複収録しておらず、今後の局所Cartier指数の分類に使える入力として保持する。形式証明器による検証と人間の最終確認は未実施。
 
 ## 4. 一次資料の使い方
 
@@ -635,6 +649,9 @@ interiorではY8⊂Y7⊂Y6は閉埋め込みだが、graded restriction R6→R8�
 | Baily–Borel1966 / Milne1990 | [BB出版者](https://annals.math.princeton.edu/1966/84-3/p11)、[Milne著者修正版](https://www.jmilne.org/math/xnotes/AA.pdf) Chapter II Theorem1.1・Chapter III Sections2–5。neat算術商・level作用とautomorphic bundleの代数性。一般定理の帰結として扱う。 |
 | Geraschenko–Satriano2017 | [著者PDF](https://www.math.uwaterloo.ca/~msatrian/papers/bottom-up.pdf) Theorem1、printed p.6470。targetがstackの場合も含むrelative coarse射のroot/canonical分解。smooth separated tame・trivial generic inertiaの仮定をX6で確認。 |
 | Abramovich–Hassett2011 / Stacks0EBJ | [AH著者PDF](https://www.math.brown.edu/bhassett/papers/projective/slcmodEMS2.pdf) Proposition2.3.10・Corollary2.4.4のuniformizing line。 [Tag0EBJ](https://stacks.math.columbia.edu/tag/0EBJ)でnormal BBの大開からのreflexive延長を確認。 |
+| YuZheng2020 | 出版社版Proposition A.6, pp.2673–2674、arXiv:1806.04873v2 pp.19–20の有限BB延長を確認。normalization部分の追加条件に依存せず、本稿のincidence正規像に適用する。 |
+| Boutot1987 / Greb2011 | Boutotの書誌・DOIを確認したが原著本文は取得できなかった。Grebの[一次本文](https://numdam.org/item/ASNSP_2011_5_10_2_413_0.pdf) Theorem4.3とRemark2.1を確認し、smooth affine sourceのreductive good quotientがrational singularities・CMとなる適用を直接照合した。 |
+| Elkies2019RootLattices | [著者講義ノート](https://people.math.harvard.edu/~elkies/M272.19/sep30.pdf) pp.3–5のrank8/16 even unimodular分類。cuspの補格子分類に使用。HU Corollary3.2の境界単項式を照合し、共通BB境界P¹の被約scheme構造を確認。 |
 | Looijenga2003Arrangements | [著者PDF](https://webspace.science.uu.nl/~looij101/ivarrdmj2a.pdf) Theorem7.4・Corollary7.5、Section10 Corollary10.1と直後のhypersurfaceの場合。番号は著者公開版。E14/E13/E12の正重さ基底、stable群、臨界arrangement=H6/E8/空を照合。一般定理から一回のweighted blowupを推測しない。 |
 | Bruinier2014 | Theorem1.2、Theorem4.2(ii)。2Uを含む本格子でspecial divisorを持つ形式の逆定理とintegral principal part。 |
 | Wang2021 | Theorem4.3および分類。rank(E8⊕A2)=10なので多項式環ではない。 |
@@ -670,11 +687,13 @@ Greuel–Laplagne–Seelisch, *Normalization of rings*, Journal of Symbolic Comp
 
 確認日：2026-11-28。以下は現行入力に結び付いた検証範囲であり、作業履歴ではない。全ての計算を公表整理のたびに再実行しているわけではない。実行手順は [scripts/README.md](../scripts/README.md) に集約する。
 
-### v0.35のmodular stack部分の確認範囲
+### modular stack・粗空間・双有理模型の確認範囲
 
 有限neat levelによる代数化、dual frameとsection ringの比較、E7/E8のnormalizer・三鏡交差のGram証明、tame invariantsを使う内部閉埋め込みを論理点検した。root/canonical定理の仮定とLooijengaの一次本文を照合した。`verify_modular_strata.py` と `verify_modular_blowup.py` は実行して全項目PASS。十二座標の恒等式、群の位数12/6、鏡3本、基本不変式とJacobi重みを確認した。代数化・Torelli・大域コンパクト化をスクリプトで確認したものではない。全稿の人間による最終確認・形式証明器による検証は未実施である。
 
-以下の大規模な全生成checker、18入力hash、既存係数環の検算状態はv0.33で確認された現行資産の保証であり、v0.35で再実行したとはしない。
+BB閉像の正規性、有限延長の適用、μ4周期点の存在、Cartier指数・ideal生成数、Hilbert–Mumfordの両方向、q1 sliceと二方向のweighted blowupを論理点検し、BBと局所商・E8 graphの証明を別担当でも照合した。`verify_variety_local_models.py` はE8整数基底・Gram保存・J²=−I・character・7/6/13単項式を検算してPASS。`verify_e8_birational.py` は13標的多項式、二つのtorus characters、例外方向、11個の逆側法線式、Dp=1、行列式7を検算してPASS。既存の `verify_modular_strata.py` と `verify_modular_blowup.py` も再実行してPASSした。これらはperiod理論・GIT・graphの正規性を機械的に証明するものではない。
+
+以下の大規模な全生成checker、18入力hash、既存係数環の検算状態はv0.33で確認された現行資産の保証であり、v0.36で再実行したとはしない。
 
 ### 既存の係数環・公表準備部分の確認範囲
 
@@ -737,7 +756,7 @@ Greuel–Laplagne–Seelisch, *Normalization of rings*, Journal of Symbolic Comp
 
 ### 現行稿の組版状態
 
-主稿v0.35をLuaLaTeX・latexmkで216頁に組版し、461ラベル・40件の引用文献に未定義参照や重複ラベルがないこと、PDFとSyncTeXがbuild/へ出力されることを確認した。最終ログにoverfull・underfull・欠落文字の警告はない。1・7・8・27–35・40–43・215・216頁の計18頁を描画して、著者表示、序論、追加した三節、数式・表・参考文献の配置を目視した。このうち1・28・34・41頁は個別画像でも確認した。全216頁の目視確認とは区別する。現行資料の68個のMarkdown相対参照は、保持するrepo treeと追加ファイルに対して存在を確認した。
+主稿v0.36をLuaLaTeX・latexmkで234頁に組版し、497ラベル・44件の引用文献に未定義参照や重複ラベルがないこと、PDFとSyncTeXがbuild/へ出力されることを確認した。最終ログにoverfull・underfull・欠落文字の警告はなく、既存のnamerefのlabel再定義とmathrsfsの小サイズのフォント代替の警告は残る。1・7–10・45–59・233・234頁の計22頁を描画して、著者表示、序論、追加した二節と有理型模型の節、数式・参考文献の配置を目視した。このうち49・53頁は個別画像でも確認し、53–59頁は最終組版後にも再描画して確認した。全234頁の目視確認とは区別する。現行資料の74個のMarkdown相対参照は、保持するrepo treeと追加ファイルに対して存在を確認した。
 
 使用環境ではLuaHBTeX 1.18.0に既存のLaTeX依存を補い、フォーマット・フォントmap・キャッシュを用意して組版した。namerefのlabel再定義警告、LuaTeXja/arrayのpatch警告、mathrsfsの4.5ptから5ptへのサイズ代替警告が残るが、組版は正常終了し、確認した頁の表示に崩れは認めなかった。環境固有のTeX依存・フォント・キャッシュはrepoへ収録しない。VS Code UIでの操作と形式証明器による確認は未実施である。
 

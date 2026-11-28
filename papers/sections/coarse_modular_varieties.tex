@@ -1,0 +1,663 @@
+% !TeX root = ../e14.tex
+% 2026-11-28 / v1.0
+\section{粗modular variety上の埋め込みと交差}
+\label{var:coarse-strata}
+
+本節では $M_j=\Gamma_j\backslash\D_j$ と書く。
+これらは $\mathscr X_j$ と $\mathscr Y_j$ の共通の粗空間である。
+特に $M_j$ はBaily--Borelコンパクト化の内部を表し、
+境界を含む $\Proj A(\Gamma_j)$ とは区別する。
+以下の局所環の計算は複素解析的局所環、またはその完備化について行う。
+
+\begin{proposition}[粗空間の閉埋め込み]
+\label{var:closed-immersions}
+自然な射は、normalな準射影多様体の閉埋め込み
+\[
+ M_8\lhook\joinrel\longrightarrow M_7
+ \lhook\joinrel\longrightarrow M_6
+\]
+を与える。次元はそれぞれ $10,11,12$ である。
+各 $M_j$ は有限商特異点を持ち、$\Q$-factorialである。
+ただし二つの閉因子がCartierであることや、合成がregular immersionであることは
+一般には成り立たない。
+\end{proposition}
+\begin{proof}
+命題\ref{stk:enhancement-closed}の閉部分stackに粗空間を適用する。
+標数零の有限群 $G$ と $G$-不変ideal $I\subset B$ に対し、
+不変部分を取る関手のexact性から
+\[
+ B^G\longrightarrow(B/I)^G
+\]
+は全射である。tameなDeligne--Mumford stackの局所商表示にこれを適用すると、
+閉埋め込みは粗空間にも降下する。
+また $\mathscr X_j$ は滑らかであり、その粗空間は有限商特異点を持つ。
+正規性と準射影性は、算術商の代数化から従う。
+
+$\Q$-factorial性も有限商の局所表示で確認できる。
+滑らかな局所chart $U$ を有限群 $G$ で割った商において、
+Weil因子 $D$ の $U$ への引き戻しを局所関数 $f$ で定める。
+この引き戻しは $G$-不変なので、norm $\prod_{g\in G}g(f)$ は不変関数であり、
+商上で $|G|D$ を定める。
+Cartier性の\'etale局所性から $D$ は $\Q$-Cartierである。
+最後の否定は命題\ref{var:mu4-counterexample}で実例を与える。
+\end{proof}
+
+\subsection{一般の\texorpdfstring{$E_8$}{E8}点における三次接触}
+
+$D_2\subset M_6$ を $H_2$ の被約像、$D_6\subset M_6$ を $H_6$ の被約像とする。
+命題\ref{var:closed-immersions}によって $D_6=M_7$ と同定する。
+
+\begin{proposition}[粗空間における三次接触]
+\label{var:triple-contact}
+$M_8$ の非常に一般の点の近傍では、接方向十変数を省くと
+$M_6$ は滑らかな二変数 $(u,w)$ の空間であり、
+\begin{equation}
+ D_2:\ 4u^3+27w=0,\qquad
+ D_6:\ w=0,\qquad M_8:\ u=w=0.
+ \label{var:generic-coarse-equations}
+\end{equation}
+従って $D_2$ と $D_6$ はこの点でともに滑らかであり、
+$M_8$ に沿う一般の横断切片での交差重複度は $3$ である。
+\end{proposition}
+\begin{proof}
+命題\ref{stk:a2-local}において、まず $S_3$ の商を取ると基本対称式 $(u,v)$ を得る。
+残る中心 $\mu_2$ は $(u,v)\mapsto(u,-v)$ と作用するので、
+粗空間の不変環は $\C[u,w]$、$w=v^2$ である。
+同命題の鏡の方程式は式\eqref{var:generic-coarse-equations}になる。
+横断切片の交差環は
+\[
+ \C[[u,w]]/(w,4u^3+27w)\cong\C[[u]]/(u^3)
+\]
+であり、長さは $3$ である。
+\end{proof}
+
+\begin{proposition}[短根因子の大域的な制限]
+\label{var:divisor-restriction}
+$D_{7,1}\subset M_7$ を、$Q_7$ の平方 $-2$、divisibility $1$ の根の鏡の被約像とする。
+$i_7:M_7\hookrightarrow M_6$ に対し、$\Q$-Cartier因子の引き戻しを
+$\Q$-Weil因子として解釈すると
+\begin{equation}
+ i_7^*D_2=D_{7,1}+3M_8
+ \label{var:restriction-formula}
+\end{equation}
+が成り立つ。特にこの式は、両辺の因子が全点でCartierであるという主張ではない。
+\end{proposition}
+\begin{proof}
+$M_6$ は $\Q$-factorialであり、$M_7$ は $D_2$ に含まれないので、
+左辺の $\Q$-Cartier pullbackは定義される。
+まずその台を格子上で決定する。
+$v^2=-6$、$\divis_{Q_6}(v)=3$ の鏡 $\D_7=v^\perp\cap\D_6$ を固定し、
+短根 $a\in Q_6$、$a^2=-2$ の鏡が $\D_7$ と内部で交わるとする。
+交点のperiodに直交する空間は負定値なので
+\[
+ |(a,v)|<\sqrt{12},\qquad (a,v)\in3\Z.
+\]
+従って $(a,v)=0,3,-3$ のいずれかである。
+$(a,v)=0$ なら $a\in Q_7$ は平方 $-2$ の根であり、そのdivisibilityは $1$ または $2$ である。
+$(a,v)=3\varepsilon$、$\varepsilon\in\{1,-1\}$ なら
+\[
+ r_a=2a+\varepsilon v\in Q_7,\qquad r_a^2=-2,
+ \qquad (r_a,Q_7)\subset2\Z.
+\]
+従って $r_a$ はdivisibility $2$ の根であり、$v^\perp$ 上では
+$a^\perp$ と $r_a^\perp$ は同じ鏡を定める。
+
+逆に、任意のdivisibility $2$ の根 $r'\in Q_7$ について、
+$r'/2\bmod Q_7$ は判別群 $A_{Q_7}\cong\Z/2$ の非零類である。
+指数 $2$ のgluing
+\[
+ Q_6=(Q_7\perp\Z v)+\Z\frac{r+v}{2}
+\]
+により $(r'\pm v)/2\in Q_6$ であり、これらは平方 $-2$、内積 $1$ の二つの根になる。
+また $(r',Q_7)\subset2\Z$ により直交射影は整数値なので
+\[
+ Q_7=\Z r'\perp N',
+\]
+ここで $N'$ は符号 $(2,10)$ の偶unimodular格子である。
+上のgluingから $Q_6=N'\perp A_2(-1)$ を得る。
+従ってdivisibility $2$ の根の鏡の像は正確に $M_8$ である。
+divisibility $1$ の根もそれ自身が $Q_6$ の短根であるから、
+これで左辺の台が $D_{7,1}\cup M_8$ であることが分かる。
+
+係数は各成分の一般点で計算する。
+divisibility $1$ の根 $a\in Q_7$ に対し、
+負定値格子 $\Z a\perp\Z v$ は $Q_6$ の中でprimitiveである。
+実際、その非自明なeven overlatticeがあれば指数は $2$ であり、
+平方の偶数性から $(a\pm v)/2$ が $Q_6$ に入る。
+これは $a/2\in Q_7^\vee$ を意味し、divisibility $1$ に矛盾する。
+このrank two格子の短根は $\pm a$ だけ、
+平方 $-6$、divisibility $3$ のprimitiveベクトルは $\pm v$ だけである。
+交差の非常に一般の点では、直交補上のperiodを保つ等長変換は $\pm1$ だけなので、
+stabilizerは $s_a$ と $-s_v$ で生成される $\mu_2^2$ になる。
+法線座標 $(z_a,z_v)$ 上でこれらはそれぞれ
+\[
+ (z_a,z_v)\longmapsto(-z_a,z_v),\qquad
+ (z_a,z_v)\longmapsto(z_a,-z_v)
+\]
+と作用する。従って粗空間の法線座標は
+$x=z_a^2$、$y=z_v^2$ であり、$D_2$ は $x=0$、$M_7$ は $y=0$ である。
+この成分への制限重複度は $1$ である。
+
+$M_8$ の一般点では、式\eqref{var:generic-coarse-equations}を用いると
+$D_2$ の $M_7$ への制限は $4u^3=0$ なので係数は $3$ である。
+$M_7$ はnormalであり、Weil因子の等式は余次元一の一般点で判定できるので、
+式\eqref{var:restriction-formula}を得る。
+\end{proof}
+
+\subsection{Cartier性が降下しない実在する周期点}
+
+\begin{proposition}[Cartier指数二と非regularな余次元二埋め込み]
+\label{var:mu4-counterexample}
+$M_8$ の内部には、三つの粗空間の形式的局所模型が
+\begin{equation}
+ \begin{aligned}
+ M_6&:\ \mathbb A^5\times(\mathbb A^7/\{\pm1\}),\\
+ M_7&:\ \mathbb A^5\times(\mathbb A^6/\{\pm1\}),\\
+ M_8&:\ \mathbb A^5\times(\mathbb A^5/\{\pm1\})
+ \end{aligned}
+ \label{var:mu4-local-model}
+\end{equation}
+となる点が存在する。ここで $\{\pm1\}$ は表示された各affine空間の全座標に符号で作用し、
+埋め込みは最後の座標を順に零とするものから誘導される。
+同じ記述は十分小さい複素解析的germについても成り立つ。
+
+この点において $M_7\subset M_6$ と $M_8\subset M_7$ のCartier指数はともに $2$ である。
+$M_8\subset M_6$ のidealは最小生成元を $13$ 個持ち、
+従って余次元二のregular immersionではない。
+\end{proposition}
+\begin{proof}
+まず $N=2U\perp E_8(-1)$ 上に $J^2=-1$ を満たす整数等長変換 $J$ を構成する。
+$2U$ の基底を $e_1,f_1,e_2,f_2$ とし、$(e_i,f_i)=1$ として
+\[
+ Je_1=e_2,\quad Je_2=-e_1,\qquad
+ Jf_1=f_2,\quad Jf_2=-f_1
+\]
+と置く。$E_8$ には標準模型
+\begin{gather*}
+ D_8=\{(x_1,\ldots,x_8)\in\Z^8:\ \textstyle\sum_i x_i\in2\Z\},\\
+ h=(1/2,\ldots,1/2),\qquad E_8=D_8\cup(h+D_8)
+\end{gather*}
+を使い、各座標対に
+$(x_{2i-1},x_{2i})\mapsto(-x_{2i},x_{2i-1})$ を施す。
+これは $D_8$ を保ち、
+$Jh-h=(-1,0,-1,0,-1,0,-1,0)\in D_8$ であるから $E_8$ も保つ。
+以上によって所要の $J$ を得る。
+
+$N_\C$ の $i$-固有空間を $V_i$ と書く。
+これは複素六次元で、$J$ の等長性から全ての $z\in V_i$ が $(z,z)=0$ を満たす。
+$V_i$ 上のHermitian形式 $(z,\overline z)$ の符号は $(1,5)$ なので、
+その正の直線は五次元複素ballをなし、$\D_8$ に含まれる。
+このball内で非常に一般のperiod line $L=\C\omega$ を選ぶ。
+具体的には、$V_i$ 上scalarでない整数等長変換の固定直線集合と、
+非零の有理ベクトルに直交する集合を全て除く。
+いずれもproperな解析的部分集合であり、可算個しかない。
+後者のproper性は、$V_i$ がmaximal isotropicで、
+$V_i\cap N_\mathbb R=0$ であることから分かる。
+
+この $L$ の安定化群を求める。
+安定化群の元 $g$ は選び方によって $V_i$ 上scalar $c$ として作用し、
+実性から $V_{-i}$ 上は $\overline c$ として作用する。
+従って $g=a+bJ$、$a,b\in\mathbb R$ である。
+$ge_1=ae_1+be_2\in N$ から $a,b\in\Z$、
+等長性から $a^2+b^2=1$ となる。
+ゆえに安定化群は正確に
+\[
+ G_8=\{1,J,-1,-J\}\cong\mu_4
+\]
+であり、Hodge characterは $\chi(J)=i$ である。
+$J$ はperiodの正二平面上で回転として作用するため、領域の成分を保つ。
+よってこの安定化群は $\Gamma_8=\mathrm O^+(N)$ 内のものである。
+
+次に接表現を求める。
+\[
+ T_L\D_8=\operatorname{Hom}(L,L^\perp/L)
+\]
+において、$V_i/L$ は五次元、$V_{-i}$ 内の $L$ のannihilatorも五次元である。
+$L$ のcharacter $i$ で割ると、$J$ の接表現は
+$1^{\oplus5}\oplus(-1)^{\oplus5}$ となる。
+これらの座標をそれぞれ $t_1,\ldots,t_5$、$s_1,\ldots,s_5$ と書く。
+
+命題\ref{stk:e-normalizers}と補題\ref{stk:long-mirror-intersections}により、
+ambientの安定化群は $\mu_4\times S_3$ である。
+$S_3$ は二次元法線に標準表現で作用し、$J$ は $\chi(J)^{-1}=-i$ 倍で作用する。
+この作用と鏡の配置は同時に線形化できる。
+実際、$(\omega,\overline\omega)\ne0$ とし、その直交補の座標 $z$ を用いると
+\[
+ \omega(z)=\omega+z-
+ \frac{(z,z)}{2(\omega,\overline\omega)}\overline\omega
+\]
+はquadricの局所座標を与える。
+$g\omega=\chi(g)\omega$ に対してこの座標での作用は
+$z\mapsto\chi(g)^{-1}gz$ であり、$A_2$ の鏡も線形なままである。
+
+法線の $S_3$-不変式を $u,v$、その次数を $2,3$ とすると、
+$S_3$ の商の後に残る $J$ の作用は
+\[
+ (t,s,u,v)\longmapsto(t,-s,-u,iv).
+\]
+$J^2$ は $v$ のみを反転するので、まずその商を取って $w=v^2$ と置く。
+残る位数二の群は
+\begin{equation}
+ (t,s,u,w)\longmapsto(t,-s,-u,-w)
+ \label{var:residual-sign-action}
+\end{equation}
+と作用する。$M_7$ は $w=0$ の像、$M_8$ は $u=w=0$ の像であり、
+これが式\eqref{var:mu4-local-model}を示す。
+ここで主張しているのは局所germであり、大域的なaffine直積分解ではない。
+
+最後にidealを直接計算する。滑らかな $t$ 方向を一旦省いて
+\[
+ R=\C[[s_1,\ldots,s_5,u,w]]^{\{\pm1\}}
+\]
+と置く。これは全次数が偶数の冪級数からなる。
+$M_7$ のidealは
+\[
+ (ws_1,\ldots,ws_5,wu,w^2)
+\]
+であり、これら七つの二次単項式は最小生成元である。
+実際、$w$ を含む任意の偶数次単項式は表示した二次単項式の一つと
+別の偶数次単項式の積になり、二次成分の一次独立性により生成元を減らせない。
+従ってこの因子はCartierでない。
+一方、符号作用は余次元一で自由なので、$w^2$ の零因子は $2M_7$ であり、
+Cartier指数は正確に $2$ である。
+$M_7$ 内の $M_8$ についても、環
+$\C[[s_1,\ldots,s_5,u]]^{\{\pm1\}}$ におけるideal
+$(us_1,\ldots,us_5,u^2)$ が同じ結論を与える。
+
+$M_8\subset M_6$ のidealは
+\[
+ I=(us_j,ws_j\ (1\le j\le5),\ u^2,uw,w^2).
+\]
+任意の $u$ または $w$ を含む偶数次単項式は、ここに挙げた十三個の二次単項式の
+一つで割れて、その商は再び偶数次になる。
+またこれらは極大ideal $\mathfrak m_R$ に対する
+$I/\mathfrak m_RI$ で一次独立である。
+よって $I$ の最小生成元数は $13$ である。
+滑らかな五変数 $t$ を加えてもこの数は変わらない。
+idealのheightは $2$ なので、二つの元のregular sequenceでは生成できず、
+この閉埋め込みはregular immersionではない。
+\end{proof}
+
+\begin{remark}[stack上のCartier性との関係]
+命題\ref{stk:enhancement-closed}の
+$\mathscr Y_8\subset\mathscr Y_7\subset\mathscr Y_6$ は全域でCartier因子の列である。
+命題\ref{var:mu4-counterexample}は、粗空間を取る際に残るHodge characterの商が
+この性質を失わせることを示す。
+一方、閉埋め込みと $\Q$-Cartier性は保たれ、
+式\eqref{var:restriction-formula}も $\Q$-Weil因子の等式として全域で有効である。
+上の $\mu_4$ 点では、$D_2$ 自身のCartier指数も $2$ である。
+実際、$\delta=4u^3+27w$ は式\eqref{var:residual-sign-action}の下で符号を変え、
+$w'=\delta/27$ は符号作用と両立する局所座標になる。
+従って $D_2$ は $M_7$ と同じ局所因子型を持つ。
+この点を $D_{7,1}$ は通らず、$\delta^2|_{w=0}=16u^6$ なので、
+Cartier因子 $2D_2$ の引き戻しを二で割ると $3M_8$ を得る。
+これは式\eqref{var:restriction-formula}の意味を非Cartier点で直接確認するものである。
+\end{remark}
+
+\subsection{Baily--Borelコンパクト化における閉埋め込み}
+\label{coarse:bb-closed-section}
+
+$M_j=\Gamma_j\backslash\D_{Q_j}$、
+$\overline M_j=\Proj A(\Gamma_j)$ と書く。
+ここでは通常の粗代数多様体のコンパクト化を扱う。
+\begin{theorem}\label{coarse:bb-closed}
+自然な周期写像はBaily--Borelコンパクト化の閉埋め込み
+\[
+ \overline M_8\lhook\joinrel\longrightarrow
+ \overline M_7\lhook\joinrel\longrightarrow\overline M_6
+\]
+へ延長する。
+とくに $\overline M_7,\overline M_8$ は、$\overline M_6$ 内の
+$M_7,M_8$ の被約閉包そのものであり、正規化をさらに取る必要はない。
+\end{theorem}
+
+\begin{proof}
+まず命題\ref{inv:reductive-realization}の表示を用い、
+\[
+ G=\mathrm{SL}_2\times\Gm^{(\lambda)},\qquad
+ \mathcal B=\mathcal S[c]/(c^2-\mathfrak g(p)),\qquad
+ R=\mathcal B^G,\qquad p=(u,v)
+\]
+と置く。$\mathcal S=\C[a_0,\ldots,a_5,b_0,\ldots,b_8,u,v]$ であり、
+$\mathfrak f,\mathfrak g$ はそれぞれ次数5,8の普遍二元式である。
+二つの閉部分scheme
+\[
+ Z_7=V(c)\subset\Spec\mathcal B,
+ \qquad Z_8=V(c,\mathfrak f(p))\subset\Spec\mathcal B
+\]
+は $G$ とHodge次数のトーラス $\Gm^{(k)}$ の作用で保たれる。
+従って
+\[
+ \mathcal O(Z_7)=\mathcal S/(\mathfrak g(p)),\qquad
+ \mathcal O(Z_8)=\mathcal S/(\mathfrak f(p),\mathfrak g(p)).
+\]
+$G$ は標数零で線形還元的なので、不変式関手は完全であり、
+\begin{equation}\label{coarse:incidence-quotients}
+ R\twoheadrightarrow R^{\mathrm{inc}}_7
+   :=\mathcal O(Z_7)^G
+ \twoheadrightarrow R^{\mathrm{inc}}_8
+   :=\mathcal O(Z_8)^G
+\end{equation}
+は次数付き全射である。とくに
+\[
+ C_8:=\Proj R^{\mathrm{inc}}_8
+ \lhook\joinrel\longrightarrow
+ C_7:=\Proj R^{\mathrm{inc}}_7
+ \lhook\joinrel\longrightarrow
+ \Proj R=\overline M_6
+\]
+は閉埋め込みである。
+
+\emph{正規性は正次数元による局所化の後に示す。}
+$Z_j$ 上で $p=0$ とすると $c=0$ であり、残る座標 $a_i,b_j$ の
+$\lambda$-重さはそれぞれ $-3,-4$ だけである。
+従って $p=0$ への $G$-不変函数の制限は定数である。
+Hodge次数が正であれば、この定数も零である。
+ゆえに任意の斉次元 $F\in(R^{\mathrm{inc}}_j)_{>0}$ に対して
+\begin{equation}\label{coarse:nonzero-vector}
+ (Z_j)_F\subset Z_j^\times:=Z_j\cap\{p\ne0\}
+\end{equation}
+が成り立つ。
+
+$Z_j^\times$ の滑らかさと既約性を確認する。
+$\mathbb A^2\setminus\{0\}$ 上では、評価写像
+\[
+ \mathcal O^{\oplus9}\longrightarrow\mathcal O,
+ \quad (b_0,\ldots,b_8)\longmapsto\mathfrak g(p)
+\]
+は全射である。実際 $u,v$ の少なくとも一方が非零なので、
+$u^8,v^8$ の少なくとも一方が非零である。
+従って $Z_7^\times$ は、これの階数8のkernelに
+六つの自由な $a_i$ を加えた階数14のvector bundleの全空間である。
+同様に、$\mathfrak f(p)=0$ は $a_i$ に関する独立な一つの線形条件であるから、
+$Z_8^\times$ は同じ底上の階数13のvector bundleの全空間である。
+したがって両者は滑らかかつ既約で、次元はそれぞれ16,15である。
+
+任意の空でない標準chart $D_+(F)\subset C_j$ の座標環は
+\begin{equation}\label{coarse:normal-chart}
+ \bigl(R^{\mathrm{inc}}_j[F^{-1}]\bigr)_0
+ =\bigl(\mathcal O(Z_j)[F^{-1}]\bigr)^{G\times\Gm^{(k)}}
+\end{equation}
+である。右辺の被作用環は\eqref{coarse:nonzero-vector}により
+滑らかな既約affine varietyの座標環で、正規整域である。
+正規整域の不変式環は正規整域なので、$C_j$ は正規である。
+さらに全ての空でない $(Z_j)_F$ は同じ既約多様体 $Z_j^\times$ の開部分であり、
+任意の二つは交わる。従って $C_j$ は既約でもある。
+この議論では $\mathcal O(Z_j)$ 全体の正規性を用いていない。
+
+次に $C_j$ の稠密開部分を周期像と比較する。
+$p\ne0$ で $\mathrm{SL}_2$ により $p=(1,0)$ とすれば、
+Roberts同型の源係数表示で
+\[
+ Z_7:\ c=b_8=0,\qquad
+ Z_8:\ c=b_8=a_5=0
+\]
+となる。$Z_7$ の一般点は $a_5\ne0$ で、特別ファイバーが
+$\mathrm{III}^*$ の最小Weierstrass模型を与える。
+その周期の11個の接方向が $M_7$ と一致することは
+命題\ref{per:h6}で証明した。
+$Z_8$ の一般点は $b_7\ne0$ で、特別ファイバーが
+$\mathrm{II}^*$ の最小Weierstrass模型を与える。
+この族は $U\perp E_8(-1)$ 偏極の稠密開部分を記述する
+Hashimoto--UedaのWeierstrass模型
+\cite[Section~3]{MR4356167}である。
+ここで必要なのは一般の最小模型における周期の同定だけであり、
+全係数stackと周期stackの同型は仮定しない。
+
+また、これらの点における $R$ の評価は
+定理\ref{per:ring-comparison}による保型形式の周期評価と一致する。
+$E_7$ では命題\ref{per:h6}から直接従う。
+$E_8$ でも、一般の最小模型をその近傍の $E_6$ 模型へ変形し、
+有限底変換後の有理二重点の同時解消でperiodを連続に取ればよい。
+係数多項式と保型形式はともに正則で、変形の稠密開集合で等しいので、
+中央の $E_8$ 模型でも値が一致する。
+crepantな同時解消上でHodge二形式は非消失に延長する。
+周期点では正次数保型形式のどれかが非零なので、この一般係数点はsemistableでもある。
+この比較により、$C_j$ の稠密部分は $M_j$ の自然な周期像と一致する。
+従って $C_j$ はその被約閉包である。
+
+最後に、有理二次空間の包含に対するBaily--Borelコンパクト化の関手性
+\cite[Proposition~A.6]{YuZheng2020}により、
+自然な射 $M_j\to M_6$ は有限射
+\[
+ \overline M_j\longrightarrow\overline M_6
+\]
+へ延長する。命題\ref{stk:e-normalizers}により、部分領域の正規化群から
+得られる有効な算術群は、ここで用いている $\Gamma_j$ の有効像と一致する。
+したがってこの有限延長は、別の有限levelのmodular varietyではなく、
+$\overline M_j$ を源に持つ。
+内部では命題\ref{stk:enhancement-closed}の粗空間の射なので閉埋め込みであり、
+特に $C_j$ への有限双有理射である。
+$C_j$ は上で正規と示したから、これは同型である。
+最後に\eqref{coarse:incidence-quotients}の閉埋め込みの鎖を用いれば、
+$\overline M_8\hookrightarrow\overline M_7\hookrightarrow\overline M_6$
+を得る。稠密な内部での自然な写像と一致するので、これが求める延長である。
+\end{proof}
+
+\begin{remark}\label{coarse:bb-scope}
+この証明は、$\overline M_7,\overline M_8$ のschemeとしての閉包が
+既に正規であることを示す。
+しかし、全保型形式環への制限
+$A(\Gamma_6)\to A(\Gamma_j)$ の全次数での全射性は主張しない。
+\eqref{coarse:incidence-quotients}の商環 $R^{\mathrm{inc}}_j$ と
+$A(\Gamma_j)$ の全次数での同型も用いていない。
+また $Z_8$ は $p=0$ 上に別の成分を持つので、
+そのaffine座標環を正規整域とみなすことはできない。
+正次数元による局所化がこの成分を除くことが証明の要点である。
+\end{remark}
+
+\begin{corollary}[十分高い共通Veroneseにおける制限の全射性]
+\label{coarse:restriction-eventual}
+十分可除な正整数 $N$ を一つ取れば、$j=7,8$ に対して
+\[
+ A(\Gamma_6)_{nN}\longrightarrow A(\Gamma_j)_{nN}
+\]
+は $n\gg0$ で全射である。
+同様に $A(\Gamma_7)_{nN}\to A(\Gamma_8)_{nN}$ も十分大きい $n$ で全射である。
+\end{corollary}
+\begin{proof}
+Baily--Borelの保型線束の構成により、共通の十分可除な $N$ を選ぶと
+Hodge線束の $N$ 乗は各 $\overline M_j$ 上のample line bundle $L_j$ へ延長し、
+\[
+ H^0(\overline M_j,L_j^{\otimes n})=A(\Gamma_j)_{nN}
+\]
+となる。ここで右辺は全境界で正則な保型形式であり、
+本稿の次元ではKoecher原理により内部で正則な形式と一致する。
+周期包含に対するHodge線束の引き戻しは内部で一致する。
+境界は余次元二以上で、$\overline M_j$ は正規だから、
+内部での同型は $i_j^*L_6\cong L_j$ へ一意に延長する。
+定理\ref{coarse:bb-closed}の閉埋め込みのideal sheafを $\mathcal I_j$ とすれば、
+\[
+ 0\longrightarrow\mathcal I_j\otimes L_6^{\otimes n}
+ \longrightarrow L_6^{\otimes n}
+ \longrightarrow (i_j)_*L_j^{\otimes n}\longrightarrow0
+\]
+は完全である。$n\gg0$ ではSerre消滅定理により左端の第一cohomologyが零となり、
+大域切断の制限が全射となる。$\overline M_8\subset\overline M_7$ にも同じ議論を適用する。
+\end{proof}
+この系は全重さでの全射性を意味しない。
+例えば $A(\Gamma_6)_4=0$ である一方、
+Hashimoto--Uedaの多項式環 $A(\Gamma_8)$ は重さ4の非零生成元を持つ。
+
+\subsection{三つのBaily--Borel境界は同じ一本の有理曲線である}
+\label{coarse:cusps-section}
+
+\begin{proposition}\label{coarse:cusps}
+$j=6,7,8$ の各 $\Gamma_j$ は、primitiveな等方直線と
+primitiveな等方平面について、それぞれ一つの軌道を持つ。
+従って $\overline M_j$ には0次元cuspと1次元cuspがそれぞれ一つある。
+1次元cuspは $\mathrm{SL}_2(\Z)\backslash\mathfrak H$ であり、
+その閉包である被約境界は $\mathbb P^1$ である。
+定理\ref{coarse:bb-closed}の二つの閉埋め込みは、この被約境界を
+互いに同型に写す。その制限は共通のmodular曲線の $j$ 座標を保つ。
+\end{proposition}
+\begin{proof}
+判別形式は、それぞれ
+\[
+ (A_{Q_6},q_{Q_6})=(\Z/3,-2/3),\qquad
+ (A_{Q_7},q_{Q_7})=(\Z/2,-1/2),\qquad
+ A_{Q_8}=0
+\]
+であり、いずれも非零の等方元を持たない。
+従ってprimitiveな等方ベクトル $e$ はdivisibility 1を持つ。
+実際、$d=\operatorname{div}(e)>1$ なら
+$e/d\bmod Q_j$ は位数 $d$ の非零等方元となる。
+
+primitiveな等方平面 $I\subset Q_j$ の基底を $e_1,e_2$ とする。
+divisibility 1により $(e_1,f_1)=1$ となる $f_1\in Q_j$ を選べる。
+$Q_j$ が偶格子であることを使い、
+$f_1$ を $f_1-(f_1^2/2)e_1$ に置き換えると $f_1^2=0$ となる。
+従って $U_1=\Z e_1+\Z f_1$ はunimodularな直和因子である。
+$e_2$ を $e_2-(e_2,f_1)e_1$ に置き換えれば、
+$e_2\in U_1^\perp$ とできる。
+$I$ のprimitivityから、この $e_2$ は $U_1^\perp$ 内でもprimitiveである。
+$U_1^\perp$ の判別形式は $Q_j$ のものと同じなので、
+再びdivisibility 1により第二の $U_2$ を分離できる。
+ゆえに
+\begin{equation}\label{coarse:cusp-splitting}
+ Q_j=U_1\perp U_2\perp K_j,\qquad
+ I=\Z e_1+\Z e_2,
+\end{equation}
+を得る。$K_j$ は負定値である。
+
+ここで $K_j$ の同型類を決める。
+$K_8(-1)$ は階数8の偶正定値unimodular格子なので $E_8$ である。
+$K_7(-1)$ は階数9、判別形式 $(\Z/2,1/2)$ を持つ。
+判別形式 $(\Z/2,3/2)$ の $E_7$ とgluingすると、
+階数16の偶正定値unimodular格子 $L$ が得られ、
+$E_7$ と $K_7(-1)$ は $L$ 内で互いのprimitiveな直交補格子となる。
+同様に $K_6(-1)$ の判別形式は $(\Z/3,2/3)$ なので、
+$(\Z/3,4/3)$ の $E_6$ とgluingして同じ階数16の構成を得る。
+
+階数16の偶正定値unimodular格子は
+$E_8\perp E_8$ または $D_{16}^+$ である
+\cite[pp.~3--5]{Elkies2019RootLattices}。
+$D_{16}^+$ のノルム2のベクトルは $D_{16}$ の根だけであり、
+この根系は $E_6,E_7$ を含まないので、いずれのgluingでも
+$L=E_8\perp E_8$ でなければならない。
+最後の非包含は $D_n$ の根が $\pm e_i\pm e_j$ であることからも直接確認できる。
+trivalentな単純根を $e_1-e_2$ とすると、相互に直交する三つの隣接根のうち
+二つは、座標と符号を取り替えて $-e_1+e_3,-e_1-e_3$ となる。
+これらの一方から、他方と中心根に直交する次の根を延ばそうとすると、
+その第一座標が $1/2$ を要求される。
+従って三本の腕のうち二本が長さ2以上となる $E_6,E_7$ の図式は入らない。
+
+$E_6,E_7$ の根系は連結なので、それぞれ一方の $E_8$ 因子に入る。
+その因子内での直交補格子は、primitive性とunimodularityにより、
+$E_7$ に対して階数1、行列式2の $A_1$、
+$E_6$ に対して階数2、行列式3の $A_2$ である。
+後者の一意性は、reducedな偶正定値Gram行列
+$\left(\begin{smallmatrix}2a&b\\b&2c\end{smallmatrix}\right)$ に
+$|b|\le a\le c$ を課すと、
+$3=4ac-b^2\ge3a^2$ より $a=c=1,\ |b|=1$ と分かる。
+したがって
+\[
+ K_8=E_8(-1),\qquad
+ K_7=E_8(-1)\perp A_1(-1),\qquad
+ K_6=E_8(-1)\perp A_2(-1)
+\]
+の同型類は一意である。
+
+\eqref{coarse:cusp-splitting}から、全等方平面は $\mathrm O(Q_j)$ の一軌道をなす。
+必要なら一方の $U_i$ 上で $-1$ を作用させ、他の直和因子を固定する等長変換を合成すれば、
+$I$ を保ったまま正の二平面の向きを反転できる。
+従って $\mathrm O^+(Q_j)$ でも一軌道である。
+$j=7,8$ ではこの群は $\Gamma_j$ と等しい。
+$j=6$ では $\mathrm O^+(Q_6)/\Gamma_6$ は位数2で、
+中心の $-\operatorname{id}$ は非自明な剰余類を代表しつつ $I$ を保つ。
+従って $\Gamma_6$ でも軌道は分かれない。
+
+標準平面 $I=\langle e_1,e_2\rangle$ の安定化群が $I$ に誘導する群は
+$\mathrm{SL}_2(\Z)$ そのものである。
+実際、任意の $A\in\mathrm{SL}_2(\Z)$ を $I$ 上で $A$、
+双対等方平面 $\langle f_1,f_2\rangle$ 上で $(A^{-1})^t$、
+$K_j$ 上で恒等として作用させれば、$\Gamma_j$ の元になる。
+逆に $\mathrm O^+(Q_j)$ の元が誘導する行列は整数unimodularで、
+選んだ上半平面を保つため行列式は正である。
+これにより1次元cuspの記述が従う。
+任意の有理等方直線は有理等方平面に延びる。これは $Q_j\otimes\Q$ が
+二つの双曲平面を持つこととWitt分解による。
+$\mathrm{SL}_2(\Z)$ は $I$ のprimitiveな等方直線に推移的なので、
+0次元cuspもただ一つである。
+
+閉包のscheme構造には、$j=8$ の既知の模型を使う。
+Hashimoto--Ueda \cite[Introduction and Corollary~3.2]{MR4356167} による
+$\overline M_8$ の重み付き射影模型では、被約境界の同次座標環は
+\[
+ \C[a,ab,b^2,b^3],\qquad\deg a=4,\quad\deg b=6
+\]
+である。実際、同論文の境界の表示に現れる他の単項式は、この四元の積である。
+正規化 $\C[a,b]$ は、$a\ne0$ では $b=(ab)/a$、
+$b^2\ne0$ では $b=b^3/b^2$ により、原点外で元の環と一致する。
+従ってその通常のProjは $\mathbb P(4,6)\cong\mathbb P^1$ である。
+
+最後に $Q_8\subset Q_7\subset Q_6$ は標準的な二つの $U$ を共通に含む。
+従って誘導される境界写像は、この同じ $I$ と
+$\mathrm{SL}_2(\Z)\backslash\mathfrak H$ 上の恒等写像を用いて記述できる。
+定理\ref{coarse:bb-closed}の閉埋め込みは $\overline M_8$ の被約境界を
+$\overline M_7,\overline M_6$ の被約境界へ閉埋め込みで写す。
+各境界の台は一つの1次元cuspとその唯一の0次元cuspからなるので、
+この像は被約境界全体である。ゆえに全ての被約境界は同じ $\mathbb P^1$ となる。
+\end{proof}
+
+\begin{remark}
+この被約Baily--Borel境界と、有理型模型 $\Proj T$ 内の基底曲線 $|C|$ は
+異なる曲線である。どちらも $\mathbb P^1$ と同型だが、上の命題は両者を同一視していない。
+実際、$|C|$ はmodular interiorの一般 $E_8$ 点の法線方向の収縮像としても現れる。
+\end{remark}
+
+\subsection{射影粗空間の有理性と有理特異点}
+
+\begin{corollary}\label{var:rational-singularities}
+三つのBaily--Borel粗空間 $\overline M_6,\overline M_7,\overline M_8$ は
+有理多様体であり、全ての点で有理特異点を持つ。
+特にこれらの射影多様体はCohen--Macaulayである。
+この結論は、環 $R=A(\Gamma_6)$ のaffine coneの頂点が
+深さ二でCohen--Macaulayでないことと両立する。
+\end{corollary}
+\begin{proof}
+まず $\overline M_6=\Proj R=\Proj R^{\mathrm{ev}}$ であり、
+命題\ref{inv:reductive-realization}によれば
+$R^{\mathrm{ev}}=\mathcal S^G$、$G=\mathrm{SL}_2\times\Gm^{(\lambda)}$ である。
+任意の非零の正次数斉次元 $F\in\mathcal S^G$ に対して
+標準affine chartの座標環は
+\[
+ \bigl((\mathcal S^G)[F^{-1}]\bigr)_0
+ =\bigl(\mathcal S[F^{-1}]\bigr)^{G\times\Gm^{(k)}}
+\]
+となる。$F$ は $\Gm^{(k)}$ に関してsemi-invariantなので、
+局所化はこの群作用で保たれる。
+$\Spec\mathcal S[F^{-1}]$ は滑らかであり、$G\times\Gm^{(k)}$ は還元群である。
+従って、有理特異点が還元群のgood quotientで保たれるというBoutotの定理
+\cite{Boutot1987}、あるいはその拡張である
+Greb \cite[Theorem~4.3]{Greb2011}により、このchartは有理特異点を持つ。
+
+$\overline M_7,\overline M_8$ については
+定理\ref{coarse:bb-closed}の同定と
+式\eqref{coarse:normal-chart}を用いる。
+同証明で各被作用affine variety $(Z_j)_F$ が滑らかであることを示したので、
+同じ定理をその $G\times\Gm^{(k)}$ 商へ適用できる。
+有理特異点は局所的な性質であるから、以上で三つの射影多様体全体の主張を得る。
+有理特異点がCohen--Macaulayであることも用いた
+\cite[Remark~2.1]{Greb2011}。
+
+有理性について、$\overline M_6$ は定理\ref{loo:polynomial-ring}の
+$\Proj T$ と共通稠密開集合を持つ。
+$\overline M_7$ も $E_{13}$ の有理型多項式環のweighted projective varietyと
+共通稠密開集合を持つ（\ref{loo:adjacent-rings}節）。
+$\overline M_8$ はHashimoto--Uedaの正則保型形式環の多項式性
+\cite[Theorem~1.1]{MR4356167}によりweighted projective varietyそのものである。
+weighted projective varietyの稠密torusはsplit torusであるから、いずれも有理である。
+
+最後に $\Proj R$ は偶数Veroneseを取っても変わらない一方、
+affine cone $\Spec R$ は変わる。
+頂点の深さと $\Proj R$ の局所特異点は異なる問題なので、
+定理\ref{odd:full-local-cohomology}の非Cohen--Macaulay性との矛盾はない。
+\end{proof}
+
+\begin{remark}
+命題\ref{var:closed-immersions}の $\Q$-factorial性はmodular interiorの結論である。
+上の系からBaily--Borel境界でも $\Q$-factorialであることや、
+二つの閉埋め込みが境界でCartierまたはregular immersionであることは導かない。
+有理性、有理特異点、有限商特異点、Cartier性はそれぞれ区別する。
+\end{remark}

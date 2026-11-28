@@ -1,5 +1,5 @@
 % !TeX root = ../e14.tex
-% 2026-11-28 / v1.0
+% 2026-11-28 / v1.1
 \section{有理型保型形式と重み付き射影模型}
 \label{loo:section}
 
@@ -220,7 +220,7 @@ U\perp E_8(-1)&\text{空}&11
 射影スタックの一般の $\mu_2$ 慣性は両立する。
 これらの環の比較も、全ての周期orbifoldの慣性を保つ埋め込みの証明とは区別する。
 
-\subsection{大域的な比較に残る基底曲線}
+\subsection{有理型模型の基底曲線}
 \begin{proposition}\label{loo:base-curve}
 次数付き包含 $R\subset T$ で定まる有理写像
 $\mathfrak P_{14}\dashrightarrow\operatorname{Proj}^{\mathrm{st}}R$ の
@@ -241,8 +241,89 @@ $B^2\ne0$ では $B=B^3/B^2$ により、原点以外で元の環と同じであ
 従ってpunctured coneの $\Gm$ 商は $\mathbb P(1,3)$ である。
 $B=0$ での係数は $t_1=A$、他の $t_w=0$ となり、最後の主張を得る。
 \end{proof}
-この命題は、有理写像の任意の延長の不可能性を主張するものではない。
-しかし一つの点 $p$ だけを調べても、大域的な比較の線形系の基底集合を
-処理したことにはならないことを示す。
-$E_8$ のrank二のarrangementとこの曲線との対応、
-Baily--Borel境界を含めた共通解消とそのstack構造を、残る課題として区別する。
+
+\begin{proposition}[有理型模型の被約基底集合]\label{loo:base-curve-exact}
+次数付き包含 $R\subset T$ で定まる有理写像の斉次線形系について、
+その被約基底集合は命題\ref{loo:base-curve}の曲線 $C$ と等しい。
+すなわち $\Spec T$ における全正重さの形式の共通零点は
+\[
+ f(x)=A(x-B)^5,\qquad
+ g(x)=(x-B)^8+8B(x-B)^7
+ \quad(A,B\in\C)
+\]
+で与えられる曲面であり、そのpunctured coneの商は
+$C\cong\mathbb P(1,3)$ である。
+ここでは基底idealの非被約構造は主張しない。
+\end{proposition}
+\begin{proof}
+命題\ref{inv:reductive-realization}で
+\[
+ X=\Spec\bigl(\mathcal S[c]/(c^2-\mathfrak g(p))\bigr),
+ \qquad G=\mathrm{SL}_2\times\Gm^{(\lambda)},
+ \qquad R=\mathcal O(X)^G
+\]
+と置く。$T$-sliceの各点を
+$p=(1,0)$、$c=1$、$b_8=1$、$b_7=0$ によって $X$ の点とみなす。
+この点で全ての $R_+$ が消えることは、その $G$ 軌道の閉包が
+原点を含むことと同値である。
+実際 $R_0=\C$ であり、affine quotientの各fiberは閉軌道をただ一つ持つからである。
+Hilbert--Mumfordの定理
+\cite[Introduction]{BateHerpelMartinRoehrle2017}により、
+この条件はある1PSの作用で原点へ収束することと同値である。
+
+1PSを共役し、さらにWeyl群を用いて
+\[
+ \bigl(\operatorname{diag}(t^a,t^{-a}),t^b\bigr),\qquad
+ a\ge0,\quad a,b\in\Z
+\]
+の形にする。座標値の重さを用いる規約で、
+その重さは次の通りである：
+\[
+\begin{array}{c|ccccc}
+\text{座標}&a_i&b_j&p_u&p_v&c\\\hline
+\text{重さ}&(2i-5)a-3b&(2j-8)a-4b&-a+b&a+b&2b.
+\end{array}
+\]
+原点へ収束するためには、非零座標の重さが全て正でなければならない。
+$c\ne0$ だから $b>0$ である。
+ここで $p_u=0$ と仮定すると、$p_v\ne0$ と
+$\mathfrak g(p)=c^2\ne0$ から $b_0\ne0$ となる。
+しかしその重さは $-8a-4b<0$ であり、矛盾する。
+従って $p_u\ne0$ であり、$b>a$ が必要である。
+また $a=0$ なら全ての $b_j$ の重さが負になるため、$a>0$ である。
+
+この不等式のもとで、$a_i$ の重さが正となり得るのは $i=5$ だけである。
+実際 $i\le4$ なら $(2i-5)a-3b\le3a-3b<0$ である。
+同様に $b_j$ の重さが正となり得るのは $j=7,8$ だけである。
+従って共役後の二元式は
+\[
+ \mathfrak f=A u^5,\qquad
+ \mathfrak g=u^7(B_8u+B_7v)
+\]
+の形でなければならない。
+これは座標に依存しない条件として
+\[
+ \mathfrak f=A\ell^5,\qquad \mathfrak g=\ell^7m,
+ \qquad \ell,m\text{ は一次形式}
+\]
+である。
+逆に、この形で $\mathfrak g(p)=c^2\ne0$ なら $\ell(p)\ne0$ であり、
+$\ell=u$ とする座標を選べる。
+$(a,b)=(4,5)$ と取ると、支持に現れ得る座標
+$a_5,b_7,b_8,p_u,p_v,c$ の重さはそれぞれ
+$5,4,12,1,9,10$ で、全て正である。
+従ってこの条件は必要十分である。
+
+最後に $T$-sliceへ戻す。
+$p=(1,0)$ と $\mathfrak g(p)=1$ より $\ell(p)\ne0$ なので、
+$\ell=u-Bv$ と正規化できる。
+monic条件から $m=u+Dv$ と書け、$b_7=0$ は $D=7B$ と同値である。
+従って affine変数 $x=u/v$ では
+\[
+ g(x)=(x-B)^7(x+7B)=(x-B)^8+8B(x-B)^7.
+\]
+これが主張の曲面である。
+命題\ref{inv:boundary-surface-image}により、その座標環は
+$\C[A,AB,B^2,B^3]$ である。
+命題\ref{loo:base-curve}のpunctured coneの計算から最後の主張を得る。
+\end{proof}

@@ -1,6 +1,6 @@
 # 計算・証明書の再現案内
 
-2026-11-28 / v1.1
+2026-11-28 / v1.2
 
 本稿の計算は、保存入力の整合性、有限範囲の整数・有理数計算、数学的な停止上界の三層からなる。以下のコマンドはすべて **リポジトリ直下** で実行する。`scripts/` へ移動する必要はない。
 
@@ -21,18 +21,25 @@ mkdir -p build/checks build/generated
 
 C++17 コンパイラは `--native` による任意の高速化だけに必要である。`source_quotient_kernel.py` が `CXX`（未指定なら `g++`）を使い、共有ライブラリを `build/native/` に作る。`--compact` は native 実装の圧縮格納を選ぶ。`--exact-blas` は演算前に整数範囲と内積上界を検査した binary64 演算による高速化であり、全生成の最終 checker は整数演算を用いる。
 
-## modular stackの局所計算
+## modular stack・粗空間・双有理模型の局所計算
 
-次の二本はSymPyのみを使い、既存の大きな証明書の展開を必要としない。
+次の四本は既存の大きな証明書の展開を必要としない。`verify_variety_local_models.py` はPython標準ライブラリのみ、他の三本はSymPyを使う。
 
 ```bash
 python scripts/verify_modular_strata.py
 python scripts/verify_modular_blowup.py
+python scripts/verify_variety_local_models.py
+python scripts/verify_e8_birational.py
 ```
 
-前者はA2の12元の直交群・6元のstable群、三本のH6鏡と枝の安定化群、Gram行列、次数2・3不変式、H2のcusp方程式とH6の式を厳密計算する。後者は十二個の `v_d=z^d s_d` 恒等式、標的座標の多項式逆変換、E14/E13/E12の正重さ、例外因子上のnと基底曲線の係数を検証する。いずれも2026-11-28に実行してPASSした。
+| checker | 厳密検算する内容 |
+| --- | --- |
+| `verify_modular_strata.py` | A2直交群12元・stable群6元、三本のH6鏡、枝の安定化群、Gram行列、次数2・3不変式、H2/H6の方程式 |
+| `verify_modular_blowup.py` | E7の十二個のv_d=z^d s_d、標的の多項式逆変換、E14/E13/E12の重み、例外因子上のn、基底曲線の係数 |
+| `verify_variety_local_models.py` | 明示E8基底のcovolumeとGram、Jの整数性・等長性・J²=−I、N上の特性多項式と接character、法線不変式、7/6/13個の二次単項式 |
+| `verify_e8_birational.py` | q1上のDp=1、slice行列式7、13標的座標の多項式性と二torus character、U1/U6、例外曲線、C側の11個の法線恒等式 |
 
-これらは有限群と多項式恒等式の検算であり、周期orbifoldの代数化、Torelli、globalな部分stackの同定、大域コンパクト化を機械的に検証するものではない。証明は主原稿の `stk:*`、`loo:*` を参照する。
+四本とも2026-11-28に実行してPASSした。整数格子・有限群・多項式恒等式の検算であり、Torelli・代数化・GIT・実在周期点のexact stabilizer・グラフの正規化をコードで証明するものではない。有限次数の単項式列挙を、無限次数のideal生成性の代用にはしない。数学的証明は主原稿の `stk:*`、`loo:*`、`var:*`、`coarse:*`、`e8bir:*` を参照する。
 
 ## 2. 現行入力18件を復元する
 
