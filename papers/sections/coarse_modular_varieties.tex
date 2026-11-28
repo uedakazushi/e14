@@ -1,5 +1,5 @@
 % !TeX root = ../e14.tex
-% 2026-11-28 / v1.1
+% 2026-11-29 / v1.2
 \section{粗modular variety上の埋め込みと交差}
 \label{var:coarse-strata}
 
@@ -8,6 +8,20 @@
 特に $M_j$ はBaily--Borelコンパクト化の内部を表し、
 境界を含む $\Proj A(\Gamma_j)$ とは区別する。
 以下の局所環の計算は複素解析的局所環、またはその完備化について行う。
+
+内部の粗空間の包含はLaza--O'Grady
+\cite[Propositions~1.6.3 and~1.5.3]{LazaOGrady2019Birational}によって既知である。
+同論文の式(1.6.7)は $Q_6$ のstable群を用い、式(1.5.10)、(1.5.5)の
+$Q_7,Q_8$ の全直交群は判別群への作用が自明なので本稿の群に一致する。
+鏡の規約は、$A_2(-1)$ の基底を
+$\alpha^2=\beta^2=-2$、$(\alpha,\beta)=1$ として直接確認できる：
+\[
+ v=\alpha-\beta,\qquad v^2=-6,\qquad\divis_{Q_6}(v)=3,
+ \qquad v^\perp\cap A_2(-1)=\Z(\alpha+\beta)\cong A_1(-1).
+\]
+次の $A_1(-1)$ の生成元は $Q_7$ でdivisibility~2を持ち、その直交補格子は $Q_8$ である。
+以下では内部の包含をstackの比較から再確認し、交差と特殊安定化群を計算する。
+BB境界までの閉埋め込みには、別途定理\ref{coarse:bb-closed}の正規性の議論を用いる。
 
 \begin{proposition}[粗空間の閉埋め込み]
 \label{var:closed-immersions}

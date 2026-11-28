@@ -1,5 +1,5 @@
 % !TeX root = ../e14.tex
-% 現行稿 2026-11-28 / v0.29
+% 現行稿 2026-11-29 / v0.39
 \subsection{奇数加群の全中間局所コホモロジーと有効表示}
 
 $C_0=\ker(D|_{B_0})$、$M_0=(C_0)_{\ell=-1}$、
@@ -23,28 +23,111 @@ $H^i_{\mathcal N}(\mathcal S)$ の $\det^{-1}$ 成分である。
 
 \begin{lemma}\label{odd:small-deficiency-support}
 $i<13$ のとき、$H^i_{\mathfrak a}(M)$ の非零成分は
-$i\le3$、保型重さ $1,3$ に限られる。
+$i\le2$、保型重さ $1,3$ に限られる。
 $M_0$ の係数総次数 $t=d+e$ では、それらの成分の次数は0である。
 \end{lemma}
 \begin{proof}
 補題\ref{can:principal-locus}により源は閉軌道と有限安定化群を持つ点を含む。
-従って Van den Bergh \cite[Corollary 6.8 and its proof, pp.~21--24 of the author-hosted version]{VanDenBergh1991Covariants}
-を適用できる。以下の次数と指数の追跡は、その証明を本件で精密化するものである。五次・八次の係数を独立にスカラー倍する二次元トーラスは $G$ と可換であり、
+Van den Bergh \cite[Theorem 5.2.1 and Lemmas 6.2--6.7]{VanDenBergh1991Covariants}
+のスペクトル系列を、コホモロジー次数と係数二重次数を保ったまま使う。
+五次・八次の係数を独立にスカラー倍する二次元トーラスは $G$ と可換であり、
 $X_\lambda$、$X_P$、各層と全ての射を保つ。
-$G/Q$ には自明に作用するので、そこでの相対微分形式も追加次数0を持つ。
-従って同論文の局所コホモロジー、trace写像、フィルトレーション、スペクトル系列は
-保型重さおよび係数二重次数を保つ。根による指標の移動とWeyl作用もこれらの次数を保つ。
-その証明から、指標 $\chi=\det^{-1}$ が現れるには、ある1PS $\lambda$ に対して
+$G/Q$ には自明に作用するので、相対微分形式の追加次数は0である。
+また同論文 Lemma 6.6 のフィルトレーションは、線形部分空間の包含による
+局所コホモロジーの自然な写像から構成される。
+その構成は各変数の次数を保つ
+\cite[Sections 3.2--3.4]{VanDenBergh1993Tori}。
+従って以下の議論は各係数二重次数の成分に適用できる。
+同じ点は、可換な係数スカラートーラスを $H$ として、Lemma~6.6を
+$T\times H$ と $U\subset Y(T)_{\mathbb R}\times\{0\}$ に適用しても分かる。
+同補題は $U$ の全次元性を仮定していない。
+
+指標を $\chi=(-1,-1)=\det^{-1}$ とし、正根を $\alpha=(1,-1)$ とする。
+Borel部分群 $B$ は負根を持つものを取る。
+ある追加次数で $H^i_{\mathcal N}(\mathcal S)$ に $\chi$ が現れたとする。
+Theorem 5.2.1 の式(16)と Lemmas 6.2--6.4 により、
+$B\subset Q\subset P\subset G$ と非負整数 $p,\epsilon,\epsilon',\delta'$ を選び、
 \[
- \chi'\in\{(-1,-1),(-2,0),(0,-2)\}
+ i=\gamma-p,\qquad
+ \gamma=\epsilon+\epsilon'+\delta'-2\dim(G/Q)
 \]
-が $H^{d_\lambda}_{X_\lambda}(\mathcal S)$ に現れることが必要である。
-重みを $\beta_z$ と書き、
+とできる。ここで $\mathrm{GL}_2$ の放物部分群の鎖の長さは1なので
+$0\le p\le1$ である。
+$Q=B$ の場合は、問題の表現は
+\[
+ H^{\epsilon'}\left(G/B,
+    \Omega_{G/B}^{\delta'}\otimes
+    \widetilde{H^\epsilon_{X_P}(\mathcal S)}\right)
+\]
+に現れ、$0\le\epsilon',\delta'\le1$ である。
+
+この場合、Borel--Weil--Bott の次数を捨てずに追う。
+有理 $B$ 加群は有限次元 $B$ 部分加群の有向和であり、各有限部分は
+一次元商を持つフィルトレーションを持つ。
+実際、$0\to V_1\to V\to V_2\to0$ に対応する長完全列の一部は
+\[
+ H^{\epsilon'}(G/B,\widetilde V_1)\longrightarrow
+ H^{\epsilon'}(G/B,\widetilde V)\longrightarrow
+ H^{\epsilon'}(G/B,\widetilde V_2)
+\]
+である。$G$ は還元的なので、中央項に $\chi$ が現れるなら左右のいずれかにも現れる。
+これをフィルトレーションへ帰納的に適用すると、$H^{\epsilon'}$ の組成因子は
+同じ次数 $\epsilon'$ の一次元商のコホモロジーの組成因子から来る。
+$G/B=\mathbb P^1$ 上の準連接層のコホモロジーは有向極限と可換なので、
+元の無限次元 $B$ 加群にもこの必要条件を適用できる。
+従って $B$ 加群の半単純性は仮定していない。
+
+重み $\theta$ の一次元 $B$ 加群に対応する直線束のコホモロジーに
+$\chi$ が現れるのは
+\[
+ (\epsilon',\theta)=(0,\chi)\quad\text{または}\quad(1,\chi-\alpha)
+\]
+だけである。これは $\mathbb P^1$ の直線束のコホモロジー、または
+Lemma 6.5 の証明における Borel--Weil--Bott から従う。
+$\Omega^1_{G/B}$ の基点での重みは $-\alpha$ だから、
+$H^\epsilon_{X_P}(\mathcal S)$ のある重み $\chi'$ について、全ての可能性は
+\[
+ \begin{array}{cc|c|r}
+  \epsilon'&\delta'&\chi'&\gamma-\epsilon\\\hline
+  0&0&\chi&-2\\
+  0&1&\chi+\alpha&-1\\
+  1&0&\chi-\alpha&-1\\
+  1&1&\chi&0
+ \end{array}
+\]
+となる。
+$Q=G$ の場合は $P=G$ であり、$H^\epsilon_{X_G}(\mathcal S)$ は $G$ 加群である。
+その $G/B$ 上の対応束は自明なので、$\epsilon'=\delta'=0$、
+$\gamma=\epsilon$、$\chi'=\chi$ と取れる。
+
+次に同論文 Lemma 6.6 のフィルトレーションを使う。
+ある $\lambda$ に対して、同じ係数二重次数の重み $\chi'$ が
+$H^{d_\lambda}_{X_\lambda}(\mathcal S)$ に現れ、
+\[
+ \widetilde H^{\epsilon+s-d_\lambda-1}(\Phi^{(U)}_\lambda)\ne0
+\]
+となる。ここで $U$ は単位閉球と $A_P$ の交わり、$s=\dim U$ である。
+$\Phi^{(U)}_\lambda=\overline{U_\lambda}\setminus U_\lambda$ は
+有限個の弱・強線形不等式で切った凸セルの相対境界に含まれるため、
+高々 $s-1$ 次元であり、$\epsilon\le d_\lambda$ である。
+
+$i<13$ なら、この $\lambda$ は非零である。
+実際、Lemma 6.7 の証明の通り、$\lambda=0$ の項が現れるには $P=G$ が必要である。
+源は $T$-stable点も持つので $U_0=\{0\}$ である。
+このとき $U$ は中心の一次元空間内の閉区間で、$s=1$、$d_0=17$、
+$\Phi^{(U)}_0=\varnothing$ である。
+最後の等式は、中心の非零1PSでは係数と $u,v$ の重みが逆符号になり、
+$U_0=\{0\}$ であることからも直接分かる。
+従って $\epsilon=16$ となり、
+$\gamma\ge\epsilon-2$ と $p\le1$ から $i\ge13$ となって矛盾する。
+
+変数のトーラス重みを $\beta_z$ と書き、
 \[
  I_\lambda=\{z:\langle\lambda,\beta_z\rangle\ge0\},
  \qquad d_\lambda=|I_\lambda|
 \]
-とすると、その単項式は
+と置く。上で選んだ重み $\chi'$ は
+$\{(-1,-1),(-2,0),(0,-2)\}$ のいずれかであり、対応する単項式は
 \[
  \prod_z z^{e_z},\qquad
  e_z\le-1\ (z\in I_\lambda),\quad
@@ -52,28 +135,16 @@ $G/Q$ には自明に作用するので、そこでの相対微分形式も追�
  \sum_z e_z\beta_z=\chi'
  \tag{*}
 \]
-である。
-
-本件ではさらに、証明の中で選ばれるこの単項式について
+を満たす。さらに上の四場合と $Q=G$ の場合を合わせると、同じ単項式について
 \[
- i\le d_\lambda
+ i\le
+ \begin{cases}
+ d_\lambda&\chi'=\chi,\\
+ d_\lambda-1&\chi'=\chi+\alpha\ \text{または}\ \chi-\alpha
+ \end{cases}
  \tag{**}
 \]
-とできる。指数を確認しておく。
-同論文 Lemma 6.6 の $s$ 次元集合に対するフィルトレーションでは、
-$\widetilde H^{\epsilon+s-d_\lambda-1}(\Phi^{(U)}_\lambda)$ が現れる。
-$\Phi^{(U)}_\lambda=\overline{U_\lambda}\setminus U_\lambda$ は、
-有限個の弱・強線形不等式で切った凸セルの相対境界に含まれる。
-従って高々 $s-1$ 次元であり、$\epsilon\le d_\lambda$ である。
-Lemma 6.4 では $\delta=\epsilon+\epsilon'$、Lemma 6.2 では
-$\gamma=\delta+\delta'-2\dim(G/Q)$ である。
-$Q=B$ なら $G/B=\mathbb P^1$ で $0\le\epsilon',\delta'\le1$ だから
-$\gamma\le\epsilon$。
-$Q=G$ なら $P=G$ で、$H^\epsilon_{X_P}(\mathcal S)$ は $G$ 加群であるため
-$G/B$ 上の対応束は自明であり、$\epsilon'=\delta'=0$、従って
-$\gamma=\epsilon$ である。
-Theorem 5.2.1 の式(16)の第二象限スペクトル系列では $i=\gamma-p$、$p\ge0$ だから
-式 $(**)$ を得る。この説明は各追加次数を固定した成分にも適用できる。
+となる。
 
 式 $(*)$ は有限個の符号の場合分けで完全に調べられる。
 以下の全符号型・整数解・次数の算術は \texttt{verify\_odd\_bounds.py} でも再生成できる。
@@ -134,11 +205,9 @@ $(1,1)$ の場合もコスト0から全ての $n_z=0$ となり、$1/(uv)$ だ�
 それらの保型重さは0または $-2$、係数総次数は0であり、
 対応する $d_\lambda$ は2または3である。
 
-一方 $\lambda=0$ では全17変数が分母に現れるので、保型重さは $-78$ 以下である。
-Corollary 6.8 の後半を次数ごとに用いると、非零 $\lambda$ の候補がない成分は
-$i<\dim A=13$ では現れない。従って $i<13$ の非零成分の重さは0または $-2$ である。
-これらの重さでは $\lambda=0$ は候補にならないので、同じ指数を追う証明で
-選ばれる単項式は必ず上の五個のいずれかであり、式 $(**)$ より $i\le3$。
+このうち $1/(uv)$ の指標は $\chi$ で、$d_\lambda=2$ である。
+他の四単項式の指標は $\chi+\alpha$ または $\chi-\alpha$ で、$d_\lambda=3$ である。
+従って式 $(**)$ は全ての場合に $i\le2$ を与える。
 $M=M_0(-3)$ の重さ移動を加えて結論を得る。
 \end{proof}
 
@@ -159,38 +228,60 @@ $R$ と $M$ の頂点における中間局所コホモロジーは、
 従って $\omega_R$ の深さも12である。
 \end{theorem}
 \begin{proof}
-正規性と既知の定理\ref{can:depth}により $H^0=H^1=0$、$H^2=\mathbb C(-3)$ である。
-補題\ref{odd:small-deficiency-support}により、まだ残るのは有限長の $H^3$ だけである。
-23変数環 $\mathcal P$ 上の最小自由分解を双対化し、そのHilbert級数のEuler式を取ると
-\[
- H_{\omega_R}(t)+H_{H^3(R)^\vee}(t)-t^{-3}=-H_R(t^{-1}).
-\]
-ここで $\dim\mathcal P=23$、$\dim R=13$ だから標準加群は $\operatorname{Ext}^{10}$、
-$H^3$ と $H^2$ の双対はそれぞれ $\operatorname{Ext}^{20}$、$\operatorname{Ext}^{21}$ である。
-定理\ref{can:modules}と式\eqref{inv:boundary-module-reciprocity}は
-$H_{\omega_R}(t)=-H_R(t^{-1})+t^{-3}$ を与えるので、$H_{H^3(R)^\vee}=0$。
-従って $H^3=0$ である。
+$A$ は Cohen--Macaulay で、$R=A\oplus M$ は $A$ 上有限である。
+従って $\sqrt{\mathfrak aR}=R_+$ であり、$i<13$ では
+$H^i_{R_+}(R)\simeq H^i_{\mathfrak a}(M)$ である。
+正規性から $H^0=H^1=0$、定理\ref{can:depth}から
+$H^2=\mathbb C(-3)$ を得る。
+補題\ref{odd:small-deficiency-support}より $3\le i<13$ の群も全て消える。
+これで最初の主張が従う。
 
-$K$ の同定は主束上の指標と反射的延長から、$\omega_A=(C_0)_{\ell=26}(-78)$ と
+$K$ の同定は主束上の指標と反射的延長から、
+$\omega_A=(C_0)_{\ell=26}(-78)$ と
 $M=(C_0)_{\ell=-1}(-3)$ により従う。
-$D=R\operatorname{Hom}_{\mathcal P}(-,\omega_{\mathcal P})$ と書くと、いま示した消失により
+残りの双対性には、具体的な零錐方程式を必要としない。
+$A$ の斉次パラメータ系 $h_1,\ldots,h_{13}$ を取り、
+$\mathcal P_0=\mathbb C[h_1,\ldots,h_{13}]$ とする。
+$A$ と $M$ は $\mathcal P_0$ 上有限であり、有限射の双対性から
 \[
- K[-10]\longrightarrow D(M)\longrightarrow\mathbb C(3)[-21]\longrightarrow
+ K=\operatorname{Hom}_{\mathcal P_0}(M,\omega_{\mathcal P_0})
 \]
-は区別三角である。もう一度 $D$ を適用し、$D^2(M)=M$ と
-$D(\mathbb C(3))=\mathbb C(-3)[-23]$ を使うと
+である。
+$D_0=R\operatorname{Hom}_{\mathcal P_0}(-,\omega_{\mathcal P_0})$ と書くと、
+いま示した消失と次数付き局所双対性から
 \[
- \mathbb C(-3)[-2]\longrightarrow M\longrightarrow D(K)[10]\longrightarrow
+ K\longrightarrow D_0(M)\longrightarrow\mathbb C(3)[-11]\longrightarrow
+\]
+は区別三角である。
+もう一度 $D_0$ を適用し、$D_0^2(M)=M$ と
+$D_0(\mathbb C(3))=\mathbb C(-3)[-13]$ を使うと
+\[
+ \mathbb C(-3)[-2]\longrightarrow M\longrightarrow D_0(K)\longrightarrow
 \]
 を得る。従って
 \[
- \operatorname{Ext}^{10}_{\mathcal P}(K,\omega_{\mathcal P})=M,
- \quad\operatorname{Ext}^{11}_{\mathcal P}(K,\omega_{\mathcal P})=\mathbb C(-3),
- \quad\operatorname{Ext}^{j}_{\mathcal P}(K,\omega_{\mathcal P})=0\ (j\ne10,11).
+ \operatorname{Hom}_{\mathcal P_0}(K,\omega_{\mathcal P_0})=M,
+ \quad\operatorname{Ext}^{1}_{\mathcal P_0}(K,\omega_{\mathcal P_0})=\mathbb C(-3),
+ \quad\operatorname{Ext}^{j}_{\mathcal P_0}(K,\omega_{\mathcal P_0})=0\quad(j>1).
 \]
 局所双対性より $\operatorname{depth}K=12$ と表示した局所コホモロジーを得る。
-$\omega_R=\omega_A\oplus K$ であるから最後の主張も従う。
+有限射の標準加群の双対性は、$R$ が Cohen--Macaulay でなくても
+\[
+ \omega_R=\operatorname{Hom}_A(R,\omega_A)=\omega_A\oplus K
+\]
+を与える。$\omega_A$ は最大 Cohen--Macaulay なので最後の主張も従う。
 \end{proof}
+
+\begin{remark}\label{odd:hilbert-reciprocity-check}
+定理\ref{can:modules}と式\eqref{inv:boundary-module-reciprocity}は、独立に
+\[
+ H_{\omega_R}(t)=-H_R(t^{-1})+t^{-3}
+\]
+を与える。一方、上の局所コホモロジーを用いて
+$\mathcal P_0$ 上の自由分解の双対の Euler 式を取っても同じ恒等式を得る。
+従って Hilbert 相反式はこの消失定理の独立な整合性を与えるが、
+その証明や全次数への有限帰着の入力には用いていない。
+\end{remark}
 
 \begin{corollary}\label{odd:effective-module-bound}
 $M$ の23零錐式上の加群生成重さは135以下、最初の $\mathcal P$-線形関係の重さは165以下である。

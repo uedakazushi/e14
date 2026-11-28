@@ -1,5 +1,5 @@
 % !TeX root = ../e14.tex
-% 2026-11-29 / v1.0
+% 現行稿 2026-11-29 / v0.39
 \section{境界のLuna sliceと収縮fiberの冪零方向}
 \label{csl:section}
 
@@ -184,6 +184,54 @@ $A$ の重さ1なので、表示した等式を得る。
 特殊な $j$ 値の点で標準因子のある正の倍数がCartierなら、その近傍でもCartierであり、
 既に調べた一般の境界点と矛盾する。
 \end{proof}
+
+\begin{remark}[鏡の比27・57と標準類13・28]
+\label{canonmodel:mirror-canonical-ratios}
+系\ref{csl:canonical}の二つの係数は、
+定理\ref{bdry:qcartier-ratio}と命題\ref{bdry:e7-nonqfactorial}の鏡の比からも得られる。
+実際、直交modular varietyの内部では、Hodge $\mathbb Q$-line bundleの類を
+$\lambda$、被約分岐因子を $B$ とすると
+\[
+ K\sim_{\mathbb Q} n\lambda-\tfrac12 B
+\]
+である。これは反射による分岐指数が2であることから得られる公式であり、
+\cite[arXiv version, p.~4, Equation~(2)]{GritsenkoHulek2014Uniruled}
+のtoroidalな公式を内部へ制限したものでもある。
+Baily--Borel境界の余次元は少なくとも二なので、
+標準Weil類の等式として $\overline M_j$ 上へ一意に延長できる。
+
+本件の分岐因子は $M_6$ 上で $D_2+D_6$、
+$M_7$ 上で $D_{7,1}+M_8$ であり、各成分の一般分岐指数は2である。
+後者については、$Q_7$ の判別群が $\mathbb Z/2\mathbb Z$、その非零元の二次形式が
+$-1/2\pmod{2\mathbb Z}$ であることを用いる。
+primitiveな反射ベクトルの平方を $-2a$、divisibilityを $d$ とすると、
+$d\mid2$ かつ $a\mid d$ である。
+$a=2$ なら $d=2$ だが、そのとき $v/2$ の平方 $-1$ は上の判別形式に矛盾する。
+従って平方は $-2$ で、divisibilityは $1$ または $2$ の二種類である。
+これらの像は命題\ref{var:divisor-restriction}の $D_{7,1}$ と $M_8$ であり、
+射影的な余次元一固定集合が反射から来るという
+\cite[Proposition~1.2]{GritsenkoHulek2014Uniruled}の判定を適用できる。
+従って一般一次元境界点の局所因子類群に $\mathbb Q$ をテンソルした空間で、
+Hodge類は零となり、
+\[
+\begin{split}
+ [K_{\overline M_6}]
+ &=-\tfrac12([\overline D_2]+[\overline D_6])
+   =\tfrac{27-1}{2}[\overline D_6]
+   =13[\overline M_7],\\
+ [K_{\overline M_7}]
+ &=-\tfrac12([\overline D_{7,1}]+[\overline M_8])
+   =\tfrac{57-1}{2}[\overline M_8]
+   =28[\overline M_8].
+\end{split}
+\]
+ここでそれぞれ
+$[\overline D_2]+27[\overline D_6]=0$ と
+$[\overline D_{7,1}]+57[\overline M_8]=0$ を用いた。
+これはcuspでの鏡のRiemann形式の計算とLuna sliceの標準類計算との一致であり、
+Hodge類を消した最後の二等式を大域的な線形同値と解釈するものではない。
+\end{remark}
+
 
 \begin{remark}[Hodge stackの境界で失われるCartier性]\label{csl:stack-boundary}
 ここで扱うのは、incidence環の全次数を保持したstacky Projの閉部分である。

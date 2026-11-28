@@ -1,6 +1,6 @@
 # 計算・証明書の再現案内
 
-2026-11-29 / v1.4
+2026-11-29 / v1.5
 
 本稿の計算は、保存入力の整合性、有限範囲の整数・有理数計算、数学的な停止上界の三層からなる。以下のコマンドはすべて **リポジトリ直下** で実行する。`scripts/` へ移動する必要はない。
 
@@ -107,6 +107,8 @@ python scripts/source_determinants.py --catalog
 python scripts/source_determinants.py --block 4 4 --output build/checks/source-weight28.json
 python scripts/determinant_generators.py --catalog
 ```
+
+`verify_odd_bounds.py` はPython標準ライブラリのみで26半直線・30符号型・16Weyl型・五つのLaurent単項式を全列挙し、BWB四場合とQ=Gの場合のi≤2、既存の有効次数上界を検査する。2026-11-29のv0.39でPASSを確認した。外部spectral sequenceと非半単純B加群の論証は主稿の `odd:small-deficiency-support` に置き、コードが証明したとはしない。独立の一時実装でも同じ有限算術を点検し、恒久的にはこの一つの検算器へ統合した。
 
 `verify_borcherds.py` は E8 根の射影、障害形式の係数、重複度比1:27、重さ168などを整数計算する。`verify_hilbert.py` は重さ40までを検算する。局所コホモロジーや Buchsbaum 性の一般論とその適用の証明は主稿を参照する。
 

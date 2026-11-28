@@ -1,5 +1,5 @@
 % !TeX root = ../e14.tex
-% 2026-11-27 / v0.23
+% 2026-11-29 / v0.39
 \section{標準加群と determinant 二次被覆}\label{can:section}
 本節では $A=R^{\mathrm{ev}}$ と置き，標準加群を
 Hilbert 級数だけでなく加群として決定する．
@@ -698,3 +698,145 @@ $r\mid12$ となり矛盾する。よって
 $r\mid12$ で残る $r=1,3$ も既に示した非CM性からGorensteinではなく、
 必要十分条件が従う。
 \end{proof}
+
+\subsection{Hodge線束のコホモロジーとしての欠損}
+\label{can:hodge-cohomology-section}
+
+局所コホモロジーの欠損を、射影化した空間上のコホモロジーとして記述する。
+ここではmodular interiorだけでなく、頂点を除いた錐の全体を射影化する。
+次数を付け替えるVeronese操作は行わず、$\mathcal O(k)$ は元のHodge重さを表す。
+
+\begin{lemma}[stacky Projと次数付き局所コホモロジー]
+\label{can:stacky-proj-cohomology}
+$S=\bigoplus_{k\ge0}S_k$ を $S_0=\C$ である有限生成次数付き代数とし、
+$\mathfrak n=S_{>0}$、
+$V_S=\Spec S\setminus V(\mathfrak n)$、
+$\mathscr P(S)=[V_S/\Gm]$ と置く。
+次数シフト $S(k)_j=S_{k+j}$ に対応する可逆層を $\mathcal O_{\mathscr P(S)}(k)$ とする。
+任意の整数 $k$ と $i\ge1$ に対し、自然な同型
+\begin{equation}\label{eq:can-proj-local-cohomology}
+ H^i(\mathscr P(S),\mathcal O(k))
+ \simeq H^i(V_S,\mathcal O_{V_S})_k
+ \simeq H^{i+1}_{\mathfrak n}(S)_k
+\end{equation}
+が成り立つ。
+粗空間射 $p_S:\mathscr P(S)\to\Proj S$ に対しては
+\[
+ (p_S)_*\mathcal O(k)=\widetilde{S(k)},\qquad
+ R^j(p_S)_*\mathcal O(k)=0\quad(j>0)
+\]
+であり、式\eqref{eq:can-proj-local-cohomology}の左辺は
+$H^i(\Proj S,\widetilde{S(k)})$ とも同型である。
+$\widetilde{S(k)}$ が可逆層であることは仮定しない。
+\end{lemma}
+\begin{proof}
+正次数の斉次生成元 $f_1,\ldots,f_t$ を取る。
+$D(f_a)$ は $V_S$ の $\Gm$ 不変affine被覆であり、有限交叉もaffineである。
+$\Gm$ の不変式関手、すなわち所定の次数成分を取る関手は完全なので、
+商stack上の $\mathcal O(k)$ のコホモロジーは、この被覆の
+\v{C}ech複体の次数 $k$ の部分で計算できる。
+これが最初の同型を与える。
+この複体の先頭に $S$ を加えた拡大\v{C}ech複体は
+$R\Gamma_{\mathfrak n}(S)$ を計算する
+\cite[Tag 0952, Lemma 47.9.1]{StacksProject}。
+従って $i\ge1$ ではコホモロジー次数が一つずれ、第二の同型を得る。
+
+$D_+(f_a)\subset\Proj S$ の逆像は $[\Spec S_{f_a}/\Gm]$ であり、
+その上の切断は $(S_{f_a})_k$ である。
+これらは $\widetilde{S(k)}$ の定義と一致する。
+また同じ不変式関手の完全性により、このaffine開上で高次順像は消える。
+貼り合わせとLerayのスペクトル系列から粗空間上の主張も従う。
+一般の次数付き加群 $L$ については $\widetilde{L(k)}$ と
+$\widetilde L\otimes\mathcal O_{\Proj S}(k)$ を
+自由に同一視してはいけない
+\cite[Tag 0BXE, Lemma 30.15.2]{StacksProject}。
+\end{proof}
+
+\begin{proposition}[欠損のHodge次数と\v{C}ech代表元]
+\label{can:hodge-deficiency}
+$\mathscr P_6=\mathscr P(R)$、$\mathscr P_{\det}=\mathscr P(\mathcal A)$ と置く。
+これらは12次元の正規なproper Cohen--Macaulay Deligne--Mumford stackである。
+任意の整数 $k$ と $1\le i\le11$ に対し
+\begin{align}
+ H^i(\mathscr P_6,\mathcal O(k))
+ &\simeq
+ \begin{cases}\C&(i,k)=(1,3),\\0&\text{それ以外},\end{cases}
+ \label{eq:can-hodge-deficiency-R}\\
+ H^i(\mathscr P_{\det},\mathcal O(k))
+ &\simeq
+ \begin{cases}\C&(i,k)=(1,3),(11,9),\\0&\text{それ以外}\end{cases}
+ \label{eq:can-hodge-deficiency-det}
+\end{align}
+である。粗空間についても、$\mathcal O(k)$ をそれぞれ
+$\widetilde{R(k)}$、$\widetilde{\mathcal A(k)}$ に置き換えた同じ式が成り立つ。
+$H^1(\mathscr P_6,\mathcal O(3))$ の生成類は、
+定理\ref{can:depth}の主束上へ引き戻したときの\v{C}ech類 $c/(uv)$ で特徴付けられる。
+\end{proposition}
+\begin{proof}
+式\eqref{eq:can-hodge-deficiency-R}、\eqref{eq:can-hodge-deficiency-det}は、
+補題\ref{can:stacky-proj-cohomology}を
+定理\ref{odd:full-local-cohomology}と定理\ref{can:det-cover}に適用したものである。
+有限生成の正次数代数のstacky Projは、斉次生成元を座標とする
+weighted projective stackの閉部分stackである。
+従ってproperであり、標数零では安定化群は有限の対角化可能群なのでDeligne--Mumfordかつtameである。
+正規性は錐の正規性から従う。
+
+Cohen--Macaulay性も確認する。
+$S=R$ または $\mathcal A$ とし、斉次全射 $P\twoheadrightarrow S$ を与える
+重み付き多項式環を取る。$\dim P=N$ とすると、次数付き局所双対性により
+$\operatorname{Ext}^{N-i}_P(S,\omega_P)$ は $i<13$ では有限長である。
+$i>13$ の対応するExtは零である。
+従って頂点を除いて双対化複体は単一のコホモロジー次数に集中し、
+$V_S$ はCohen--Macaulayである。$V_S\to\mathscr P(S)$ は滑らかな全射なので、
+この性質は商stackへ降下する。
+
+最後に定理\ref{can:depth}の $U\subset\Spec R\setminus\{0\}$ を使う。
+同定理の台の合成のスペクトル系列から得る同型
+$H^2_{R_+}(R)\to H^2_{\Spec R\setminus U}(R)$ は、
+補集合のコホモロジーの言葉では
+$H^1(\Spec R\setminus\{0\},\mathcal O)\to H^1(U,\mathcal O_U)$
+という制限写像である。
+その重さ3の成分を取り、主束 $E\to U$ に引き戻すと、
+同定理で計算した $c/(uv)$ が得られる。
+$u,v$ 自体を $\Proj R$ 上の座標とする主張ではなく、
+この降下と制限を通したコホモロジー類の記述である。
+\end{proof}
+
+\begin{corollary}[二つの欠損のSerre双対性]
+\label{can:hodge-serre-duality}
+$\mathscr P_{\det}$ はGorensteinであり、
+\[
+ \omega_{\mathscr P_{\det}}\simeq\mathcal O_{\mathscr P_{\det}}(12).
+\]
+従ってcup積とtraceは完全なpairing
+\[
+ H^1(\mathscr P_{\det},\mathcal O(3))\otimes
+ H^{11}(\mathscr P_{\det},\mathcal O(9))
+ \longrightarrow H^{12}(\mathscr P_{\det},\mathcal O(12))
+ \xrightarrow{\operatorname{tr}}\C
+\]
+を与える。
+\end{corollary}
+\begin{proof}
+定理\ref{can:det-cover}によって
+$\omega_{\mathcal A}\simeq\mathcal A(12)$ である。
+頂点を除いた錐は直前の命題によりCohen--Macaulayなので、Gorensteinでもある。
+$\Gm$-torsorであるatlasの相対標準線束は、
+$\Gm$ の随伴指標が自明であるため次数0で自明である。
+従って次数付き標準加群の制限を降下すると、
+$\omega_{\mathscr P_{\det}}\simeq\mathcal O(12)$ を得る。
+これは正則部分上の最高次微分形式をEulerベクトル場で縮約して得る同型を、
+正規性により反射的に延長しても確認できる。
+proper tame Cohen--Macaulay stackに対するSerre双対性
+\cite[Proposition 3]{Levchenko2022Serre}
+を可逆層 $\mathcal O(3)$ に適用すれば、表示した完全pairingが得られる。
+標準次数12は、二つの非零な欠損次数 $3+9$ と一致する。
+\end{proof}
+
+これらの射影的な記述は、既に決定した局所コホモロジーの幾何的な帰結である。
+一般のstacky Projに対する比較やSerre双対性自体の新規性は主張しない。
+特に錐の非Cohen--Macaulay性と、射影stackの局所Cohen--Macaulay性は両立する。
+また粗空間の同型 $\Proj R\simeq\Proj R^{(r)}$ は、
+Hodge次数を保ったstackの同型を意味しない。
+Veronese環の欠損の消失は、上のコホモロジーのうち
+$r$ の倍数の次数だけを取ることで理解できる。

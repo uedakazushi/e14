@@ -1,0 +1,298 @@
+% !TeX root = ../e14.tex
+% 現行稿 2026-11-29 / v0.39。B公表単位の序論。本文は統合稿で共有。
+\subsection{二つのコンパクト化と先行研究}
+同じ周期空間に付随する模型を比較する際には、粗空間の双有理写像と、
+Hodge線束に対する安定化群の作用を同時に扱う必要がある。
+$P_j=U\perp E_j(-1)$ の周期領域とstable直交群を $\D_j,\Gamma_j$、
+その粗商を $M_j$、Baily--Borelコンパクト化を $\overline M_j$ と書く。
+解析的周期orbifoldを $\mathscr X_j=[\D_j/\Gamma_j]$、
+保型形式環のstacky Projを内部へ制限したものを $\mathscr Y_j$ とする。
+$j=6$ では前の記法と一致する。
+
+Looijenga \cite[Section~10, Corollary~10.1]{Looijenga2003Arrangements}
+の三角特異点の変形に関する結果により、$H_6$ に沿う極を許す有理型保型形式環は
+\[
+ T=\C[t_1,t_4,t_6,t_7,t_9,t_{10},t_{12},t_{13},t_{15},
+       t_{16},t_{18},t_{21},t_{24}],\qquad\deg t_w=w
+\]
+となる。その粗Projを $W_{14}$ とする。
+この多項式性と、Baily--Borel模型からsemitoric変更及びarrangement blowupを経る
+抽象的な比較は既知である
+\cite[Theorem~7.4 and Corollary~7.5]{Looijenga2003Arrangements}。
+本稿では、これらを係数座標、正規化グラフ、及び慣性の作用と結び付ける。
+逆周期写像の被約基底曲線を $C\cong\mathbb P(1,3)$、
+その粗空間を $|C|\cong\mathbb P^1$、$[t_1]$ に対応する点を $p$ と書く。
+
+内部の粗空間の包含 $M_8\subset M_7\subset M_6$ は既知である。
+Laza--O'Grady
+\cite[Propositions~1.6.3 and~1.5.3]{LazaOGrady2019Birational}
+は、それぞれの像をunigonal Heegner divisorと同定している。
+同論文の $Q_6$ の群は本稿と同じstable群であり、
+$Q_7,Q_8$ に用いられる全直交群はstable群に等しい。
+これらの内部の粗同型を出発点として、orbifold、Hodge線束に付随する
+相対coarse stack、及びBB閉包での射を区別して調べる。
+
+三つの格子はquartic K3曲面のHKLプログラムにも現れる。
+Laza--O'Grady \cite[Proposition~6.7 and Sections~6.3--6.5]{LazaOGrady2018GIT}
+は、$E_{14},E_{13},E_{12}$ 特異点の変形から生じるK3 tailを、
+それぞれ $T_{3,3,4}\cong P_6$、$T_{2,4,5}\cong P_7$、
+$T_{2,3,7}\cong P_8$ 偏極の周期空間と結び付けた。
+quartic K3曲面のHKL予測はAscher--DeVleming--Liu
+\cite[Theorems~1.1--1.2 and Corollary~1.3]{AscherDeVlemingLiu2023Quartic}
+により解決されている。その記法では本稿の三つの内部の粗空間は
+$Z^7,Z^8,Z^9$ で、対応する壁は $a=1/6,1/7,1/9$ である。
+$W_{14}$ は十二次元の負重み変形の射影化であり、
+quartic GITの六次元の $E_{14}$ locus $W_6$ とは区別する。
+本稿の二段階変更をambient HKLから同定するには、横断slice、有限群、
+weighted Rees algebra及びBB境界への延長を比較する必要がある。
+既知の例外因子の重みの一致だけから、全域の射の同一性は推論しない。
+
+\subsection{双有理グラフと二種類の例外因子}
+\begin{theorem}[グラフ・例外因子・射影的な解消射]
+\label{intro:global-graph}
+自然な双有理対応の不定集合は
+\[
+ \operatorname{Indet}(\overline M_6\dashrightarrow W_{14})
+   =\overline M_8,\qquad
+ \operatorname{Indet}(W_{14}\dashrightarrow\overline M_6)=|C|
+\]
+である。内部 $M_6$ 上の正規化グラフは、Cartier flag
+$\mathscr Y_8\subset\mathscr Y_7\subset\mathscr Y_6$ の法線重み $(2,3)$ の
+intrinsic filtrationによる変更の粗空間である。
+これは特殊な $E_8$ 周期点も全て含む。
+
+全射影グラフの正規化を $\overline B$ とすると、その中に閉因子
+\[
+ \overline D_7\cong\overline M_7,\qquad
+ \overline E\cong\overline M_8\times|C|
+\]
+があり、$W_{14}$ への射は前者を $p$ に送り、後者では第二射影となる。
+その被約交叉は $\overline M_8\times\{p\}$ である。
+全グラフの $|C|$ 上の被約fiberは、$p$ では $\overline M_7$、
+それ以外では $\overline M_8$ となる。
+
+$W_{14}$ の点 $p$ を重み
+$(1,3,4,5,6,7,8,9,10,11,13,15)$ で変更し、次に $|C|$ のstrict transformを
+法線重み $(2,5,6,8,9,11,12,14,15,18,21)$ で変更した
+正規射影多様体を $W_2$ とする。
+自然な逆周期写像は射 $\mu:W_2\to\overline M_6$ に延長し、
+projective small birational射 $h:W_2\to\overline B$ を与える。
+第二例外因子は $\overline E$ へ同型に写るが、$h$ 自体は同型ではない。
+$W_2$ は $\Q$-factorialであり、$h$ は $\overline B$ の $\Q$-factorializationとなる。
+$h$ の例外集合は、第一例外因子内の正規曲面
+\[
+ S_7\cong\operatorname{Nor}\operatorname{Bl}_{(r^3,b^2)}
+            \mathbb P(1,2,3)
+\]
+である。これは共通のBB境界の各点へ被約fiber $\mathbb P^1$ を収縮する。
+一般の収縮曲線 $F$ に対して $K_{W_2}\cdot F=29$ であり、
+$\overline B$ 自体は $\Q$-Gorensteinでない。
+さらに $K_{W_2}$ は $h$-ampleで、反射的標準環は有限生成であり、
+\[
+ W_2\cong\operatorname{Proj}_{\overline B}
+          \bigoplus_{m\ge0}\omega_{\overline B}^{[m]}.
+\]
+従って $W_2$ は、正規な $\Q$-Gorenstein多様体から $\overline B$ への
+projective small birational射で標準因子が相対ampleとなる模型の中で一意である。
+\end{theorem}
+証明は定理\ref{e8global:interior-graph}、
+系\ref{e8global:interior-fibers}と
+定理\ref{e8global:compactified-divisors}にある。
+二段階変更の構成と射の延長は定理\ref{curve:global-candidate}と
+定理\ref{e8global:projective-resolution}、非同型性は
+命題\ref{bdry:two-step-obstruction}による。
+第二例外因子全体の同型は系\ref{e8global:second-exceptional-isomorphism}に示す。
+全被約fiberとsmall性は系\ref{e8global:global-reduced-fibers}、
+\ref{e8global:qfactorialization}にある。
+正次数の純二重次数不変式 $F$ に対する
+$D(LF)=(3a+4b)F$ が一様なsliceを与える。
+最後の二因子の境界までの同定は、有限正規化と像の正規性を用いる。
+scheme fiberは一般には非被約であり、
+第\ref{curve:section}節で一般点と端点の厚みを具体的に計算する。
+二段階変更から全グラフへの射の存在と、境界でさらに必要な収縮を区別する。
+例外曲面の同定と標準因子の計算は第\ref{e7bd:section}節で与える。
+
+
+相対ample性は一般の収縮曲線だけでなく、全ての $j$ についての次数
+$29,29/3,29/2$ の計算から従う。
+内在的なProj表示と一意性は系\ref{canonmodel:graph-canonical-proj}で証明する。
+small射と相対ampleな $\Q$-Cartier因子からの一般的な回復原理を、
+この具体的な二段階変更へ適用したものであり、$W_2$ のcanonical singularityは主張しない。
+
+Looijengaの既知の有理型保型形式環は本稿の多項式環 $T$ と一致し、
+その重さは
+\[
+ 1,4,6,7,9,10,12,13,15,16,18,21,24
+\]
+である。
+定理\ref{loo:weighted-blowup}では、$t_1\ne0$ chartの原点における
+重さ $(2,6,8,10,12,14,16,18,20,22,26,30)$ のstacky weighted blowupの開部分が、
+$E_7$ 因子の一般点を含む $\mathscr P(R)$ の開集合と同型であることを証明する。
+命題\ref{loo:base-curve-exact}では、Hilbert--Mumford判定により
+この線形系の被約基底集合が正確に $C\cong\mathbb P(1,3)$ となることを示す。
+第\ref{e8bir:section}節では、$E_8$ の係数近傍で
+重さ $(2,3)$ のstacky weighted blowupから有理型模型への射を構成する。
+例外方向の射は $[a:g]\mapsto[a:g^2/8]$ であり、粗空間では同型となる。
+第\ref{e8global:section}節では正次数不変式によるplinth coverを使って
+全ての最小 $E_8$ 点を覆い、粗空間への射を内部全体で貼り合わせる。
+stackを標的とする射の全慣性と境界上の追加の変更は区別する。
+これらの座標的記述と既存のarrangement模型との比較を、定理ごとに区別する。
+
+\subsection{境界fiberと局所商}
+共通のBB境界を $\mathcal C_{\mathrm{BB}}\cong\mathbb P^1_j$ と書き、
+$\pi:\overline B\to\overline M_6$ を第一射影とする。
+$\mathcal C_{\mathrm{BB}}$ と有理型模型の基底曲線 $|C|$ は異なる曲線である。
+\begin{theorem}[全cuspの被約fiberの正規化]
+\label{intro:boundary-fibers}
+$Z=(\pi^{-1}\mathcal C_{\mathrm{BB}})_{\mathrm{red}}$ は既約で、その正規化は
+\[
+ J=\operatorname{Nor}\operatorname{Bl}_{(a^3,b^2)}
+       \mathbb P(1,3,4,6)
+\]
+である。各 $j$ に対して $(\pi^{-1}(j))_{\mathrm{red}}$ は既約曲面であり、
+その正規化は次の通りである。
+\[
+\begin{array}{c|c}
+ j & \text{被約fiberの正規化}\\\hline
+ j\notin\{0,1728\}\ (j=\infty\text{を含む}) & \mathbb P(1,2,3)\\
+ j=0 & \mathbb P(1,3,6)\cong\mathbb P(1,1,2)\\
+ j=1728 & \mathbb P(1,3,4)
+\end{array}
+\]
+射 $J\to\mathbb P^1_j$ のfiberは、$j=0$ で重複度3、
+$j=1728$ で重複度2を持ち、それ以外では被約である。
+これは正規化された境界三次元多様体についてのscheme構造であり、
+ambientな $\pi$ のscheme fiberの完全な記述ではない。
+\end{theorem}
+証明は第\ref{cusp:section}節にある。
+第\ref{csl:section}節では、Lunaのslice定理により、
+負の重み $(1,2,2,3,3,4,4,5,6)$ とそれぞれ三・二・一個の正の方向を持つ
+トーラス商と残余有限群の商として $E_6,E_7,E_8$ の境界局所環を求める。
+特に $\overline M_6,\overline M_7$ は境界で $\Q$-Gorensteinでない。
+$\Delta_7\to\overline M_7$ の $j=0$ 上のfiberは、その一般点で
+\[
+ K[z,y]/(z^3,zy,y^2)
+\]
+を、一般点の剰余体の有限分離拡大 $K$ の後にArtin局所環として持ち、長さは4である。
+曲面 $S_7$ への制限で見える重複度3だけでは、この余分な冪零方向を検出できない。
+さらに $h$ のfiberも、各 $j$ において制限射 $\Delta_7\to\overline M_7$ の
+対応するfiberと一般点で同じArtin環を持つ
+（系\ref{csl:h-generic-fiber}）。
+
+
+一般の一次元境界点の局所因子類群では、反射分岐の公式
+$K=n\lambda-\frac12B$ と $1:27,1:57$ の鏡の関係から、
+\[
+ [K_{\overline M_6}]=13[\overline M_7],\qquad
+ [K_{\overline M_7}]=28[\overline M_8]
+\]
+を得る。これは鏡のRiemann形式とLuna sliceの二つの計算の整合性を説明する
+（注意\ref{canonmodel:mirror-canonical-ratios}）。ここでの等式は局所因子類群におけるものである。
+
+\subsection{周期stackと粗空間の\texorpdfstring{$E_7,E_8$}{E7,E8}層}
+周期orbifoldを $\mathscr X_6=[\D/\Gamma]$ と書き、
+自明指標環のstacky ProjをBaily--Borel内部へ制限したものを $\mathscr Y_6$ とする。
+この二つは同一のstackではない。
+\begin{theorem}[周期stack、Hodge線束、格子の増大]
+\label{intro:modular-stacks}
+$\mathscr X_6$ は滑らかなseparated代数的Deligne--Mumford stackの解析化である。
+自然な射 $q:\mathscr X_6\to\mathscr Y_6$ は、各点の安定化群のうち
+Hodge線束に自明に作用する部分を除くrelative coarse space morphismである。
+$H_2$ の一般点の $\mu_2$ は除かれ、$H_6$ の一般点の $\mu_2$ は保たれる。
+
+$P_j=U\perp E_j(-1)$ の周期stackを $\mathscr X_j$ とすると、
+$H_6$ の被約像の正規化は $\mathscr X_7$ であり、
+その被約特異部分は滑らかな閉部分stack
+$\mathscr Z_8\simeq\mathscr X_8\times BS_3$ である。
+一方、Hodge線束によるrelative coarse spaceを取った後には
+\[
+ \mathscr Y_8\lhook\joinrel\longrightarrow
+ \mathscr Y_7\lhook\joinrel\longrightarrow\mathscr Y_6
+\]
+はそれぞれCartier因子の閉埋め込みとなり、合成は余次元二のregular immersionである。
+全ての主張はmodular interiorに関するものである。
+\end{theorem}
+代数化は既知のBaily--Borel理論と有限levelによる商から従う。
+保型形式環との比較は命題\ref{stk:relative-coarse}、
+根stackとcanonical stackによる再構成は系\ref{stk:reconstruction}に記す。
+格子の増大の群論と閉部分stackの証明は、
+定理\ref{stk:e-strata-theorem}と命題\ref{stk:enhancement-closed}にある。
+特に $E_8$ の一般点の法線では $S_3\times\mu_2$ が作用し、
+Hodge線束のkernelである $S_3$ の商の座標は次数2,3の $u,v$ となる。
+$H_2$ の像は $4u^3+27v^2=0$、$H_6$ の像は $v=0$ である。
+
+\paragraph{粗空間とBaily--Borel閉包.}
+二つのstackは共通の粗空間 $M_j=\Gamma_j\backslash\D_j$ を持つ。
+$\overline M_j=\Proj A(\Gamma_j)$ をそのBaily--Borelコンパクト化とする。
+\begin{theorem}[粗空間の閉埋め込みと局所的な障害]
+\label{intro:coarse-varieties}
+自然な周期包含は、通常の射影代数多様体の閉埋め込み
+\[
+ \overline M_8\lhook\joinrel\longrightarrow
+ \overline M_7\lhook\joinrel\longrightarrow\overline M_6
+\]
+を与える。三つの射影多様体は有理で、有理特異点を持つ。
+内部ではいずれも $\Q$-factorialである。
+被約Baily--Borel境界は三者で共通の一本の $\mathbb P^1$ である。
+一方、$\overline M_6$ と $\overline M_7$ はその一般境界点で
+$\Q$-factorialではない。$\overline M_6$ で
+$a\overline D_2+b\overline D_6$ がこの場所で $\Q$-Cartierとなることは
+$b=27a$ と同値である。
+$\overline M_7$ では、divisibility~1の根の鏡の閉包 $\overline D_{7,1}$ に対し、
+$a\overline D_{7,1}+b\overline M_8$ の対応する条件は $b=57a$ である。
+
+一般の $E_8$ 点の横断的な粗座標 $(u,w)$ では、
+短根鏡の像 $D_2$、長根鏡の像 $D_6=M_7$、$M_8$ は
+\[
+ D_2:(4u^3+27w=0),\qquad D_6:(w=0),\qquad M_8:(u=w=0)
+\]
+となる。従って二つの因子の接触重複度は三である。
+一方、内部には二つの因子のCartier指数がともに二となり、
+$M_8\subset M_6$ の余次元二idealの最小生成元数が十三となる点が実在する。
+従ってstack上のCartier性とregular immersionは、粗空間では全域に成り立たない。
+\end{theorem}
+境界までの閉埋め込みは、還元群によるincidence表示の正規性と
+Baily--Borelの有限延長を組み合わせた定理\ref{coarse:bb-closed}による。
+有理特異点は同表示へのBoutotの定理の適用
+（系\ref{var:rational-singularities}）、実在する反例は
+整数等長変換 $J^2=-1$ を使った命題\ref{var:mu4-counterexample}である。
+全重さで保型形式の制限が全射となるとは限らないが、
+十分高い共通Veroneseでは全射となる（系\ref{coarse:restriction-eventual}）。
+境界の $\Q$-Cartier判定はLooijengaの一般定理を用い、
+$E_8\perp A_2$ の根のRiemann形式を計算する
+定理\ref{bdry:qcartier-ratio}による。
+
+\subsection{stackと境界の比較に用いる既知結果}
+modular stackの代数化はBaily--Borel \cite{BailyBorel1966}と
+automorphic bundleの代数性 \cite{Milne1990Canonical}の既知の帰結である。
+Hodge線束が見ている巡回安定化群とweighted projective stackの関係は
+Abramovich--Hassett \cite{AbramovichHassett2011}の枠組みに属し、
+rootとcanonical stackからの再構成にはGeraschenko--Satriano
+\cite[Theorem 1]{GeraschenkoSatriano2017}を適用する。
+Hashimoto--Ueda \cite[Theorem 1.1]{MR4356167}のorbifold比較は余次元一での同型であり、
+root stackだけでは鏡の交点の全慣性を回復しないという同論文の留保を保持する。
+Looijenga \cite[Section 10]{Looijenga2003Arrangements}の多項式環は
+$E_6$ の場合には $H_6$ に極を許す環であり、本稿の全正則環とは異なる。
+本稿ではその既知の環を係数sliceと同定し、局所weighted blowupを
+十二個の座標恒等式で記述する。多項式性自体を新しい結果とは主張しない。
+粗空間の境界への有限延長はYu--Zheng
+\cite[Proposition~A.6]{YuZheng2020}を用いるが、像が既に正規であることは
+本稿の還元群による係数表示から証明する。
+有理特異点の保存はBoutot \cite{Boutot1987}の既知の定理であり、
+本稿で用いるgood quotientへの適用は
+Greb \cite[Theorem~4.3]{Greb2011}の一次資料でも確認できる。
+Looijenga \cite[Proposition~3.4]{Looijenga2003Arrangements}は、
+一次元cuspでの鏡のRiemann形式による $\Q$-Cartier判定を与える。
+本稿ではその一般判定に $E_8\perp A_2$ の短根・長根、
+$E_8\perp A_1$ の根と2-torsion translateを代入し、
+係数比27・57と非 $\Q$-factorial性を計算する。
+境界の局所環にはLuna \cite[III, Section~1, pp.~97--98]{Luna1973}のslice定理を用いる。
+閉軌道であることを係数不変式と軌道の正規形から確認し、
+接表現と有限安定化群は本稿で計算する。
+Cartier指数二の周期点、二因子の三次接触、基底曲線の完全な決定、
+全内部の正規化グラフ、二段階変更による射影的な解消射、
+例外曲面の収縮、特殊なcusp fiberと境界三次元多様体は、
+本件の格子と係数に対する具体的な論証として述べる。
+これらの具体的結論の先行性は引き続き確認を要する。
+
+

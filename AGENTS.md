@@ -1,22 +1,22 @@
 # e14 の研究・編集指示
 
-2026-11-29 / v1.7
+2026-11-29 / v1.8
 
 ## 入口と目標
 
 最初に `00_research_plan.md`、`README.md`、必要な `notes/research_notes.md` を読む。
 対象は `P=U⊕E6(-1)` 偏極K3曲面、直交補格子は `Q=2U⊕E8(-1)⊕A2(-1)`。
-主目標は保型形式環の構造・Borcherds判別式と、周期orbifold・stacky Proj・Looijenga模型の比較を、公表価値の高い正確な定理として完成することである。現在は新規性と核心証明の監査を最優先とし、欠損の幾何的説明・W2の内在的特徴付け・境界の正規性を限定して進める。全最小E8点の内部比較、二段階変更W2とhの全例外集合S7、全cusp fiberの被約台の正規化は現行稿で証明している。
+主目標は保型形式環の構造・Borcherds判別式と、周期orbifold・stacky Proj・Looijenga模型の比較を、公表価値の高い正確な定理として完成することである。現在は新規性と核心証明の監査を最優先とし、欠損のHodge cohomology・W2の反射的標準環による内在的特徴付けを統合済み。残る周期・境界の依存、新規性、境界の正規性を限定して進める。全最小E8点の内部比較、二段階変更W2とhの全例外集合S7、全cusp fiberの被約台の正規化は現行稿で証明している。
 主原稿は本文を持つ `papers/e14.tex`。節は `papers/sections/`、文献は `papers/references.bib`。
 原稿の構成は `papers/README.md`、計算・証明書の復元と検算は `scripts/README.md` を参照する。
 
 ## 公表計画の運用
 
-- A＝保型形式環・局所コホモロジー・判別形式、B＝modular stacks・コンパクト化の二本を基本とする。現行v0.38は統合稿で、物理的な分割は未実施。分割時はAを `papers/e14.tex`、Bを `papers/e14-compactifications.tex` とし、証明・input・root・文献・案内を整合させる。
+- A＝保型形式環・局所コホモロジー・判別形式、B＝modular stacks・コンパクト化の二本を基本とする。現行v0.39は統合稿で、序論だけ二つのsourceに整理済み。独立した二論文への本文分割は未実施。分割時はAを `papers/e14.tex`、Bを `papers/e14-compactifications.tex` とし、証明・input・root・文献・案内を整合させる。
 - 既存の有効な証明と数学的に価値ある補論は保持し、本文・査読対象の補論・再現資産の役割を分ける。頁数のために証明を削らず、同じ本文を複製しない。
 - 非多項式性、反射形式のquasi-pullback、stackの代数化、有理型環の多項式性は既知の入力と具体的成果を区別する。Looijenga、Laza–O'Grady、Ascher–DeVleming–Liuとの対象・群・次数・射の比較を行い、quartic K3のHKL予測が既に解決されていることを踏まえる。
-- `odd:small-deficiency-support` の次数追跡、周期比較、全境界での射の延長を優先監査する。新しい全scheme fiber、全最小関係表、Fourier絶対規格化の完了を、既存主定理の公表の一律の条件にしない。
-- 計画上の相対Projによる特徴付け、Hodge cohomologyの説明、E7比較を、証明・仮定確認前に確定した新定理へ昇格させない。分割・数学的再検証・計算再実行・公表承認は別々に報告する。
+- `odd:small-deficiency-support` はBWB次数を保持してi≤2へ強化し、核心定理からHilbert相反・23零錐式への依存を除いた。原典・独立点検・小さい整数検算の範囲を保持し、残る周期比較・全境界の射の延長を優先監査する。新しい全scheme fiber、全最小関係表、Fourier絶対規格化の完了を、既存主定理の公表の一律の条件にしない。
+- 相対Projによる特徴付け、Hodge cohomologyとSerre双対性、鏡比と標準類の関係はv0.39に証明付きで統合した。一般原理の既知性、具体的適用、新規性の未確認を区別する。未着手のE7全環・欠損比較を確定結果にしない。分割・数学的再検証・計算再実行・公表承認は別々に報告する。
 
 ## 正確性と共同原稿
 
@@ -24,7 +24,7 @@
 - 原稿に記載された Kenji Hashimoto、Kazushi Ueda の著者表示を保持する。編集・保存から共著者の公表承認を推定しない。
 - 正定値根格子の符号、領域の連結成分を保つ群、stable/full、det character、粗空間とHodge lineを区別する。
 - `H2` はprimitive norm -2、`H6` はprimitive norm -6 かつ divisibility 3 の鏡。全てのnorm -6ベクトルを一括しない。
-- 周期stack Xj、Hodge線束による相対coarse stack Yj、粗空間、コンパクト化を区別する。frameはdual frame `(λ∨)×` を用いる。粗空間のBB閉埋め込みはincidence商の正規性から別に証明済み。interiorのstack閉埋め込みをboundary stackや全次数の制限全射性へ拡張しない。
+- 周期stack Xj、Hodge線束による相対coarse stack Yj、粗空間、コンパクト化を区別する。frameはdual frame `(λ∨)×` を用いる。内部のcoarse包含はLO2019の既知結果で、BB閉埋め込みはincidence商の正規性から別に証明済み。interiorのstack閉埋め込みをboundary stackや全次数の制限全射性へ拡張しない。
 - H6のorbifold上の正規化はX7、Sing_red(H6)=X8×BS3。通常X8の自然な射を閉埋め込みと書かない。Y8⊂Y7⊂Y6はinteriorでの閉埋め込みである。
 - 粗空間は内部でQ-factorialだが、M7⊂M6とM8⊂M7は一般にはCartierでない。μ4周期点の指数2・13生成元の反例を保持する。BB全体のrational singularitiesと内部のquotient singularitiesを区別する。BB6・BB7は境界で非Q-Gorenstein、鏡のQ-Cartier比は一般一次元cuspでそれぞれ1:27・1:57である。Lunaの係数商はj∞も含むが、零次元cuspの算術境界stackとの同定は別問題。
 - Looijengaの多項式環TはH6に極を許す。E7局所weighted blowupの重みを半分にする操作は粗空間に限り、stackのμ2を消さない。E8のstack重み(2,3)とgeneric coarse重み(1,3)、C一般点側の11重みを区別する。逆写像の不定集合はC全体、順方向はBB8。二段階の正規射影的W2から全グラフへのprojective small Q-factorialization hを構成済みであり、境界で非自明な収縮がある。グラフ自体は非Q-Gorenstein。第二例外因子はBB8×Cへ同型、第一例外因子はBB7へ写り、その例外曲面S7は全境界点へP¹を収縮する。一般収縮曲線でK_W2·F=29。W側の全被約fiberはpでBB7、Cの他の点でBB8、C外で一点。BB6側のcusp fiberは既約曲面で正規化を決定済みだが、実際の被約fiberの正規性とambientなscheme構造は未確定。S7/J14の多重度3・2とΔ7→BB7・hの一般横断長さ4・2を混同しない。hの全閉点のscheme構造を一般点の計算から推定しない。

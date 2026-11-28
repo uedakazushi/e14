@@ -1,4 +1,4 @@
-% 日本語LuaLaTeX現行稿。2026-11-29 / v0.38
+% 日本語LuaLaTeX現行稿。2026-11-29 / v0.39
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
@@ -40,7 +40,7 @@
 \newcommand{\GammaO}{\mathrm O^{+}(Q)}
 \title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の保型形式環・判別形式とmodular stacks}
 \author{Kenji Hashimoto \and Kazushi Ueda}
-\date{2026年11月29日\quad v0.38（公表準備稿）}
+\date{2026年11月29日\quad v0.39（公表準備稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -56,7 +56,8 @@ stable直交群の自明指標環は232個の斉次形式で最小生成され�
 自明指標環は深さ2のBuchsbaum環であり、その $r$ 次Veronese部分環が
 Cohen--Macaulayでないのは $r=1,3$ の場合に限られる。
 determinant指標を含む環についても、全Veronese部分環の
-Cohen--Macaulay性とGorenstein性を決定する。
+Cohen--Macaulay性とGorenstein性を決定する。重さ3と9の欠損を
+Hodge線束のコホモロジーとSerre双対性によって説明する。
 境界の正規化・導手、純八次部分の完全表示、固定係数次数の加群を具体的な応用として扱う。
 さらに周期orbifoldの代数化と、Hodge線束の安定化群を残すstacky Projへの射を記述する。
 $U\perp E_7(-1)$、$U\perp E_8(-1)$ の周期部分stackは、
@@ -73,6 +74,7 @@ $E_8$ のBaily--Borel模型と基底曲線の積になる。
 その例外集合は $\mathbb P(1,2,3)$ の一点の重み付きblowupであり、
 共通の境界曲線の各点へ $\mathbb P^1$ が収縮する。
 一般の収縮曲線に対する標準因子の次数は29で、グラフ自体は $\Q$-Gorensteinでない。
+二段階変更は、このグラフの反射的標準環の相対Projとして内在的に特徴付けられる。
 さらに一次元cuspでの $\Q$-Cartier条件から $E_6,E_7$ の係数比 $1:27,1:57$ を導き、
 有理型模型の境界三次元多様体と、全てのcusp fiberの被約台を正規化する。
 Luna sliceから境界の局所商を計算し、特殊な $j$ 値における有限安定化群と
@@ -96,8 +98,9 @@ $\Lambda=3U\perp2E_8(-1)$ 内の標準的な原始埋め込みに対して
  \Gamma=\widetilde{\mathrm O}^{+}(Q)
 \]
 と置く。$Q$ の符号は $(2,12)$ であり、対応する周期領域は12次元である。
-本稿の二つの中心的な問題は、$\Gamma$ の保型形式環の具体的な有限表示と、
-Weierstrass模型の判別式のBorcherds積による記述である。
+本稿の問題は二つの群に分かれる。一つは $\Gamma$ の保型形式環の欠損、
+具体的な有限表示及びWeierstrass判別式のBorcherds積による記述であり、
+もう一つは周期stackと二つのコンパクト化の全域の比較である。
 この環は多項式環ではなく、その奇数部分には深さの欠損が現れる。
 この欠損を決定することが、生成元の完全性を有限計算で証明するためにも必要となる。
 
@@ -124,317 +127,10 @@ $\mathrm O^+(Q)=\Gamma\times\{\pm1\}$ であり、$\Gamma$ の指標は自明と
 Hodge線束と奇数重さの形式を失う。このため $A$ と $R$ は同一視しない。
 次数シフトは $N(s)_k=N_{k+s}$ とし、$\C(-3)$ は重さ3に集中する一次元空間を表す。
 
-\subsection{係数環と有限表示}
-特別な $\mathrm{IV}^*$ ファイバーを無限遠に置いたWeierstrass模型では、
-係数を $f(x)=\sum_{i=0}^{5}a_i x^i$、
-$g(x)=c^2x^8+\sum_{j=0}^{7}b_jx^j$ と書ける。
-係数環 $B=\C[a_0,\ldots,a_5,b_0,\ldots,b_7,c]$ に、
-底の平行移動に対応する導分 $D$ と二重次数 $(k,\ell)$ を入れる：
-\begin{gather*}
- D(a_i)=(i+1)a_{i+1},\quad D(a_5)=0,\quad
- D(b_j)=(j+1)b_{j+1},\quad D(b_7)=8c^2,\quad D(c)=0,\\
- \deg a_i=(4,i-4),\qquad \deg b_j=(6,j-6),\qquad \deg c=(3,1).
-\end{gather*}
-最初の二つの漸化式はそれぞれ $i<5$、$j<7$ に限る。
-半不変式環は $\bigoplus_k\ker(D:B_{k,0}\to B_{k,1})$ である。
-周期写像との同定を用いた後は、この環にも $R$ の記号を用いる。
+\input{sections/introduction_algebra}
+\input{sections/introduction_geometry}
 
-\begin{theorem}[係数表示と最小生成族]
-\label{intro:finite-presentation}
-上の係数半不変式環は、Hodge重さを保って $A(\Gamma)$ と同型である。
-本文と源係数表で指定する232個の整数係数半不変式は $R$ の最小斉次代数生成族であり、
-その最大重さは51である。この族に対応する232変数の多項式環から $R$ への
-全射の核は、定理\ref{inv:source-border-determinants}の整数係数行列式で生成される。
-各行列式の重さは168以下である。
-偶数環と奇数加群も含めた生成元数と関係の上界は次の通りである。
-\begin{center}
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-対象 & 最小生成元数 & 最大生成重さ & 全関係の生成重さの上界 \\
-\midrule
-$R$（$\C$-代数） & 232 & 51 & 168 \\
-$A$（$\C$-代数） & 153 & 54 & 166 \\
-$M$（$A$-加群） & 103 & 51 & 171 \\
-\bottomrule
-\end{tabular}
-\end{center}
-\end{theorem}
-
-周期比較は定理\ref{per:ring-comparison}、全生成性は
-命題\ref{inv:direct-even-generation-certified}と命題\ref{odd:direct-generation-certified}、
-最小性と関係の上界は系\ref{odd:minimal-generators-and-relation-bounds}による。
-全生成性の証明では、まず偶数環のCohen--Macaulay性と奇数加群の局所コホモロジーから
-有限な二重次数領域を求める。その後、$A$ 上で正則な七式による商を取り、
-この領域にある偶数395成分・総次元87128と、
-奇数297成分・総次元80282について候補の語が基底を与えることを認証する。
-有限次数の非分解性と合わせて上の最小性を得る。
-行列式表示の全核性は、有限個のブロックを試すだけでなく、
-源係数への写像の切断と関係上界168から証明する。
-この表示は零式・従属式を許す。全重さの最小関係表を展開したという主張は含まない。
-
-\subsection{判別式と二つの鏡}
-$H_2$ をノルム $-2$ の原始ベクトルの鏡の和、
-$H_6$ をノルム $-6$、divisibility $3$ の原始ベクトルの鏡の和とする。
-零因子の重複度は周期領域上で測る。
-\begin{theorem}[Borcherds判別形式]
-\label{intro:discriminant}
-$\Theta_{E_8\perp E_6}/\Delta$ のBorcherds liftは、重さ168、
-determinant指標の保型形式 $\Phi_{168}$ を与え、
-\[
- \operatorname{div}(\Phi_{168})=H_2+27H_6
-\]
-を満たす。幾何学的な係数判別式 $\Delta_t$ に対して
-$\Delta_t=C\Phi_{168}^2$ となる $C\in\C^*$ が存在する。
-また、これら二つの鏡だけに支持されるBorcherds積の有効零因子
-$aH_2+bH_6$ は $b=27a$ を満たす。
-\end{theorem}
-
-積の構成は定理\ref{bor:explicit-product}、重複度の制約は
-命題\ref{bor:ratio-for-input}と定理\ref{bor:all-supported-products}、
-係数判別式との比較は命題\ref{bor:global-coefficient-discriminant}と
-命題\ref{bor:det-module}にある。
-重さ7のベクトル値cusp形式が主部に課す障害を明示し、比 $1:27$ を導く。
-係数模型側では有限点での $I_2$ と型IIの退化を分け、
-$H_2$ と $H_6$ における異なる反射降下を使って零因子を比較する。
-定数 $C$ の値は固定していない。
-
-\subsection{深さとVeronese部分環}
-環の次元は13である。$R_+$、$\mathcal A_+$ をそれぞれの斉次極大イデアルとする。
-\begin{theorem}[中間局所コホモロジー]
-\label{intro:local-cohomology}
-$A$ はCohen--Macaulayであり、$0\le i<13$ に対して
-\[
- H^i_{R_+}(R)=
- \begin{cases}\C(-3)&i=2,\\0&i\ne2,\end{cases}
- \qquad
- H^i_{\mathcal A_+}(\mathcal A)=
- \begin{cases}\C(-3)&i=2,\\\C(-9)&i=12,\\0&i\ne2,12\end{cases}
-\]
-が成り立つ。頂点の局所環はそれぞれBuchsbaumで、不変量は66と67である。
-任意の正整数 $r$ に対し、$R^{(r)}=\bigoplus_{j\ge0}R_{rj}$ が
-Cohen--Macaulayでないのは $r=1,3$ に限られ、
-$\mathcal A^{(r)}$ がCohen--Macaulayでないのは $r=1,3,9$ に限られる。
-さらに $\mathcal A^{(r)}$ がquasi-Gorensteinであることは $r\mid12$ と同値であり、
-Gorensteinであることは $r\in\{2,4,6,12\}$ と同値である。
-\end{theorem}
-
-証明は定理\ref{odd:full-local-cohomology}、系\ref{odd:buchsbaum-invariant}、
-系\ref{odd:veronese-cm}、定理\ref{can:det-cover}と
-系\ref{can:det-cover-buchsbaum}にある。
-偶数部分のCohen--Macaulay性だけでは奇数部分の結論は得られない。
-不安定層の局所コホモロジー、標準加群のHilbert相反式、次数付き双対性を使い、
-欠損の次数と長さを決定する。
-$\mathcal A$ の二つの欠損は内部次数の順序により導来圏で分裂する。
-この追加の議論から、斉次なパラメータに限らずBuchsbaum性が従う。
-
-\subsection{modular stacksと隣接する周期部分空間}
-周期orbifoldを $\mathscr X_6=[\D/\Gamma]$ と書き、
-自明指標環のstacky ProjをBaily--Borel内部へ制限したものを $\mathscr Y_6$ とする。
-この二つは同一のstackではない。
-\begin{theorem}[周期stack、Hodge線束、格子の増大]
-\label{intro:modular-stacks}
-$\mathscr X_6$ は滑らかなseparated代数的Deligne--Mumford stackの解析化である。
-自然な射 $q:\mathscr X_6\to\mathscr Y_6$ は、各点の安定化群のうち
-Hodge線束に自明に作用する部分を除くrelative coarse space morphismである。
-$H_2$ の一般点の $\mu_2$ は除かれ、$H_6$ の一般点の $\mu_2$ は保たれる。
-
-$P_j=U\perp E_j(-1)$ の周期stackを $\mathscr X_j$ とすると、
-$H_6$ の被約像の正規化は $\mathscr X_7$ であり、
-その被約特異部分は滑らかな閉部分stack
-$\mathscr Z_8\simeq\mathscr X_8\times BS_3$ である。
-一方、Hodge線束によるrelative coarse spaceを取った後には
-\[
- \mathscr Y_8\lhook\joinrel\longrightarrow
- \mathscr Y_7\lhook\joinrel\longrightarrow\mathscr Y_6
-\]
-はそれぞれCartier因子の閉埋め込みとなり、合成は余次元二のregular immersionである。
-全ての主張はmodular interiorに関するものである。
-\end{theorem}
-代数化は既知のBaily--Borel理論と有限levelによる商から従う。
-保型形式環との比較は命題\ref{stk:relative-coarse}、
-根stackとcanonical stackによる再構成は系\ref{stk:reconstruction}に記す。
-格子の増大の群論と閉部分stackの証明は、
-定理\ref{stk:e-strata-theorem}と命題\ref{stk:enhancement-closed}にある。
-特に $E_8$ の一般点の法線では $S_3\times\mu_2$ が作用し、
-Hodge線束のkernelである $S_3$ の商の座標は次数2,3の $u,v$ となる。
-$H_2$ の像は $4u^3+27v^2=0$、$H_6$ の像は $v=0$ である。
-
-Looijengaの既知の有理型保型形式環は本稿の多項式環 $T$ と一致し、
-その重さは
-\[
- 1,4,6,7,9,10,12,13,15,16,18,21,24
-\]
-である。
-定理\ref{loo:weighted-blowup}では、$t_1\ne0$ chartの原点における
-重さ $(2,6,8,10,12,14,16,18,20,22,26,30)$ のstacky weighted blowupの開部分が、
-$E_7$ 因子の一般点を含む $\mathscr P(R)$ の開集合と同型であることを証明する。
-命題\ref{loo:base-curve-exact}では、Hilbert--Mumford判定により
-この線形系の被約基底集合が正確に $C\cong\mathbb P(1,3)$ となることを示す。
-第\ref{e8bir:section}節では、$E_8$ の係数近傍で
-重さ $(2,3)$ のstacky weighted blowupから有理型模型への射を構成する。
-例外方向の射は $[a:g]\mapsto[a:g^2/8]$ であり、粗空間では同型となる。
-第\ref{e8global:section}節では正次数不変式によるplinth coverを使って
-全ての最小 $E_8$ 点を覆い、粗空間への射を内部全体で貼り合わせる。
-stackを標的とする射の全慣性と境界上の追加の変更は区別する。
-これらの具体的な記述の新規性は未確認である。
-
-\subsection{粗modular varietiesとコンパクト化}
-二つのstackは共通の粗空間 $M_j=\Gamma_j\backslash\D_j$ を持つ。
-$\overline M_j=\Proj A(\Gamma_j)$ をそのBaily--Borelコンパクト化とする。
-\begin{theorem}[粗空間の閉埋め込みと局所的な障害]
-\label{intro:coarse-varieties}
-自然な周期包含は、通常の射影代数多様体の閉埋め込み
-\[
- \overline M_8\lhook\joinrel\longrightarrow
- \overline M_7\lhook\joinrel\longrightarrow\overline M_6
-\]
-を与える。三つの射影多様体は有理で、有理特異点を持つ。
-内部ではいずれも $\Q$-factorialである。
-被約Baily--Borel境界は三者で共通の一本の $\mathbb P^1$ である。
-一方、$\overline M_6$ と $\overline M_7$ はその一般境界点で
-$\Q$-factorialではない。$\overline M_6$ で
-$a\overline D_2+b\overline D_6$ がこの場所で $\Q$-Cartierとなることは
-$b=27a$ と同値である。
-$\overline M_7$ では、divisibility~1の根の鏡の閉包 $\overline D_{7,1}$ に対し、
-$a\overline D_{7,1}+b\overline M_8$ の対応する条件は $b=57a$ である。
-
-一般の $E_8$ 点の横断的な粗座標 $(u,w)$ では、
-短根鏡の像 $D_2$、長根鏡の像 $D_6=M_7$、$M_8$ は
-\[
- D_2:(4u^3+27w=0),\qquad D_6:(w=0),\qquad M_8:(u=w=0)
-\]
-となる。従って二つの因子の接触重複度は三である。
-一方、内部には二つの因子のCartier指数がともに二となり、
-$M_8\subset M_6$ の余次元二idealの最小生成元数が十三となる点が実在する。
-従ってstack上のCartier性とregular immersionは、粗空間では全域に成り立たない。
-\end{theorem}
-境界までの閉埋め込みは、還元群によるincidence表示の正規性と
-Baily--Borelの有限延長を組み合わせた定理\ref{coarse:bb-closed}による。
-有理特異点は同表示へのBoutotの定理の適用
-（系\ref{var:rational-singularities}）、実在する反例は
-整数等長変換 $J^2=-1$ を使った命題\ref{var:mu4-counterexample}である。
-全重さで保型形式の制限が全射となるとは限らないが、
-十分高い共通Veroneseでは全射となる（系\ref{coarse:restriction-eventual}）。
-境界の $\Q$-Cartier判定はLooijengaの一般定理を用い、
-$E_8\perp A_2$ の根のRiemann形式を計算する
-定理\ref{bdry:qcartier-ratio}による。
-
-\subsection{双有理グラフと二種類の例外因子}
-$W_{14}=\Proj T$、$|C|\cong\mathbb P^1$ とし、
-$p\in|C|$ を $[t_1]$ に対応する点とする。
-\begin{theorem}[グラフ・例外因子・射影的な解消射]
-\label{intro:global-graph}
-自然な双有理対応の不定集合は
-\[
- \operatorname{Indet}(\overline M_6\dashrightarrow W_{14})
-   =\overline M_8,\qquad
- \operatorname{Indet}(W_{14}\dashrightarrow\overline M_6)=|C|
-\]
-である。内部 $M_6$ 上の正規化グラフは、Cartier flag
-$\mathscr Y_8\subset\mathscr Y_7\subset\mathscr Y_6$ の法線重み $(2,3)$ の
-intrinsic filtrationによる変更の粗空間である。
-これは特殊な $E_8$ 周期点も全て含む。
-
-全射影グラフの正規化を $\overline B$ とすると、その中に閉因子
-\[
- \overline D_7\cong\overline M_7,\qquad
- \overline E\cong\overline M_8\times|C|
-\]
-があり、$W_{14}$ への射は前者を $p$ に送り、後者では第二射影となる。
-その被約交叉は $\overline M_8\times\{p\}$ である。
-全グラフの $|C|$ 上の被約fiberは、$p$ では $\overline M_7$、
-それ以外では $\overline M_8$ となる。
-
-$W_{14}$ の点 $p$ を重み
-$(1,3,4,5,6,7,8,9,10,11,13,15)$ で変更し、次に $|C|$ のstrict transformを
-法線重み $(2,5,6,8,9,11,12,14,15,18,21)$ で変更した
-正規射影多様体を $W_2$ とする。
-自然な逆周期写像は射 $\mu:W_2\to\overline M_6$ に延長し、
-projective small birational射 $h:W_2\to\overline B$ を与える。
-第二例外因子は $\overline E$ へ同型に写るが、$h$ 自体は同型ではない。
-$W_2$ は $\Q$-factorialであり、$h$ は $\overline B$ の $\Q$-factorializationとなる。
-$h$ の例外集合は、第一例外因子内の正規曲面
-\[
- S_7\cong\operatorname{Nor}\operatorname{Bl}_{(r^3,b^2)}
-            \mathbb P(1,2,3)
-\]
-である。これは共通のBB境界の各点へ被約fiber $\mathbb P^1$ を収縮する。
-一般の収縮曲線 $F$ に対して $K_{W_2}\cdot F=29$ であり、
-$\overline B$ 自体は $\Q$-Gorensteinでない。
-\end{theorem}
-証明は定理\ref{e8global:interior-graph}、
-系\ref{e8global:interior-fibers}と
-定理\ref{e8global:compactified-divisors}にある。
-二段階変更の構成と射の延長は定理\ref{curve:global-candidate}と
-定理\ref{e8global:projective-resolution}、非同型性は
-命題\ref{bdry:two-step-obstruction}による。
-第二例外因子全体の同型は系\ref{e8global:second-exceptional-isomorphism}に示す。
-全被約fiberとsmall性は系\ref{e8global:global-reduced-fibers}、
-\ref{e8global:qfactorialization}にある。
-正次数の純二重次数不変式 $F$ に対する
-$D(LF)=(3a+4b)F$ が一様なsliceを与える。
-最後の二因子の境界までの同定は、有限正規化と像の正規性を用いる。
-scheme fiberは一般には非被約であり、
-第\ref{curve:section}節で一般点と端点の厚みを具体的に計算する。
-二段階変更から全グラフへの射の存在と、境界でさらに必要な収縮を区別する。
-例外曲面の同定と標準因子の計算は第\ref{e7bd:section}節で与える。
-
-\subsection{境界fiberと局所商}
-共通のBB境界を $\mathcal C_{\mathrm{BB}}\cong\mathbb P^1_j$ と書き、
-$\pi:\overline B\to\overline M_6$ を第一射影とする。
-$\mathcal C_{\mathrm{BB}}$ と有理型模型の基底曲線 $|C|$ は異なる曲線である。
-\begin{theorem}[全cuspの被約fiberの正規化]
-\label{intro:boundary-fibers}
-$Z=(\pi^{-1}\mathcal C_{\mathrm{BB}})_{\mathrm{red}}$ は既約で、その正規化は
-\[
- J=\operatorname{Nor}\operatorname{Bl}_{(a^3,b^2)}
-       \mathbb P(1,3,4,6)
-\]
-である。各 $j$ に対して $(\pi^{-1}(j))_{\mathrm{red}}$ は既約曲面であり、
-その正規化は次の通りである。
-\[
-\begin{array}{c|c}
- j & \text{被約fiberの正規化}\\\hline
- j\notin\{0,1728\}\ (j=\infty\text{を含む}) & \mathbb P(1,2,3)\\
- j=0 & \mathbb P(1,3,6)\cong\mathbb P(1,1,2)\\
- j=1728 & \mathbb P(1,3,4)
-\end{array}
-\]
-射 $J\to\mathbb P^1_j$ のfiberは、$j=0$ で重複度3、
-$j=1728$ で重複度2を持ち、それ以外では被約である。
-これは正規化された境界三次元多様体についてのscheme構造であり、
-ambientな $\pi$ のscheme fiberの完全な記述ではない。
-\end{theorem}
-証明は第\ref{cusp:section}節にある。
-第\ref{csl:section}節では、Lunaのslice定理により、
-負の重み $(1,2,2,3,3,4,4,5,6)$ とそれぞれ三・二・一個の正の方向を持つ
-トーラス商と残余有限群の商として $E_6,E_7,E_8$ の境界局所環を求める。
-特に $\overline M_6,\overline M_7$ は境界で $\Q$-Gorensteinでない。
-$\Delta_7\to\overline M_7$ の $j=0$ 上のfiberは、その一般点で
-\[
- K[z,y]/(z^3,zy,y^2)
-\]
-を、一般点の剰余体の有限分離拡大 $K$ の後にArtin局所環として持ち、長さは4である。
-曲面 $S_7$ への制限で見える重複度3だけでは、この余分な冪零方向を検出できない。
-さらに $h$ のfiberも、各 $j$ において制限射 $\Delta_7\to\overline M_7$ の
-対応するfiberと一般点で同じArtin環を持つ
-（系\ref{csl:h-generic-fiber}）。
-
-\subsection{補助結果と構成}
-主結果を具体的な計算に利用するため、境界の部分環・正規化・導手も記述する。
-特に $q=q_5\in M$ に対して
-\[
- J=(q^2A:V_{14})=qM,\qquad R=A\oplus q^{-1}J
-\]
-が成り立ち、奇数部分を一つの通常のイデアル商から回復できる
-（命題\ref{can:odd-colon-reconstruction}）。
-また、Cohen--Macaulayな二次環 $A[q]$ の正規化は深さ2の $R$ となり、
-その導手も明示できる（系\ref{can:cm-order-noncm-normalization}）。
-全5356個の奇数生成元積は有理係数で構成されている。
-純八次全環は32最小生成元・342最小関係で完全表示され、
-偶数環の混合一次部分 $A_1$ は純八次七パラメータ環上の210自由基底を持つ。
-これらの証明と計算入力を本文後半にまとめる。
-
+\subsection{本稿の構成}
 本稿は、周期比較、係数代数、判別式と環の構造、具体的な部分表示の順に構成する。
 まず第\ref{grp:section}--\ref{sec:periods}節で群と幾何学を定め、
 第\ref{stk:section}--\ref{stk:e-strata}節で二つのmodular stackと格子の増大を比較する。
@@ -453,101 +149,6 @@ $\Delta_7\to\overline M_7$ の $j=0$ 上のfiberは、その一般点で
 その上界と計算証明書から全生成を得て、最後に行列式で全核を記述することである。
 有限体上の非零小行列式は有理数上の独立性の証明書として用い、
 周期比較や全次数の消失定理の代用にはしない。
-
-\subsection{先行研究との関係}
-格子偏極K3曲面と周期空間の基本的な対応にはDolgachev \cite{Dolgachev1996}、
-その定義と周期写像の修正にはAlexeev--Engel \cite{AlexeevEngel2025}、
-楕円曲面のWeierstrass表示にはSch\"utt--Shioda \cite{MR2732092} を用いる。
-$E_7$ から $E_6$ への局所比較は、Katz--Morrison \cite{KatzMorrison1992} の
-同変な同時解消、Looijenga \cite{Looijenga1975} の局所周期定理を入力とする。
-Hirzebruch--Mumford体積の独立計算は \cite{GHS2007Volume}、
-偶数部分のCohen--Macaulay性は \cite{HochsterRoberts1974} に依拠する。
-奇数部分の双対と導手のCohen--Macaulay性には
-Van den Bergh \cite[Theorem 1.3(1)]{VanDenBergh1991Covariants} の
-strongly critical指標に関する共変式加群の定理を用いる。
-本件の $GL_2$ 座標表現でstable pointの存在と三つの指標条件を具体的に検証し、
-導手の源表示と次数上界へ適用する。
-Hashimoto--Ueda \cite{MR4356167} の $2U\perp E_8(-1)$ に対する環の決定は
-隣接する $U\perp E_8(-1)$ 偏極の場合に当たり、本稿のrank 14の場合の有限表示を与えるものではない。
-Nagano--Ueda \cite[(1.6), Theorem 1, pp.~44--45]{NaganoUeda2022}は、
-$U$ 偏極、直交補格子 $2U\perp2E_8(-1)$ の場合に、
-$\operatorname{Sym}^{8}\oplus\operatorname{Sym}^{12}$ の $SL_2$ 不変式環から、
-全指標環を重さ132の元と重さ264の二次関係を加えて回復する。
-Weierstrass係数の不変式表示と余次元一でのorbifold比較は、本稿に直接関連する先行手法である。
-本稿は $U\perp E_6(-1)$ 偏極、直交補格子 $2U\perp E_8(-1)\perp A_2(-1)$ に対し、
-非還元群による係数表示と奇偶の非CM欠損を扱う。
-同論文は本稿の232個の最小生成元を与えるものではなく、
-その全生成性と最小性は本件の係数表現から証明する。
-Borcherds \cite{Borcherds1998}、Ma \cite{Ma2019} のliftと準引き戻し、
-Bruinier \cite{Bruinier2014} の逆定理は判別形式の構成と障害の入力である。
-保型形式環の非多項式性はShvartsman--Vinberg
-\cite{ShvartsmanVinberg2017}の次元障害に属する既知の現象であり、
-本稿では格子と群の仮定を直接照合できる
-Wang \cite[Theorem 4.3]{Wang2021}を適用する。
-本研究の新しい非自由性定理として主張しない。
-有限生成の有効上界には、Cayley \cite[Table 87]{Cayley1871}に記された
-五次式の23共変式と、Olive \cite[Theorem 5.7 and Table 10]{Olive2015}の
-同時共変式の生成定理・八次式の生成系を使う。
-本稿では整数解の長さを評価し、この二つの古典的生成系から
-本件の対角不変式環に対する上界と具体的な有限族を導く。
-一般のPl\"ucker関係・標準単項式とUFD上の二次整閉包の理論は既知である。
-本稿ではこれらを使い、当該係数環内の埋込み、平方類、追加元を具体的に計算する。
-これらの具体的構成の先行研究に対する新規性は未確認である。
-標準加群の同定はLuna \cite{Luna1973}のslice定理を入力とするが、
-必要な自由閉軌道部分の余次元、標準指標、局所コホモロジーは本件の係数表現で計算する。
-保型形式環の非Cohen--Macaulay性とVeronese部分環の性質は、
-Hilbert・Siegelの場合にTsuyumine \cite[Introduction and Section 1]{Tsuyumine1985}
-が既に研究している。さらに\cite[Theorem 2, p.~149]{Tsuyumine1986I}は一般の有界対称領域と
-neatな算術群に対し、境界の次元と階数の条件からBaily--Borelコンパクト化の非CM性を示す。
-本件の領域は次元12・階数2、最大有理境界成分は次元1・階数1なので、
-同定理の奇数 $m=12-1=11$ の条件を満たす。従ってneatな有限指数部分群に移れば
-同定理が適用されるが、現在の $\Gamma$ は反射を含みneatではない。
-\cite[Section 7, p.~380]{Tsuyumine1988II}では種数3 Siegel全群の場合に全Veronese部分環の非CM性を示し、
-元の保型形式環の深さを5と計算している。
-本件では欠損が重さ3だけにあるため、系\ref{odd:veronese-cm}により
-$R^{(r)}$ が非CMとなるのは $r=1,3$ に限られ、$\operatorname{Proj}R$ 自体はCMである。
-全指標環では二つの欠損の内部次数が順序付けられるため、
-系\ref{can:det-cover-buchsbaum}により全VeroneseがBuchsbaumとなり、
-非CMの場合も $r=1,3,9$ に限られる。
-Buchsbaumのパラメータ欠損による特徴付けは既知であり
-（\cite[Definition 2.1]{GotoYoshida2007Buchsbaum}）、本稿では欠損複体の分裂と
-任意の局所パラメータ系のKoszulホモロジーを直接証明して適用する。
-本稿では非CM現象自体の新規性を主張せず、本格子の係数表示に即した標準加群、深さ2、
-局所コホモロジーとVeroneseの具体的な同定を扱う。
-比較する群・格子と文献の適用範囲は後節で詳述する。
-
-modular stackの代数化はBaily--Borel \cite{BailyBorel1966}と
-automorphic bundleの代数性 \cite{Milne1990Canonical}の既知の帰結である。
-Hodge線束が見ている巡回安定化群とweighted projective stackの関係は
-Abramovich--Hassett \cite{AbramovichHassett2011}の枠組みに属し、
-rootとcanonical stackからの再構成にはGeraschenko--Satriano
-\cite[Theorem 1]{GeraschenkoSatriano2017}を適用する。
-Hashimoto--Ueda \cite[Theorem 1.1]{MR4356167}のorbifold比較は余次元一での同型であり、
-root stackだけでは鏡の交点の全慣性を回復しないという同論文の留保を保持する。
-Looijenga \cite[Section 10]{Looijenga2003Arrangements}の多項式環は
-$E_6$ の場合には $H_6$ に極を許す環であり、本稿の全正則環とは異なる。
-本稿ではその既知の環を係数sliceと同定し、局所weighted blowupを
-十二個の座標恒等式で記述する。多項式性自体を新しい結果とは主張しない。
-粗空間の境界への有限延長はYu--Zheng
-\cite[Proposition~A.6]{YuZheng2020}を用いるが、像が既に正規であることは
-本稿の還元群による係数表示から証明する。
-有理特異点の保存はBoutot \cite{Boutot1987}の既知の定理であり、
-本稿で用いるgood quotientへの適用は
-Greb \cite[Theorem~4.3]{Greb2011}の一次資料でも確認できる。
-Looijenga \cite[Proposition~3.4]{Looijenga2003Arrangements}は、
-一次元cuspでの鏡のRiemann形式による $\Q$-Cartier判定を与える。
-本稿ではその一般判定に $E_8\perp A_2$ の短根・長根、
-$E_8\perp A_1$ の根と2-torsion translateを代入し、
-係数比27・57と非 $\Q$-factorial性を計算する。
-境界の局所環にはLuna \cite[III, Section~1, pp.~97--98]{Luna1973}のslice定理を用いる。
-閉軌道であることを係数不変式と軌道の正規形から確認し、
-接表現と有限安定化群は本稿で計算する。
-Cartier指数二の周期点、二因子の三次接触、基底曲線の完全な決定、
-全内部の正規化グラフ、二段階変更による射影的な解消射、
-例外曲面の収縮、特殊なcusp fiberと境界三次元多様体は、
-本件の格子と係数に対する具体的な論証として述べる。
-これらの具体的結論の先行性は引き続き確認を要する。
-
 
 \input{sections/groups}
 \input{sections/geometry}

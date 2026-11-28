@@ -104,6 +104,24 @@ def main():
         assert character in CHARS
         print({'character':character,'k':k,'t':t,
                'monomial':[(w[0],e) for e,w in zip(exponents,WEIGHTS) if e]})
+    # Keep the line-bundle cohomology degree in rank-one Borel--Weil--Bott.
+    # The mathematical proof justifies this table; here we check its arithmetic
+    # against all five independently enumerated monomial candidates.
+    chi=(-1,-1)
+    alpha=(1,-1)
+    bwb_bounds=[]
+    for eps_prime in (0,1):
+        for delta_prime in (0,1):
+            chi_prime=tuple(chi[j]+(delta_prime-eps_prime)*alpha[j] for j in (0,1))
+            correction=eps_prime+delta_prime-2
+            relevant=[e for e in candidates if tuple(sum(e[i]*WEIGHTS[i][1][j] for i in range(17)) for j in (0,1))==chi_prime]
+            assert relevant
+            codimension=max(sum(v<0 for v in e) for e in relevant)
+            bound=codimension+correction
+            assert bound<=2
+            bwb_bounds.append([eps_prime,delta_prime,chi_prime,bound])
+    assert max(sum(v<0 for v in e) for e in candidates if tuple(sum(e[i]*WEIGHTS[i][1][j] for i in range(17)) for j in (0,1))==chi)==2
+    print({'BWB_degree_bounds':bwb_bounds,'intermediate_cohomology_upper_degree':2})
     assert sum(w[2] for w in WEIGHTS)==78
     k_weights=[8,10,12,12,14,16,16,16,18,18,20,22,22,24,26,26,28,30,30,30,36,42,42]
     k_remaining=k_weights.copy()
@@ -126,3 +144,4 @@ def main():
 
 if __name__=='__main__':
     main()
+

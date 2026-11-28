@@ -1,5 +1,5 @@
 % !TeX root = ../e14.tex
-% 2026-11-29 / v1.0
+% 現行稿 2026-11-29 / v0.39
 \section{E7境界における曲面の収縮}
 \label{e7bd:section}
 
@@ -311,3 +311,179 @@ $\mathbb Q$-Gorensteinである。これで非 $\mathbb Q$-Gorenstein locusを�
 $f_7$ も曲面 $S_7$ だけを収縮するsmall morphismなので、
 $K_{\Delta_7}\cdot F_j=28,28/3,14$ の同じ議論を適用すれば最後の主張を得る。
 \end{proof}
+
+\subsection{反射的標準環による二段階模型の内在的表示}
+
+二段階のweighted modificationには座標と重みを用いたが、得られた
+$\overline B$ 上の模型は標準因子から一意に定まる。
+そのために、small morphismに関する標準的な事実を明記する。
+
+\begin{proposition}[small morphismと反射的因子環]
+\label{canonmodel:small-divisorial-proj}
+$f:Y\to X$ を正規な整複素代数多様体の間のprojective small birational morphismとする。
+$D$ を $X$ 上のWeil因子、$D_Y$ をそのstrict transformとし、
+$D_Y$ は $\mathbb Q$-Cartierかつ $f$-ampleであると仮定する。
+自然な乗法によるgraded $\mathcal O_X$-algebraを
+\[
+ \mathscr R_X(D)=\bigoplus_{m\ge0}\mathcal O_X(mD)
+\]
+と書く。ここで $\mathcal O_X(mD)$ は反射的なdivisorial sheafであり、
+$\mathcal O_X(D)^{\otimes m}$ そのものとは限らない。
+次が成り立つ。
+\begin{enumerate}
+\item 全ての $m\ge0$ に対して、自然な同型
+\begin{equation}
+ f_*\mathcal O_Y(mD_Y)\simeq\mathcal O_X(mD)
+ \label{canonmodel:pushforward}
+\end{equation}
+が存在する。これらは乗法と両立する。
+\item $\mathscr R_X(D)$ は有限型 $\mathcal O_X$-algebraである。
+正の整数 $N$ を $ND_Y$ がCartierとなるように取れば、
+その $N$-Veronese部分代数に対し
+\begin{equation}
+ Y\simeq\operatorname{Proj}_X\mathscr R_X(D)
+  \simeq\operatorname{Proj}_X
+       \bigoplus_{q\ge0}\mathcal O_X(qND)
+ \label{canonmodel:divisorial-proj}
+\end{equation}
+が $X$ 上で自然に成り立つ。
+\item 同じ $D$ に対して、正規な多様体からのprojective small birational morphism
+$f':Y'\to X$ があり、そのstrict transform $D_{Y'}$ も
+$\mathbb Q$-Cartierかつ $f'$-ampleであるなら、
+$Y\simeq Y'$ は $X$ 上で一意である。
+\end{enumerate}
+標的 $X$ やその因子 $D$ の $\mathbb Q$-Cartier性は仮定していない。
+\end{proposition}
+\begin{proof}
+smallnessにより、ある開集合 $U\subset X$ と $V=f^{-1}(U)\subset Y$ が存在し、
+$V\to U$ は同型で、両補集合の余次元は少なくとも二である。
+必要ならさらに余次元二以上の部分を除いて、$U$ を滑らかとしてよい。
+$j_X:U\hookrightarrow X$、$j_Y:V\hookrightarrow Y$ と書く。
+正規多様体の反射的sheafは余次元二以上を除いた開集合から一意に延長される
+\cite[Tag \texttt{0EBJ}]{StacksProject}。
+従って
+\[
+\begin{split}
+ f_*\mathcal O_Y(mD_Y)
+ &=f_*j_{Y*}\mathcal O_V(mD_Y|_V)\\
+ &=j_{X*}\mathcal O_U(mD|_U)
+  =\mathcal O_X(mD).
+\end{split}
+\]
+同定は共通の函数体の部分sheafとしての同定なので、全ての次数で乗法と両立する。
+
+$L=\mathcal O_Y(ND_Y)$ と置く。これは $f$-ampleなinvertible sheafであり、
+式\eqref{canonmodel:pushforward}により
+\[
+ \mathscr S:=\mathscr R_X(D)^{(N)}
+ =\bigoplus_{q\ge0}f_*L^{\otimes q}
+\]
+となる。$X$ のaffine開集合上では、$f$ はproperで $L$ はampleである。
+従って $\mathscr S$ は有限型であり、任意のcoherent sheaf $\mathcal F$ に対して
+$\bigoplus_{q\ge0}f_*(\mathcal F\otimes L^{\otimes q})$ は有限 $\mathscr S$-moduleである
+\cite[Tag \texttt{0B5T}, parts~(1), (5)]{StacksProject}。
+これは基底上局所的な主張なので、表示したsheaf代数とsheaf加群に適用できる。
+
+特に $0\le r<N$ に対して $\mathcal F_r=\mathcal O_Y(rD_Y)$ と置くと、
+$ND_Y$ がCartierであることから
+\[
+ \mathcal O_Y((qN+r)D_Y)=\mathcal F_r\otimes L^{\otimes q}.
+\]
+ゆえに $\mathscr R_X(D)$ は、次数を $N$ で割った余りごとに分ければ、
+有限個の有限 $\mathscr S$-moduleの直和である。
+従って全次数の代数 $\mathscr R_X(D)$ も有限型である。
+この段階ではVeronese部分だけの有限生成から全代数の有限生成を推測していない。
+
+次に $Y\simeq\operatorname{Proj}_X\mathscr S$ を示す。
+基底のaffine開集合上で、ampleなline bundleの全切断環への自然な射は、
+稠密像を持つ開埋め込みである
+\cite[Tag \texttt{01Q1}]{StacksProject}。
+一方、$Y$ はそのaffine基底上properで、$\operatorname{Proj}\mathscr S$ は
+基底上separatedなので、この射はproperでもある。
+従ってその像は開かつ閉で稠密であり、射は同型である。
+この自然な同型は基底の開集合上で貼り合わさる。
+最後にrelative ProjはVeronese部分を取っても変わらないので
+\cite[Tag \texttt{0B5J}]{StacksProject}、
+式\eqref{canonmodel:divisorial-proj}を得る。
+
+$Y'$ にも同じ議論を適用すれば、二つの模型は同じ
+$\operatorname{Proj}_X\mathscr R_X(D)$ に自然に同型である。
+この同型は $X$ の共通の稠密開集合上で恒等射を誘導する。
+任意の $X$ 上の同型はその開集合上で恒等射となり、
+整多様体からseparatedな多様体への射は稠密開集合上の制限で定まるため、
+同型は一意である。
+\end{proof}
+
+正規 $n$ 次元多様体 $X$ の滑らかな部分の包含を $j:X_{\mathrm{reg}}\hookrightarrow X$ とし、
+以下では
+\[
+ \omega_X=j_*\Omega^n_{X_{\mathrm{reg}}},\qquad
+ \omega_X^{[m]}=(\omega_X^{\otimes m})^{**},\qquad
+ \omega_X^{[0]}=\mathcal O_X
+\]
+とする。乗法は滑らかな部分の多重標準形式の乗法を反射的に延長したものである。
+この定義は $X$ のCohen--Macaulay性を必要としない。
+
+\begin{corollary}[正規化グラフの反射的標準環]
+\label{canonmodel:graph-canonical-proj}
+$\overline B$ の反射的標準環
+\[
+ \mathscr R_{\overline B}(K_{\overline B})
+ =\bigoplus_{m\ge0}\omega_{\overline B}^{[m]}
+\]
+は有限型 $\mathcal O_{\overline B}$-algebraである。
+全ての $m\ge0$ に対して、乗法と両立する自然な同型
+\begin{equation}
+ h_*\omega_{W_2}^{[m]}\simeq\omega_{\overline B}^{[m]}
+ \label{canonmodel:canonical-pushforward}
+\end{equation}
+が存在する。さらに $NK_{W_2}$ がCartierとなる任意の正の整数 $N$ に対して
+\begin{equation}
+ W_2\simeq
+ \operatorname{Proj}_{\overline B}
+       \bigoplus_{m\ge0}\omega_{\overline B}^{[m]}
+ \simeq
+ \operatorname{Proj}_{\overline B}
+       \bigoplus_{q\ge0}\omega_{\overline B}^{[qN]}
+ \label{canonmodel:w2-intrinsic}
+\end{equation}
+が $\overline B$ 上で自然に成り立つ。
+
+従って $W_2$ は、正規な $\mathbb Q$-Gorenstein多様体 $Y$ からの
+projective small birational morphism $Y\to\overline B$ で
+$K_Y$ が相対ampleであるものの中で、$\overline B$ 上の一意な同型を除き一意である。
+この一意性には $Y$ の $\mathbb Q$-factorial性を追加する必要もない。
+\end{corollary}
+\begin{proof}
+定理\ref{curve:global-candidate}により $W_2$ は正規で有限商特異点を持ち、
+特に $\mathbb Q$-factorial、従って $\mathbb Q$-Gorensteinである。
+$\overline B$ はグラフの正規化として正規であり、
+系\ref{e8global:qfactorialization}により $h$ はprojective small birational morphismである。
+系\ref{e7bd:canonical}は $K_{W_2}$ の $h$-amplenessを与える。
+ここで使うのは一般の収縮曲線上の正値だけではなく、
+全ての $j$ における正値とproper射のfiberwise ampleness判定まで含む同系の結論である。
+
+共通の函数体上の非零な有理最高次微分形式を用いて標準Weil因子を選ぶと、
+$h$ がsmallであることから $K_{W_2}$ は $K_{\overline B}$ のstrict transformである。
+命題\ref{canonmodel:small-divisorial-proj}を $D=K_{\overline B}$ に適用すればよい。
+有理形式の選択を変えたときの同定は多重標準形式の自然な同定と一致するため、
+反射的標準環およびそのrelative Projによる表示はその選択に依存しない。
+\end{proof}
+
+\begin{remark}[内在的表示の範囲]
+\label{canonmodel:scope}
+式\eqref{canonmodel:w2-intrinsic}は、正規化グラフという粗多様体上の
+反射的sheaf代数のrelative Projを記述している。
+$\bigoplus_m H^0(\overline B,\omega_{\overline B}^{[m]})$ という大域切断環の
+absolute Projや、境界のstacky Projを同定する主張ではない。
+また $\overline B$ は系\ref{e7bd:canonical}の通り
+$J\times\{p\}$ 上で $\mathbb Q$-Gorensteinでない。
+この性質と反射的標準環の有限生成は両立する。
+
+命題\ref{canonmodel:small-divisorial-proj}は反射的延長とampleなline bundleの
+切断環に関する標準的な帰結である。
+本件では、具体的な二段階weighted modificationがその仮定を満たすことにより、
+座標による構成を $\overline B$ 上で内在的に特徴付けた。
+この議論は $W_2$ のcanonical singularitiesを証明するものではなく、
+その仮定を必要とする意味でのcanonical modificationという用語は用いない。
+\end{remark}

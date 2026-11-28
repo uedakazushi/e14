@@ -1,6 +1,6 @@
 # E14：現在有効な研究ノート
 
-2026-11-29 / ノートv0.39（主原稿v0.38）。入口は [研究方針](../00_research_plan.md)。
+2026-11-29 / ノートv0.40（主原稿v0.39）。入口は [研究方針](../00_research_plan.md)。
 証明の正本は [主原稿](../papers/e14.tex) とその分割節。ここには論文に重複しない着手情報、障害、検証範囲を置く。
 
 ## 1. 主張の依存と次の作業
@@ -12,9 +12,9 @@
 | E7/E8のorbifold部分 | H6鏡は各点で0/1/3本。X7はH6正規化、Z8=Sing_red H6=X8×BS3はsmooth closed。通常X8→Z8はfinite étale degree6、X7上の逆像はX8×Bμ2でdegree3 | `stk:long-mirror-intersections`, `stk:e-strata-theorem` |
 | E7/E8のstacky Proj部分 | tame invariantsのexact性と三枝のS3商からY8⊂Y7⊂Y6をinteriorで証明。二段階ともCartier、合成はcodim2 regular immersion。全次数のrestriction全射性は不要 | `stk:enhancement-closed` |
 | Looijenga多項式環とweighted blowup | H6に極を許すTの多項式性は既知。十二座標のv_d=z^d s_dとR_n=S_nからE7一般点を含むstacky weighted blowupを証明。coarse重みはd/2、stackにはμ2が残る | `loo:polynomial-ring`, `loo:weighted-blowup` |
-| 粗空間とBBコンパクト化 | M8⊂M7⊂M6はBB境界まで閉埋め込み。還元群のincidence商の正規性とYu–Zhengの有限延長を使用。三者は有理・有理特異点を持ち、被約境界は共通のP¹。内部はQ-factorialだがμ4周期点ではCartier指数2、codim2 idealは13最小生成元。 | `coarse:bb-closed`, `coarse:cusps`, `var:rational-singularities`, `var:mu4-counterexample` |
+| 粗空間とBBコンパクト化 | 内部M8⊂M7⊂M6はLO2019の既知結果で、現行稿ではBB境界までの閉埋め込みを別に証明。還元群のincidence商の正規性とYu–Zhengの有限延長を使用。三者は有理・有理特異点を持ち、被約境界は共通のP¹。内部はQ-factorialだがμ4周期点ではCartier指数2、codim2 idealは13最小生成元。 | `coarse:bb-closed`, `coarse:cusps`, `var:rational-singularities`, `var:mu4-counterexample` |
 | 全内部と射影的な双有理グラフ | pure-bidegree invariantのloweringから全最小E8を覆うplinth sliceを構成。内部グラフはCartier flagの(2,3) filtrationの変更の粗空間。両方向の不定集合はBB8とC。全グラフの二因子はBB7とBB8×C。W側の全被約fiberはpでBB7、Cの他の点でBB8、C外で一点。 | `e8global:interior-graph`, `e8global:compactified-divisors`, `e8global:global-indeterminacy` |
-| 二段階の大域的解消射と例外曲面 | pのE7重みとC1のE8重みの二段階変更W2から、全グラフへのprojective small Q-factorialization hを構成。例外集合はS7=Nor Bl_(r³,b²)P(1,2,3)で、全境界点へ被約P¹を収縮する。一般収縮曲線でK_W2·F=29、全グラフは非Q-Gorenstein。 | `e8global:projective-resolution`, `e8global:qfactorialization`, `e7bd:section` |
+| 二段階の大域的解消射と例外曲面 | pのE7重みとC1のE8重みの二段階変更W2から、全グラフへのprojective small Q-factorialization hを構成。例外集合はS7=Nor Bl_(r³,b²)P(1,2,3)で、全境界点へ被約P¹を収縮する。一般収縮曲線でK_W2·F=29、全グラフは非Q-Gorenstein。全反射的標準環は有限生成で、W2はその相対Projとして内在的に一意。 | `e8global:projective-resolution`, `e8global:qfactorialization`, `e7bd:section` |
 | 端点とscheme fiber | qの粗局所模型はA⁶×(A⁶/μ3)、Cのidealは61最小生成元。内部graphの被約fiberはpでM7、他でM8。一般E8上の横断scheme fiberの長さはC一般点で2、qで3。p近傍は二段階の厳密多項式座標で記述。 | `curve:q-ideal`, `curve:two-step`, `curve:fiber-thickness` |
 | 境界の正規化と全cusp fiber | 鏡のQ-Cartier比はE6で1:27、E7で1:57。全グラフの被約境界逆像の正規化はJ14=Nor Bl_(a³,b²)P(1,3,4,6)。全cusp fiberは既約曲面で、正規化は一般およびj∞でP(1,2,3)、j0でP(1,1,2)、j1728でP(1,3,4)。J14上の多重度は3・2。 | `bdry:qcartier-ratio`, `bdry:e7-nonqfactorial`, `cusp:boundary-normalization`, `cusp:fibers`, `cusp:multiplicities` |
 | 境界の局所商とscheme fiber | 閉軌道とLuna sliceから負重み(1,2,2,3,3,4,4,5,6)、E6/E7/E8の正方向3/2/1を求める。BB6・BB7は境界で非Q-Gorenstein。Δ7→BB7とhのj0 fiberは一般横断長さ4、j1728では2であり、S7上の多重度3とは区別する。 | `csl:section` |
@@ -46,6 +46,7 @@
 | Hilbert級数 | sl2定数項を三留数で評価した全次数の有理式 | `inv:hilbert`, `inv:hilbert-rational` |
 | 深さ・標準加群 | `ω_R=N(-156)`、`ω_A=N_even(-156)`、Rのi<13ではH²=C(-3)だけ、depth R=2。K=Hom_A(M,ωA)とωRはdepth12。AはCM、a=−156、type≥321 | `can:modules`, `can:depth`, `odd:full-local-cohomology`, `can:type-transfer` |
 | 因子類・det被覆の双対性 | `Cl(R)=Cl(A)=Z`、標準類−27・−26、頂点で非Q-Gorenstein。全指標環𝒜は `ω_𝒜=𝒜(12)`、深さ2。i<13ではH²=C(−3),H¹²=C(−9)だけ。次数付き欠損複体が分裂し、頂点でBuchsbaum・不変量67 | `can:class-groups`, `can:det-cover`, `can:det-cover-buchsbaum` |
+| Hodge線束の欠損と双対性 | P(R)の中間Hodge cohomologyはH¹(O(3))=Cのみ。P(𝒜)ではH¹(O(3))とH¹¹(O(9))が各Cで、ω=O(12)のSerre pairingにより双対。粗空間では次数付き層として読む。 | `can:hodge-deficiency`, `can:hodge-serre-duality` |
 | 全VeroneseのCM性 | R^(r)はr=1,3だけ非CMで深さ2・Buchsbaum不変量66。他の正整数rではCM。Proj RはCM。𝒜^(r)はすべてBuchsbaumで、不変量はr=1,3で67、r=9で1、他は0。quasi-Gorensteinはr∣12、Gorensteinはr∈{2,4,6,12}とそれぞれ同値 | `odd:veronese-cm`, `can:det-cover-buchsbaum` |
 | 全Rと奇数加群の短い停止上界 | Rは代数生成136・全関係272。Mの元23式上の生成135・一次関係165、全A関係271。Jは148・178・284。M0の総次数は28・33、Jは31・36。疎な全関係係数の実計算は未完了 | `odd:effective-module-bound` |
 | 最小生成族と関係上界 | Rは232代数元・最大重さ51、Aは153代数元・最大重さ54、Mは103個のA加群元・最大重さ51で最小生成される。Jも103元・最大64。全関係上界はR168・A166・M171・J184。全生成の認証と既知58以下の非分解性を合わせた結論で、全関係は行列式で指定し、全展開・最小化は未実施 | `odd:polynomial-presentation-change`, `odd:minimal-generators-and-relation-bounds` |
@@ -83,23 +84,58 @@ modular interiorのstack比較、全内部graph、二段階W2とsmall Q-factoria
 
 ### 公表に向けた価値と一次資料の比較
 
-公表単位はA＝環・欠損・判別形式、B＝modular stacks・コンパクト化の二本を基本とする。優先順位・達成基準・予定パスは[研究方針第1・3節](../00_research_plan.md)を正本とする。現行v0.38は統合稿のままで、以下は公表計画と比較上の知識であり、新しい数学的定理を証明済みに変更したものではない。
+公表単位はA＝環・欠損・判別形式、B＝modular stacks・コンパクト化の二本を基本とする。優先順位・達成基準・予定パスは[研究方針第1・3節](../00_research_plan.md)が正本である。序論は `introduction_algebra.tex` と `introduction_geometry.tex` に整理し、主原稿から読み込む。本文はv0.39の統合稿を保持し、独立した二本への分割は未実施である。
 
 | 比較対象と確認箇所 | 既知の範囲と本稿への意味 | 公表前に区別・確認する点 |
 | --- | --- | --- |
 | H. Wang, *The classification of free algebras of orthogonal modular forms*, Compositio Math. 157 (2021), 2026–2045, Theorem 4.3（[arXiv:2006.02291](https://arxiv.org/abs/2006.02291)）。Shvartsman–Vinbergの非自由性も参照。 | `2U⊕E8(-1)⊕A2(-1)` のstable群の環が非多項式であること自体を新規性としない。 | 本稿の中心は正確な次数付き欠損・全Veronese分類・最小生成である。適用する群と指標を揃える。 |
 | H. Wang, *The classification of 2-reflective modular forms*, J. Eur. Math. Soc. 26 (2024), 111–151, §5.2（[DOI](https://doi.org/10.4171/JEMS/1358)、[arXiv v2](https://arxiv.org/pdf/1906.10459v2)）。 | 同節の一般の反射形式のquasi-pullbackのリストにはE8⊕A2も含まれる。Φ168の存在だけを新結果としない。 | 係数判別式との一致、H2+27H6という因子・次数・character、det加群との関係を具体的に比較する。本稿の形式はH6も持つので純粋な2-reflective形式とは呼ばない。 |
 | S. Tsuyumine, *Rings of automorphic forms which are not Cohen–Macaulay I*, J. Math. Soc. Japan 38 (1986), 147–162, Theorem 2（[DOI](https://doi.org/10.2969/jmsj/03810147)）。 | neat群に関するBB境界の次元条件による非CM性と、一般の保型形式環の非CM現象は既知である。 | 本稿ではtorsionを持つ特定の群、粗BBのCM性、cone頂点の有限長次数付き欠損を扱う。neat levelでの定理を、そのままこの群のBBへ適用しない。 |
-| M. Van den Bergh, *Cohen–Macaulayness of modules of covariants*, Invent. Math. 106 (1991), 389–409, Corollary 6.8と証明（[DOI](https://doi.org/10.1007/BF01243917)、[著者PDF](https://cantate.be/site/stanley.pdf)）。 | 本稿の欠損消滅・有限停止の主要入力。 | `odd:small-deficiency-support` は既知定理の単なる引用以上に指数と多重次数の追跡を含む。その適用条件と次数規約を再確認し、既に計算したHilbert級数・生成族への循環依存がないことを点検する。 |
+| M. Van den Bergh, *Cohen–Macaulayness of modules of covariants*, Invent. Math. 106 (1991), 389–409, Theorem 5.2.1・Lemmas 6.2–6.7（[DOI](https://doi.org/10.1007/BF01243917)、[著者PDF](https://cantate.be/site/stanley.pdf)）。 | 本稿の欠損消滅・有限停止の主要入力。 | `odd:small-deficiency-support` はBWB次数を保持してi≤2へ強化済み。原典の指数と多重次数を照合し、Hilbert相反・23零錐式から核心定理を独立させた。全後続証明の監査完了は意味しない。 |
 | E. Looijenga, *Compactifications defined by arrangements II*, Duke Math. J. 119 (2003), 527–588, Theorem 7.4・Corollary 7.5・§10 Corollary 10.1（[著者PDF](https://webspace.science.uu.nl/~looij101/ivarrdmj2a.pdf)）。 | 有理型保型形式環、arrangement compactification、三角特異点の正重み変形との比較を与える。多項式環と抽象的な比較は既知の入力である。 | 本稿の二段階変更、正規化された全グラフ、全cuspの局所環がどの既知模型に当たるかを明示する。1984年の *The smoothing components of a triangle singularity II*, Math. Ann. 269, 357–387（[DOI](https://doi.org/10.1007/BF01450700)）は全文照合が未完。 |
-| R. Laza–K. O'Grady, *GIT Versus Baily-Borel Compactification for Quartic K3 Surfaces*, in *Geometry of Moduli*, Abel Symposia 14 (2018), 217–283（[出版者](https://doi.org/10.1007/978-3-319-94881-2_8)）。[arXiv:1612.07432v2](https://arxiv.org/abs/1612.07432v2) §6.3–6.4・§6.7。 | E13/E14の変形と一回・二回のflip、E8/E7/E6の格子層を関連付ける。本稿の構成と直接比較すべき議論である。 | この箇所は予測・部分的検証の文脈であり、後続の解決と区別する。同じ名前の層であっても、marked/unmarked・算術群・正規化・Hodge重さ・許す極を揃えてから比較する。 |
+| R. Laza–K. O'Grady, *Birational geometry of the moduli space of quartic K3 surfaces*, Compos. Math. 155 (2019), 1655–1710, DOI 10.1112/S0010437X19007516（[arXiv v1](https://arxiv.org/pdf/1607.01324)）。Propositions 1.6.3・1.5.3、式(1.6.7)・(1.5.10)・(1.5.5)。 | M7とM6のHeegner divisor、M8とM7のHeegner divisorの内部coarse同型は既知。群も本件と一致する。 | 当該命題はBB閉包の正規性やstackの閉埋め込みを述べない。刊行版の書誌は確認、本文・番号はpreprintで確認した。 |
+| R. Laza–K. O'Grady, *GIT Versus Baily-Borel Compactification for Quartic K3 Surfaces*, in *Geometry of Moduli*, Abel Symposia 14 (2018), 217–283（[出版者](https://doi.org/10.1007/978-3-319-94881-2_8)）。[arXiv:1612.07432v2](https://arxiv.org/abs/1612.07432v2) §6.3–6.5・Proposition 6.7。 | E13/E14の変形と一回・二回のflip、E8/E7/E6の格子層を関連付ける。本稿の構成と直接比較すべき議論である。 | この箇所は予測・部分的検証の文脈であり、後続の解決と区別する。同じ名前の層であっても、marked/unmarked・算術群・正規化・Hodge重さ・許す極を揃えてから比較する。 |
 | K. Ascher–K. DeVleming–Y. Liu, *K-stability and birational models of moduli of quartic K3 surfaces*, Invent. Math. 232 (2023), 471–552, Theorems 1.1–1.2・Corollary 1.3（[出版社全文](https://doi.org/10.1007/s00222-022-01170-5)）。 | quartic K3のGITとBBをK-moduliで補間し、Laza–O'GradyのHKL予測を解決している。 | quartic HKLそのものを未解決課題として提案しない。本稿のE6格子部分での射・正規化グラフ・慣性・局所環が既存の壁越えからどこまで従うかは未確認であり、Bの新規性の最優先の比較対象とする。 |
 
-LOのarXiv v2 Example 6.3に表示されるE12の重み列は、本稿のJacobian計算から得る列と一致しない。掲載版での表記・訂正状況は未確認であり、掲載論文の誤りと断定せず、変形の規約と版を照合するための注意点として保持する。Wang–Williams 2024の非自由環の具体的表示が本格子へそのまま適用できない点は第4節の文献表を参照する。
 
-**追加結果の狙いと証明上の入口。** 第一に、smallなhとh-ampleなK_W2から、十分可除なNについて `W2 = Proj_Bbar ⊕_{m≥0} ω_Bbar^[mN]` を示す。余次元一での同型から反射的pushforwardと積を同定し、相対Projによる回復を使う。これは既知の一般原理の具体例への適用であり、一般原理の新規性やW2のcanonical singularityを主張しない。第二に、`can:depth` の証明には既にČech類 `c/(uv)` がある。これをstacky ProjのHodge次数3のH¹と明示的に対応させ、全指標環の標準次数12と欠損次数3・9の双対性を説明する。代表元の存在自体を新発見とは扱わない。第三に、Q-Cartier比27・57と標準類係数13・28の関係を同じ局所因子類の規約で導く。いずれも説明を強める追加命題の候補であり、原稿に新定理として組み込む前の段階である。
+#### 格子・群・HKLの比較辞書
 
-**構成と確認範囲。** ファイル単位の明示参照では、代数・共通基礎から幾何11節への参照はないが、暗黙の依存や定理単位の無循環性までは保証しない。幾何を別稿へ移すだけでもAは大きいため、有効な代数的補論を削除せず、主定理との関係で配置する。公表計画のために序論・主要証明箇所・一次資料を確認したことと、全269頁の証明の再検証を区別する。このノート更新では主原稿・計算資産は変更せず、既存checker・組版も再実行していない。数学的検証と組版の実施範囲は第5節のままである。
+Q6=2U⊕E8(−1)⊕A2(−1)、Q7=2U⊕E8(−1)⊕A1(−1)、Q8=2U⊕E8(−1)。LO2019はQ6ではstable群、Q7/Q8ではfull群を用い、後二者はstable群に等しい。Q6をfull群へ替えるとcoarseは同じだが一般慣性μ2とHodge重さが変わる。
+
+| 格子偏極 | 三角特異点・Dolgachev格子 | LO/ADLの内部period中心（次元） | quartic GIT中心（次元） | aの壁 | K-moduli cの壁 |
+| --- | --- | --- | --- | --- | --- |
+| U⊕E6(−1) | E14、T334 | Z7=M6（12） | W6（6） | 1/6 | 3/4 |
+| U⊕E7(−1) | E13、T245 | Z8=M7（11） | W7（7） | 1/7 | 7/9 |
+| U⊕E8(−1) | E12、T237 | Z9=M8（10） | W8（8） | 1/9 | 9/11 |
+
+出典はLO2018 Proposition 6.7、ADL2023 (3.2)、Theorems 1.1–1.2・5.16。換算はa=(1−c)/(2c)、b=9a/2である。壁上・両側の中心は各モデルでのproper transformであり、原始のBB閉包と無条件に同一視しない。LO2018 §6.4の一部にはZの添字のずれがあり、辞書はProposition 6.7とADLに合わせる。
+
+本稿の12次元W14はE14の負重み変形の射影化で、6次元W6ではない。LO2018 Proposition 6.5のweighted blowupはbase changeした一変数退化族の全空間でK3 tailを抽出する操作であり、本稿W14のpとCの変更とは対象が異なる。ADLのKirwan weighted blowupもquartic GITの二重quadric等の点に関するもので、そのまま本稿の二段階変更への同定を与えない。
+
+**原典を転記する際の注意。** LO2019の確認したarXiv:1607.01324v1、式(1.6.7)直後にはunigonal vectorのsquareが−12、divisibilityが3とあるが、q(A_Q6)=−2/3よりv²≡−6 mod18でなければならない。A2(−1)でα²=β²=−2、(α,β)=1とすればv=α−βのnormは−6、divisibilityは3、直交格子はZ(α+β)=A1(−1)。その次の根のdivisibilityは2で直交格子Q8となる。本文にはこの独立計算を置き、誤記を転記しない。掲載版での訂正有無は未確認である。
+
+LO2018 arXiv v2 Example 6.3のE12の重み(3,4,6,…)とJacobian ideal末尾のx⁶も、方程式からの独立計算と異なる。x²+y³+z⁷のJacobian idealは(x,y²,z⁶)、正の係数重みを2で割ると(2,5,6,8,9,11,12,14,15,18,21)。E13のx²+y³+yz⁵では同様に(1,3,4,5,6,7,8,9,10,11,13,15)、E14のx³+y²+z⁸では(1,4,6,7,9,10,12,13,15,16,18,21,24)を得る。各Jacobi代数にはただ一つの係数重み−2があり、それを除く。E13/E12の共通因子2を除く操作はcoarse weighted Projを保つがstackとHodge lineを変える。後二者の半整数規格化をstackに無条件に適用しない。E12の掲載版本文の訂正有無も未確認。
+
+**既知HKLとhを同定するために残る事項。** (1) E14 quarticの横断sliceとW14の商をmarking・有限automorphism・Hodge characterまで同定する。(2) E13/E12壁の制限がp及びC1のweighted Rees algebraと一致することを示す。(3) strict transform・閉包・base change・normalization・section ring restrictionの順序を揃える。(4) BB境界まで両端の射を比較し、Stein factorをBbarと同定する。(5) S7と全jのP¹収縮を比較する。ambientのsmall射の制限がsmallであること、KやQ-factorial性の一致は自動ではない。現段階ではhをADLの形式的帰結とも独立した新規結果とも確定しない。必要な比較の未完と、本文にある独立証明の正否は別に扱う。
+
+#### 主定理の依存と今回点検した範囲
+
+| 結論 | 直接の入力と順序 | 確認状態・残る範囲 |
+| --- | --- | --- |
+| H²(R)=C(−3) | `inv:reductive-realization` → `can:principal-locus` → 主G束・二chartのc/(uv) → `can:depth` | 指標と次数、1PS・有限安定化群の寸法評価、台の合成spectral sequenceを点検。高余次元だけでH¹を同一視しているわけではない。Lunaの一般定理そのものは外部入力。 |
+| i≥3の中間消滅 | VdB Theorem 5.2.1・Lemmas 6.2–6.7 + BWB次数 + 26半直線・16Weyl型 → `odd:small-deficiency-support` | 非半単純B加群、Q=G、λ=0、係数次数保持を原典と独立照合。i≤2を直接導く。有限表の算術はcheckerでPASS。 |
+| canonical dual・Buchsbaum・Veronese | 上の全局所cohomology → 任意13元hsopの双対三角 → `odd:full-local-cohomology` → det被覆・欠損複体 | 核心定理にHilbert相反と23零錐式は不要。後続のBuchsbaum証明全体を今回再検証したという意味ではない。 |
+| 有効上界・232最小生成 | 上のKの深さ + 23零錐式・正則列 → `odd:effective-module-bound` → 偶奇の全生成認証 → 関係上界168 | 原稿に証明・証明書あり。今回の算術は上界135/165等を再現したが、大規模な全生成証明書と全後続証明は再実行・再監査していない。 |
+| 全域hと内在的Proj | 定性的周期比較・incidence正規性 → `curve:global-candidate`・`e8global:qfactorialization` → `e7bd:canonical` → `canonmodel:graph-canonical-proj` | 新しい一般命題と適用条件を点検。Kの全jでの正値29,29/3,29/2から相対ample性を使う。全境界の延長証明全体の監査は残る。 |
+| Hodge cohomology・Serre pairing | graded Čech + 既存cohomology → punctured coneのCM性 → ω_𝒜=𝒜(12)の降下 → tame stackのSerre双対性 | `can:hodge-deficiency`、`can:hodge-serre-duality`を独立点検。粗空間で可逆とは限らない次数付き層、stack上では可逆なHodge twistを区別。 |
+
+**短い追加命題の位置付け。** W2の全反射的標準環による表示と一意性は `canonmodel:graph-canonical-proj`、全mの押出し・乗法・有限生成の証明は一般命題 `canonmodel:small-divisorial-proj` に置く。任意の十分可除なVeroneseだけでなく、全次数の環の有限生成を証明している。一般原理を新定理として主張せず、W2のcanonical singularityは未確認とする。Stacks Projectの [0EBJ](https://stacks.math.columbia.edu/tag/0EBJ)、[0B5T](https://stacks.math.columbia.edu/tag/0B5T)、[01Q1](https://stacks.math.columbia.edu/tag/01Q1)、[0B5J](https://stacks.math.columbia.edu/tag/0B5J)を確認した。
+
+Hodge stackの中間cohomologyはP(R)でH¹(O(3))、P(𝒜)でH¹(O(3))とH¹¹(O(9))の一次元だけで、後二者は標準次数12のSerre pairingで双対になる。代表c/(uv)をProj上の座標式とは呼ばず、主束上のČech類として指定する。用いる一般定理はD. Levchenko, *Serre duality for tame Deligne–Mumford stacks*, Res. Math. Sci. 9 (2022), article 67, Proposition 3（[DOI](https://doi.org/10.1007/s40687-022-00367-7)）。
+
+鏡比1:27・1:57と標準類13・28の関係は `canonmodel:mirror-canonical-ratios` に置く。Gritsenko–Hulek, *Uniruledness of orthogonal modular varieties*, J. Algebraic Geom. 23 (2014), 711–725, DOI 10.1090/S1056-3911-2014-00632-9、[著者arXiv版p.4式(2)](https://arxiv.org/pdf/1202.3361)を内部へ制限したK=nλ−B/2と、局所的にQ-Cartierなλの類が零となることを使う。一般一次元cuspの局所因子類群での等式であり、大域的線形同値ではない。
+
+今回の数学的点検、有限整数計算、組版、GitHub保存、公表承認を別々に記録する。新規性の確定、形式証明器による検証、人間の最終確認は完了していない。
 
 ## 2. 有限表示の計算戦略
 
@@ -255,11 +291,11 @@ H^i(M)=H^i(R)=
 
 であり、K=(ker D)_(ell=27)(−75)は深さ12、H¹²(K)=C(3)、それより低い局所コホモロジーは零である。ωR=ωA⊕Kも深さ12となる。RとMをCMとはしていない。
 
-Van den Berghの著者公開稿のTheorem5.2.1、Lemmas6.2・6.4・6.6、Corollary6.8とその証明を用いる。源の各直和因子をスカラー倍する作用との可換性から、保型重さ・係数二重次数を保って構成を追う。GL2ではG/B=P¹なので、証明中の指数を追って中間局所コホモロジーの候補にi≤dλを得る。この補助次数付きの評価は、原文に本件の結論として書かれた定理を引用したものではなく、本研究で原文の構成から導いた帰結である。
+Van den Berghの著者公開稿Theorem 5.2.1(16)、Lemmas 6.2–6.7を用い、i=ε+ε′+δ′−2dim(G/Q)−pを追う。BWBのε′を保持すると、χ′=det⁻¹のときi≤dλ、根を足し引きしたχ′のときi≤dλ−1となる。非半単純B加群は一次元商のfiltrationと同じε′の長完全列で扱う。係数トーラスHに対してT×HとU⊂Y(T)R×{0}を使えば二重次数が保たれる。λ=0ではs=1,d0=17,ε=16からi≥13であり、中間次数へは寄与しない。原典の構成から本件へ導いた帰結であり、Corollary 6.8だけの引用で済ませていない。
 
-17変数の重みに対する1PSの符号型はWeyl対称を除いて16型。零重みを含む境界も区別し、必要な指数方程式を整数で検算する。残る非零1PSの候補はM0の保型重さ0または−2、係数総次数0、局所コホモロジー指数は高々3である。既知のH²とHilbert相反式を合わせるとH³も零になる。これで全中間局所コホモロジーを決定する。16型の算術検算、スペクトル系列の次数・指数の論理点検、形式証明器による証明を区別する。形式証明器は使っていない。
+17変数の重みから26半直線と26開扇形を調べると30のIλ型、Weyl対称を除いて16型となる。零重みを含む境界も区別する。残る五単項式のうち1/(uv)は中央指標・dλ=2、他の四個はshifted指標・dλ=3なので、BWBの補正を合わせて全てi≤2となる。M0の保型重さは0または−2、係数総次数は0。既知のH²と正規性から全中間群が決まり、Hilbert相反式は独立な整合性の確認となる。16型・五候補・BWB四場合とQ=Gの算術は2026-11-29にPASS。外部spectral sequenceと双対性をコードで機械証明したものではない。
 
-23変数P上の双対複体はExt¹⁰=KとExt²¹=C(3)だけを持つ。二重双対の区別三角からdepth K=12を得て、八正則元でのKのbase changeとhyper-Torの次数下限を用いる。保型重さの保証は次の通りである。
+任意の13元hsopの多項式環P0上で双対複体はExt⁰=KとExt¹¹=C(3)だけを持ち、二重双対の区別三角からdepth K=12を得る。ここまでは具体的な23零錐式を必要としない。有効上界の段階で23変数Pへ移るとExt¹⁰=KとExt²¹=C(3)だけとなり、八正則元でのKのbase changeとhyper-Torの次数下限を用いる。保型重さの保証は次の通りである。
 
 | 加群 | E23上の生成 | 最初のP線形関係 | 全A線形関係 |
 | --- | ---: | ---: | ---: |
@@ -590,7 +626,7 @@ NのS表示ではz以外が偶数重さなので、この偶奇は自動で入�
 
 sourceの一意分解性と主束の降下から `Cl(A)=Z`、`Cl(R)=Z`、標準類はそれぞれ−26・−27である。次数付きNakayamaを使うと、頂点でのQ-Cartier性も否定できる。偶数部分のtypeは少なくとも321、標準加群に重さ234の必須生成元がある。全環の標準加群には最低660生成元、重さ237の必須生成元があるが、非CM環の「CM type」とは呼ばない。
 
-深さの計算にはsourceの `X°={u,vが同時には0でない}` を用いる。自由閉軌道部分の補集合はX°内で余次元3以上なのでH¹が変わらない。Čech類のlambda重さ零部分は `c/(uv)` だけで、k重さ3である。主束に沿った不変式と台の合成のspectral sequenceにより `H²_(R_+)(R)=C(-3)`、depth=2を得る。さらに1PSによる欠損支持の評価とHilbert相反式により、i<13の他の局所コホモロジーは全て零と決まり、ωRの深さは12となる。証明の依存と加群上界は「奇数加群の欠損と全Rの有限停止」にまとめた。
+深さの計算にはsourceの `X°={u,vが同時には0でない}` を用いる。自由閉軌道部分の補集合はX°内で余次元3以上なのでH¹が変わらない。Čech類のlambda重さ零部分は `c/(uv)` だけで、k重さ3である。主束に沿った不変式と台の合成のspectral sequenceにより `H²_(R_+)(R)=C(-3)`、depth=2を得る。さらに1PSの欠損支持にBWBの次数を保持してi≤2を得ることから、i<13の他の局所コホモロジーは全て零と決まり、ωRの深さは12となる。Hilbert相反式は独立な整合性の確認である。証明の依存と加群上界は「奇数加群の欠損と全Rの有限停止」にまとめた。
 
 det被覆𝒜=R⊕N(−168)=R⊕ωR(−12)では、0≤i<13の非零局所コホモロジーはH²(𝒜)=C(−3)とH¹²(𝒜)=C(−9)だけである（`can:det-cover-local-cohomology`）。有限双対 `Hom_R(𝒜,ωR)=𝒜(12)` によるquasi-Gorenstein性と、深さ2は両立する。この局所コホモロジーの帰結は、RとωRの直和および次数移動から従う。
 
@@ -727,7 +763,7 @@ BB閉像の正規性、有限延長の適用、μ4周期点の存在、Cartier�
 
 E7非最小曲面の正規化、二つのRees chartによるstrict transformの正規性、全収縮fiber、標準因子の次数を論理点検した。全境界逆像の有限正規化と二torus表示、特殊fiberの正規化・多重度、Luna閉軌道・法表現・positive phase・Artin長さ4/2は別担当でも照合した。Luna III §1 pp.97–98、HU Proposition3.1/Corollary3.2、Stacks0B5V/0D2Sの一次本文を確認した。`verify_e7_boundary_contraction.py` と `verify_cusp_local_models.py` は2026-11-29に独立実行してPASSした。前者は係数・filtered chart・重み和、後者は不変式・法表現の重み・有限群の不変単項式を検算する。幾何学的なLuna適用・全グラフの像の正規性を計算だけで証明するものではない。
 
-既存四本の局所checkerのPASSはv0.36時のものである。以下の大規模な全生成checker、18入力hash、既存係数環の検算状態はv0.33で確認された現行資産の保証であり、v0.38で再実行したとはしない。
+既存四本の局所checkerのPASSはv0.36時のものである。以下の大規模な全生成checker、18入力hash、既存係数環の検算状態はv0.33で確認された現行資産の保証であり、v0.39で再実行したとはしない。
 
 ### 既存の係数環・公表準備部分の確認範囲
 
@@ -757,7 +793,7 @@ E7非最小曲面の正規化、二つのRees chartによるstrict transformの�
 - `scripts/verify_hilbert_rational.py`：三留数の簡約、既約分子分母の次数290/287、13位極、無限遠の多項式部分、独立文字計算との重さ40までの一致を厳密確認。標準加群の初項とNの有理式相反恒等式も検算する。
 - `scripts/verify_volume.py`：行列式3、mod 2/mod 3の階数、mod 2二次形式の非分裂型、一般化Bernoulli数、Hirzebruch–Mumford体積とHilbert主要項の一致を厳密確認。
 - `scripts/verify_parity_completion.py`：源恒等式・D不変性・互いに素性、23式二重次数、136/138/29/34と45/58/89、七式商395次数・総次元87128、十一式商16958を再計算。独立単項式DPとHilbert有理式を照合。過去の係数JSONは不要。
-- `scripts/verify_odd_bounds.py`：17変数の重みから26半直線・30非零符号型・Weyl対称を除く16型を再列挙し、境界の零重みを含む指数条件、残る5単項式候補、M/Jと全Rの次数上界、rank F11=1144066を整数で検算した。全検査PASS。外部スペクトル系列の適用、補助次数・コホモロジー指数の保存、双対三角とhyper-Torは本文の論証を独立に点検しており、スクリプトだけで機械証明したものではない。
+- `scripts/verify_odd_bounds.py`：17変数の重みから26半直線・30非零符号型・Weyl対称を除く16型を再列挙し、境界の零重みを含む指数条件、残る5単項式候補、BWB四場合の補正とQ=Gでのi≤2、M/Jと全Rの次数上界、rank F11=1144066を整数で検算した。2026-11-29のv0.39で全検査PASS。独立した一時実装でも同じ符号型と五候補を確認し、恒久資産は既存checker一つに統合した。外部スペクトル系列の適用、補助次数・コホモロジー指数の保存、双対三角とhyper-Torは本文の論証を独立に点検しており、スクリプトだけで機械証明したものではない。
 - `scripts/verify_source_quotient.py`：七式の全微分定義、四式QQ Gröbner基底11本の所属証明書と全55 S対、mod32003比較、明示D右逆の六例を入力JSONなしで検算。四式の源正則性には初期単項式の最小変数coverを調べ、六つのτijのD閉性・次数・源正規形での消失も確認した。τijのN4内の非零性と基底性は主稿の二つのKoszul connecting写像の論証による。約5.3秒、全PASS。
 - `scripts/compute_even_quotient.py` と `scripts/verify_even_quotient.py`：重さ96までの四式商を153候補の語で構成し、全216非定数ブロック・51894列のQQ独立性を有限体小行列式で証明した。保存済み全語の再生を含むnative計算は約2208秒、別のtuple正規形とNumPyによる全小行列式の独立検算は約523秒。
 - `scripts/compute_seven_quotient.py`：四式商からJ14,J16,T22の積を除く。96以下で理想次元36388、定数込み商次元15507の全216ブロックの階数が理論値に達した。保存済み四式pivotへの忠実な射影を用いるnative実装で約723秒。88以下では全源座標による基底語・理想積との一致も確認した。`verify_seven_quotient.py` はPython正規形とNumPy消去で、理想基底と商代表を合わせた小行列式を別に検査する。96以下の全216拡大小行列式が非零であり、独立検算は約621秒で完了した。現行の基底語・pivotと不可欠な入力だけを `certificates/` に保持し、その他の再生成可能な係数出力は追跡しない。
@@ -790,10 +826,11 @@ E7非最小曲面の正規化、二つのRees chartによるstrict transformの�
 
 ### 現行稿の組版状態
 
-現行v0.38をLuaLaTeX・latexmkで組版し、269頁のPDFとSyncTeXの生成、およびlatexmkの正常終了を確認した。570個のlabelに重複・未解決参照はなく、44件の引用キーは45件の文献項目で解決する。本文・案内の相対リンク85件とTeXのinput・文献参照に欠落はなかった。最終ログにはoverfull/underfull、欠字、未定義参照、PDF bookmarkの警告はない。既存のnamerefのlabel再定義通知とmathrsfsの4.5ptから5ptへの代替通知は残る。
+主原稿v0.39を2026-11-29にLuaLaTeX・latexmkで277頁に組版し、PDF・SyncTeXの生成とlatexmkの正常終了を確認した。35個のTeXファイルの586 labelに重複・未解決参照はなく、50件の引用キーは51件の文献項目で解決する。本文・案内の相対リンク91件はremote treeと新しいsourceを照合して欠落がない。最終ログにはoverfull/underfull、欠字、未定義参照・引用、重複label、PDF bookmarkの警告はない。既存のnamerefのlabel置換通知とmathrsfsの4.5ptから5ptへの代替通知は残る。
 
-最終PDFの1、10--12、82--95、266、268--269頁（計21頁）を画像化して確認し、新しい序論定理、三つの追加節、局所重み・正規化・Artin局所環の表、残る問題、文献欄に欠落やはみ出しは見られなかった。91、94頁は個別画像でも確認した。全269頁を一頁ずつ視認したわけではない。新しい二本の局所検算はPASSしたが、以前の大規模計算は今回再実行していない。これらは数学的証明の形式検証や人間による最終確認を意味しない。PDFとSyncTeXの出力先はbuild/であり、Gitでは追跡しない。
+最終PDFの1、7–16、89–91、97、226–229、252–254、275–277頁（計25頁）を画像化して確認した。序論二部、反射的標準環、BWB次数の四場合、Hodge cohomologyとSerre pairing、文献欄に欠落・重なり・はみ出しは見られず、89・226・253頁は拡大画像でも確認した。全277頁の一頁ごとの視認、VS Code UIでの操作、形式証明器、人間による最終確認は行っていない。大規模な全生成・関係checkerを今回再実行したものでもない。PDFとSyncTeXはbuild/に出力し、Gitでは追跡しない。
 
+この実行環境ではhostのTeX検索データベースが不完全だったため、既存のTeX Live・LuaTeX-jaのローカルoverlayとlualatex formatを環境変数で指定して組版した。通常の完全なTeX Live / MacTeXではrepoのlatexmk設定をそのまま使う。環境依存のoverlayやキャッシュを研究資産に追加していない。
 
 ## 6. small coneの必要性と正しい選択
 
