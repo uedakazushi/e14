@@ -30,8 +30,8 @@
 | E7/E8部分stack | orbifold上H6の正規化はX7、Sing_red(H6)=X8×BS3は滑らかな余次元2の閉stack。X8からの射は次数6、X7上の逆像はX8×Bμ2で次数3。相対coarse後はY8⊂Y7⊂Y6がCartier因子の列で、合成は余次元2 regular immersion。境界は含まない。 | `stk:e-strata-theorem`, `stk:e-normal-bundle`, `stk:enhancement-closed` |
 | 有理型環とweighted blowup | H6に極を許す環はLooijengaの既知の13変数多項式環T。t1 chartの一点pのstacky weighted blowup（重み2,6,8,10,12,14,16,18,20,22,26,30）の開部分を、Rのstacky Projのn≠0部分と同定。正則環への線形系にはP(1,3)型の基底曲線がある。 | `loo:polynomial-ring`, `loo:weighted-blowup`, `loo:base-curve` |
 | 粗空間とBBコンパクト化 | M8⊂M7⊂M6はBB境界まで閉埋め込み。還元群のincidence商の正規性とYu–Zhengの有限延長を使用。三者は有理・有理特異点を持ち、被約境界は共通のP¹。内部はQ-factorialだがμ4周期点ではCartier指数2、codim2 idealは13最小生成元。 | `coarse:bb-closed`, `coarse:cusps`, `var:rational-singularities`, `var:mu4-counterexample` |
-| 全内部と射影的な双有理グラフ | pure-bidegree invariantのloweringから全最小E8を覆うplinth sliceを構成。内部グラフはCartier flagの(2,3) filtrationの変更の粗空間。両方向の不定集合はBB8とC。全グラフの二因子はBB7とBB8×C。 | `e8global:interior-graph`, `e8global:compactified-divisors`, `e8global:global-indeterminacy` |
-| 二段階の大域的解消射 | pのE7重みのpoint blowup、Cのstrict transformのE8重みのcurve blowupから正規射影的W2を構成。正則形式の高い共通次数からμ:W2→BB6とproper birational h:W2→全グラフを得る。第二例外因子はBB8×Cへ同型、第一例外因子はBB7へ非自明に収縮する。 | `curve:global-candidate`, `e8global:projective-resolution`, `e8global:second-exceptional-isomorphism`, `bdry:two-step-obstruction` |
+| 全内部と射影的な双有理グラフ | pure-bidegree invariantのloweringから全最小E8を覆うplinth sliceを構成。内部グラフはCartier flagの(2,3) filtrationの変更の粗空間。両方向の不定集合はBB8とC。全グラフの二因子はBB7とBB8×C。W側の全被約fiberはpでBB7、Cの他の点でBB8、C外で一点。 | `e8global:interior-graph`, `e8global:compactified-divisors`, `e8global:global-indeterminacy` |
+| 二段階の大域的解消射 | pのE7重みのpoint blowup、Cのstrict transformのE8重みのcurve blowupから正規射影的W2を構成。正則形式の高い共通次数からμ:W2→BB6とprojective small birational h:W2→全グラフを得る。第二例外因子はBB8×Cへ同型、第一例外因子はBB7へ非自明に収縮する。hはQ-factorializationで、グラフ自体は非Q-factorial。 | `curve:global-candidate`, `e8global:projective-resolution`, `e8global:second-exceptional-isomorphism`, `e8global:global-reduced-fibers`, `e8global:qfactorialization`, `bdry:two-step-obstruction` |
 | 端点とscheme fiber | qの粗局所模型はA⁶×(A⁶/μ3)、Cのidealは61最小生成元。内部graphの被約fiberはpでM7、他でM8。一般E8上の横断scheme fiberの長さはC一般点で2、qで3。p近傍は二段階の厳密多項式座標で記述。 | `curve:q-ideal`, `curve:two-step`, `curve:fiber-thickness` |
 | 境界の因子と三次元多様体 | 一般一次元cuspでE6の二鏡のQ-Cartier比は1:27、E7では1:57。BB6・BB7は非Q-factorial、BB8はWPS。W内の境界三次元多様体の正規化はP(1,3,4,6)、境界graphはNor Bl_(a³,b²)。一般cuspの曲面比較はP(1,1,2)の(1,3)変更とP(1,2,3)への収縮。 | `bdry:qcartier-ratio`, `bdry:e7-nonqfactorial`, `bdry:threefold-normalization`, `bdry:cusp-surfaces` |
 | 周期比較 | 適合small cone、相対Weierstrass回復、H2/H6の同変比較、Hartogs延長によって `R≅A(Γ)`。stable/fullとHodge lineを区別する。 | `per:ring-comparison`, `bor:projective-groups` |
@@ -49,9 +49,9 @@
 
 ### 優先1：境界収縮の例外集合とstackの共通模型
 
-`e8_global_modification.tex`、`curve_endpoint_models.tex`、`boundary_modifications.tex` を先に読む。全最小E8点のplinth slice、全modular interiorのグラフ、両方向の不定集合、境界までの二因子、射影的な二段階変更W2と全グラフへのproper birational射hは証明済みである。元の「局所変更を特殊E8点へ貼る」課題は解決した。今は、存在を得たhの非自明な境界収縮を明示することを中心に置く。
+`e8_global_modification.tex`、`curve_endpoint_models.tex`、`boundary_modifications.tex` を先に読む。全最小E8点のplinth slice、全modular interiorのグラフ、両方向の不定集合、境界までの二因子、射影的な二段階変更W2と全グラフのprojective small Q-factorialization hは証明済みであり、W側の全被約fiberも境界を含めて決定した。元の「局所変更を特殊E8点へ貼る」課題は解決した。今は、存在を得たhの非自明な境界収縮を明示することを中心に置く。
 
-第一例外因子Δ7はE7の有理型重み付き射影空間の一点weighted blowupであり、h|Δ7はBB7へ写る。Δ7はQ-factorial、BB7は一般cuspで非Q-factorialなので、正次元fiberが必ず存在する。一方、第二例外因子Δ8はBB8×Cへ同型に写る。この区別を出発点とし、Δ7内の非最小係数と境界三次元多様体B14の正規化P(1,3,4,6)を使って、被収縮部分・scheme fiber・二因子との交叉を求める。一般cuspのP(1,1,2)とP(1,2,3)を結ぶ曲面計算は入力として利用できるが、十二次元ambient graph全体の同定を代用しない。
+第一例外因子Δ7はE7の有理型重み付き射影空間の一点weighted blowupであり、h|Δ7はBB7へ写る。Δ7はQ-factorial、BB7は一般cuspで非Q-factorialなので、正次元fiberが必ず存在する。hの非同型部分はΔ7内に限られる。一方、第二例外因子Δ8はBB8×Cへ同型に写る。この区別を出発点とし、Δ7内の非最小係数と境界三次元多様体B14の正規化P(1,3,4,6)を使って、被収縮部分・scheme fiber・二因子との交叉を求める。一般cuspのP(1,1,2)とP(1,2,3)を結ぶ曲面計算は入力として利用できるが、十二次元ambient graph全体の同定を代用しない。
 
 次に特別なj値と零次元cuspを調べる。既知の共通BB境界P¹と不定曲線C≅P¹は異なる曲線であり、同一視しない。境界のQ-Cartier条件はE6で1:27、E7で1:57である。二段階W2を全グラフと同型とする方法はこの非Q-factorial性で排除されるため、収縮を含む模型として進める。
 

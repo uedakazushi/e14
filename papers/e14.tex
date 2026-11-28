@@ -69,8 +69,8 @@ modular interior全体で正規化グラフを構成する。
 その二つの因子の閉包は、それぞれ $E_7$ のBaily--Borel模型と
 $E_8$ のBaily--Borel模型と基底曲線の積になる。
 基底曲線の端点では二段階の重み付き変更と非被約fiberを記述する。
-この二段階変更を射影的に大域化し、全正規化グラフへのproper birational射を構成する。
-その射には非自明な境界収縮が必要である。
+この二段階変更を射影的に大域化し、全正規化グラフのsmall $\Q$-factorializationを構成する。
+その射には非自明な境界収縮が必要であり、グラフ自体は $\Q$-factorialでない。
 さらに一次元cuspでの $\Q$-Cartier条件から $E_6,E_7$ の係数比 $1:27,1:57$ を導き、
 有理型模型の境界三次元多様体を正規化する。
 境界を含む全グラフの明示的な収縮とstackの慣性、全環の最小関係表の展開、
@@ -338,16 +338,18 @@ intrinsic filtrationによる変更の粗空間である。
 \]
 があり、$W_{14}$ への射は前者を $p$ に送り、後者では第二射影となる。
 その被約交叉は $\overline M_8\times\{p\}$ である。
-内部グラフの $|C|$ 上の被約fiberは、$p$ では $M_7$、
-それ以外では $M_8$ となる。
+全グラフの $|C|$ 上の被約fiberは、$p$ では $\overline M_7$、
+それ以外では $\overline M_8$ となる。
 
 $W_{14}$ の点 $p$ を重み
 $(1,3,4,5,6,7,8,9,10,11,13,15)$ で変更し、次に $|C|$ のstrict transformを
 法線重み $(2,5,6,8,9,11,12,14,15,18,21)$ で変更した
 正規射影多様体を $W_2$ とする。
 自然な逆周期写像は射 $\mu:W_2\to\overline M_6$ に延長し、
-proper birational射 $h:W_2\to\overline B$ を与える。
+projective small birational射 $h:W_2\to\overline B$ を与える。
 第二例外因子は $\overline E$ へ同型に写るが、$h$ 自体は同型ではない。
+$W_2$ は $\Q$-factorialであり、$h$ は $\overline B$ の $\Q$-factorializationとなる。
+$\overline B$ 自体は $\Q$-factorialでない。
 \end{theorem}
 証明は定理\ref{e8global:interior-graph}、
 系\ref{e8global:interior-fibers}と
@@ -356,6 +358,8 @@ proper birational射 $h:W_2\to\overline B$ を与える。
 定理\ref{e8global:projective-resolution}、非同型性は
 命題\ref{bdry:two-step-obstruction}による。
 第二例外因子全体の同型は系\ref{e8global:second-exceptional-isomorphism}に示す。
+全被約fiberとsmall性は系\ref{e8global:global-reduced-fibers}、
+\ref{e8global:qfactorialization}にある。
 正次数の純二重次数不変式 $F$ に対する
 $D(LF)=(3a+4b)F$ が一様なsliceを与える。
 最後の二因子の境界までの同定は、有限正規化と像の正規性を用いる。
@@ -520,8 +524,9 @@ Cartier指数二の周期点、二因子の三次接触、基底曲線の完全�
 \paragraph{境界での収縮とstackの慣性。}
 modular interiorの全ての特殊 $E_8$ 点を含む正規化グラフ、
 両方向の不定集合、コンパクト化された二つの因子は決定し、
-二段階weighted modificationから全グラフへのproper birational射を構成した。
-残るのは、この射の境界における例外集合とscheme-theoretic fiberを
+二段階weighted modificationによる全グラフのsmall $\Q$-factorializationを構成した。
+また $W_{14}$ 側の全被約fiberも決定した。
+残るのは、第一例外因子内の被収縮部分、$\overline M_6$ 側のcusp上のfiberとscheme構造を
 零次元cuspも含めて明示し、必要なrootと慣性を保持するstackの共通模型へ
 比較を持ち上げることである。
 基底曲線に沿う一様なweighted blowup一回ではfiber次元の跳躍を表せず、

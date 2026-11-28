@@ -16,7 +16,7 @@
 | 有理型環と双有理模型 | [meromorphic_models](sections/meromorphic_models.tex) | Looijengaの多項式環、12座標のweighted blowup、E13/E12との比較、Hilbert–Mumfordによる正確な被約基底曲線 |
 | E8と基底曲線の局所比較 | [e8_birational](sections/e8_birational.tex) | q1開の幾何学的商、stack重み(2,3)、coarse重み(1,3)、C側の11重み、不定性、内在的filtration |
 | 基底曲線の端点と二段階変更 | [curve_endpoint_models](sections/curve_endpoint_models.tex) | qのμ3商と61生成元、pの二段階座標、valuation filtrationによる射影的W2、scheme fiberの厚み |
-| 全内部のグラフと射影的解消射 | [e8_global_modification](sections/e8_global_modification.tex) | 全E8のplinth被覆、内部graph、compactified二因子、正確な双方向の不定集合、W2→BB6と全graphへの射 |
+| 全内部のグラフと射影的解消射 | [e8_global_modification](sections/e8_global_modification.tex) | 全E8のplinth被覆、内部graph、compactified二因子、正確な双方向の不定集合、W2→BB6、全graphのsmall Q-factorialization、W側の全被約fiber |
 | cuspの因子と境界収縮 | [boundary_modifications](sections/boundary_modifications.tex) | Q-Cartier比27・57、BB6/7の非Q-factorial性、境界三次元多様体の正規化、一般cuspの曲面比較、hの非同型性 |
 | 粗空間とBB境界 | [coarse_modular_varieties](sections/coarse_modular_varieties.tex) | 三次接触、指数2・非regular例、incidenceによるBB閉埋め込み、共通P¹境界、有理特異点、高い共通Veroneseでのrestriction全射 |
 | 明示的な部分環 | [plucker_models](sections/plucker_models.tex) | scroll・Plücker環、二次関数体拡大、整閉包 |

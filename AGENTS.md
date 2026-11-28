@@ -19,7 +19,7 @@
 - 周期stack Xj、Hodge線束による相対coarse stack Yj、粗空間、コンパクト化を区別する。frameはdual frame `(λ∨)×` を用いる。粗空間のBB閉埋め込みはincidence商の正規性から別に証明済み。interiorのstack閉埋め込みをboundary stackや全次数の制限全射性へ拡張しない。
 - H6のorbifold上の正規化はX7、Sing_red(H6)=X8×BS3。通常X8の自然な射を閉埋め込みと書かない。Y8⊂Y7⊂Y6はinteriorでの閉埋め込みである。
 - 粗空間は内部でQ-factorialだが、M7⊂M6とM8⊂M7は一般にはCartierでない。μ4周期点の指数2・13生成元の反例を保持する。BB全体のrational singularitiesと内部のquotient singularitiesを区別する。BB6・BB7は一般一次元cuspで非Q-factorial、鏡のQ-Cartier比はそれぞれ1:27・1:57である。
-- Looijengaの多項式環TはH6に極を許す。E7局所weighted blowupの重みを半分にする操作は粗空間に限り、stackのμ2を消さない。E8のstack重み(2,3)とgeneric coarse重み(1,3)、C一般点側の11重みを区別する。逆写像の不定集合はC全体、順方向はBB8。二段階の正規射影的W2から全グラフへのproper birational射hを構成済みだが、境界で非自明な収縮があり同型ではない。第二例外因子はBB8×Cへ同型、第一例外因子はBB7へ収縮する。全境界fiber・base ideal全体のscheme構造は未確定。
+- Looijengaの多項式環TはH6に極を許す。E7局所weighted blowupの重みを半分にする操作は粗空間に限り、stackのμ2を消さない。E8のstack重み(2,3)とgeneric coarse重み(1,3)、C一般点側の11重みを区別する。逆写像の不定集合はC全体、順方向はBB8。二段階の正規射影的W2から全グラフへのprojective small Q-factorialization hを構成済みであり、境界で非自明な収縮がある。グラフ自体は非Q-factorial。第二例外因子はBB8×Cへ同型、第一例外因子はBB7へ収縮する。W側の全被約fiberはpでBB7、Cの他の点でBB8、C外で一点。BB6側の全cusp fiber・base ideal全体のscheme構造は未確定。
 - 係数半不変式環の厳密計算と、保型形式環との周期比較を分ける。有限重さの計算から全生成性・全関係式を結論しない。
 - 共通記法は `R=A(Γ)`、`A=R_even`、`M=R_odd`、`𝒜=R⊕M_det`。奇偶被覆とdeterminant被覆を区別する。全核を指定する行列式表示は既に得られており、未実施の疎な全係数展開・最小化と混同しない。
 - 証明済み、外部定理を入力とする帰結、追加仮定付き、未証明、計算による確認を明示し、新規性の未確認を保持する。

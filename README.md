@@ -14,9 +14,9 @@ Kenji Hashimoto、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 | --- | --- | --- |
 | modular stacks | 周期orbifoldは代数的DM stack。stacky Projの内部への射はHodge線束のkernelを除く相対coarse射で、H2のμ2を失いH6のμ2を保つ。rootとcanonical stackによる回復を記述。 | [周期stack比較](papers/sections/modular_stacks.tex) |
 | E7/E8部分 | orbifold上H6の正規化はX7、Sing_red(H6)=X8×BS3。通常X8からは次数6の有限étale射。stacky Projの内部ではY8⊂Y7⊂Y6がCartier因子の列、合成は余次元2 regular immersion。 | [周期部分stack](papers/sections/modular_strata.tex) |
-| Looijenga模型と大域的解消 | H6に極を許す13変数多項式環Tと比較。全最小E8点の内部graph、双方向の不定集合BB8とCを決定。pのE7重みのpoint blowupとCのstrict transformのE8重みのcurve blowupから、正規化全グラフへのproper birational射hを構成。 | [有理型環](papers/sections/meromorphic_models.tex)、[全内部と射影的解消](papers/sections/e8_global_modification.tex) |
+| Looijenga模型と大域的解消 | H6に極を許す13変数多項式環Tと比較。全最小E8点の内部graph、双方向の不定集合BB8とCを決定。pのE7重みのpoint blowupとCのstrict transformのE8重みのcurve blowupから、正規化全グラフのprojective small Q-factorialization hを構成。グラフ自体は非Q-factorial。 | [有理型環](papers/sections/meromorphic_models.tex)、[全内部と射影的解消](papers/sections/e8_global_modification.tex) |
 | 粗modular varietiesと境界 | BBまでE8⊂E7⊂E6が閉埋め込み、境界は共通P¹。内部はQ-factorialだが、BB6・BB7は一般cuspで非Q-factorial。鏡のQ-Cartier比は1:27・1:57。全グラフの二因子はBB7とBB8×Cで、hには非自明な境界収縮がある。 | [粗空間](papers/sections/coarse_modular_varieties.tex)、[cuspと境界](papers/sections/boundary_modifications.tex) |
-| 端点と境界の具体式 | qではCのidealが61最小生成元。内部graphの被約fiberはpでM7、他でM8、一般横断scheme fiberには長さ2・3の厚みがある。W内の境界三次元多様体の正規化はP(1,3,4,6)、一般cuspの境界graph fiberはP(1,2,3)。 | [端点の二段階模型](papers/sections/curve_endpoint_models.tex)、[境界正規化](papers/sections/boundary_modifications.tex) |
+| 端点と境界の具体式 | qではCのidealが61最小生成元。全graphのW側の被約fiberはpでBB7、Cの他の点でBB8。内部の一般横断scheme fiberには長さ2・3の厚みがある。W内の境界三次元多様体の正規化はP(1,3,4,6)、一般cuspの境界graph fiberはP(1,2,3)。 | [端点の二段階模型](papers/sections/curve_endpoint_models.tex)、[境界正規化](papers/sections/boundary_modifications.tex) |
 | 係数表示と有限表示 | Weierstrass係数の半不変式環を `R=A(Γ)` と同定する。Rは232元・最大重さ51で最小生成され、指定した232変数の全核を重さ168以下の整数係数行列式で与える。Aは153元・最大54、MはA上103元・最大51で最小生成される。 | [周期比較](papers/sections/periods.tex)、[全関係の有限表示](papers/sections/source_presentation.tex) |
 | 判別式 | `Θ_(E8⊕E6)/Δ` のBorcherds積 `Φ168` の零因子は `H2+27H6`。H6はノルム−6・divisibility3の原始ベクトルの鏡。係数判別式は非零定数倍で `Φ168²` となる。 | [Borcherds積](papers/sections/borcherds.tex) |
 | 深さとVeronese部分環 | AはCM。Rの中間局所コホモロジーは `H²=C(−3)` だけで、頂点の深さは2、Buchsbaum不変量は66。`R^(r)` が非CMなのはr=1,3。𝒜はBuchsbaum不変量67で、非CMなVeroneseはr=1,3,9、Gorensteinとなるのはr=2,4,6,12。 | [標準加群](papers/sections/canonical.tex)、[局所コホモロジー](papers/sections/odd_bounds.tex) |
@@ -59,7 +59,7 @@ python scripts/restore_certificates.py --output-dir build/certified
 
 ## 次の課題と公表状況
 
-1. 構成済みのh:W2→正規化全グラフの境界収縮について、例外集合・scheme fiberを零次元cuspも含めて求める。Δ8≅BB8×Cと、Δ7→BB7の非自明な収縮を区別し、boundary stackの慣性を追跡する。
+1. 構成済みのsmall Q-factorialization h:W2→正規化全グラフについて、Δ7内の被収縮部分・BB6側のcusp fiber・scheme構造を求める。Δ8≅BB8×Cと、Δ7→BB7の非自明な収縮を区別し、boundary stackの慣性を追跡する。
 2. 六つの序論定理と一次文献の適用を確認し、具体的構成の先行性と公表範囲を確定する。
 3. 混合一次の1260自由関係、determinant部分の最小表示、Fourier–Jacobi絶対規格化を進める。既存の計算資産を再利用する。
 

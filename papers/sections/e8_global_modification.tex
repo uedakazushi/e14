@@ -299,9 +299,11 @@ $E\cong M_8\times|C|$ 上の射は第二射影である。
 例えば $e_4\ne0$ のとき $v_4=\epsilon^2e_4$ なので、
 fiberのidealは一般に非被約な厚みを持つ。
 また本節の $M_7,M_8$ は内部であり、式\eqref{e8global:reduced-fibers}を
-そのままBaily--Borelコンパクト化のfiberへ置き換えない。
-境界の上での追加成分、基底idealの非被約構造、
-およびstackを標的とする射の慣性は別に調べる必要がある。
+コンパクト化された被約fiberへ延長するには追加の議論を要する。
+この延長は、二段階の射影的解消射を構成した後の
+系\ref{e8global:global-reduced-fibers}で行う。
+基底idealとscheme fiberの非被約構造、およびstackを標的とする射の慣性は、
+被約fiberの同定とは区別する。
 \end{remark}
 
 \subsection{コンパクト化されたグラフの二つの因子}
@@ -579,6 +581,84 @@ $h|_{\Delta_7}$ は $\overline D_7\cong\overline M_7$ へのproper birational射
 既知の比較を延長する $h$ は同型になり得ない。
 \end{proof}
 
+\begin{corollary}[有理型模型側の全被約fiberと収縮の場所]
+\label{e8global:global-reduced-fibers}
+$\overline\rho:\overline B\to W_{14}$ を第二射影とする。
+全ての閉点 $r\in W_{14}$ について
+\begin{equation}
+ (\overline\rho^{-1}(r))_{\mathrm{red}}\cong
+ \begin{cases}
+ \overline M_7,&r=p,\\
+ \overline M_8,&r\in|C|\setminus\{p\},\\
+ \operatorname{Spec}\C,&r\notin|C|
+ \end{cases}
+ \label{e8global:full-fiber-formula}
+\end{equation}
+となる。特に最初の二つはBaily--Borel境界を含む全被約fiberである。
+また $h$ は同型
+\[
+ W_2\setminus\Delta_7
+ \xrightarrow{\sim}
+ \overline B\setminus\overline D_7
+\]
+を与える。従って $h$ の非同型部分は第一例外因子 $\Delta_7$ に含まれる。
+\end{corollary}
+\begin{proof}
+まず二段階変更のfiberを調べる。
+第一段階は $p$ の外で同型であり、その $p$ 上の被約fiberは第一例外因子である。
+第二段階の中心 $C_1$ はこの因子を含まず、
+weight-one chartで $C_1$ は法線座標が全て零の軸、第一例外因子は $\lambda=0$ である。
+第二のweighted blowupでも $\lambda$ は中心に沿う座標として保たれる。
+従って第二例外因子の $p$ 上のfiberは第一例外因子のstrict transformに含まれ、
+\[
+ (\rho_2^{-1}(p))_{\mathrm{red}}=\Delta_7.
+\]
+一方、$r\in|C|\setminus\{p\}$ では、被約fiberは正確に $\Delta_8$ の $r$ 上のfiberである。
+$|C|$ の外では二段階変更はともに同型である。
+
+$h$ はproper birationalであり全射なので、各 $r$ について
+$\overline\rho^{-1}(r)$ の台は $\rho_2^{-1}(r)$ の像に等しい。
+$h(\Delta_7)=\overline D_7\cong\overline M_7$、および
+系\ref{e8global:second-exceptional-isomorphism}の
+$\Delta_8\cong\overline M_8\times|C|$ から、最初の二つの被約fiberを得る。
+$|C|$ の外では逆有理写像が正則で、グラフはnormalな $W_{14}\setminus|C|$ に同型なので、
+第三の場合も従う。
+
+さらに $h^{-1}(\overline D_7)$ の台は $\rho_2^{-1}(p)$ の台、すなわち $\Delta_7$ である。
+従って補集合への制限はproper birationalである。
+$\overline\rho$ による像が $|C|$ の外にある点の上ではこの制限は既に同型であり、
+$|C|\setminus\{p\}$ の上では $h|_{\Delta_8}$ が同型なので、全ての幾何学的fiberが一点である。
+従って制限射はquasi-finite、ゆえにfiniteである。
+標的はnormalなのでfinite birational射は同型となる。
+\end{proof}
+
+\begin{corollary}[正規化グラフの $\Q$-factorial化]
+\label{e8global:qfactorialization}
+$h:W_2\to\overline B$ は、$\Q$-factorialな射影多様体からの
+非自明なprojective small birational morphismである。
+すなわち $h$ は $\overline B$ の $\Q$-factorializationを与える。
+特に $\overline B$ 自身は $\Q$-factorialでない。
+\end{corollary}
+\begin{proof}
+$W_2$ の $\Q$-factorial性は定理\ref{curve:global-candidate}による。
+$h$ は射影多様体からseparatedな多様体への射なのでprojectiveである。
+系\ref{e8global:global-reduced-fibers}により非同型部分は $\Delta_7$ に含まれるが、
+$\Delta_7$ は $\overline D_7$ へbirationalに写る。
+従って $h$ は素因子を収縮せず、normalな多様体の間のproper birational射の
+余次元一における性質から、非同型部分の余次元は少なくとも二である。
+これがsmallnessであり、非自明性は系\ref{e8global:second-exceptional-isomorphism}による。
+
+もし $\overline B$ が $\Q$-factorialなら、$h$-ampleなCartier因子 $L$ の
+pushforward $D=h_*L$ は $\Q$-Cartierである。
+ある $m>0$ に対して $mD$ をCartierとする。
+二つの因子 $mL$ と $h^*(mD)$ は同型な開集合上で一致し、その差の台は
+収縮される素因子に含まれる。しかしそのような素因子は存在しないので
+$mL=h^*(mD)$ である。
+$h$ は非自明なproper birational射なので正次元のfiberを持ち、
+その射影的fiberには完全曲線が存在する。
+その曲線上で右辺の次数は零、左辺の次数は $h$-amplenessにより正となり、矛盾する。
+\end{proof}
+
 \begin{remark}[境界で必要になる非自明な収縮]
 定理\ref{e8global:projective-resolution}は、二段階weighted modificationから
 Baily--Borel模型への\emph{射の存在}を示す。
@@ -590,5 +670,7 @@ $\Q$-factorialでない点の近傍でfiniteなら、normalな標的へのfinite
 従って切断のbasepoint-freenessを、$h$ の有限性や同型性と取り違えない。
 定理\ref{e8global:compactified-divisors}は、収縮後の二つの因子の像を
 $\overline M_7$ と $\overline M_8\times|C|$ として同定している。
-全ての被収縮部分や境界fiberの分類は、この結論とは別に残る。
+$\Delta_7$ 内の被収縮部分の分類、第一射影
+$\overline B\to\overline M_6$ のcusp上のfiber全体、
+および第二射影のscheme fiberの厚みは、系\ref{e8global:global-reduced-fibers}とは別に残る。
 \end{remark}

@@ -13,8 +13,8 @@
 | E7/E8のstacky Proj部分 | tame invariantsのexact性と三枝のS3商からY8⊂Y7⊂Y6をinteriorで証明。二段階ともCartier、合成はcodim2 regular immersion。全次数のrestriction全射性は不要 | `stk:enhancement-closed` |
 | Looijenga多項式環とweighted blowup | H6に極を許すTの多項式性は既知。十二座標のv_d=z^d s_dとR_n=S_nからE7一般点を含むstacky weighted blowupを証明。coarse重みはd/2、stackにはμ2が残る | `loo:polynomial-ring`, `loo:weighted-blowup` |
 | 粗空間とBBコンパクト化 | M8⊂M7⊂M6はBB境界まで閉埋め込み。還元群のincidence商の正規性とYu–Zhengの有限延長を使用。三者は有理・有理特異点を持ち、被約境界は共通のP¹。内部はQ-factorialだがμ4周期点ではCartier指数2、codim2 idealは13最小生成元。 | `coarse:bb-closed`, `coarse:cusps`, `var:rational-singularities`, `var:mu4-counterexample` |
-| 全内部と射影的な双有理グラフ | pure-bidegree invariantのloweringから全最小E8を覆うplinth sliceを構成。内部グラフはCartier flagの(2,3) filtrationの変更の粗空間。両方向の不定集合はBB8とC。全グラフの二因子はBB7とBB8×C。 | `e8global:interior-graph`, `e8global:compactified-divisors`, `e8global:global-indeterminacy` |
-| 二段階の大域的解消射 | pのE7重みのpoint blowup、Cのstrict transformのE8重みのcurve blowupから正規射影的W2を構成。正則形式の高い共通次数からμ:W2→BB6とproper birational h:W2→全グラフを得る。第二例外因子はBB8×Cへ同型、第一例外因子はBB7へ非自明に収縮する。 | `curve:global-candidate`, `e8global:projective-resolution`, `e8global:second-exceptional-isomorphism`, `bdry:two-step-obstruction` |
+| 全内部と射影的な双有理グラフ | pure-bidegree invariantのloweringから全最小E8を覆うplinth sliceを構成。内部グラフはCartier flagの(2,3) filtrationの変更の粗空間。両方向の不定集合はBB8とC。全グラフの二因子はBB7とBB8×C。W側の全被約fiberはpでBB7、Cの他の点でBB8、C外で一点。 | `e8global:interior-graph`, `e8global:compactified-divisors`, `e8global:global-indeterminacy` |
+| 二段階の大域的解消射 | pのE7重みのpoint blowup、Cのstrict transformのE8重みのcurve blowupから正規射影的W2を構成。正則形式の高い共通次数からμ:W2→BB6とprojective small birational h:W2→全グラフを得る。第二例外因子はBB8×Cへ同型、第一例外因子はBB7へ非自明に収縮する。hはQ-factorializationで、グラフ自体は非Q-factorial。 | `curve:global-candidate`, `e8global:projective-resolution`, `e8global:second-exceptional-isomorphism`, `e8global:global-reduced-fibers`, `e8global:qfactorialization`, `bdry:two-step-obstruction` |
 | 端点とscheme fiber | qの粗局所模型はA⁶×(A⁶/μ3)、Cのidealは61最小生成元。内部graphの被約fiberはpでM7、他でM8。一般E8上の横断scheme fiberの長さはC一般点で2、qで3。p近傍は二段階の厳密多項式座標で記述。 | `curve:q-ideal`, `curve:two-step`, `curve:fiber-thickness` |
 | 境界の因子と三次元多様体 | 一般一次元cuspでE6の二鏡のQ-Cartier比は1:27、E7では1:57。BB6・BB7は非Q-factorial、BB8はWPS。W内の境界三次元多様体の正規化はP(1,3,4,6)、境界graphはNor Bl_(a³,b²)。一般cuspの曲面比較はP(1,1,2)の(1,3)変更とP(1,2,3)への収縮。 | `bdry:qcartier-ratio`, `bdry:e7-nonqfactorial`, `bdry:threefold-normalization`, `bdry:cusp-surfaces` |
 | 粗空間の交差とrestriction | 一般E8でD2:(4u³+27w=0),D6:(w=0)。i7*D2=D7,1+3M8はQ-Weil因子の等式。全重さの形式制限は全射でないが、十分高い共通Veroneseでは全射 | `var:triple-contact`, `var:divisor-restriction`, `coarse:restriction-eventual` |
@@ -72,7 +72,7 @@
 
 ### 現在の核心
 
-modular interiorの二種類のstackとE7/E8部分の比較、全最小E8点を含む内部グラフ、両方向の不定集合、全グラフの二つの因子を決定した。さらに二段階の正規射影的W2からBB6への射と正規化全グラフへのproper birational射hを得た。hは第二例外因子をBB8×Cへ同型に写すが、第一例外因子では非自明な境界収縮がある。次の核心は、その例外集合とscheme fiberを特別なj値・零次元cuspまで明示し、stackの慣性を保持する比較へ持ち上げることである。証明は主稿のcurve・e8global・bdry各節を正本とする。
+modular interiorの二種類のstackとE7/E8部分の比較、全最小E8点を含む内部グラフ、両方向の不定集合、全グラフの二つの因子を決定した。さらに二段階の正規射影的W2からBB6への射と正規化全グラフのprojective small Q-factorialization hを得た。hは第二例外因子をBB8×Cへ同型に写すが、第一例外因子では非自明な境界収縮がある。W側の全被約fiberは境界まで決定済み。次の核心は、Δ7内の被収縮部分とBB6側のcusp fiber・scheme構造を特別なj値・零次元cuspまで明示し、stackの慣性を保持する比較へ持ち上げることである。証明は主稿のcurve・e8global・bdry各節を正本とする。
 
 周期比較が完成したため、係数環の計算は保型形式環の計算として解釈できる。
 既知232元の生成環は全Rに等しく、その生成族は最小で最大重さ51である。全136/135・係数総次数29/28の有限判定は独立整数検算を通過した。Aの153元・最大54、Mの103元・最大51も全次数で最小であり、指定した生成族による全関係上界は168・166・171・184となる。全関係は `inv:source-border-determinants` の行列式で指定済みであり、現在の計算課題はそれを疎に展開・最小化することである。Aの全関係≤166、Mの全A関係≤171、平方を含む5356個の奇数積≤102から256変数表示を作り、追加24偶数元を消去して232変数へ降ろす。全Rに対する各重さの全関係・syzygyの明示計算は58以下に限る。全5356奇数積は構成済みで、純八次全環の32元342関係の最小表示も得た。混合一次ではT7自由210・最小P8 Betti数162対162、A_gの42元に対する関係上界130を得た。具体的な1260自由関係の係数を復元・最小化することが直近の作業となる。行列式による全核の指定と、疎な最小関係表の全展開を区別する。有限QQモデルの七式基底と、四式から十一式までの別経路の基底を持ち上げ・乗法の検査に使う。低評価像1211と実N7≤58の1232次元の区別を保持する。中間環のS2化と全Rの深さ2を混同せず、構造結果と有限表示の公表準備を、関係の最小化とは別に進める。
@@ -622,15 +622,15 @@ t-chartの正重みの和156と係数判別式の重さ336は `−156+336/2=12` 
 - **E8の局所式と交点。** Q6=N⊕A2(−1)、normalizerはΓ8×S3、法束はλ8∨⊗Std。Hodge kernelのS3商は(u,v)=(e2,e3)、μ2は(u,v)↦(u,−v)。H2は4u³+27v²=0、H6はv=0。同じ判別類に向けたH6法線のGramは3J−9Iで、三本は和0、四本は不可能。相異なるE8 flatsは内部で交わらず、Z8=X8×BS3は実際の閉stackである。
 - **一様なplinth。** 最小E7/E8模型には正次数不変式F≠0が存在する。Hilbert–Mumfordでnullconeならf=Aℓ⁵,g=ℓ⁷mかつℓ(p)≠0となり、有限非最小点が生じる。Fを偶数化してpure-bidegree成分を取り、sl2 lowering Lからp_F=LF/((3a+4b)F)、Dp_F=1を得る。Lはb8=c²の拡大へ延長せず、B0内だけで使う。centerした負ell重さの係数とb7（E7ではa5）を用い、実際の自由なGa⋊Gm商を確保する。E8のb7=1,b6=0は行列式7、E7のa5=1,a4=0は5のétale slice。
 - **全内部のgraph。** Y8⊂Y7⊂Y6のflagに対しI_m=(α^iγ^j:2i+3j≥m)。そのrepresentableなnormalized relative Projの粗空間が全M6上の正規化graphとなる。特殊E8のHodge安定化群は法線に重み−2,−3で作用するため、粗P(2,3)方向には自明。例外因子はM8×C、M7のstrict transformはM7そのもので、pへ収縮する。
-- **全射影graphの二因子。** 有限なgraph正規化と標的の正規性から、上の因子の被約閉包はEbar=BB8×C、Dbar7=BB7×pである。被約交叉はBB8×p。両方向の不定集合は順方向BB8、逆方向Cである。これだけで全境界fiberの成分を列挙したことにはならない。
+- **全射影graphの二因子。** 有限なgraph正規化と標的の正規性から、上の因子の被約閉包はEbar=BB8×C、Dbar7=BB7×pである。被約交叉はBB8×p。両方向の不定集合は順方向BB8、逆方向Cである。大域的hの構成後には、W側の全被約fiberもpでBB7、Cの他の点でBB8、C外で一点と分かる。これはBB6側のcusp fiberやschemeの厚みの分類とは別である。
 - **二段階の射影的W2。** pをE7半重み(1,3,4,5,6,7,8,9,10,11,13,15)で変更し、C1のprimitive valuation filtrationをE8半重み(2,5,6,8,9,11,12,14,15,18,21)で取る。t1≠0ではétale座標V_d、qではμ3同変chartを使う。bounded-weight jetsが曲線方向にtorsion-freeなのでvaluation idealが貼り合い、Rees代数は局所有限生成。W2は全例外fiberのBB8を含み、有限商特異点・Q-factorial性を持つ。
 - **射の全域延長。** N=2lを十分高く可除にし、L_N=ρ2*O_W(N)(−lΔ7−lΔ8)を取る。p側のF(U)/(λ^lε^l)=κ^(−l)F_E(ε,ε³b,e)、q側のF(U)/ε^l=F_E(εA,ε³,e)は全係数で正則。第一例外因子に残る唯一のbasepointはC1との交点、高いVeroneseのR_N→R8_Nは全射なので第二例外因子全体でもbasepoint-free。従ってμ:W2→BB6とproper birational h:W2→全graphを得る。Δ8→BB8×Cは同型、Δ7→BB7はproper birational。
 - **p・qとschemeの厚み。** pではfiber次元が10から11へ跳ぶため、一様なcurve weighted blowup一回では全graphにならない。qの粗germはA⁶×(A⁶/μ3)、Cのidealは高さ11に対して61最小生成元。一般E8でe4≠0の横断fiberは、C一般点で(ε²)、qでC[y,z]/(y,z)²となり長さ2・3。pの一般D7∩D8近傍ではideal(b)になる。被約fiberの記述とscheme fiberを区別する。
 - **内部と境界のCartier性。** 一般E8ではD2とD6が三次接触する。μ4周期点ではA⁵×(A⁷/±1)⊃A⁵×(A⁶/±1)⊃A⁵×(A⁵/±1)、指数2・13生成元となる。BB6の一般cuspではQ2=30q_E8+3q_A2、Q6=q_A2なのでQ-Cartier比は1:27。BB7ではA1方向の三つの非零2-torsion translatesを数え、Q7,1=30q_E8+3q_A1/2、Q7,2=q_A1/2から1:57。BB6/7は非Q-factorial、BB8は全域でQ-factorial。
-- **非自明な境界収縮。** Δ7はE7の有理型WPSの滑らかな一点でのweighted blowupなのでQ-factorial。Dbar7=BB7との違いからhは同型でなく、一般一次元cuspの点で正次元fiberを持つ。零次元fiberなら近傍でproper quasi-finite→finite birational→normal targetへの同型となって矛盾する。この障害を取り除くのではなく、収縮として解析する。
+- **非自明な境界収縮。** Δ7はE7の有理型WPSの滑らかな一点でのweighted blowupなのでQ-factorial。Dbar7=BB7との違いからhは同型でなく、一般一次元cuspの点で正次元fiberを持つ。零次元fiberなら近傍でproper quasi-finite→finite birational→normal targetへの同型となって矛盾する。hはΔ7の外で同型、Δ7自体も因子へ双有理に写るためsmallであり、W2は全graphのQ-factorializationとなる。全graphがQ-factorialならh-ample Cartier因子のpushforwardをQ-Cartierとして引き戻せて収縮曲線上の正次数に反するので、graph自体も非Q-factorialである。この障害を取り除くのではなく、収縮として解析する。
 - **有理型模型の境界。** W内の有限(4,6) locus B14の正規化はN14=P(1,3,4,6)。f=A(x−r)⁵+a(x−r)⁴、g=(x−r)⁸+8r(x−r)⁷+b(x−r)⁶。rは56r³+6t6r+t9=0を満たすので有限。a=b=0がCへ同型に写り、その外で正規化は同型。逆周期写像のBB境界の逆像はB14\C、境界座標は[a:b]、j=1728·4a³/(4a³+27b²)。B14自体はCの一般点で非正規である。
 - **境界graphと一般cusp曲面。** 境界だけのnormalized graphはNor Bl_(a³,b²)N14で、一般fiberはP(1,2,3)。semitoric側は(E⊗A2)/S3/±1=P(1,1,2)。原点の(1,3)blowup後にH6のstrict transformを収縮するとP(1,2,3)となる。自然な対応は残余楕円曲線の直線2z=Ay+8rの三交点から得る。三交点はA2*のweightsに対応し、差だけを使うと3-torsionの曖昧さを生む。これは一般cuspの二次元比較であり、ambient graph全体や零次元cuspを既に同定したとはしない。
-- **再開時の区別。** 共通BB境界P¹とCは別の曲線である。stacky P(2,3)→P(1,3)のroot2、積へのkernel inertiaは粗graphには残らない。全被収縮部分、境界scheme fiber、stackの共通模型を次に決める。incidenceによるBB閉埋め込みと高い共通Veroneseの全射性は利用できるが、全重さの全射性を仮定しない。
+- **再開時の区別。** 共通BB境界P¹とCは別の曲線である。stacky P(2,3)→P(1,3)のroot2、積へのkernel inertiaは粗graphには残らない。Δ7内の全被収縮部分、BB6側のcusp fiber、境界scheme構造、stackの共通模型を次に決める。incidenceによるBB閉埋め込みと高い共通Veroneseの全射性は利用できるが、全重さの全射性を仮定しない。
 
 ### 補助例：Cartier指数7の周期点
 
@@ -763,9 +763,9 @@ BB閉像の正規性、有限延長の適用、μ4周期点の存在、Cartier�
 
 ### 現行稿の組版状態
 
-主稿v0.37をLuaLaTeX・latexmkで254頁に組版した。535ラベル・44件の引用文献に未定義参照や重複ラベルがなく、全inputと文献項目が存在すること、PDFとSyncTeXがbuild/へ出力されることを確認した。最終ログにoverfull・underfull・欠落文字・PDF bookmarkの数式警告はない。既存のnamerefのlabel再定義とmathrsfsの小サイズのフォント代替の警告は残る。
+主稿v0.37をLuaLaTeX・latexmkで255頁に組版した。538ラベル・44件の引用文献に未定義参照や重複ラベルがなく、全inputと文献項目が存在すること、PDFとSyncTeXがbuild/へ出力されることを確認した。最終ログにoverfull・underfull・欠落文字・PDF bookmarkの数式警告はない。既存のnamerefのlabel再定義とmathrsfsの小サイズのフォント代替の警告は残る。
 
-1・8–10・60–80・253・254頁の計27頁を描画し、著者表示、序論、追加した端点・全グラフ・境界の三節、数式と参考文献の配置を目視した。64・72・78・80頁は個別画像でも確認した。全254頁の目視確認とは区別する。現行主要資料の80個のMarkdown相対参照は、保持するrepo treeと追加ファイルに対して存在を確認した。
+端点・全グラフ・境界の追加三節を中心に描画して配置を点検した。最終PDFでは1・9・10・73–75・79–81・254・255頁の計11頁を描画し、著者表示、序論、大域的fiberとQ-factorialization、境界収縮、参考文献の配置を確認した。74頁は個別画像でも確認した。全255頁の目視確認とは区別する。現行主要資料の80個のMarkdown相対参照は、保持するrepo treeと追加ファイルに対して存在を確認した。
 
 使用環境はLuaHBTeX 1.18.0で、既存のLaTeX依存を補い、フォーマット・フォントmap・キャッシュを用意した。環境固有の依存・キャッシュはrepoへ収録しない。VS Code UIでの操作と形式証明器による確認は未実施である。
 
