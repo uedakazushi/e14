@@ -1,0 +1,213 @@
+% !TeX root = ../e14-compactifications.tex
+% 現行稿 2026-11-29 / v0.40
+\section{群、Hodge重さと係数模型}
+\label{base:section}
+本節では本稿で用いる定性的な入力を固定する。
+周期と係数環の比較、及びその代数的構成の証明は
+\cite{HashimotoUeda2026Rings}に置き、以下では必要な結論と座標を明記する。
+生成元の個数や最小性は本稿の入力ではない。
+
+\subsection{群と二つの鏡}
+$\D^\bullet\subset Q\otimes\C$ を選んだ周期領域の非零アフィン錐とする。
+有限位数指標 $\chi$ に対し、重さ $k$ の保型形式の規約は
+\begin{equation}
+ F(tZ)=t^{-k}F(Z),\qquad F(\gamma Z)=\chi(\gamma)F(Z)
+ \quad(t\in\C^*,\ \gamma\in\Gamma)
+ \label{base:automorphic-convention}
+\end{equation}
+である。Hodge線束を $\lambda$ と書き、境界の正則性にはKoecher原理を用いる。
+$R=A(\Gamma)=\bigoplus_{k\ge0}M_k(\Gamma,1)$、
+$A=R^{\mathrm{ev}}$ と置く。添字 $j=7,8$ でも同じ規約を使う。
+
+\begin{proposition}[群と射影作用]
+\label{base:groups}
+$\mathrm O^+(Q)=\Gamma\times\{\pm1\}$ である。
+従って両群の粗周期空間とBaily--Borelコンパクト化は一致するが、
+$\mathrm O^+(Q)$ の自明指標の環は $A$ である。
+一方 $Q_7,Q_8$ では全直交群とstable直交群は等しい。
+\end{proposition}
+$Q$ の主張は \cite[命題~10.1]{HashimotoUeda2026Rings}による。
+$Q_7$ の判別群は $\Z/2$、$Q_8$ はunimodularなので、後半も従う。
+
+\begin{proposition}[反射とHodge法線]
+\label{base:reflections}
+原始負ベクトル $v\in Q$ の反射が $Q$ を保つのは、
+$v^2=-2$、または $v^2=-6$ かつ $\operatorname{div}_Q(v)=3$ の場合に限る。
+前者では $s_v\in\Gamma$、後者では $-s_v\in\Gamma$ が代表元である。
+周期上の反射の法線作用は共に $-1$ だが、Hodge線上の作用は順に $1,-1$ である。
+\end{proposition}
+これは \cite[補題~10.3]{HashimotoUeda2026Rings}と、
+それぞれの鏡上で $s_vZ=Z$、$-s_vZ=-Z$ となることによる。
+
+\begin{proposition}[重さ168の反射形式]
+\label{base:borcherds-product}
+$\Theta_{E_8\perp E_6}/\Delta$ のBorcherds liftは、重さ168、
+determinant指標の正則形式 $\Phi_{168}$ を与え、周期領域上で
+$\operatorname{div}(\Phi_{168})=H_2+27H_6$ を満たす。
+ここで $\Theta$ は判別群の各剰余類のtheta級数を成分とするベクトル値形式である。
+\end{proposition}
+入力と零因子の計算は \cite[定理~10.7]{HashimotoUeda2026Rings}による。
+本稿でこの形式を使う箇所では、係数との絶対的な規格化は必要としない。
+
+\subsection{Weierstrass係数と還元群表示}
+特別な $\mathrm{IV}^*$ fiberを無限遠に置き、
+\[
+ f(x)=\sum_{i=0}^{5}a_i x^i,\qquad
+ g(x)=c^2x^8+\sum_{j=0}^{7}b_jx^j,
+ \qquad B=\C[a_0,\ldots,a_5,b_0,\ldots,b_7,c]
+\]
+と書く。$c$ は最高次係数の平方根であり、図式標識とHodge重さを保持するために用いる。
+曲面のアフィン方程式は $z^2=y^3+f(x)y+g(x)$ である。
+各有限点では $\operatorname{ord}f<4$ または $\operatorname{ord}g<6$ を最小性と呼ぶ。
+無限遠での非最小性は $a_5=c=b_7=0$ と同値である。
+最小な特別fiberは、$c\ne0$ で型 $\mathrm{IV}^*$、
+$c=0,a_5\ne0$ で型 $\mathrm{III}^*$、
+$c=a_5=0,b_7\ne0$ で型 $\mathrm{II}^*$ となる。
+それぞれ $E_6,E_7,E_8$ の根格子を含む。
+底の平行移動の導分と二重次数を
+\begin{gather*}
+ D(a_i)=(i+1)a_{i+1}\ (i<5),\quad D(a_5)=0,\\
+ D(b_j)=(j+1)b_{j+1}\ (j<7),\quad D(b_7)=8c^2,\quad D(c)=0,\\
+ \deg a_i=(4,i-4),\qquad \deg b_j=(6,j-6),\qquad\deg c=(3,1)
+\end{gather*}
+と定める。第一成分はHodge重さ $k$、第二成分を $\ell$ と書く。
+
+\begin{theorem}[係数環との比較]
+\label{base:coefficient-ring}
+上の記法で、Hodge重さを保つ同型
+\[
+ R\cong\bigoplus_{k\ge0}\ker(D:B_{k,0}\longrightarrow B_{k,1})
+\]
+がある。右辺は十三次元の有限生成正規整域である。
+周期側の偏極は $U\perp E_6(-1)$ の固定した原始埋め込みと、
+楕円fiber類がnefとなる適合small coneによって定める。
+\end{theorem}
+周期比較は \cite[定理~4.23]{HashimotoUeda2026Rings}、
+係数環の有限生成性と正規性は同論文の命題~5.2による。
+以下ではこの同型によって両環を同じ $R$ と書く。
+係数側の非最小な退化点は、滑らかな周期orbifoldの点そのものではない。
+
+\begin{proposition}[二つの鏡での局所比較]
+\label{base:mirror-comparison}
+単独の $H_2$ 鏡の一般点では、Weierstrass模型の $A_1$ 平滑化座標は
+周期法線座標の平方の単元倍である。
+単独の $H_6$ 鏡の一般点では、係数 $c$ と周期法線座標は単元倍で一致し、
+各重さの正則Hodge同次函数も一致する。
+\end{proposition}
+\cite[命題~4.9, 4.17]{HashimotoUeda2026Rings}による。
+これらの記述を鏡の交叉やBB境界へそのまま延長することはせず、
+本稿でそれぞれの局所商を別に調べる。
+
+還元群による表示も固定する。
+$V_n$ は $\mathrm{SL}_2$ の最高重さ $n$ の既約表現とし、
+$\mathcal S=\C[V_5\oplus V_8\oplus V_1]$ と置く。
+二元式を
+\[
+ \mathfrak f(u,v)=\sum_{i=0}^{5}a_i u^iv^{5-i},\qquad
+ \mathfrak g(u,v)=\sum_{j=0}^{8}b_j u^jv^{8-j}
+\]
+と書く。補助変数 $(u,v)$ と係数に同時作用を入れ、これらの二式を不変にする。
+可換なトーラス $\Gm^{(\lambda)}$ の座標重さは
+$(a_i,b_j,u,v,c)=(-3,-4,1,1,2)$、Hodge重さは $(4,6,0,0,3)$ である。
+係数への下降作用素は
+\[
+ L(a_i)=(6-i)a_{i-1},\qquad L(b_j)=(9-j)b_{j-1}
+\]
+であり、添字 $-1$ の係数は零とする。
+$H=[D,L]$ は $H(a_i)=(2i-5)a_i$、$H(b_j)=(2j-8)b_j$ である。
+
+\begin{proposition}[還元群表示]
+\label{base:reductive-realization}
+$G=\mathrm{SL}_2\times\Gm^{(\lambda)}$ とすると
+\[
+ A=\mathcal S^G,\qquad
+ R=\left(\mathcal S[c]/(c^2-\mathfrak g(u,v))\right)^G.
+\]
+特に $A$ はCohen--Macaulayである。
+\end{proposition}
+\cite[命題~5.3]{HashimotoUeda2026Rings}のRoberts同型と、
+Hochster--Robertsの定理を使う。$c^2=\mathfrak g(u,v)$ の源は特異な超曲面なので、
+偶数部分のCohen--Macaulay性を全 $R$ へ適用しない。
+
+\begin{remark}[錐の頂点と射影模型]
+\label{base:cohomology}
+\cite[定理~7.18]{HashimotoUeda2026Rings}によると、
+$0\le i<13$ での $R$ の局所コホモロジーは $H^2_{R_+}(R)=\C(-3)$ のみである。
+本稿で調べる粗射影模型の有理特異点と、この錐の頂点の非Cohen--Macaulay性を区別する。
+この計算は上の定性的な環表示を補足するもので、双有理構成の入力には用いない。
+\end{remark}
+
+\subsection{二つの係数chart}
+正確には、$S=(\ker(D|_{B[a_5^{-1}]}))_{\ell=0}$、
+$T=(\ker(D|_{B[c^{-1}]}))_{\ell=0}$ と定める。
+これらを無条件に一つの大域不変式による $R$ の局所化と同一視しない。
+$a_5\ne0$ では $p_0=a_4/(5a_5)$ として
+$\widehat f(x)=f(x-p_0)$、$\widehat g(x)=g(x-p_0)$ と置く。
+$\widehat a_4=0$ であり、局所半不変式環は次の座標の多項式環 $S$ である：
+\begin{align}
+ z&=c/a_5,&s_{20-4i}&=a_5^{4-i}\widehat a_i\quad(0\le i\le3),\notag\\
+ s_2&=\widehat b_7/(8a_5),&
+ s_{30-4j}&=a_5^{6-j}\widehat b_j\quad(0\le j\le6).
+ \label{base:s-coordinates}
+\end{align}
+$z$ の重さは $-1$、$s_d$ の重さは $d$ である。
+$c\ne0$ では $q_0=b_7/(8c^2)$ とし、
+$\widetilde f(x)=f(x-q_0)$、$\widetilde g(x)=g(x-q_0)$ と置く。
+局所環 $T$ は次の十三の独立座標で生成される：
+\begin{align}
+ t_{16-3i}&=c^{4-i}\widetilde a_i\quad(0\le i\le5),\notag\\
+ t_{24-3j}&=c^{6-j}\widetilde b_j\quad(0\le j\le6).
+ \label{base:t-coordinates}
+\end{align}
+重さは添字の値であり、$R=S\cap T\subset S[z^{-1}]=T[t_1^{-1}]$ である。
+これらは \cite[命題~5.5とその前の座標式]{HashimotoUeda2026Rings}による。
+局所座標を全て大域的な正則保型形式とみなすことはできない。
+
+\begin{align*}
+ h_8(x)&=x^5+s_8x^3+s_{12}x^2+s_{16}x+s_{20},\\
+ h_{12}(x)&=z^2x^8+8s_2x^7+s_6x^6+s_{10}x^5+s_{14}x^4
+             +s_{18}x^3+s_{22}x^2+s_{26}x+s_{30},\\
+ k_8(x)&=t_1x^5+t_4x^4+t_7x^3+t_{10}x^2+t_{13}x+t_{16},\\
+ k_{12}(x)&=x^8+t_6x^6+t_9x^5+t_{12}x^4+t_{15}x^3
+             +t_{18}x^2+t_{21}x+t_{24}
+\end{align*}
+と置くと、変換式は
+\begin{equation}
+ k_8(x)=z^4h_8\left(\frac{x}{z}-\frac{s_2}{z^2}\right),\qquad
+ k_{12}(x)=z^6h_{12}\left(\frac{x}{z}-\frac{s_2}{z^2}\right).
+ \label{base:transition}
+\end{equation}
+特に $t_1=z^{-1}$ である。
+
+\begin{proposition}[局所収縮と正則環のchart]
+\label{base:local-contraction}
+$u_w=z^wt_w$ は $S$ の多項式で、$u_1=1$、$u_w|_{z=0}=0$ ($w>1$) である。
+従って局所係数商から $\Proj T$ への写像は $z=0$ を越えて延長し、
+この因子を $p=[1:0:\cdots:0]$ に送る。
+また
+\[
+ q_1=2a_4^2-5a_3a_5,\qquad
+ q_4=4a_4^3-15a_3a_4a_5+25a_2a_5^2,\qquad n=2q_1^3-q_4^2
+\]
+に対し $R_n=S_n$ である。
+\end{proposition}
+前半は \cite[命題~5.6]{HashimotoUeda2026Rings}による。
+後半は源係数で $a_5^2\mid n$ となることから直接従う。
+実際 $n\ne0$ 上で $a_5$ が可逆となるので、同じ開集合で源環と
+$a_5$-chartの源環は等しい。導分の核と $\ell=0$ の部分を取ればよい。
+$S$ 上では $q_1=-5s_8$、$q_4=25s_{12}$ である。
+
+\begin{proposition}[退化面への評価]
+\label{base:boundary-surface-image}
+$\deg A_0=1$、$\deg B_0=3$ とし、
+\[
+ k_8=A_0(x-B_0)^5,\qquad
+ k_{12}=(x-B_0)^8+8B_0(x-B_0)^7
+\]
+への代入で $\rho:T\to\C[A_0,B_0]$ を定めると、
+$\rho(T)=\C[A_0,A_0B_0,B_0^2,B_0^3]$、$\rho(R_+)=0$ である。
+\end{proposition}
+これは \cite[命題~6.9]{HashimotoUeda2026Rings}の定性的部分である。
+本稿でこの面を用いるときは、環 $A$ や源環 $B$ と区別できる局所文脈では
+$A_0,B_0$ を $A,B$ と略記する。
+\par

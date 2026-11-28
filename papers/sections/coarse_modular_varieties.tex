@@ -1,5 +1,5 @@
-% !TeX root = ../e14.tex
-% 2026-11-29 / v1.2
+% !TeX root = ../e14-compactifications.tex
+% 2026-11-29 / v1.3
 \section{粗modular variety上の埋め込みと交差}
 \label{var:coarse-strata}
 
@@ -326,7 +326,7 @@ $M_7,M_8$ の被約閉包そのものであり、正規化をさらに取る必�
 \end{theorem}
 
 \begin{proof}
-まず命題\ref{inv:reductive-realization}の表示を用い、
+まず命題\ref{base:reductive-realization}の表示を用い、
 \[
  G=\mathrm{SL}_2\times\Gm^{(\lambda)},\qquad
  \mathcal B=\mathcal S[c]/(c^2-\mathfrak g(p)),\qquad
@@ -409,7 +409,7 @@ Roberts同型の源係数表示で
 となる。$Z_7$ の一般点は $a_5\ne0$ で、特別ファイバーが
 $\mathrm{III}^*$ の最小Weierstrass模型を与える。
 その周期の11個の接方向が $M_7$ と一致することは
-命題\ref{per:h6}で証明した。
+命題\ref{base:mirror-comparison}で証明した。
 $Z_8$ の一般点は $b_7\ne0$ で、特別ファイバーが
 $\mathrm{II}^*$ の最小Weierstrass模型を与える。
 この族は $U\perp E_8(-1)$ 偏極の稠密開部分を記述する
@@ -419,8 +419,8 @@ Hashimoto--UedaのWeierstrass模型
 全係数stackと周期stackの同型は仮定しない。
 
 また、これらの点における $R$ の評価は
-定理\ref{per:ring-comparison}による保型形式の周期評価と一致する。
-$E_7$ では命題\ref{per:h6}から直接従う。
+定理\ref{base:coefficient-ring}による保型形式の周期評価と一致する。
+$E_7$ では命題\ref{base:mirror-comparison}から直接従う。
 $E_8$ でも、一般の最小模型をその近傍の $E_6$ 模型へ変形し、
 有限底変換後の有理二重点の同時解消でperiodを連続に取ればよい。
 係数多項式と保型形式はともに正則で、変形の稠密開集合で等しいので、
@@ -440,6 +440,9 @@ crepantな同時解消上でHodge二形式は非消失に延長する。
 得られる有効な算術群は、ここで用いている $\Gamma_j$ の有効像と一致する。
 したがってこの有限延長は、別の有限levelのmodular varietyではなく、
 $\overline M_j$ を源に持つ。
+ここで用いるのは同命題の有限延長の部分である。
+同文献が別に述べる「像の正規化となる」という結論の追加条件から
+閉埋め込みを推定するのではなく、像の正規性は上のincidence商から既に得ている。
 内部では命題\ref{stk:enhancement-closed}の粗空間の射なので閉埋め込みであり、
 特に $C_j$ への有限双有理射である。
 $C_j$ は上で正規と示したから、これは同型である。
@@ -631,7 +634,7 @@ $\overline M_7,\overline M_6$ の被約境界へ閉埋め込みで写す。
 \end{corollary}
 \begin{proof}
 まず $\overline M_6=\Proj R=\Proj R^{\mathrm{ev}}$ であり、
-命題\ref{inv:reductive-realization}によれば
+命題\ref{base:reductive-realization}によれば
 $R^{\mathrm{ev}}=\mathcal S^G$、$G=\mathrm{SL}_2\times\Gm^{(\lambda)}$ である。
 任意の非零の正次数斉次元 $F\in\mathcal S^G$ に対して
 標準affine chartの座標環は
@@ -659,14 +662,16 @@ $\overline M_7,\overline M_8$ については
 $\Proj T$ と共通稠密開集合を持つ。
 $\overline M_7$ も $E_{13}$ の有理型多項式環のweighted projective varietyと
 共通稠密開集合を持つ（\ref{loo:adjacent-rings}節）。
-$\overline M_8$ はHashimoto--Uedaの正則保型形式環の多項式性
-\cite[Theorem~1.1]{MR4356167}によりweighted projective varietyそのものである。
+$\overline M_8$ はHashimoto--Ueda
+\cite[Introduction and Section~3]{MR4356167}で用いられる
+正則保型形式環の多項式性とBaily--Borel模型の比較により、
+weighted projective varietyそのものである。
 weighted projective varietyの稠密torusはsplit torusであるから、いずれも有理である。
 
 最後に $\Proj R$ は偶数Veroneseを取っても変わらない一方、
 affine cone $\Spec R$ は変わる。
 頂点の深さと $\Proj R$ の局所特異点は異なる問題なので、
-定理\ref{odd:full-local-cohomology}の非Cohen--Macaulay性との矛盾はない。
+定理\ref{base:cohomology}の非Cohen--Macaulay性との矛盾はない。
 \end{proof}
 
 \begin{remark}

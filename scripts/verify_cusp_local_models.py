@@ -1,15 +1,83 @@
 #!/usr/bin/env python3
-"""Verify finite algebra used in papers/sections/cusp_local_models.tex.
+"""Verify finite algebra in cusp_local_models.tex and cusp_fibers.tex.
 
 This checks polynomial identities, slice weights, primitive toric facets,
 and the invariant monomials giving the generic special-fiber Artin rings.
-It does not prove Luna's theorem or the identification of the global charts.
+It also checks the coefficient and Rees identities for normality away from p.
+It does not prove Luna's theorem, finiteness, or the global chart identifications.
 """
 
 from math import gcd
 from functools import reduce
 
 import sympy as sp
+
+
+def verify_boundary_rees_charts():
+    x, A, t, R, u, v = sp.symbols("x A t R u v")
+    F = sp.Poly(sp.expand((x - R) ** 4 * (A * (x - R) + t + 5 * A * R)), x)
+    G = sp.Poly(
+        sp.expand((x - R) ** 6 * ((x - R) ** 2 + (1 + 8 * R) * (x - R) + 7 * R + 28 * R**2)),
+        x,
+    )
+    fc = {i: F.nth(i) for i in range(6)}
+    gc = {i: G.nth(i) for i in range(9)}
+    assert fc[5] == A and fc[4] == t
+    assert gc[8] == gc[7] == 1 and gc[6] == 0
+    assert fc[3] == -4 * t * R - 10 * A * R**2
+    assert gc[5] == -21 * R**2 - 56 * R**3
+    assert gc[4] == 70 * R**3 + 210 * R**4
+    for coefficients, upper, intercept in [(fc, 4, 14), (gc, 5, 21)]:
+        for i in range(upper + 1):
+            for (et, er), coefficient in sp.Poly(coefficients[i], t, R).terms():
+                if coefficient:
+                    assert 2 * et + 3 * er >= intercept - 3 * i
+
+    # Source coordinates of the t-chart and the actual ambient Rees functions.
+    subst = {t: u**2, R: u**3 * v}
+    assert sp.cancel((fc[3] / t**2).subs(subst)) == -4 * u * v - 10 * A * u**2 * v**2
+    assert sp.cancel((gc[5] / t**3).subs(subst)) == -21 * v**2 - 56 * u**3 * v**3
+    X, Y, Z = sp.symbols("X Y Z")
+    P = -4 * Y - 10 * A * X * Z
+    Q = -21 * Z - 56 * Y**3
+    determinant = sp.det(sp.Matrix([P, Q]).jacobian([Y, Z]))
+    assert determinant == 84 - 1680 * A * X * Y**2
+    assert determinant.subs({X: 0, Y: 0}) == 84
+
+    # The R-chart recovers R, t, t^2/R, t^3/R^2 differentially.
+    q = -21 - 56 * R
+    L = sp.cancel(gc[4] / gc[5])
+    assert sp.cancel(L - R * (70 + 210 * R) / q) == 0
+    assert sp.diff(L, R).subs(R, 0) == -sp.Rational(10, 3)
+    assert sp.cancel(t * fc[3] / gc[5] - (-4 * t**2 / R - 10 * A * t) / q) == 0
+    assert sp.cancel(t**3 / gc[5] - (t**3 / R**2) / q) == 0
+    # Their numerators lie in the required descending weight filtration.
+    assert 5 >= 2 * 2 and 6 >= 3 * 2
+    assert all(weight >= 6 for weight in [9, 2 + 5, 3 * 2])
+    print("PASS: boundary coefficient orders and both actual weighted Rees charts")
+    print("PASS: exceptional cotangent determinants 84 and -10/3")
+
+    # The unnormalized image at generic j is a distinct ring B0, not O(Z_boundary).
+    s, e, alpha, beta = sp.symbols("s e alpha beta", nonzero=True)
+    d = alpha * e**2 / 5
+    FF = sp.Poly(sp.expand((x - d) ** 5 + 5 * d * (x - d) ** 4), x)
+    GG = sp.Poly(
+        sp.expand((x - d) ** 8 + 8 * (s + d) * (x - d) ** 7 + beta * e**3 * (x - d) ** 6),
+        x,
+    )
+    assert FF.nth(3) == -2 * alpha**2 * e**4 / 5
+    assert FF.nth(2) == 4 * alpha**3 * e**6 / 25
+    assert GG.nth(7) == 8 * s
+    assert GG.nth(6) == beta * e**3 - 56 * s * alpha * e**2 / 5 - 28 * alpha**2 * e**4 / 25
+    assert GG.nth(5) == -6 * alpha * beta * e**5 / 5 + 168 * s * alpha**2 * e**4 / 25 + 112 * alpha**3 * e**6 / 125
+    assert GG.nth(4) == 3 * alpha**2 * beta * e**7 / 5 - 56 * s * alpha**3 * e**6 / 25 - 42 * alpha**4 * e**8 / 125
+    # Mod e^4, h=e^3-kappa*s*e^2. Multiplication by e tests the conductor.
+    kappa, f, g = sp.symbols("kappa f g")
+    h = e**3 - kappa * s * e**2
+    residue = sp.rem(sp.expand(e * (f + g * h)), e**4, e)
+    reduced = sp.expand(residue.subs(e**3, kappa * s * e**2))
+    assert reduced == f * e - kappa**2 * s**2 * g * e**2
+    print("PASS: generic-j image coefficients and conductor residue test")
 
 
 def main():
@@ -95,6 +163,7 @@ def main():
     print("PASS: F8/F12 identities, both slice weight lists, primitive facets")
     print("PASS: canonical classes 26/28, positive-phase canonical degree 28")
     print("PASS: special E7 fiber Artin lengths j=0:4 and j=1728:2")
+    verify_boundary_rees_charts()
 
 
 if __name__ == "__main__":

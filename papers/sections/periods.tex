@@ -1,10 +1,11 @@
 % !TeX root = ../e14.tex
+% 2026-11-29 / v0.40
 \section{適合small coneとHodge同次函数の周期比較}
 \label{per:section}\label{sec:periods}
 
 本節では、係数環と保型形式環の比較に必要な幾何を証明する。
 入力はAlexeev--Engelの修正された格子偏極の周期定理
-\cite[Theorem 4.7, Proposition 4.17, Theorem 5.5]{AlexeevEngel2025}、
+\cite[Theorem 4.7, Corollary 4.8, Proposition 4.17, Theorem 5.5]{AlexeevEngel2025}、
 楕円曲面の相対Weierstrass構成、および有理二重点の同時解消と局所周期定理である。
 $H_6$ の横断計算には命題\ref{h6:c-cartan}、\ref{h6:c-period}、
 \ref{h6:hodge-sign}を用いる。
@@ -173,6 +174,22 @@ $w$ の選択はその正根系を固定するから、指定した単純根は�
 
 \subsection{有限の標識選択と有効な座標群}
 
+\begin{lemma}[固定した格子埋め込みの標識変更群]
+\label{per:marking-group}
+K3格子 $\Lambda_{K3}$ 内のprimitive埋め込み $P\hookrightarrow\Lambda_{K3}$ を固定する。
+$P$ を点ごとに固定する等長変換の $Q=P^\perp$ への制限は、
+$\widetilde{\mathrm O}(Q)$ と同型になる。
+周期領域の指定した連結成分を保つ部分群は $\Gamma$ である。
+\end{lemma}
+\begin{proof}
+$\Lambda_{K3}$ はunimodularなので、$P\perp Q$ の有限指数overlatticeとしては
+判別形式の反等長写像 $A_P\simeq A_Q$ のgraphで与えられる。
+$\mathrm{id}_P\perp g$ がこのoverlatticeを保つための必要十分条件は、
+$g$ が $A_Q$ に自明に作用することである。
+また $P\perp Q$ は全階数を持つので、この延長は一意である。
+最後に $Q$ の正二平面の向きを保つ条件が、指定した成分を保つ条件である。
+\end{proof}
+
 係数空間を $V=\operatorname{Spec}B$ と書く。
 命題\ref{geo:k3}の最小性を満たす係数を良い係数と呼ぶ。
 以下で実際に必要なのは、特別ファイバーが
@@ -316,6 +333,10 @@ $\D\setminus(H_2\cup H_6)$ 上では、標識されたK3族からの
 \end{proposition}
 \begin{proof}
 Alexeev--Engelのmarked moduliの局所普遍族を取る。
+同論文Corollary 4.8によれば、$H_2$ の外ではこのmarked moduliと
+周期領域は同型である。実際、very irrationalな $h$ と直交する
+整代数的な根は $P^\perp$ に属するので、この開集合では $h$ はampleである。
+従ってここで用いる族は周期の芽から一意に回復される。
 補題\ref{per:cone}と命題\ref{per:elliptic}により
 $f$ は相対楕円鉛筆を与え、$s$ は切断となる。
 補題\ref{per:root-loci}により各 $\delta_i$ は既約な $(-2)$-曲線である。
@@ -833,6 +854,8 @@ $G$ の二点での値および一次jetを使って、
 最後に $c=0$ かつ有限特異点を持つincidenceでは、
 $c$ は上記三条件から独立なので次元は $13$ である。
 その像の閉包も除けば、主張の $Z$ を得る。
+これらの条件は $\mathcal H$ による座標変換で保たれるので、
+$Z$ は $\mathcal H$ 不変に取れる。
 全て有限型の代数的incidenceとその像の閉包であり、
 Picard数が跳躍する可算個の層を除いているのではない。
 \end{proof}
@@ -864,6 +887,22 @@ $E_7$ と有限特異点が共存すれば $H_6$ と $H_2$ の交点である。
 他の代数的な類が増えることはこの議論を妨げない。
 \end{proof}
 
+\begin{lemma}[正重みの同次函数に対するHartogs延長]
+\label{per:homogeneous-hartogs}
+$V=\C^N$ に正の整数重み $w_1,\ldots,w_N$ による $\C^*$ 作用を入れ、
+$Z\subset V$ を不変な閉解析的集合、$\operatorname{codim}_VZ\geq2$ とする。
+$k\geq0$ に対して、$V\setminus Z$ 上の正則函数 $p$ が
+$p(t\cdot v)=t^kp(v)$ を満たすなら、$p$ は重み $k$ の同次多項式に一意に延長する。
+\end{lemma}
+\begin{proof}
+Hartogs延長により $p$ は $V$ 全域の正則函数へ一意に延長する。
+同次性は稠密開集合での等式なので延長後も成り立つ。
+原点でのTaylor展開 $p=\sum_{\nu\in\Z_{\geq0}^N}a_\nu x^\nu$ に代入すると、
+$a_\nu\ne0$ なら $\sum_iw_i\nu_i=k$ である。
+全ての $w_i$ が正なので、この条件を満たす $\nu$ は有限個しかない。
+従って原点近傍で同次多項式に等しく、解析的な一致定理により全域でも等しい。
+\end{proof}
+
 \begin{theorem}[係数半不変式環と保型形式環]
 \label{per:ring-comparison}\label{geo:period-comparison}
 $P=U\perp E_6(-1)$、$Q=P^\perp$、
@@ -882,6 +921,9 @@ $\mathcal F(tZ)=t^{-k}\mathcal F(Z)$ とする。
 まず鏡の外で両向きの対応を定める。
 Alexeev--Engelの周期定理により任意の周期は
 固定した $(P,h)$-quasipolarized K3曲面で実現される。
+鏡の外では同論文Corollary 4.8がmarked曲面の一意性を与え、
+補題\ref{per:marking-group}と同論文Theorem 4.22が、
+標識を忘れる際の群を正確に $\Gamma$ と同定する。
 命題\ref{per:elliptic}と\ref{per:relative}でWeierstrass係数を回復する。
 非零なHodgeフレームを指定すれば、その残差二形式が指定フレームに
 一致するように座標を選べる。
@@ -890,16 +932,22 @@ Alexeev--Engelの周期定理により任意の周期は
 周期錐上の同次次数 $-k$ の函数 $\mathcal F_p$ を定める。
 フレームを $\lambda\Omega$ と書いた表示では
 $\mathcal F_p=\lambda^{-k}p$ である。
-標識の変更で $P$ を点ごとに固定する群は $\Gamma$ なので、
+標識の変更で $P$ を点ごとに固定する群は上の $\Gamma$ なので、
 この函数は $\Gamma$ 不変である。
 鏡の外では族に対する逆構成により正則である。
 
 係数側の標識が固定したK3格子への埋め込みの型に属することも確認できる。
-最初に周期側の一点から係数と標識を選び、
-連結な係数開集合上で移動する。
+最初に周期側の一点から係数と標識を選ぶ。
+例えば $c\ne0$ かつ $\operatorname{Disc}_x(4F^3+27G^2)\ne0$ の係数集合は、
+既約なアフィン空間の非空Zariski開集合であり、複素解析的にも連結である。
+この上で係数と標識を移動する。
 $c$ による腕のラベル、$f$、$s$ は移動で保たれるので、
-monodromyは $P$ を点ごとに固定し、$\Gamma$ に属する。
+monodromyは $P$ を点ごとに固定し、補題\ref{per:marking-group}により
+$\Gamma$ に属する。$|\det P|=3$ は平方因子を持たないので、
+これらの類が張る $P$ は各ファイバーでprimitiveである。
 局所解消で得られるperiodの連結成分もこの選択で固定する。
+他の対象係数でも、既に構成した局所解消族を通じてこの稠密開集合へ変形できるので、
+埋め込み型は同じである。
 従って別のprimitive埋め込みの型や、図式標識の追加の有限商を
 暗黙に導入していない。
 
@@ -915,18 +963,18 @@ $\mathcal F_p\in M_k(\Gamma,1)$ である。
 良い係数の局所解消の周期へ $\mathcal F$ を引き戻し、
 残差二形式で評価する。
 命題\ref{per:relative}と二つの反射降下により、
-これは補題\ref{per:bad2}の $V\setminus Z$ 上の一価な正則函数である。
-係数空間は滑らかで $Z$ は閉代数的余次元二以上なので、
-Hartogsの定理により全 $\C^{15}$ の正則函数 $p$ に一意に延長する。
+これは補題\ref{per:bad2}の $V\setminus Z$ 上の一価な正則函数 $p$ である。
 座標の自然性から $p(gv)=\chi(g)^{-k}p(v)$ が成り立つ。
 特にファイバー座標の拡大で
 \[
  p(u^4a_0,\ldots,u^4a_5,
    u^6b_0,\ldots,u^6b_7,u^3c)=u^k p(a,b,c).
 \]
-原点でTaylor展開すると、全ての変数の重さが正なので、
-現れる単項式は重さ $k$ の有限個だけである。
-従って $p$ は多項式であり、$K$ 不変性から $p\in R_k$ を得る。
+補題\ref{per:homogeneous-hartogs}を重み
+$(4,\ldots,4,6,\ldots,6,3)$ に適用すると、
+$p$ は $V$ 全域の多項式へ一意に延長する。
+全 $\mathcal H$ に対する半不変性も稠密開集合での等式から延長される。
+従って $K$ 不変性と命題\ref{per:coordinates}から $p\in R_k$ を得る。
 
 二つの対応は鏡の外で互いに逆である。
 延長の一意性により全域でも逆で、積と重さを保つ。
@@ -941,4 +989,10 @@ $H_2$ の平方降下、$H_6$ の横断次数とHodge符号、および
 この定理の証明の代用として用いていない。
 一方、この同定だけでは有限重さで見つかった生成元が
 全環を生成することや、既知の関係式が全関係イデアルを生成することは従わない。
+係数側の $V\setminus Z$ と周期側の $\D\setminus Z_{\D}$ を
+同一の開集合とみなす必要もない。
+各方向の引き戻しをそれぞれの大きい開集合上で構成し、
+共通の稠密開集合で逆であることを確認してから、一意的な延長を用いている。
+またBaily--Borel境界、Looijenga模型との双有理写像、
+有限生成元の列挙はいずれも本定理の証明には用いていない。
 \end{remark}

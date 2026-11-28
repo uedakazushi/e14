@@ -1,4 +1,4 @@
-% !TeX root = ../e14.tex
+% !TeX root = ../e14-compactifications.tex
 % 2026-11-28 / v1.0
 \section{周期orbifoldと保型形式環のstacky Proj}
 \label{stk:section}
@@ -7,8 +7,8 @@
 代数化と一般的な再構成には既知の定理を用い、
 本格子における二つの鏡の作用と余次元二の局所模型を具体的に計算する。
 ここでの結果は係数環の有限生成計算に依存しない。
-定理\ref{per:ring-comparison}を用いると、以下の保型形式環を
-本稿で計算した $R$ に置き換えられる。
+定理\ref{base:coefficient-ring}を用いると、以下の保型形式環を
+第\ref{base:section}節の係数環 $R$ に置き換えられる。
 
 \subsection{有限levelによる代数化}
 
@@ -55,7 +55,7 @@ Hodge線束は $X'$ 上の代数的なautomorphic line bundle
 \begin{remark}[effective quotientと中心]
 \label{stk:full-group}
 本格子では $-1\notin\Gamma$ であり、$\Gamma$ の $\D$ への作用はeffectiveである。
-命題\ref{bor:projective-groups}より
+命題\ref{base:groups}より
 \[
  [\D/\mathrm O^{+}(Q)]
  \simeq [\D/\Gamma]\times B\mu _2 .
@@ -161,7 +161,7 @@ $H_6$ の一般点における模型は
 従って $[\D/\Gamma]$ と $\mathscr Y$ は同型でない。
 \end{corollary}
 \begin{proof}
-補題\ref{bor:reflective-vectors}によって、
+補題\ref{base:reflections}によって、
 $H_2$ に対応する $s_r\in\Gamma$ は $Z\in r^\perp$ を固定する。
 したがってHodge線束のcharacterは自明であり、$q$ はこの $\mu _2$ を消す。
 $H_6$ ではstableな代表は $-s_v$ であり、
@@ -195,7 +195,7 @@ rootの式では各因子をcanonical stack上へproper transformしている。
 \begin{proof}
 $\mathscr X$ は滑らか、separated、tameで、generic stabilizerは自明である。
 粗空間射の余次元一のramificationは、
-補題\ref{bor:reflective-vectors}とその射影的固定超平面の議論から
+補題\ref{base:reflections}とその射影的固定超平面の議論から
 $D_2,D_6$ の各指数2だけである。
 Geraschenko--Satriano \cite[Theorem 1]{GeraschenkoSatriano2017}
 を粗空間射へ適用すると第一式を得る。

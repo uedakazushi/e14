@@ -1,60 +1,75 @@
-# 原稿の構成と組版
+# 二つの公表稿と組版
 
-2026-11-29 / v1.6
+2026-11-29 / v1.7
 
-主原稿は [e14.tex](e14.tex)。現行v0.39は日本語LuaLaTeXの統合稿として、序論、証明、具体例、残る問題、AI利用声明、参考文献を含む。著者は Kenji Hashimoto、Kazushi Ueda。源係数と計算証明書は [certificates/](../certificates/) と [scripts/](../scripts/) に置く。
+主原稿Aは [e14.tex](e14.tex)、独立稿Bは [e14-compactifications.tex](e14-compactifications.tex)。いずれも日本語LuaLaTeXの公表準備稿v0.40で、著者は Kenji Hashimoto、Kazushi Ueda。二稿とも本文・abstract・序論・残る問題・AI statement・文献を備える。
 
-## 公表する論文の構成方針
+## 各稿の役割
 
-二本を基本とする。A「保型形式環・Cohen–Macaulay欠損・判別形式」を `papers/e14.tex` に残し、B「modular stacks・Looijenga模型・境界の双有理幾何」は `papers/e14-compactifications.tex` を予定する。Bのファイルは未作成で、物理的な分割も未実施。現在の証明を読む際は引き続きe14.texを正本とする。
-
-Aの中心は係数環との同定・最小232生成、全局所コホモロジーとVeronese分類、係数判別式とBorcherds積。Bの中心は全グラフとsmall収縮、全jの境界局所商と非Q-Gorenstein性、E7/E8の慣性・埋め込みの相違である。共通基礎をAに置き、Bが必要とする定性的な結果を正確に引用する。Bの大域的幾何をAの有限帰着に使う循環は作らない。
-
-各稿の序論を [introduction_algebra](sections/introduction_algebra.tex) と [introduction_geometry](sections/introduction_geometry.tex) に置き、主原稿から読み込む。前者は欠損・有限表示・判別形式、後者は全域模型・境界・stack/coarseの三群を中心にし、主要依存表は研究ノート第1節に置く。必要な証明は本文または査読対象の数学的補論に残し、独立に価値あるPlücker模型・導手・純八次・固定係数次数の結果を失わない。大きな係数表は再現資産として指定する。幾何を移しただけでも環側は大きいため、固定の頁数に合わせるのでなく、主定理への論理的役割で配置を決める。
-
-分割時には分割ソースのroot指定、input、相互参照、文献、組版・VS Code設定を同時に更新する。既存の本文を二つの原稿に複製せず、移動と検証が終わるまで元の有効な証明を失わない。詳細な優先順位と公表条件は [研究方針](../00_research_plan.md) を正本とする。
-
-## 読む順序と証明の所在
-
-序論の既存七定理の内容を保持して、A/B各三群へ再配列した。Aは局所コホモロジーとVeronese、係数環との同定・有限表示、Borcherds判別式。Bはグラフ・例外集合・反射的標準環による特徴付け、全cusp fiberと局所商、modular stacksと粗空間のE7/E8層である。最後の群はstackとcoarseの二つの定理を含む。各主張の完全な証明へ相互参照を付け、内部coarse包含の先行性をLO2019に帰属した。
-
-| 論理上のまとまり | 分割ソース | 内容 |
+| 原稿 | 中心結果 | 独立読解のための基礎 |
 | --- | --- | --- |
-| 二つの公表単位の序論 | [introduction_algebra](sections/introduction_algebra.tex)、[introduction_geometry](sections/introduction_geometry.tex) | 三群ずつの中心結果、証明への参照、既知結果との差分。本文は統合稿のまま |
-| 周期空間と係数模型 | [groups](sections/groups.tex)、[geometry](sections/geometry.tex)、[periods](sections/periods.tex) | 群・Hodge重さ、small cone、Weierstrass模型の回復、H2/H6の局所周期比較 |
-| 周期stackと部分stack | [modular_stacks](sections/modular_stacks.tex)、[modular_strata](sections/modular_strata.tex) | 代数化、dual Hodge frameによる相対coarse化、root/canonical再構成、E7正規化とE8のS3慣性、stacky Proj内部の閉埋め込み |
-| 係数環の定義 | [invariants](sections/invariants.tex) | 導分、還元群による表示、局所slice、低重さの具体式 |
-| 有理型環と双有理模型 | [meromorphic_models](sections/meromorphic_models.tex) | Looijengaの多項式環、12座標のweighted blowup、E13/E12との比較、Hilbert–Mumfordによる正確な被約基底曲線 |
-| E8と基底曲線の局所比較 | [e8_birational](sections/e8_birational.tex) | q1開の幾何学的商、stack重み(2,3)、coarse重み(1,3)、C側の11重み、不定性、内在的filtration |
-| 基底曲線の端点と二段階変更 | [curve_endpoint_models](sections/curve_endpoint_models.tex) | qのμ3商と61生成元、pの二段階座標、valuation filtrationによる射影的W2、scheme fiberの厚み |
-| 全内部のグラフと射影的解消射 | [e8_global_modification](sections/e8_global_modification.tex) | 全E8のplinth被覆、内部graph、compactified二因子、正確な双方向の不定集合、W2→BB6、全graphのsmall Q-factorialization、W側の全被約fiber |
-| cuspの因子と境界収縮 | [boundary_modifications](sections/boundary_modifications.tex) | Q-Cartier比27・57、BB6/7の非Q-factorial性、境界三次元多様体の正規化、一般cuspの曲面比較、hの非同型性 |
-| E7境界のsmall収縮 | [e7_boundary_contraction](sections/e7_boundary_contraction.tex) | 非最小曲面の正規化、S7のweighted blowup、hの例外集合と全被約P¹ fiber、Kの全jでの正値と非Q-Gorenstein性、全反射的標準環の相対Projと一意性 |
-| 全cusp fiber | [cusp_fibers](sections/cusp_fibers.tex) | 実際の被約境界逆像の正規化J14、全cusp fiberの既約性・WPS正規化、特殊jの多重度3・2とambient schemeとの区別 |
-| cuspの局所商 | [cusp_local_models](sections/cusp_local_models.tex) | 閉軌道とLuna slice、有限慣性とtorus重み、非Q-Gorenstein性、Δ7のpositive phaseと長さ4・2、鏡比27・57と標準類13・28の関係 |
-| 粗空間とBB境界 | [coarse_modular_varieties](sections/coarse_modular_varieties.tex) | 三次接触、指数2・非regular例、incidenceによるBB閉埋め込み、共通P¹境界、有理特異点、高い共通Veroneseでのrestriction全射 |
-| 明示的な部分環 | [plucker_models](sections/plucker_models.tex) | scroll・Plücker環、二次関数体拡大、整閉包 |
-| 境界と正規化 | [boundary_models](sections/boundary_models.tex)、[normalization](sections/normalization.tex)、[two_charts](sections/two_charts.tex) | 有限双有理模型、局所完全表示、導手、根基除算・colonの停止保証 |
-| Hilbert級数と生成判定 | [hilbert_boundary](sections/hilbert_boundary.tex)、[generation](sections/generation.tex)、[quotients](sections/quotients.tex) | 境界極の加群、零錐、有限次数上界、偶数の全生成証明書 |
-| 判別形式 | [borcherds](sections/borcherds.tex) | 入力と積、1:27の障害、係数判別式、determinant部分 |
-| 標準加群と奇偶被覆 | [canonical](sections/canonical.tex)、[parity](sections/parity.tex)、[odd_bounds](sections/odd_bounds.tex)、[odd_products](sections/odd_products.tex)、[odd_quotients](sections/odd_quotients.tex) | BWB次数を保持した中間消滅、Hodge cohomology・Serre pairing、Buchsbaum性、Veronese、奇数の全生成、全奇数積 |
-| 全核の有限表示 | [source_presentation](sections/source_presentation.tex) | 源係数の行列式、全核性の証明、全指標環の表示 |
-| 小さい完全表示と加群 | [pure_octic](sections/pure_octic.tex)、[pure_octic_odd](sections/pure_octic_odd.tex)、[mixed_modules](sections/mixed_modules.tex) | 純八次全環32元342関係、混合一次・二次、三次の非CM障害 |
+| A：保型形式環とCohen–Macaulay欠損 | 全中間局所コホモロジー・Buchsbaum性・全Veronese分類、232最小生成と全核の行列式表示、係数判別式とBorcherds積 | 群・small cone・Weierstrass模型・周期比較・係数半不変式環を証明する |
+| B：modular stacksとコンパクト化 | 全域の二段階変更とsmall収縮、全jの境界局所商・正規化・余次元二のS2問題、orbifold/Hodge stack/coarseでのE7/E8層 | [geometry_foundations](sections/geometry_foundations.tex) にAの定性的入力・係数・最小性・Hodge重さ・二つのchartを再述し、Aのv0.40の定理番号を指定する |
 
-最小生成元の全生成性は、局所コホモロジーから得る有限停止上界と保存証明書の階数検算を合わせて示す。全関係の行列式表示はその全生成性と関係上界168を入力とする。本文の後方参照はこの依存を明示するもので、計算だけで外部定理や周期比較を検証したことにはしない。
+Bの大域的幾何は232生成元や全関係の大規模計算に依存しない。AからBへの証明上の依存はない。Aの序論によるBの紹介は証明への入力ではない。長い証明は一か所に保持し、二稿で共有するソースは組版の [common.tex](styles/common.tex) と [references.bib](references.bib) だけである。
 
-## 編集時の規約
+## Aの読む順序
 
-- `R=A(Γ)`、`A=R_even`、`M=R_odd`、`𝒜=R⊕M_det` を共通記法とする。局所的にAやMを別の保型形式環へ再定義しない。
-- 源多項式環B、局所sliceのS・T、表示変数の多項式環Sは、それぞれの節で定義を明示する。
-- 証明は一か所に保持し、序論は中心結果と証明への参照に限る。具体的な障害・未解決の計算は研究ノートと整合させる。
-- 各分割ファイルの `% !TeX root = ../e14.tex` を維持する。文献は [references.bib](references.bib) を一つだけ使う。
-- 行列式で全核を指定したことと、疎な最小関係表を全展開したことを区別する。重さ58以下のsyzygy計算を全次数へ拡張して表現しない。
+| 役割 | 分割ソース |
+| --- | --- |
+| 主定理・文献比較 | [introduction_algebra](sections/introduction_algebra.tex) |
+| 共通の幾何学的基礎 | [groups](sections/groups.tex)、[geometry](sections/geometry.tex)、[periods](sections/periods.tex) |
+| 係数環・局所chart・低重さの例 | [invariants](sections/invariants.tex) |
+| Hilbert級数・境界極の加群 | [hilbert_boundary](sections/hilbert_boundary.tex) |
+| 標準加群・欠損・Buchsbaum・Veronese・Hodge cohomology | [canonical](sections/canonical.tex) と、そこから読む [parity](sections/parity.tex)、[odd_bounds](sections/odd_bounds.tex)、[odd_products](sections/odd_products.tex)、[odd_quotients](sections/odd_quotients.tex) |
+| 有限帰着・零錐・生成の認証 | [generation](sections/generation.tex)、[quotients](sections/quotients.tex) |
+| 判別形式と全関係 | [borcherds](sections/borcherds.tex)、[source_presentation](sections/source_presentation.tex) |
+| 数学的補論：明示的部分環と正規化 | [plucker_models](sections/plucker_models.tex)、[boundary_models](sections/boundary_models.tex) と、そこから読む [normalization](sections/normalization.tex)、[two_charts](sections/two_charts.tex) |
+| 数学的補論：純八次・固定係数次数 | [pure_octic](sections/pure_octic.tex)、[pure_octic_odd](sections/pure_octic_odd.tex)、[mixed_modules](sections/mixed_modules.tex) |
+
+補論も査読対象の証明本文である。Plücker模型、CM環の非CM正規化、導手、純八次の完全表示、固定係数次数の加群の有効な内容を保持する。計算コードや旧稿を読むことを、証明を読む前提にはしない。大きな源係数・認証入力は [certificates/](../certificates/) と [scripts/](../scripts/) に置く。
+
+全生成性は局所cohomologyからの有限帰着と保存証明書の階数検算を合わせて得る。全核の行列式表示と、疎な最小関係表の全展開は別である。原稿の後方参照がある場合も、数値計算だけから全次数の生成性を推定しない。
+
+## Bの読む順序
+
+| 役割 | 分割ソース |
+| --- | --- |
+| 主定理・先行研究との位置付け | [introduction_geometry](sections/introduction_geometry.tex) |
+| 定性的入力・記法 | [geometry_foundations](sections/geometry_foundations.tex) |
+| 周期orbifold・Hodge相対coarse・E7/E8慣性 | [modular_stacks](sections/modular_stacks.tex)、[modular_strata](sections/modular_strata.tex) |
+| Looijengaの有理型多項式環と基底曲線 | [meromorphic_models](sections/meromorphic_models.tex) |
+| 粗空間とBB閉包の包含 | [coarse_modular_varieties](sections/coarse_modular_varieties.tex) |
+| E8局所模型・端点・大域的グラフ | [e8_birational](sections/e8_birational.tex)、[curve_endpoint_models](sections/curve_endpoint_models.tex)、[e8_global_modification](sections/e8_global_modification.tex) |
+| 鏡のQ-Cartier比と境界 | [boundary_modifications](sections/boundary_modifications.tex) |
+| small収縮と反射的標準環 | [e7_boundary_contraction](sections/e7_boundary_contraction.tex) |
+| 全cusp fiber・境界のR1・有限Hartogs拡張・残る欠損 | [cusp_fibers](sections/cusp_fibers.tex) |
+| Luna局所商と特殊scheme fiber | [cusp_local_models](sections/cusp_local_models.tex) |
+
+`cusp:normal-away-p` は被約境界がBB境界×pの外で正規であることを証明し、各被約fiberも一点(j,p)の外で正規となる。正規化欠損はそのfiberのH¹(O)と一致する。一般jの未正規化像の環と導手を計算するが、これを正規化されたambient graphの実際の境界環と同一視しない。全scheme fiber・全境界stackの未決定範囲を保持する。
+
+## 編集・引用の規約
+
+- 共通記法は `R=A(Γ)`、`A=R_even`、`M=R_odd`、`𝒜=R⊕M_det`。奇偶被覆とdeterminant被覆、coarseとstack、重みの共通因子を除いた次数を区別する。
+- Aの分割ファイルは `% !TeX root = ../e14.tex`、Bは `% !TeX root = ../e14-compactifications.tex` とする。共通preambleは独立した主原稿ではない。
+- BからAへの引用はbibliographyの固定版v0.40を指す。Aの定理番号・版が変わったらgeometry_foundations内の引用番号と版を一緒に照合する。相手のauxへの依存は作らない。
+- 新しい成果は適切な節へ統合し、旧版・編集記録・重複証明を現行資料へ追加しない。主張の状態と検証範囲は [研究ノート](../notes/research_notes.md)、優先順位は [研究方針](../00_research_plan.md) を正本とする。
 
 ## 組版
 
-リポジトリ直下から `latexmk` または `latexmk papers/e14.tex` を実行する。`.latexmkrc` がLuaLaTeX、BibTeX、参照の再実行を制御する。TeX内の `input` と文献の相対パスは `papers/` を基準に解決する。
+LuaTeX-jaを含むTeX Live / MacTeXとlatexmkを用い、repo直下で実行する。
 
-出力は `build/e14.pdf` と `build/e14.synctex.gz`。中間生成物を含めGitでは追跡しない。VS CodeのLaTeX Workshopも同じ設定を明示的に読み込む。主原稿にprogram magic commentを追加してレシピを迂回しない。
+```sh
+latexmk
+```
 
-数学的点検、計算の実行、TeXの参照解決、PDFの表示確認、VS Code UIでの操作は別々に報告する。現在の検証状態は [研究ノート](../notes/research_notes.md) を参照する。
+`.latexmkrc` は `papers/*.tex` の二稿を対象とし、各主原稿のあるpapers/を基準にinputと文献を解決する。一方だけを組版する場合は次のいずれかを使う。
+
+```sh
+latexmk papers/e14.tex
+latexmk papers/e14-compactifications.tex
+```
+
+出力は `build/e14.pdf`、`build/e14-compactifications.pdf` とそれぞれのSyncTeX。PDF・中間生成物はGitでは追跡しない。VS Codeでrepo全体を開き、LaTeX Workshopの既存のレシピを用いる。root magic commentは維持し、program指定でレシピを迂回しない。
+
+数学的点検、計算の実行、引用番号の照合、組版とPDF表示、VS Code UIの操作、人間による最終確認は別々に報告する。実際の最終確認範囲は研究ノート第5節に記す。

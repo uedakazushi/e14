@@ -1,4 +1,4 @@
-% !TeX root = ../e14.tex
+% !TeX root = ../e14-compactifications.tex
 % 2026-11-28 / v1.2
 \section{有理型保型形式と重み付き射影模型}
 \label{loo:section}
@@ -7,7 +7,7 @@
 $\mathcal H_6\subset\D$ を $H_6$ の逆像、
 $\D^\circ=\D\setminus\mathcal H_6$ とする。
 本節では自明指標、群 $\Gamma=\widetilde{\mathrm O}^{+}(Q)$、
-式\eqref{grp:automorphic-convention}のHodge重さを用いる。
+式\eqref{base:automorphic-convention}のHodge重さを用いる。
 \[
  R^{\mathrm{mer}}=\bigoplus_{k\in\mathbb Z}
  H^0(\D^\circ,\lambda^{\otimes k})^\Gamma
@@ -58,7 +58,7 @@ $\mathrm{III}^*$ または $\mathrm{II}^*$ に増大する場所である。
 従って正確に $\mathcal H_6$ である。
 
 係数からも、$c\ne0$ で加法群を $b_7=0$ により除き、残るトーラスで
-$c=1$ とすると、式\eqref{inv:t-coordinates}の十三の独立座標を得る。
+$c=1$ とすると、式\eqref{base:t-coordinates}の十三の独立座標を得る。
 残留する有効トーラスの重さは上記のHodge重さである。
 これがLooijengaの環と本稿の $T$ の具体的な同定を与える。
 \end{proof}
@@ -116,7 +116,7 @@ $v_2=-u_4/5$ なので、この変換は逆の平行移動で戻せる多項式�
 
 \begin{theorem}[局所収縮のweighted blowup表示]
 \label{loo:weighted-blowup}
-命題\ref{inv:local-contraction}の写像を上記の $v_d$ 座標で書くと
+命題\ref{base:local-contraction}の写像を上記の $v_d$ 座標で書くと
 \begin{equation}\label{loo:monomial-blowup}
  v_d=z^d s_d\qquad(d\in\mathcal W)
 \end{equation}
@@ -140,7 +140,7 @@ $v_2=-u_4/5$ なので、この変換は逆の平行移動で戻せる多項式�
 この開集合は $E_7$ 因子の一般点を含む。
 \end{theorem}
 \begin{proof}
-式\eqref{inv:transition}と $u_w=z^wt_w$ を使い、
+式\eqref{base:transition}と $u_w=z^wt_w$ を使い、
 $x$ の重さ3のスケール変換も含めて係数を比較すると
 \begin{align*}
  f_u(x)&=z^{20}h_8\bigl((x-z^2s_2)/z^4\bigr),\\
@@ -161,7 +161,7 @@ $e_d=d/2$、$\zeta=z^2$ と置くと、粗空間は、重み $e_d$ の同じ商�
 スタックの方はその例外因子に沿う二乗根の情報を持ち、
 この二つを同一視しない。
 
-本稿で証明した $R_n=S_n$ により最後の同型を得る。
+命題\ref{base:local-contraction}の $R_n=S_n$ により最後の同型を得る。
 $S$ 座標では $q_1=-5s_8$, $q_4=25s_{12}$ なので
 \[
  n=-250s_8^3-625s_{12}^2.
@@ -235,7 +235,7 @@ $\mathfrak P_{14}\dashrightarrow\operatorname{Proj}^{\mathrm{st}}R$ の
 上記の点 $p$ は $[A:B]=[1:0]$ に対応する。
 \end{proposition}
 \begin{proof}
-命題\ref{inv:boundary-surface-image}の環準同型 $\rho$ は
+命題\ref{base:boundary-surface-image}の環準同型 $\rho$ は
 $\rho(T)=\mathbb C[A,AB,B^2,B^3]$ と $\rho(R_+)=0$ を与える。
 従って全ての正重さの $R$ の元はこの曲線上で消える。
 正規化 $\mathbb C[A,B]$ は、$A\ne0$ では $B=(AB)/A$、
@@ -258,7 +258,7 @@ $C\cong\mathbb P(1,3)$ である。
 ここでは基底idealの非被約構造は主張しない。
 \end{proposition}
 \begin{proof}
-命題\ref{inv:reductive-realization}で
+命題\ref{base:reductive-realization}で
 \[
  X=\Spec\bigl(\mathcal S[c]/(c^2-\mathfrak g(p))\bigr),
  \qquad G=\mathrm{SL}_2\times\Gm^{(\lambda)},
@@ -325,7 +325,7 @@ monic条件から $m=u+Dv$ と書け、$b_7=0$ は $D=7B$ と同値である。
  g(x)=(x-B)^7(x+7B)=(x-B)^8+8B(x-B)^7.
 \]
 これが主張の曲面である。
-命題\ref{inv:boundary-surface-image}により、その座標環は
+命題\ref{base:boundary-surface-image}により、その座標環は
 $\C[A,AB,B^2,B^3]$ である。
 命題\ref{loo:base-curve}のpunctured coneの計算から最後の主張を得る。
 \end{proof}

@@ -1,10 +1,29 @@
 % !TeX root = ../e14.tex
-% 2026-11-28 / v0.29
+% 2026-11-29 / v0.40
 \subsection{奇数部分、通常のイデアル商、偶奇二次被覆}
 ここでは $A=R^{\mathrm{ev}}$、$M=R^{\mathrm{odd}}$ とし、
 $R=A\oplus M$ を次数付き $A$ 加群として考える。
+本節で使う源係数式を先に固定する。$c^2=b_8$ とし、
+\[
+ D_{16}=3a_3^2a_4^2-8a_2a_4^3-10a_3^3a_5
+         +30a_2a_3a_4a_5-25a_2^2a_5^2
+\]
+と置く。$D(D_{16})=0$、$\deg(D_{16})=(16,-2)$ である。
+式\eqref{inv:HJ}の $H$ を用いて、次の形式と恒等式を得る：
+\begin{gather}
+ H=2a_5b_4-2a_4b_5+3a_3b_6-7a_2b_7+28a_1b_8,
+ \qquad q=560cH,\label{eq:parity-source-H}\\
+ V=a_5H,\qquad W=b_8D_{16},\qquad
+ P=5ca_5D_{16},\qquad n=25a_5^2D_{16},\label{eq:parity-source-identities}\\
+ qn=2800PV,\qquad qP=2800VW,\qquad P^2=nW.\label{eq:parity-even-relations}
+\end{gather}
+補論\ref{inv:plucker-models}の記法では
 $q=q_5\in R_{13}$、$P=p_{14}\in R_{23}$、$n=n_{24}\in A_{24}$、
-$V=V_{14}\in A_{14}$、$W=W_{22}\in A_{22}$、$\delta=q^2\in A_{26}$ と置く。
+$V=V_{14}\in A_{14}$、$W=W_{22}\in A_{22}$ であり、$\delta=q^2\in A_{26}$ と置く。
+特に $W=b_8D_{16}=c^2D_{16}$ の重さは $6+16=22$ である。
+Pl\"ucker座標からの上の因数分解は同補論の式\eqref{inv:boundary-VW-relations}の直前で確認する。
+$c=0$ と $H=0$ の像から得る $\Spec R$ の素因子を $D_c,D_H$ と書き、
+その既約性と付値は補論の命題\ref{inv:four-boundary-divisors}を用いる。
 この節の偶奇分解は determinant 指標による分解とは異なる。
 
 \begin{proposition}[奇数部分を回収する一回のイデアル商]
@@ -33,14 +52,7 @@ Pl\"ucker 部分環の整閉包の記号とは区別する。
 \[
  A=(C_0)_{\ell=0},\qquad M=c(C_0)_{\ell=-1},\qquad c^2=b_8.
 \]
-以下の源恒等式を用いる：
-\begin{gather}
- H=2a_5b_4-2a_4b_5+3a_3b_6-7a_2b_7+28a_1b_8,
- \qquad q=560cH,\label{eq:parity-source-H}\\
- V=a_5H,\qquad W=b_8D_{16},\qquad
- P=5ca_5D_{16},\qquad n=25a_5^2D_{16},\label{eq:parity-source-identities}\\
- qn=2800PV,\qquad qP=2800VW,\qquad P^2=nW.\label{eq:parity-even-relations}
-\end{gather}
+式\eqref{eq:parity-source-H}--\eqref{eq:parity-even-relations}の源恒等式を用いる。
 命題\ref{inv:four-boundary-divisors}により、
 $a_5,b_8,H,D_{16}$ のここで必要な組は互いに素である。
 特に $H$ は既約で $b_8$ と互いに素であり、$DH=0$、$\ell(H)=-1$ である。

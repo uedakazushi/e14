@@ -1,5 +1,5 @@
-% !TeX root = ../e14.tex
-% 現行稿 2026-11-29 / v0.39。B公表単位の序論。本文は統合稿で共有。
+% !TeX root = ../e14-compactifications.tex
+% 現行稿 2026-11-29 / v0.40。B公表単位の序論。独立した公表稿。
 \subsection{二つのコンパクト化と先行研究}
 同じ周期空間に付随する模型を比較する際には、粗空間の双有理写像と、
 Hodge線束に対する安定化群の作用を同時に扱う必要がある。
@@ -149,7 +149,10 @@ $Z=(\pi^{-1}\mathcal C_{\mathrm{BB}})_{\mathrm{red}}$ は既約で、その正�
  J=\operatorname{Nor}\operatorname{Bl}_{(a^3,b^2)}
        \mathbb P(1,3,4,6)
 \]
-である。各 $j$ に対して $(\pi^{-1}(j))_{\mathrm{red}}$ は既約曲面であり、
+である。正規化射は $Z\setminus(\mathcal C_{\mathrm{BB}}\times\{p\})$ で同型であり、
+$Z$ はSerre条件 $R_1$ を満たす。従って残る正規性の問題は、
+この余次元二の曲線上の $S_2$ 条件に帰着する。
+各 $j$ に対して $(\pi^{-1}(j))_{\mathrm{red}}$ は既約曲面であり、
 その正規化は次の通りである。
 \[
 \begin{array}{c|c}
@@ -159,12 +162,22 @@ $Z=(\pi^{-1}\mathcal C_{\mathrm{BB}})_{\mathrm{red}}$ は既約で、その正�
  j=1728 & \mathbb P(1,3,4)
 \end{array}
 \]
+各被約fiberの正規化射も一点 $(j,p)$ の外で同型である。
+その正規化の欠損長 $\delta_j$ は $h^1(\mathcal O)$ に一致し、
+被約fiberが正規であることと $H^1(\mathcal O)=0$ は同値である。
+$\delta_j$ の値自体は未決定である。
 射 $J\to\mathbb P^1_j$ のfiberは、$j=0$ で重複度3、
 $j=1728$ で重複度2を持ち、それ以外では被約である。
 これは正規化された境界三次元多様体についてのscheme構造であり、
 ambientな $\pi$ のscheme fiberの完全な記述ではない。
 \end{theorem}
 証明は第\ref{cusp:section}節にある。
+正規性の主張は、有限全単射な正規化のunramified性をambientなweighted Rees座標から証明する
+命題\ref{cusp:normal-away-p}と系\ref{cusp:s2-reduction}による。
+欠損のコホモロジー表示は系\ref{cusp:hartogs-hull}と
+系\ref{cusp:fiber-defect-cohomology}で与え、
+補題\ref{cusp:generic-image-ring}で一般の $j$ における未正規化像の環と導手を計算する。
+正規化されたambient graphの像の環と、この未正規化像の環は区別する。
 第\ref{csl:section}節では、Lunaのslice定理により、
 負の重み $(1,2,2,3,3,4,4,5,6)$ とそれぞれ三・二・一個の正の方向を持つ
 トーラス商と残余有限群の商として $E_6,E_7,E_8$ の境界局所環を求める。

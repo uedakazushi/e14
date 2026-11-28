@@ -1,0 +1,118 @@
+% 日本語LuaLaTeX現行稿。2026-11-29 / v0.40
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\input{styles/common}
+\title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面のmodular stacksとコンパクト化}
+\author{Kenji Hashimoto \and Kazushi Ueda}
+\date{2026年11月29日\quad v0.40（公表準備稿）}
+\begin{document}
+\maketitle
+\begin{abstract}
+$U\perp E_6(-1)$ 偏極K3曲面に付随する周期orbifold、保型形式環のstacky Proj、
+及び有理型保型形式環の重み付き射影模型を比較する。
+周期orbifoldを代数化し、stacky Projへの射がHodge線束上で自明に作用する慣性を除くことを記述する。
+$E_7,E_8$ の周期部分空間について、orbifoldの正規化と余次元二の $S_3$ 慣性、
+Hodge stackのCartier flag、粗空間の非Cartier性を区別する。
+内部の既知の粗包含をBaily--Borel閉包まで延長し、その像の正規性を示す。
+Looijengaの重み付き射影模型との双有理対応では、両方向の不定集合と正規化グラフを記述する。
+点と曲線に沿う二段階の重み付き変更は、全グラフのprojective small $\Q$-factorializationを与える。
+その例外曲面と全ての被約収縮fiberを決定し、標準因子の相対正値から、
+この模型をグラフの反射的標準環の相対Projとして特徴付ける。
+Luna sliceはBaily--Borel境界での非 $\Q$-Gorenstein性、
+特殊な $j$ 値での有限慣性及び横断scheme fiberの厚みを与える。
+全cusp fiberの被約台の正規化も決定し、各正規化射が一点の外で同型であることを示す。
+被約境界全体は余次元二の曲線の外で正規であり、残る正規性はその曲線上の $S_2$ 条件に帰着する。
+正規化・被約化を行わない全scheme fiberは別の問題として扱う。
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\section{序論}
+\label{sec:introduction}
+算術的な周期空間の幾何では、同じ粗空間を持つstackと、
+異なる保型形式環から作るコンパクト化を区別する必要がある。
+本稿では、これらの相違と双有理射を $U\perp E_6(-1)$ 偏極K3曲面の具体例で調べる。
+$E_j$ は正定値根格子とし、K3格子 $\Lambda=3U\perp2E_8(-1)$ の中で
+$P_j=U\perp E_j(-1)$ ($j=6,7,8$) を原始的に埋め込む。
+その直交補格子は
+\[
+ Q_6=2U\perp E_8(-1)\perp A_2(-1),\quad
+ Q_7=2U\perp E_8(-1)\perp A_1(-1),\quad
+ Q_8=2U\perp E_8(-1).
+\]
+対応する領域の一つの成分を $\D_j$、stable直交群を $\Gamma_j$ とし、
+$Q=Q_6$、$\D=\D_6$、$\Gamma=\Gamma_6$、$R=A(\Gamma)$ と略記する。
+$H_2$ はノルム $-2$ の原始ベクトルの鏡、
+$H_6$ はノルム $-6$、divisibility $3$ の原始ベクトルの鏡の和を表す。
+係数とHodge重さの比較は別論文 \cite{HashimotoUeda2026Rings} の定性的結果を用い、
+必要な式と仮定を第\ref{base:section}節にまとめる。
+本稿の双有理構成に、同論文の232生成元の認証や全関係式の計算は用いない。
+
+\input{sections/introduction_geometry}
+
+\subsection{構成と証明の依存}
+第\ref{base:section}節で係数環、Hodge重さ及び二つの局所chartを定める。
+第\ref{stk:section}--\ref{stk:e-strata}節で周期orbifoldとHodge stackを比較し、
+第\ref{loo:section}節で有理型環と重み付き射影模型を扱う。
+第\ref{var:coarse-strata}節では粗空間とBB閉包の包含を調べる。
+第\ref{e8bir:section}--\ref{e8global:section}節で局所の重み付き変更を全グラフへ延長し、
+第\ref{bdry:section}--\ref{csl:section}節で境界、small収縮、cusp fiber及びLuna局所商を記述する。
+BB閉包への延長、像の正規性、被約fiber及びscheme fiberの計算は、それぞれ別に証明する。
+
+\input{sections/geometry_foundations}
+\input{sections/modular_stacks}
+\input{sections/modular_strata}
+\input{sections/meromorphic_models}
+\input{sections/coarse_modular_varieties}
+\input{sections/e8_birational}
+\input{sections/curve_endpoint_models}
+\input{sections/e8_global_modification}
+\input{sections/boundary_modifications}
+\input{sections/e7_boundary_contraction}
+\input{sections/cusp_fibers}
+\input{sections/cusp_local_models}
+
+\section{残る問題}
+\label{sec:remaining}
+\paragraph{境界での収縮とstackの慣性。}
+modular interiorの全ての特殊 $E_8$ 点を含む正規化グラフ、
+両方向の不定集合、コンパクト化された二つの因子は決定し、
+二段階weighted modificationによる全グラフのsmall $\Q$-factorializationを構成した。
+また $W_{14}$ 側の全被約fiber、第一例外因子内の例外曲面と全被約収縮fiber、
+$\overline M_6$ 側の全cusp fiberの被約台の正規化を決定した。
+残るのは、各境界fiberの一点での $S_2$ 条件とambientなscheme構造、
+必要なrootと慣性を保持するstackの共通模型である。
+$\Delta_7\to\overline M_7$ と $h$ の特殊fiberの一般点では長さ4・2を得たが、
+重さ1の座標が消える閉点での追加構造と、$\pi$ のscheme fiberは未決定である。
+基底曲線に沿う一様なweighted blowup一回ではfiber次元の跳躍を表せず、
+二段階模型から全グラフへの射にも、非 $\Q$-factorialな $E_7$ 因子の
+境界に沿う非自明な収縮がある。その標準因子の相対次数は正であり、
+全グラフは $\Q$-Gorensteinでない。
+また粗空間の境界までの閉埋め込みから、stacky Projの境界での閉埋め込みや
+全重さの保型形式の制限全射性を推定しない。
+
+
+\paragraph{既知のquartic HKL模型との射の比較。}
+Laza--O'Grady及びAscher--DeVleming--Liuの模型に現れる三つの格子と壁は、本稿のものと一致する。
+横断sliceの有限群、weighted Rees algebra、閉包と正規化の順序を揃え、
+本稿の射を既知のambient模型から内在的に回復できるかを調べることが課題である。
+例外因子の重みや開集合上の同型だけから、境界を含む全射の同一性は従わない。
+この比較の未完了は、既知のquartic HKL問題そのものが未解決であることを意味しない。
+
+\section*{AI statement（生成AIの利用）}
+本稿の作成では、ChatGPTを文献調査、証明案の検討、計算コードの作成・検算、
+および原稿編集の補助に用いた。
+本文の数学的証明、個別の論理点検、有理数上の計算、整数による証明書の検査を区別する。
+生成AIによる検討を形式証明器による検証としては扱っていない。
+現時点では、本稿の数学的主張・証明・計算結果および文献の引用について、
+人間による最終チェックはまだ行われていない。
+従って、本稿はその確認を経る前の研究草稿である。
+
+\begingroup
+\small
+\interlinepenalty=10000
+\bibliographystyle{alpha}
+\bibliography{references}
+\endgroup
+\end{document}

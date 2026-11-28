@@ -1,10 +1,10 @@
 # 計算・証明書の再現案内
 
-2026-11-29 / v1.5
+2026-11-29 / v1.6
 
 本稿の計算は、保存入力の整合性、有限範囲の整数・有理数計算、数学的な停止上界の三層からなる。以下のコマンドはすべて **リポジトリ直下** で実行する。`scripts/` へ移動する必要はない。
 
-現行結果の再検算には、同梱した証明書を復元して `verify_*.py` を使う。候補の探索や証明書の作り直しは後半の再生成手順に分ける。証明の正本は [主原稿](../papers/e14.tex)、研究上の優先順位は [研究方針](../00_research_plan.md)、個別の補足は [研究ノート](../notes/research_notes.md) である。
+現行結果の再検算には、同梱した証明書を復元して `verify_*.py` を使う。候補の探索や証明書の作り直しは後半の再生成手順に分ける。証明の正本は [環の主原稿A](../papers/e14.tex) と [幾何の独立稿B](../papers/e14-compactifications.tex)、研究上の優先順位は [研究方針](../00_research_plan.md)、個別の補足は [研究ノート](../notes/research_notes.md) である。
 
 ## 1. 環境と出力先
 
@@ -17,7 +17,7 @@ python -m pip install -r requirements.txt
 mkdir -p build/checks build/generated
 ```
 
-`build/` と `.venv/` は Git の追跡対象外である。圧縮入力・証明書は `certificates/` に保持し、展開物、再計算結果、ログをそこへ混在させない。TeX の組版は repo 直下の `latexmk` を使う。
+`build/` と `.venv/` は Git の追跡対象外である。圧縮入力・証明書は `certificates/` に保持し、展開物、再計算結果、ログをそこへ混在させない。TeX の組版は repo 直下の `latexmk` でA/B両稿を対象とする。一方だけなら `latexmk papers/e14.tex` または `latexmk papers/e14-compactifications.tex` を使い、相手のauxなしで組版できる。
 
 C++17 コンパイラは `--native` による任意の高速化だけに必要である。`source_quotient_kernel.py` が `CXX`（未指定なら `g++`）を使い、共有ライブラリを `build/native/` に作る。`--compact` は native 実装の圧縮格納を選ぶ。`--exact-blas` は演算前に整数範囲と内積上界を検査した binary64 演算による高速化であり、全生成の最終 checker は整数演算を用いる。
 
@@ -49,6 +49,8 @@ python scripts/verify_cusp_local_models.py
 | `verify_cusp_local_models.py` | F8/F12の不変性、Lunaの二つの重み表、primitive facets、標準類26・28、特殊fiberの不変単項式とArtin長さ4・2 |
 
 最初の四本はv0.36、続く二本はv0.37について2026-11-28に実行してPASSした。最後の二本はv0.38について2026-11-29に独立実行してPASSした。整数格子・有限群・多項式恒等式の検算であり、Torelli・代数化・GIT・実在周期点のexact stabilizer・グラフの正規化をコードで証明するものではない。有限次数の単項式列挙を、無限次数のideal生成性の代用にはしない。数学的証明は主原稿の `stk:*`、`loo:*`、`var:*`、`coarse:*`、`e8bir:*`、`curve:*`、`e8global:*`、`bdry:*`、`e7bd:*`、`cusp:*`、`csl:*` を参照する。
+
+新しい境界正規性の有限代数は `verify_cusp_local_models.py` の `verify_boundary_rees_charts` に統合した。非最小根の係数展開、全係数の法線重み下界、二つのambient Rees chart、cotangentの係数84と−10/3、一般jの像環の係数と導手の剰余計算を厳密に検算する。境界の正規性の幾何学的証明（有限性・unramified性・有限群商）とは区別する。
 
 ## 2. 現行入力18件を復元する
 

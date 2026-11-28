@@ -1,5 +1,5 @@
-% !TeX root = ../e14.tex
-% 2026-11-29 / v1.1
+% !TeX root = ../e14-compactifications.tex
+% 2026-11-29 / v1.2
 \section{周期空間全体のグラフと射影的な解消射}
 \label{e8global:section}
 
@@ -14,7 +14,7 @@ BB側の境界fiberの正規化と局所scheme構造は第\ref{cusp:section}、\
 
 \subsection{正次数不変式による一様な加法群slice}
 
-命題\ref{inv:finite}の環を
+命題\ref{base:coefficient-ring}の環を
 \[
  B_0=\C[a_0,\ldots,a_5,b_0,\ldots,b_8],\qquad
  B=B_0[c]/(c^2-b_8)
@@ -69,7 +69,7 @@ $c=0$ の最小な $E_7$ 模型、および $c=a_5=0$, $b_7\ne0$ の最小な $E
 従ってそれらは正則不変式環の不安定頂点へ写らない。
 \end{lemma}
 \begin{proof}
-命題\ref{inv:reductive-realization}の還元群表示を使い、係数点を
+命題\ref{base:reductive-realization}の還元群表示を使い、係数点を
 \[
  X=\Spec\bigl(\mathcal S[c]/(c^2-\mathfrak g(p))\bigr),
  \qquad p=(1,0),\quad c=0
@@ -177,7 +177,7 @@ $\widehat b_7$ を $a_5$ に置き換える。
 \]
 となり、$x=0$ が非最小になるので、前と同じく自由な商の開集合を得る。
 ここでは $a_4=0,a_5=1$ の横断sliceを選べ、そのJacobianの行列式は5である。
-残るHodge商は式\eqref{inv:s-coordinates}の $(z,s_d)$ 座標で記述される。
+残るHodge商は式\eqref{base:s-coordinates}の $(z,s_d)$ 座標で記述される。
 
 定理\ref{loo:weighted-blowup}の多項式恒等式
 $v_d=z^ds_d$ はこのslice全体で成立する。
@@ -344,6 +344,8 @@ $\overline M_8\times|C|$ であり、制限射はfiniteかつbirationalである
 $|C|\cong\mathbb P^1$ も滑らかなので積は正規である。
 正規な整多様体へのfinite birational射は同型だから、第一の同定を得る。
 この議論では $\overline E$ の正規性を先に仮定する必要はない。
+実際、affine局所的には正規整域 $A$ とその分数体の間の有限整拡大
+$A\subset B\subset\operatorname{Frac}(A)$ となり、整閉性から $B=A$ である。
 
 同様に $\widetilde M_7\cong M_7$ の閉包は
 $\overline M_7\times\{p\}$ へfinite birationalに写る。
@@ -461,6 +463,8 @@ $\overline M_8$ 上でbasepoint-freeである。
 \end{enumerate}
 第三条件は系\ref{coarse:restriction-eventual}と $E_8$ の多項式環の表示による。
 ほかの条件も有限個の可除性条件とample line bundleの十分高い冪の性質である。
+第四条件ではBaily--Borelの有限生成性だけを用い、
+具体的な最小生成系の個数、重さ、計算証明書は用いない。
 
 $F\in R_N\subset T_N$ を $W_{14}$ 上の切断とみなし、
 \[
@@ -471,7 +475,7 @@ $F\in R_N\subset T_N$ を $W_{14}$ 上の切断とみなし、
 これが正則であることを全ての例外chartで確認する。
 
 第一のblowupでは $t_1=1$ のchartの $u_w$ 座標を使う。
-式\eqref{inv:transition}と $F$ の斉次性により
+式\eqref{base:transition}と $F$ の斉次性により
 \begin{equation}
  F(u)=z^N F_S(z,s)=\zeta^l F_S(z,s),\qquad \zeta=z^2.
  \label{e8global:first-factor}
@@ -676,4 +680,7 @@ $\overline M_7$ と $\overline M_8\times|C|$ として同定している。
 被収縮部分は定理\ref{e7bd:exceptional-locus}の曲面 $S_7$、
 第一射影の被約cusp fiberの正規化は定理\ref{cusp:fibers}で決定する。
 実際の境界fiberの正規性と、両射影の全scheme fiberの厚みはなお別の問題である。
+本節の射の構成は、incidence商の正規性から得るBB閉埋め込み、
+十分高い共通Veroneseでの制限の全射性、および二つの例外chartの多項式恒等式
+に依存する。被約境界逆像の正規性や、全重さでの制限全射性を入力にしていない。
 \end{remark}
