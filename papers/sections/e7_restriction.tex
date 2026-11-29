@@ -1,5 +1,5 @@
 % !TeX root = ../e14-e7.tex
-% 現行稿 2026-11-30 / v0.6
+% 現行稿 2026-11-30 / v0.7
 \section{\texorpdfstring{$E_7$}{E7} の全保型形式環と制限の全射性}
 \label{e7ring:section}
 
@@ -1161,7 +1161,7 @@ $Q$ は $T$ についてモニックなので、これを用いて任意の式�
 $T$ 次数が高々1の式へ簡約できる。
 $\ell=h$ の剰余は $F_h$ の標準単項式
 $A^{h-j}B^j$、$TA^{h-1-j}B^j$ の $R$ 線形結合である。
-これが $C_h$ で零なら、前定理により
+これが $C_h$ で零なら、定理\ref{e7pres:all-module-relations}により
 $L_\nu A^{h-1-j}B^j$ の $R$ 線形結合である。
 従って全核は表示した117式で生成される。
 
@@ -2476,7 +2476,7 @@ $[\omega_{\mathcal C}]=29[P]$ と一致する。
 局所化による因子類群の写像は全射である。
 もし非零な $n[P]$ がその核に入るなら、必要なら符号を反転して $n>0$ としてよい。
 その場合、$(P^n)_{\mathfrak n}$ は自由な階数1の加群となる。
-しかし前命題の最小生成数 $2n+1>1$ に反する。
+しかし命題\ref{e7plus:positive-ideal-powers}の最小生成数 $2n+1>1$ に反する。
 したがって局所化の写像は単射でもあり、式\eqref{e7plus:class-group-formula}を得る。
 最後の符号は $P=\mathcal O_Y(-D)$ というidealと因子の対応による。
 \end{proof}
@@ -2622,8 +2622,21 @@ source側のHartogs延長により $C_h$ はその線束の反射的延長とな
 \[
  \operatorname{Hom}_R(C_h,\omega_R)\simeq C_{28-h}(-72).
 \]
-有限な次数付き $R$ 加群 $R_8$ に対して、$\dim R=12$ の次数付き局所双対性を使う。
-式\eqref{e7e8:image-ring}により $u^2,x_1,\ldots,x_{10}$ は $R_+$ の像に含まれるから、
+以後用いる次数付き局所双対性の規約を明記する。
+$R$ の69個の斉次生成元に対応する正重み多項式環を $S$ とし、変数の重さの和を $W$ とする。
+$S$ の変数による\v Cech複体のコホモロジーは第69次に集中し、
+その次数付き双対は $S(-W)$ である。有限生成次数付き $R$ 加群 $M$ の
+有限次数付き $S$ 自由分解とこの複体の二重複体を用いると、
+$H^i_{R_+}(M)^\vee=\operatorname{Ext}^{69-i}_S(M,S(-W))$ を得る。
+ここで $V^\vee_k=\operatorname{Hom}_{\C}(V_{-k},\C)$ とする。
+$R$ は12次元CM環なので、$M=R$ では右辺は第 $69-12$ 次だけに残り、それが
+標準加群 $\omega_R$ である。従って $S\to R$ のExtの環変更により、一般の $M$ について
+\[
+ H^i_{R_+}(M)^\vee\simeq\operatorname{Ext}^{12-i}_R(M,\omega_R)
+\]
+をHodge次数を保つ同型として得る。
+
+これを $M=R_8$ に適用する。式\eqref{e7e8:image-ring}により $u^2,x_1,\ldots,x_{10}$ は $R_+$ の像に含まれるから、
 $\sqrt{R_+R_8}=(u,x_1,\ldots,x_{10})$ である。
 この十一変数による\v Cech複体で $H^j_{R_+}(R_8)$ を計算すると、
 $j=11$ だけが非零で、各変数の指数がすべて負のLaurent単項式がその基底となる。
@@ -2635,7 +2648,6 @@ $j=11$ だけが非零で、各変数の指数がすべて負のLaurent単項式
  \cong
  \begin{cases}R_8(-242),&i=1,\\0,&i\ne1.\end{cases}
 \]
-ここで $(-)^\vee$ は各重さの符号を反転する次数付きベクトル空間の双対を表す。
 有限局所射に関する双対化複体の規約は\cite[Lemma~47.16.1, Tag~0AX1]{StacksProject}に従う。
 従って $h=29$ の完全列を $\operatorname{Hom}_R(-,\omega_R)$ で双対化すると
 \[
@@ -2767,7 +2779,7 @@ $i<12$ で $H^2_{\mathfrak m}(J)=\C(-4)$ のみが残る。
 
 反射的積の指標は加法的であるから
 $\omega_R^{[m]}\simeq C_{28m}(-72m)$ である。
-$m\ge2$ なら $28m\ge29$ なので、前命題のdepth公式を適用できる。
+$m\ge2$ なら $28m\ge29$ なので、命題\ref{e7cm:window}のdepth公式を適用できる。
 式\eqref{e7cm:persistent-deficiency}の重さに移動 $72m$ を加えると
 $4(28m)-188+72m=184m-188$ となる。
 \end{proof}
@@ -2787,7 +2799,7 @@ $R=R_7$、$\mathfrak m=R_+$ とする。$R_{\mathfrak m}$ 上の階数1のmaxima
 ここで、正規CM局所整域上のmaximal Cohen--Macaulay加群は
 捩れなしであり、その局所化もmaximal Cohen--MacaulayであるためSerre条件 $(S_2)$ を満たす。
 従って階数1の場合は反射的である。
-その同型類は因子類群で分類されるので、前命題の範囲が正確に29個の同型類を与える。
+その同型類は因子類群で分類されるので、命題\ref{e7cm:window}の範囲が正確に29個の同型類を与える。
 双対性の記述は $\operatorname{Hom}_R(C_h,\omega_R)=C_{28-h}(-72)$ による。
 
 基本関係の完全列を階数1加群が可逆な余次元1の点で見ると、行列式から
@@ -3705,7 +3717,7 @@ $\mathfrak p$-primaryとなる。
 
 $\mathfrak p^{n-1}\subset R_7\cap I^{n-1}$ より消滅が従う。
 鋭さは一つの不変式で全ての $n$ に対して示せる。
-$x=a_3$、$y=b_5$ とし、前定理の $f,g$ に加えて
+$x=a_3$、$y=b_5$ とし、定理\ref{e7def:torsion-cm-quotient}の $f,g$ に加えて
 \[
  k=42xb-24uv+20ay,\qquad
  \Theta_{20}=k^2-96fg
@@ -3954,11 +3966,11 @@ $N\to\mathbb D(C)\to E[-1]\to N[1]$ がある。
  \operatorname{Ext}^j_{R_7}(C_{-m},\omega_{R_7})(72)
  \cong\operatorname{Ext}^{j+2}_{R_7}(E,\omega_{R_7})
 \]
-を得る。次数付き双対を $V^\vee_k=\operatorname{Hom}_{\C}(V_{-k},\C)$ と取り、
-斉次\v Cech複体による次数付き局所双対性を施すと
-式\eqref{e7def:negative-cohomology}が従う。
-局所環における双対性の形は\cite[Theorem~47.18.3]{StacksProject}によるが、
-ここでは各Hodge成分の双対を取り、次数付き同型として読んでいる。
+を得る。命題\ref{e7cm:window}の証明で示した次数付き局所双対性を
+$i=12-j$ として用いると、
+左辺の双対は $H^i_{\mathfrak m}(C_{-m})(-72)$、
+右辺の双対は $H^{i-2}_{\mathfrak m}(E)$ である。
+両辺に $(72)$ を施せば式\eqref{e7def:negative-cohomology}が従う。
 ここで $\omega_{R_7}[12]$ が双対化複体であることを用いており、
 $\mathbb D$ の二回の適用ではこのcohomological shiftは相殺する。
 

@@ -229,6 +229,16 @@ python scripts/verify_even_parameter_quotient.py \
   --output build/checks/even-parameters.json
 ```
 
+このcheckerは重さ58以下の210類を復元済みの低重さ表に結合する。低重さ表の階数も計算し直すには、同じ232個の源多項式を入力にし、以下を追加で実行する。
+
+```bash
+python scripts/compute_even_module.py \
+  --invariants build/certified/inputs/generators.json --max-weight 58 \
+  --output build/checks/low58-qq.json
+```
+
+`--resume-module` を指定しなければ、重さ0から導分の核と積の階数を有理数上で計算する。出力の `nullcone_module.rows` には各偶数重さでの商次元・理想階数・代表語がある。元の23式と58以下の商の比較には、この欄と `inputs/even-module.json` の同じ欄を用いる。
+
 ### 純八次全環の32元342最小関係
 
 ```bash

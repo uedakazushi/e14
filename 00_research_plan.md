@@ -1,6 +1,6 @@
 # E6・E7偏極K3曲面：研究方針
 
-2026-11-30 / v1.54
+2026-11-30 / v1.55
 
 ## 1. 研究固有の目標と公表方針
 
@@ -20,9 +20,9 @@ E6の環・欠損、全コンパクト化、E7の加群・標準解消につい�
 
 | 稿 | 中心に置く結果 | 正本 |
 | --- | --- | --- |
-| A v0.43 | E6環の全中間局所コホモロジー・Buchsbaum性・全Veronese分類、232最小生成・全有限表示、係数判別式とBorcherds積 | [papers/e14.tex](papers/e14.tex) |
-| B v0.53 | 全semitoric模型・正規化arrangement模型の具体的同定、small収縮と境界局所環、modular stacksとHodge粗商 | [papers/e14-compactifications.tex](papers/e14-compactifications.tex) |
-| C v0.6 | E7環とE8制限、全半不変加群・MCM範囲、欠損の完全CM分類とCM濾過、滑らかな相対標準解消 | [papers/e14-e7.tex](papers/e14-e7.tex) |
+| A v0.44 | E6環の全中間局所コホモロジー・Buchsbaum性・全Veronese分類、232最小生成・全有限表示、係数判別式とBorcherds積 | [papers/e14.tex](papers/e14.tex) |
+| B v0.54 | 全semitoric模型・正規化arrangement模型の具体的同定、small収縮と境界局所環、modular stacksとHodge粗商 | [papers/e14-compactifications.tex](papers/e14-compactifications.tex) |
+| C v0.7 | E7環とE8制限、全半不変加群・MCM範囲、欠損の完全CM分類とCM濾過、滑らかな相対標準解消 | [papers/e14-e7.tex](papers/e14-e7.tex) |
 
 Bの大域的なコンパクト化と、E7の環・加群・アフィン錐の解消は中心問題と読者が異なる。E7の証明をCへまとめ、BにはHodge粗商としての境界への応用を置く。AのPlücker模型・導手・純八次・固定係数次数の有効な証明は査読対象の数学的補論として保持する。証明は一か所を正本とし、各稿に摘要・序論・必要な準備・証明・残る問題・AI statement・文献を備える。主原稿の規約は本文を持つ `papers/e14.tex` で満たす。
 
@@ -56,7 +56,7 @@ B前半のBB閉埋め込みと十分高いVeronese制限は、Aの定性的入�
 | 境界・HKL | 全被約cusp fiberの正規性、一般j（∞を含む）のh scheme fiber、三壁の接表現・明示部分族のRees模型。最後のchamberのZ7,Z8,Z9閉包の正規化はBB6⁺,Δ7,BB8で、正規化後のHodge収縮のStein因子はBB6,BB7,BB8。 | 正規化前の閉包のscheme構造、途中の壁のstrict transformと明示部分族・共通模型の比較、特殊j=0,1728の全scheme構造、πの全scheme fiber、全境界stack。 |
 | E7環と制限 | R6→R7全射、69最小生成、関係上界166、重さ54以下735最小関係。E8像22元121最小関係、余核C(−4)。 | 自明指標の高重さの最小表は未計算。有限重さから全次数を推定しない。 |
 | E7加群と指標環 | C_hの2h+1元・116h関係、det57元・3248関係、全指標環126元・Gorenstein・最高関係重さ510。 | 1653積の69変数全展開は未実施で、既存の三族公式と全核性とは別。 |
-| E7のCM範囲 | Cl(R7)=Z・標準類28、MCMは0≤h≤28のみ。h≥29はdepth11、h=−4,−3,−2はdepth4、他の負hはdepth2。C_+の標準類29・type59、階数1 MCMは30種類。 | 0≤h≤28の十分性はVdB1991のstrongly critical判定でも得られる。本稿の具体的説明は全整数のdepth・欠損・表示との関係に置く。 |
+| E7のCM範囲 | Cl(R7)=Z・標準類28、MCMは0≤h≤28のみ。h≥29はdepth11、h=−4,−3,−2はdepth4、他の負hはdepth2。頂点での階数1 MCMはR7上で29種類。C_+では標準類29・type59で、頂点での階数1 MCMは30種類。 | 0≤h≤28の十分性はVdB1991のstrongly critical判定でも得られる。本稿の具体的説明は全整数のdepth・欠損・表示との関係に置く。 |
 | 標準解消と欠損 | 二つのA¹²による滑らかなsmall解消、頂点の二重直線、被約例外集合の正規化P¹×A²。全E_hを有限行列で表示し、h≥30のCM範囲を30≤h≤32と決定。全H⁰は有限導分余核、H¹は零、H⁰を除いた商はCM。h≥30のCM商のannihilatorはR7∩(a5,b7)^(h−29)B7、境界idealの消滅指数h−29は鋭い。h≥33の完全列は局所でも非分裂で、CM商の最小生成系と有限長部分の最初の重さも決定。 | 有限長部分を含む全E_hのannihilator、非零拡大類の同型型、特殊点での局所構造が残る。Hodge粗商Δ7とアフィン錐の頂点fiberを混同しない。 |
 
 混合一次部分A_1はT7上自由階数210である。1260は、その210基底の関係数ではなく、42個のA_g加群生成元による表示をT7上の階数1470の自由表示へ展開したときの関係核の自由階数である。基礎環と表示を明記する。
@@ -73,7 +73,7 @@ BではLooijenga2003 §5A pp.22–23と§7 p.32の閉包・restriction、Proposi
 
 Cの全重さ制限では整性と分数体への所属を分離し、標準解消では全整数の押出しを二chartの交叉で補強した。標準解消から高次消滅・双対性・負のdepthへの鎖と、B前半からCへの定性的入力を限定点検済みである。Aのsmall cone・相対Weierstrass回復・Hartogsの推論を読み、Alexeev–Engel v4の適用仮定とGHS刊行版のKoecher原理を照合した。Cの69最小生成・735関係の限定再実行と、129＋24の入力結合を確認し、166上界に必要な214加群生成族を明示した。
 
-Aの `h6:unit-form`・`h6:hodge-sign` では標識被覆、周期の一次項、分岐曲線の半普遍変形に遡って証明を補い、Bの `coarse:bb-closed`・`loosemi:positive-mirror` では閉像の既約性と正次元の収縮成分を排除する箇所を補った。公表判断時には、Aの局所比較を全域へ貼る段階、七式商を用いる有限帰着、Bの二種類のcuspにおけるsupport spaceおよび鏡閉包の正規化、Cの相対標準Projと欠損加群の双対性を重点的に読む。対応する定理番号と有限検算の範囲は研究ノート第5節に置く。
+Aの `per:ring-comparison` では、楕円ファイバー・切断・図式のラベルが平行移動で保たれることから、局所周期が安定直交群の商で貼り合わさる段階を明記した。Bの `loosemi:intersection-normalization` では、等方直線と等方平面を分けて鏡の法線を制限した。Cの `e7cm:window` と `e7def:negative-depth-classification` では重み付き多項式環上の局所双対性からHodge次数のずれを追える。公表判断時には、これらの箇所と、Aの七式商からの有限帰着、Bの鏡閉包の正規化、Cの標準Proj上の双対性を通読する。対応する定理番号と有限検算の範囲は研究ノート第5節に置く。
 
 ### 優先1：三稿を読み通せる公表原稿へ整える
 

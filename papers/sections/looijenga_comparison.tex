@@ -1,5 +1,5 @@
 % !TeX root = ../e14-compactifications.tex
-% 2026-11-29 / v0.43
+% 2026-11-30 / v0.54
 \section{Looijengaの全コンパクト化との比較}
 \label{loocomp:section}
 
@@ -124,11 +124,18 @@ $Y_L$ は正規compact複素解析空間である。
 \cite[Section~7, Lemma~7.1直後]{Looijenga2003Arrangements}による。
 有限性については\cite[Theorem~A.10, Remark~A.11]{YuZheng2020}を用いる。
 ここで $L$ を含む鏡を誘導配置から除くことは、同定理の境界での議論と両立する。
-等方直線 $I\subset L$ でのcone分割はambient cone分割の制限であり、
-$L$ を含む鏡の方程式は制限上恒等的に零である。
+等方直線 $I\subset L$ に対し、$V_{I,L}=(I^\perp\cap L)/I\subset V_I$ と置く。
+$V_{I,L}$ の正錐に会うfaceの相対内部から $t$ を取る。
+$t$ を通るambientな壁の法線を $V_{I,L}$ に直交射影すると、その像は
+$t^\perp\cap V_{I,L}$ に属する。この空間は負定値なので、非零の像は負の平方長を持ち、
+$L$ の領域と真に交わる鏡を定める。零の像の方程式は $V_{I,L}$ 全体で消える。
+従って $t$ を含む最小のambient faceのspanを $V_{I,L}$ と交叉させると、
+誘導faceのspanを得る。実際、いずれのspanも $t$ で等号となる壁の方程式の共通核である。
+
 等方平面 $J\subset L$ では、$J$ を含む鏡の法線の $L$ への直交射影を $w$ とすると、
-$w\in J^\perp_L$ である。$w^2<0$ なら誘導配置の鏡となり、
-$w^2=0$ なら $w\in J$ なので $J^\perp_L$ 上に新しい条件を課さない。
+$w\in J^\perp\cap L$ である。商 $(J^\perp\cap L)/J$ は負定値なので、
+$w$ の像が非零なら $w^2<0$ で誘導配置の鏡を定める。像が零なら $w\in J$ であり、
+$J^\perp\cap L$ 上に新しい条件を課さない。
 従って、どちらのcuspでも誘導support spaceはambient support spaceと $L$ との交叉である。
 この一致が同定理の自然な拡張を与え、境界のtorusおよびabelian torsor上の射は有限となる。
 この議論には射影性を先取りする必要はない。正規compact解析空間間の射としてproperであり、
