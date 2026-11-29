@@ -1,5 +1,5 @@
 % !TeX root = ../e14-e7.tex
-% 現行稿 2026-11-29 / v0.1
+% 現行稿 2026-11-29 / v0.2
 \section{序論}
 \label{e7intro:section}
 
@@ -44,7 +44,7 @@ determinant指標の全加群の生成元と関係式を比較する。
 の一般的な十分条件がある。
 本件ではstrongly critical条件を具体的に評価すると、後述する $0\le h\le28$ の
 全範囲のCM性が同定理からも従う（注意\ref{e7cm:strongly-critical-comparison}）。
-本稿では、この十分範囲が正確であること、範囲外のdepthと欠損加群、
+本稿では、この十分範囲が正確であること、負の重さを含む全範囲のdepthと欠損加群、
 全ての正の半不変加群の関係核、および滑らかなsmall標準解消を明示的に求める。
 主束降下、類群と反射的加群の対応、Grothendieck双対性には既存の一般論を用いる。
 以下の具体的な表示・同定の文献上の優先性は、同値な記述も含めて最終照合を要する。
@@ -103,8 +103,18 @@ $a,b,K$ に対する116本の一次式と一つの二次式で表示できる。
  \cong\Z[C_1]
 \]
 であり、標準類は28倍となる。
-$C_h$ がMCMとなる整数は正確に $0\le h\le28$ であり、
-$h\ge29$ ではdepthは11である。
+$\mathfrak m=R_{7,+}$ とすると、全整数の深さは
+\[
+ \operatorname{depth}_{\mathfrak m}C_h=
+ \begin{cases}
+ 2,&h\le-5\text{ または }h=-1,\\
+ 4,&-4\le h\le-2,\\
+ 12,&0\le h\le28,\\
+ 11,&h\ge29
+ \end{cases}
+\]
+である（系\ref{e7def:negative-depth-classification}）。
+特にMCMとなる整数は正確に $0\le h\le28$ である。
 頂点の階数1 MCM加群は29種類、$C_1$ の基本関係核は
 階数2の直既約MCM加群となる。
 非負半不変式環 $\mathcal C$ も正規CMで、typeは59、
@@ -147,10 +157,20 @@ $(2n-1)\times116(2n+1)$ 行列の余核が $E_h$ を完全に指定し、
 \]
 である。$h\ge30$ の全ての台は
 $\Spec\bigl(\C\oplus(u,v)^2\C[u,v]\bigr)$ である。
-さらに $h=33,35$ または $h\ge37$ では、$E_h$ は頂点に台を持つ非零の有限長部分加群を含み、
-depthは0となる（系\ref{e7def:odd-torsion}）。
-従って、最初の二次元欠損 $E_{30}$ のCM性は一般の高い欠損へは続かない。
 表示行列は完全な表示を与えるが、その全ての列が最小関係であるとは主張しない。
+
+全ての欠損は、二chartの\v Cech複体から自然に
+\[
+ 0\longrightarrow H^0_{\mathfrak m}(E_h)
+ \longrightarrow E_h\longrightarrow\overline E_h\longrightarrow0
+\]
+と分かれ、$h\ge30$ の $\overline E_h$ は二次元CM加群となる。
+有限長部分は平行移動導分の余核であり、そのHodge級数を有限な文字公式で与える
+（定理\ref{e7def:torsion-cm-quotient}、系\ref{e7def:torsion-character}）。
+従って $H^1_{\mathfrak m}(E_h)=0$ であり、
+$E_{30},E_{31},E_{32}$ はCM、全ての $h\ge33$ は深さ0となる。
+さらに一般境界点での長さと、$\overline E_h$ を消す境界idealの冪の上界を求める。
+これらは有限次数での観察の外挿によらず、局所sliceと有限濾過から導かれる。
 
 \subsection{構成、依存関係と計算の範囲}
 第\ref{e7base:section}節で外部入力を固定し、

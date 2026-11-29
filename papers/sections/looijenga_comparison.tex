@@ -1,5 +1,5 @@
 % !TeX root = ../e14-compactifications.tex
-% 2026-11-29 / v0.42
+% 2026-11-29 / v0.43
 \section{Looijengaの全コンパクト化との比較}
 \label{loocomp:section}
 
@@ -75,6 +75,89 @@ $\dim(J^\perp/J_{\mathcal H})=s$ のabelian torsorをmodular curve上に持つ�
 以上は算術群の有限指数部分群への変更で変わらない。
 \end{proof}
 
+以下では、\cite[Lemma~7.1]{Looijenga2003Arrangements}が与える有限指数部分群の
+normal coreと、正規neat有限指数部分群との交叉を $\Gamma'\triangleleft\Gamma$ とする。
+自己交叉がないという性質は部分群へ移っても保たれるので、これらの条件は同時に満たせる。
+同補題の結論は鏡の閉包の正規化がhomeomorphismであり、内部ではisomorphismであるという
+意味である。境界で鏡の閉包が正規または滑らかであるとは仮定しない。
+
+\begin{lemma}[交叉閉包の正規化とfiberのStein補集合]
+\label{loosemi:intersection-normalization}
+$Y_0=X^{\Sigma(\mathcal H_6)}_{\Gamma'}$ とする。
+$L\subset Q_{\mathbb Q}$ を $\mathbb D_L=\mathbb D\cap\mathbb P(L_{\mathbb C})\ne\varnothing$
+となる鏡の交叉、または $Q_{\mathbb Q}$ 自身とし、
+$\Gamma'_L=\{\gamma\in\Gamma':\gamma L=L\}$ と置く。
+誘導配置は真の交叉だけを用いて
+\[
+ \mathcal H_L=
+ \{H\cap L:\ H\in\mathcal H_6,\ L\not\subset H,
+                         \ \mathbb D_L\cap\mathbb P(H_{\mathbb C})\ne\varnothing\}
+\]
+と定める。正規semitoric模型とそのBaily--Borelへの射を
+\[
+ p_L:Y_L=(\Gamma'_L\backslash\mathbb D_L)^{\Sigma(\mathcal H_L)}
+       \longrightarrow X_L^{\mathrm{BB}}
+       =(\Gamma'_L\backslash\mathbb D_L)^{\mathrm{BB}}
+\]
+と書く。このとき、自然な射 $\nu_L:Y_L\to Y_0$ は有限であり、
+$\Gamma'_L\backslash\mathbb D_L$ の像の閉包の正規化である。
+$X_L^{\mathrm{BB}}\to X^{\mathrm{BB}}_{\Gamma'}$ も有限である。
+また、$Y_0$ における鏡閉包の非空な交叉の各既約成分は、この形の閉包である。
+$D_L^{\mathrm{arr}}\subset Y_L$ を誘導配置の被約total mirrorとすると、任意の
+$b\in X_L^{\mathrm{BB}}$ に対し
+\[
+ p_L^{-1}(b)\setminus D_L^{\mathrm{arr}}
+\]
+はStein解析空間である。
+\end{lemma}
+\begin{proof}
+$L$ は有理でsignature $(2,\dim L-2)$ を持つ。
+そのstabilizer $\Gamma'_L$ の $L$ 上の像は算術群である。
+本配置では $L=Q_{\mathbb Q}$、$E_7$ 型の鏡、$E_8$ 型の最大交叉の三種類だけであり、
+誘導配置はそれぞれ元の配置、$E_8$ 型の配置、空配置である
+（補題\ref{stk:long-mirror-intersections}、定理\ref{stk:e-strata-theorem}）。
+従って各 $\mathcal H_L$ は算術配置である。
+
+領域の閉包が誘導配置のsemitoric extensionと一致することは
+\cite[Section~7, Lemma~7.1直後]{Looijenga2003Arrangements}による。
+有限性については\cite[Theorem~A.10, Remark~A.11]{YuZheng2020}を用いる。
+ここで $L$ を含む鏡を誘導配置から除くことは、同定理の境界での議論と両立する。
+等方直線 $I\subset L$ でのcone分割はambient cone分割の制限であり、
+$L$ を含む鏡の方程式は制限上恒等的に零である。
+等方平面 $J\subset L$ では、$J$ を含む鏡の法線の $L$ への直交射影を $w$ とすると、
+$w\in J^\perp_L$ である。$w^2<0$ なら誘導配置の鏡となり、
+$w^2=0$ なら $w\in J$ なので $J^\perp_L$ 上に新しい条件を課さない。
+従って、どちらのcuspでも誘導support spaceはambient support spaceと $L$ との交叉である。
+この一致が同定理の自然な拡張を与え、境界のtorusおよびabelian torsor上の射は有限となる。
+この議論には射影性を先取りする必要はない。正規compact解析空間間の射としてproperであり、
+有限個の算術strataの各々でfiberが有限なので、全体でも有限である。
+Baily--Borelの射の有限性は同論文Proposition~A.6による。
+
+$\mathbb D_L$ の非常に一般の点 $z$ に対し、$\gamma z\in\mathbb D_L$ なら
+$\gamma L=L$ となる。実際、そうでない $\gamma$ に対する
+$\mathbb D_L\cap\gamma^{-1}\mathbb D_L$ は真の解析部分集合であり、
+これらの可算和を避ければよい。従って $\nu_L$ は一般点で単射であり、
+正規なsourceからの有限射であるから像の正規化である。
+この最後の結論には\cite[Condition~A.3]{YuZheng2020}を別途仮定する必要はない。
+交叉に境界だけの既約成分が生じないことは、
+\cite[Section~3A, pp.~13--14; Section~5A, pp.~22--23]{Looijenga2003Arrangements}の
+局所配置の記述による。特にSection~5Aでは、閉包の非空な共通部分は元のtube domainに会い、
+その閉包が制限配置のextensionになることが任意の交叉について示されている。
+
+最後にfiberの補集合を調べる。$b$ が内部なら $p_L$ はその近傍でisomorphismであり、
+主張は明らかである。境界では同論文Section~2Aのreduction theoryによる飽和近傍を取る。
+そのBaily--Borel近傍を $p_L$ で引き戻すことにより、
+\emph{全fiber} $p_L^{-1}(b)$ を含むsemitoric局所模型が得られる
+（同論文Theorem~6.7の証明）。零次元cuspでは、これはSection~5Aのtube domain模型である。
+一次元cuspでは、modular curve上の十分小さい円板を上半平面へ持ち上げることにより、
+全fiberをSection~3Aのabelian torsor模型の中に置ける。
+neatnessにより、この円板上でさらに有限stabilizerを割る必要はない。
+それぞれProposition~5.3とLemma~3.1により、局所模型から鏡を除いた空間はSteinである。
+また、配置は局所のretractionと両立する。
+従って $p_L^{-1}(b)\setminus D_L^{\mathrm{arr}}$ はこのStein空間の閉解析部分空間であり、
+自身もSteinである。ここでは任意の小さい開部分集合がSteinであるとは主張していない。
+\end{proof}
+
 \begin{proposition}[正の鏡の相対ampleness]
 \label{loosemi:positive-mirror}
 $X^{\mathcal H}$ は正規射影代数多様体であり、$p$ はprojectiveである。
@@ -82,14 +165,14 @@ $D_6^{\mathcal H}$ を $D_6$ のstrict transformとすると、これは
 $\mathbb Q$-Cartierかつ $p$-ampleである。
 \end{proposition}
 \begin{proof}
-初めに正規neat有限指数部分群 $\Gamma'\triangleleft\Gamma$ へ移り、さらに
-\cite[Lemma~7.1]{Looijenga2003Arrangements}の通り各鏡の自己交差を除く。
+上で選んだ正規neat有限指数部分群 $\Gamma'\triangleleft\Gamma$ へ移る。
 添字 $0$ でこのlevelを表し、$Y_0=X^{\mathcal H}_{\Gamma'}$ とする。
 $Y_0$ は正規なcompact複素解析空間であり、
 $p_0:Y_0\to X^{\mathrm{BB}}_{\Gamma'}$ はproperである。
 これは同論文Theorem~6.7、Lemma~6.6と局所のCorollary~4.8による。
 このlevelで被約total mirrorを $D_0=H_1+\cdots+H_r$ と書く。
-各 $H_i$ はCartier divisorである。Hodge orbilineを $\mathcal L$ と書き、
+各 $H_i$ は同論文Proposition~7.2によりCartier divisorである。
+Hodge orbilineを $\mathcal L$ と書き、
 正整数 $N$ を $\mathcal L^N$ がBaily--Borel上のline bundleのpullbackとなるように取る。
 Proposition~7.3によって、十分大きい $N$ の倍数 $k>0$ に対し
 \[
@@ -118,25 +201,14 @@ trivializationのもとでcompactな連結被約複素解析空間 $F$ 上のhol
 
 従って $F$ の既約性により、$F$ はそれを含む鏡の共通部分の一つの既約成分に入り、
 その上の誘導arrangementの補集合に含まれる。
-ここでこのclosureの正規化は、対応するperiod domainの
-\emph{誘導arrangementによる}semitoric extensionである。
-領域上のclosureとrestrictionの一致は、同論文Section~7、著者稿p.~32の
-Lemma~7.1直後の記述による。以下ではその商のclosureの正規化を用いる。
-自己交差を除いたlevelでは、この正規化からclosureへの射は有限である。
-零個の鏡に含まれる場合は元のsemitoric模型そのものを用いる。
-二つ以上の独立な鏡に含まれる場合、最大交叉は $E_8$ 型であり、
-誘導arrangementは空で、そのclosureはBaily--Borel extensionである。
-
-一方、局所のStein性は同論文Lemma~3.1およびProposition~5.3を用いる。これらによると、
-各誘導arrangementの補集合は、Baily--Borel境界点の十分小さい局所模型上でSteinである。
-内部の点では同じ主張は通常の局所arrangement complementである。
-このclosureの正規化へ $F$ を有限に引き戻し、$F$ を支配する既約成分 $F'$ を取る。
+補題\ref{loosemi:intersection-normalization}により、この成分の正規化は $Y_L$ と同定される。
+零個の鏡に含まれる場合は $L=Q_{\mathbb Q}$、$Y_L=Y_0$ とする。
+有限射 $\nu_L$ により $F$ を引き戻し、$F$ を支配する既約成分の被約構造 $F'$ を取る。
 これは正次元のcompact解析空間である。
-対応するBaily--Borel subvarietyから元のBaily--Borel多様体への射は有限なので、
-$F'$ のBaily--Borel subvariety内の像は有限集合に含まれる。
-$F'$ は既約であるからその像は一点である。
-従って $F'$ はその一点の上の一つのStein局所模型に含まれるcompact解析部分空間となり、
-零次元でなければならない。これは矛盾である。
+同補題のBaily--Borel射の有限性により、$p_L(F')$ は有限集合である。
+$F'$ は既約なので $p_L(F')=\{b\}$ は一点であり、
+$F'\subset p_L^{-1}(b)\setminus D_L^{\mathrm{arr}}$ となる。
+右辺は同補題によりSteinである。従ってそのcompact解析部分空間 $F'$ は零次元であり、矛盾する。
 proper射 $\Phi$ は有限fiberしか持たず、従って有限である。
 
 $\Phi(Y_0)$ はprojective variety内のclosed analytic subspaceなので代数的であり、
@@ -223,8 +295,9 @@ Looijenga--Swierstraの別の一次資料
 は、type IVの場合に\emph{二次元}交叉についての条件を用いている。
 同論文はsignature $(n,2)$ を使うので、本稿の符号へ直せば、
 上の補題がちょうどその仮定を検証する。
-これによって $\widehat X^{\mathcal H}\setminus X^\circ$ の余次元が
-少なくとも二であることが得られる。
+また、同定理の次元条件は $\dim Q_{\mathbb C}=14\ge5$ により満たされる。
+neat levelで得られる結論を有限商へ下ろすと、
+$\widehat X^{\mathcal H}\setminus X^\circ$ の余次元が少なくとも二であることが得られる。
 
 本格子では、収縮後のstrataを使うとさらに直接的な証明がある。
 \cite[Section~7, pp.~33--34]{Looijenga2003Arrangements}により、

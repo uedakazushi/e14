@@ -1,5 +1,5 @@
 % !TeX root = ../e14-e7.tex
-% 現行稿 2026-11-29 / v0.1
+% 現行稿 2026-11-29 / v0.2
 \section{\texorpdfstring{$E_7$}{E7} の全保型形式環と制限の全射性}
 \label{e7ring:section}
 
@@ -3419,14 +3419,211 @@ $\operatorname{Ext}^2_R(R_8,\omega_R)=0$ と合わせると
  \longrightarrow0
 \]
 を得る。$E_{29}$ の台は頂点だけなので、上記の台の計算と帰納法から結論を得る。
-この議論は $h\ge31$ における $E_h$ のCohen--Macaulay性や
-$R_8$ 加群構造を主張しない。
+CM性は次小節で二つの係数chartを用いて別に決定する。
+なお、この完全列から $E_h$ の $R_8$ 加群構造を仮定することはできない。
 \end{proof}
 
+\subsection{有限長部分と二次元Cohen--Macaulay商}
+\label{e7def:cech-torsion-section}
+
+ここでは二つの係数chartを用いて、全欠損の頂点における局所cohomologyを求める。
+負の制限の余核だけから欠損加群のCM性を推定するのではなく、
+欠損全体を有限長部分と二次元CM商に分ける。
+$a=a_5$、$b=b_7$、$u=a_4$、$v=b_6$、$B=B_7$ と置く。
+$B_\ell$ は半不変重さ $\ell$ の成分で、Hodge重さについては全ての次数の直和とする。
+
+\begin{theorem}[欠損の有限長部分とCM商]
+\label{e7def:torsion-cm-quotient}
+$s\ge0$、$n=s+1$ とし、有限長加群
+\[
+ \mathsf T_s=\operatorname{coker}
+      \bigl(D_7:B_{-s-1}\longrightarrow B_{-s}\bigr)
+\]
+を考える。また
+\[
+ \mathcal H_n=H^2_{(a,b)}(B)_{\ell=-n},\qquad
+ \mathcal Z_n=\ker\bigl(D_7:\mathcal H_n\longrightarrow\mathcal H_{n-1}\bigr)
+\]
+と置く。$\mathcal H_0=\mathcal H_1=0$ であり、$n\ge2$ の $\mathcal Z_n$ は
+次元2のCohen--Macaulay $R_7$ 加群である。
+Hodge次数を保つ自然な完全列
+\begin{equation}
+ 0\longrightarrow\mathsf T_s(-72)
+ \longrightarrow E_{29+s}
+ \longrightarrow\mathcal Z_{s+1}(-72)\longrightarrow0
+ \label{e7def:torsion-cm-sequence}
+\end{equation}
+が存在する。特に $\mathfrak m=R_{7,+}$ に対して
+\[
+ H^0_{\mathfrak m}(E_{29+s})=\mathsf T_s(-72),\qquad
+ H^1_{\mathfrak m}(E_{29+s})=0.
+\]
+従って $h\ge30$ の欠損加群は、その頂点に支持される最大の有限長部分を除くと
+常に二次元Cohen--Macaulayとなる。
+\end{theorem}
+\begin{proof}
+$B[a^{-1}]$、$B[b^{-1}]$ はそれぞれ
+$u/(5a)$、$v/(7b)$ という $D_7$ のsliceを持つ。
+これらはHodge重さ0、半不変重さ $-1$ なので、
+$D_7$ は各局所化と $B[(ab)^{-1}]$ 上で、任意の半不変重さから次の重さへ全射である。
+実際、$D_7p=1$ となるslice $p$ を用いれば、任意の元 $q$ に対する有限和
+\[
+ \sum_{j\ge0}\frac{(-1)^j}{(j+1)!}p^{j+1}D_7^j(q)
+\]
+は $q$ の原始函数を与える。
+
+$X=X_7^+$ の $a,b$-chartの\v Cech複体では、
+$\mathcal O_X(-n)$ の切断はそれぞれ
+$(\ker D_7)[a^{-1}]_{-n}$、$(\ker D_7)[b^{-1}]_{-n}$ である。
+このアフィン被覆の交叉もアフィンなので、\v Cech複体は層のcohomologyを計算する
+\cite[Lemma~30.2.6, Tag 01XD]{StacksProject}。
+上の局所全射性により、これらの複体は $B$ の局所化の複体に作用する
+$D_7$ のkernelとなる。
+一方、$B[a^{-1}]\cap B[b^{-1}]=B$ であり、
+その\v Cech複体の第一cohomologyは $H^2_{(a,b)}(B)$ である
+\cite[Lemma~47.9.1]{StacksProject}。
+従って長完全列は
+\begin{align*}
+ 0&\longrightarrow\mathsf T_s
+   \longrightarrow H^1(X,\mathcal O_X(-n))
+   \longrightarrow\mathcal Z_n\longrightarrow0,\\
+ 0&\longrightarrow\mathcal Z_n
+   \longrightarrow\mathcal H_n
+   \xrightarrow{D_7}\mathcal H_{n-1}\longrightarrow0
+\end{align*}
+を与える。最後の全射性は二chartの複体に第二cohomologyがないことによる。
+$D_7$ は $R_7=(\ker D_7)_{\ell=0}$ に関して線形であり、Hodge次数を保つ。
+
+まず $\mathsf T_s$ が有限長であることを示す。
+係数次数 $(A,B')$ を固定すると、有限次元表現は
+$\operatorname{Sym}^A V_5\otimes\operatorname{Sym}^{B'}V_7$ であり、
+標的のCartan重さは $-2s+3A+5B'$ となる。
+上昇作用素の余核に残るのは既約表現の最低重さだけなので、
+非零の余核には $3A+5B'\le2s$ が必要である。
+該当する係数次数は有限個で、各成分も有限次元である。
+従って $\mathsf T_s$ は有限次元の次数付き $R_7$ 加群であり、頂点に台を持つ。
+
+次に $\mathcal H_n$ と $\mathcal Z_n$ のCM性を示す。
+負の半不変重さを持つ変数を
+\[
+ \mathbf z=(a_0,a_1,a_2,a_3,b_0,b_1,b_2,b_3,b_4,b_5),\qquad
+ \mathbf d=(4,3,2,1,6,5,4,3,2,1)
+\]
+とすると、局所cohomologyの単項式表示から
+\begin{equation}
+ \mathcal H_n=
+ \bigoplus_{\substack{i,j\ge1,\ \boldsymbol\alpha\ge0\\
+             i+j+\mathbf d\cdot\boldsymbol\alpha=n}}
+ \C[u,v]\,a^{-i}b^{-j}\mathbf z^{\boldsymbol\alpha}
+ \label{e7def:polynomial-cech-basis}
+\end{equation}
+となる。添字は有限個であり、$n<2$ では空である。
+分母の指数和 $i+j$ が $r$ 以下である基底を用いて増大濾過を入れる。
+$R_7$ の元の $a,b$ に関する定数項は $\rho_0(R_7)=Q_0\subset\C[u,v]$ に属し、
+それ以外の項は分母の指数和を少なくとも1下げる。
+従ってこれは $R_7$ 加群の有限濾過となり、各随伴次数成分は
+$\rho_0$ を通じた作用を持つ $\C[u,v]$ の有限直和である。
+特に $\mathcal H_n$ は有限 $R_7$ 加群であり、その台は二次元境界に含まれる。
+
+二つの不変式
+\[
+ f=2u^2-5a_3a,\qquad g=3v^2-7b_5b
+\]
+を取り、$P=\C[f,g]\subset R_7$ とする。
+$a=b=0$ への評価から $f,g$ は代数的に独立である。
+上の濾過の随伴次数成分では、$f,g$ はそれぞれ $2u^2,3v^2$ による乗法として作用する。
+従って各成分は $P$ 上自由であり、一つの $\C[u,v]$ につき基底は $1,u,v,uv$ である。
+自由な商を持つ $P$ 加群の完全列は分裂するので、
+濾過に沿って帰納すると $\mathcal H_n$ 自身も $P$ 上有限自由である。
+上の $D_7$ による全射の標的も $P$ 上自由なので、$\mathcal Z_n$ は
+有限射影的 $P$ 加群である。
+従って $f,g$ は $\mathcal Z_n$ 上の正則列となる。
+$n\ge2$ では $1/(ab^{n-1})$ が非零のkernel元であるから $\mathcal Z_n\ne0$ である。
+その台の次元は高々2であり、頂点での深さは少なくとも2なので、
+$\mathcal Z_n$ は次元2のCM加群である。
+
+補題\ref{e7cone:duality-deficiency}の
+$E_{29+s}=H^1(X,\mathcal O_X(-s-1))(-72)$ を用いると
+式\eqref{e7def:torsion-cm-sequence}を得る。
+有限長部分の高次局所cohomologyと、CM商の第零・第一局所cohomologyは消える。
+従って同式の長完全列が、主張した $H^0,H^1$ を与える。
+\end{proof}
+
+\begin{corollary}[全有限長部分の文字公式と逐次CM性]
+\label{e7def:torsion-character}
+$c_{A,B'}(z)$ を
+\[
+ c_{A,B'}(z)=[x^Ay^{B'}]
+ \prod_{i=0}^{5}\frac1{1-xz^{2i-5}}
+ \prod_{j=0}^{7}\frac1{1-yz^{2j-7}}
+\]
+とし、$m\ge0$ に対して
+$\mu_{A,B'}(m)=[z^m]c_{A,B'}(z)-[z^{m+2}]c_{A,B'}(z)$ と置く。
+全ての $s\ge0$ について、有限長部分のHodge級数は有限和
+\begin{equation}
+ H_{H^0_{\mathfrak m}(E_{29+s})}(t)
+ =t^{72}\sum_{\substack{A,B'\ge0\\3A+5B'\le2s}}
+       \mu_{A,B'}(2s-3A-5B')t^{4A+6B'}
+ \label{e7def:torsion-hilbert}
+\end{equation}
+で与えられる。また全ての $E_h$ ($h\ge29$) は頂点で
+sequentially Cohen--Macaulayである。
+\end{corollary}
+\begin{proof}
+$\mu_{A,B'}(m)$ は
+$\operatorname{Sym}^A V_5\otimes\operatorname{Sym}^{B'}V_7$ における $V_m$ の重複度である。
+上昇作用素の余核には、その最低重さ $-m$ の一次元成分が一つずつ残る。
+前定理のCartan重さと $(-72)$ の移動を適用すると
+式\eqref{e7def:torsion-hilbert}を得る。
+加群の作用自体は式\eqref{e7def:torsion-cm-sequence}の余核で指定されており、
+Hilbert級数だけから加群同型を推定しているわけではない。
+
+前定理の濾過 $0\subset H^0_{\mathfrak m}(E_h)\subset E_h$ で零の項を省けば、
+各商はCMであり、その次元は0、2の順に狭義増大する。
+これはsequentially Cohen--Macaulayの定義
+\cite[Definition~1.1]{HerzogSbarra2002Sequentially}を満たす。
+\end{proof}
+
+\begin{corollary}[境界の一般点での長さとannihilatorの上界]
+\label{e7def:generic-length}
+$\mathfrak p=\ker\rho_0$、$n\ge2$ とする。
+$\overline E_{28+n}=E_{28+n}/H^0_{\mathfrak m}(E_{28+n})$ と置くと
+\[
+ \mathfrak p^{n-1}\overline E_{28+n}=0.
+\]
+整数 $r_n$ を
+\[
+ \sum_{n\ge0}r_nq^n
+ =\frac{q^2}{(1-q)^4(1-q^2)^2(1-q^3)^2(1-q^4)^2(1-q^5)(1-q^6)}
+\]
+で定めると、境界の一般点での加群の長さは
+\[
+ \operatorname{length}_{(R_7)_{\mathfrak p}}(E_{28+n})_{\mathfrak p}
+ =r_n-r_{n-1}.
+\]
+最初の四つの長さは、$n=2,3,4,5$ に対して $1,3,8,18$ である。
+\end{corollary}
+\begin{proof}
+$r_n$ は式\eqref{e7def:polynomial-cech-basis}の基底の個数である。
+二つの正の分母指数と十個の負重み変数を数えると、表示した生成函数を得る。
+$\mathfrak p$ の元は分母指数和の濾過を少なくとも1下げるため、
+$\mathfrak p^{n-1}\mathcal H_n=0$ となり、その部分加群 $\mathcal Z_n$ にも同じ式が成り立つ。
+これが $\overline E_{28+n}=\mathcal Z_n(-72)$ のannihilatorの上界を与える。
+
+$\mathfrak p$ で局所化すると $\C[u,v]$ は $Q_0$ の分数体となり、
+各濾過商の一つの基底は長さ1の加群になる。
+従って $\mathcal H_n$ の局所化の長さは $r_n$ である。
+$D_7$ の全射による完全列から $\mathcal Z_n$ の長さは $r_n-r_{n-1}$ となる。
+有限長部分 $\mathsf T_{n-1}$ はこの一般点で消えるので、$E_{28+n}$ にも同じ値を得る。
+\end{proof}
+
+この長さは加群の一般境界点での長さであり、全annihilator idealや
+各境界点における局所同型型を決定するものではない。
 
 \begin{remark}[負の重さの制限には有限長の障害がある]
 \label{e7def:negative-obstruction}
-上の議論で使った有限次元の余核は、一般に零ではない。
+命題\ref{e7def:all-supports}で用いた負の半不変重さの制限の有限次元余核は、
+一般に零ではない。これは $D_7$ の余核 $\mathsf T_s$ とは別の加群である。
 例えば $s=4$、係数次数 $(a,b)=(2,0)$ では
 \[
  12a_0a_4-3a_1a_3+a_2^2\in C_{-4}^{(8)}
@@ -3520,6 +3717,133 @@ $2s+68=2h+10$、$2s+74=2h+16$ となる。
 従ってdepthは0である\cite[Lemma~47.11.1, Tag 0AVZ]{StacksProject}。
 命題\ref{e7def:all-supports}による $\dim E_{29+s}=2$ と合わせると、
 Cohen--Macaulayでないことも従う。
+\end{proof}
+
+\begin{corollary}[全欠損の深さ]
+\label{e7def:depth-classification}
+全ての $h\ge29$ に対して
+\[
+ \operatorname{depth}_{\mathfrak m}E_h=
+ \begin{cases}
+ 0,&h=29,\\
+ 2,&30\le h\le32,\\
+ 0,&h\ge33
+ \end{cases}
+\]
+である。$E_{29}$ は零次元のCM加群であり、$h\ge30$ の範囲で
+$E_h$ がCMとなるのは正確に $h=30,31,32$ である。
+特に深さ1の欠損加群は現れない。
+\end{corollary}
+\begin{proof}
+定理\ref{e7def:torsion-cm-quotient}により、$s\ge1$ では
+$\mathsf T_s=0$ のとき深さ2、$\mathsf T_s\ne0$ のとき深さ0となる。
+$\mathsf T_0=\C$ である。
+$s=1,2,3$ では $3A+5B'\le2s\le6$ より、候補となる係数次数は
+$(0,0),(1,0),(2,0),(0,1)$ に限られる。
+それぞれの表現は
+\[
+ V_0,\quad V_5,\quad
+ \operatorname{Sym}^2V_5=V_{10}\oplus V_6\oplus V_2,\quad V_7
+\]
+であり、$-2s+3A+5B'$ がこれらの最低重さとなる場合はない。
+従って $\mathsf T_1=\mathsf T_2=\mathsf T_3=0$ である。
+
+全ての $s\ge4$ での非消滅は、最低重さベクトルにより一様に示せる。
+下降作用素を
+\[
+ L(a_i)=(6-i)a_{i-1},\qquad L(b_j)=(8-j)b_{j-1}
+\]
+とし、添字 $-1$ の係数を零とする。
+有限次元 $\mathfrak{sl}_2$ 加群では $\ker L$ と $\operatorname{im}D_7$ は交わらないので、
+非零の最低重さベクトルは $\mathsf T_s$ に非零類を与える。
+$a_0,b_0$ はそれぞれ半不変重さ $-4,-6$ の最低重さベクトルである。
+また
+\begin{align*}
+ G_5={}&5a_0b_5-3a_1b_4+3a_2b_3-5a_3b_2+15a_4b_1-105a_5b_0,\\
+ G_7={}&2a_0b_3-2a_1b_2+3a_2b_1-7a_3b_0
+\end{align*}
+は、直接計算により $L(G_5)=L(G_7)=0$ を満たし、
+その半不変重さは $-5,-7$ である。
+偶数 $s\ge4$ は $s=4p+6q$ と書けるので $a_0^pb_0^q$ を使う。
+$s=5$ と全ての奇数 $s\ge9$ には $s=5+4p+6q$ に対する
+$G_5a_0^pb_0^q$ を使い、残る $s=7$ には $G_7$ を使う。
+いずれも非零で、下降作用素で消えるため、$\mathsf T_s\ne0$ である。
+これで全範囲の分類を得る。
+\end{proof}
+
+例えば式\eqref{e7def:torsion-hilbert}は
+\[
+ \begin{aligned}
+ H_{H^0_{\mathfrak m}(E_{33})}(t)&=t^{76}+t^{80},\\
+ H_{H^0_{\mathfrak m}(E_{34})}(t)&=t^{82},\\
+ H_{H^0_{\mathfrak m}(E_{36})}(t)&=t^{82}+t^{84}+2t^{86}+t^{88}+t^{90}
+ \end{aligned}
+\]
+を与える。これは有限長部分の全体を数えたものであり、
+負の制限の余核 $J_s/I_s$ から得られる部分加群だけを数えたものではない。
+
+\begin{corollary}[負の半不変加群と全整数の深さ]
+\label{e7def:negative-depth-classification}
+$m\ge1$、$2\le i<12$ に対して次数付き同型
+\begin{equation}
+ H^i_{\mathfrak m}(C_{-m})
+ \cong H^{i-2}_{\mathfrak m}(E_{28+m})(72)
+ \label{e7def:negative-cohomology}
+\end{equation}
+がある。特に
+\[
+ H^2_{\mathfrak m}(C_{-m})=\mathsf T_{m-1},\qquad
+ H^3_{\mathfrak m}(C_{-m})=0,\qquad
+ H^i_{\mathfrak m}(C_{-m})=0\quad(5\le i<12).
+\]
+全整数 $h$ に対する半不変加群の深さは
+\begin{equation}
+ \operatorname{depth}_{\mathfrak m}C_h=
+ \begin{cases}
+ 2,&h\le-5\text{ または }h=-1,\\
+ 4,&-4\le h\le-2,\\
+ 12,&0\le h\le28,\\
+ 11,&h\ge29.
+ \end{cases}
+ \label{e7def:all-integral-depths}
+\end{equation}
+\end{corollary}
+\begin{proof}
+$C=C_{28+m}$、$E=E_{28+m}$ とし、
+$\mathbb D(-)=R\operatorname{Hom}_{R_7}(-,\omega_{R_7})$ と書く。
+既証の深さ11と局所双対性により、$\mathbb D(C)$ のcohomologyは
+\[
+ H^0\mathbb D(C)=N:=C_{-m}(-72),\qquad
+ H^1\mathbb D(C)=E
+\]
+だけである。従って三角
+$N\to\mathbb D(C)\to E[-1]\to N[1]$ がある。
+双対化複体のbiduality\cite[Lemma~47.15.3, Tag 0A7C]{StacksProject}を適用すると
+\[
+ \mathbb D(E)[1]\longrightarrow C\longrightarrow\mathbb D(N)
+       \longrightarrow\mathbb D(E)[2]
+\]
+となる。$j\ge1$ のcohomologyを取れば
+\[
+ \operatorname{Ext}^j_{R_7}(C_{-m},\omega_{R_7})(72)
+ \cong\operatorname{Ext}^{j+2}_{R_7}(E,\omega_{R_7})
+\]
+を得る。次数付き双対を $V^\vee_k=\operatorname{Hom}_{\C}(V_{-k},\C)$ と取り、
+斉次\v Cech複体による次数付き局所双対性を施すと
+式\eqref{e7def:negative-cohomology}が従う。
+局所環における双対性の形は\cite[Theorem~47.18.3]{StacksProject}によるが、
+ここでは各Hodge成分の双対を取り、次数付き同型として読んでいる。
+ここで $\omega_{R_7}[12]$ が双対化複体であることを用いており、
+$\mathbb D$ の二回の適用ではこのcohomological shiftは相殺する。
+
+$C_{-m}$ は反射的なので第零・第一局所cohomologyは零である。
+定理\ref{e7def:torsion-cm-quotient}と
+系\ref{e7def:depth-classification}により、$m=1$ では $H^2=\C$、
+$m=2,3,4$ では $H^2=H^3=0$ かつ $H^4\ne0$、
+$m\ge5$ では $H^2\ne0$ となる。
+第4局所cohomologyの非消滅には、$m\ge2$ の $E_{28+m}$ が次元2を持つことを用いた。
+以上を命題\ref{e7cm:window}の非負重さの結果と合わせると
+式\eqref{e7def:all-integral-depths}を得る。
 \end{proof}
 
 \subsection{被約例外集合の正規化}

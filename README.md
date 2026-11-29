@@ -1,6 +1,6 @@
 # E6・E7偏極K3曲面の保型形式環とコンパクト化
 
-2026-11-29 / v1.48。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
+2026-11-29 / v1.49。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
 
 **再開時は [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を最初に読む。** 現在は、以下の三稿を公表に向けて推敲している。各稿の著者欄・PDF著者メタデータと本シリーズの草稿引用の著者欄は空白である。人間による最終確認と公表判断は未了で、リポジトリのprivate設定を維持する。
 
@@ -9,8 +9,8 @@
 | 稿・現行版 | 中心となる問題 | 原稿 |
 | --- | --- | --- |
 | A / v0.41 | E6の保型形式環の次数付き欠損、最小生成と全有限表示、Borcherds判別式 | [papers/e14.tex](papers/e14.tex) |
-| B / v0.49 | Looijenga模型の具体的な全域同定、canonical modifications、境界とmodular stacks | [papers/e14-compactifications.tex](papers/e14-compactifications.tex) |
-| C / v0.1 | E7の保型形式環・半不変加群、欠損、標準解消とE8への制限 | [papers/e14-e7.tex](papers/e14-e7.tex) |
+| B / v0.50 | Looijenga模型の具体的な全域同定、canonical modifications、境界とmodular stacks | [papers/e14-compactifications.tex](papers/e14-compactifications.tex) |
+| C / v0.2 | E7の保型形式環・半不変加群、欠損の完全CM分類、標準解消とE8への制限 | [papers/e14-e7.tex](papers/e14-e7.tex) |
 
 E7の加群論とアフィン錐の解消は一つの論理的な主題をなすため、Cに証明をまとめる。BにはHodge粗商と既存の境界模型を比較する応用を置く。長い証明は複製せず、Aの有効な数学的補論も保持する。各稿は独立に組版できる。
 
@@ -28,8 +28,8 @@ E7の加群論とアフィン錐の解消は一つの論理的な主題をなす
 | 境界とstack | orbifold、Hodge相対coarse、粗空間を区別し、E7/E8の慣性・Cartier flag・BB閉包を記述。全被約cusp fiberは正規。特殊cuspのambientなscheme構造や全境界stackは未完成。 | Bのmodular_strata・coarse_modular_varieties・cusp各節 |
 | E7・E8の環 | R6→R7は全重さで全射、R7は12次元正規CM・69最小生成。全関係上界166、最小関係735本のQQ認証は重さ54まで。E8制限余核はC(−4)のみ、像は22最小生成・121最小二項関係で全表示。 | Cの制限環・E8制限・有限表示 |
 | E7の加群と全指標環 | C_hはh≥0で2h+1最小生成・116h最小関係。det加群は57元・3248関係、全指標環は126元・Gorensteinで、最高最小関係重さ510。1653積の全係数展開は未実施。 | Cの半不変加群・全指標環 |
-| E7のCM範囲と標準解消 | C_hがMCMとなるのは0≤h≤28。十分性はVan den Berghの既知判定でも回収でき、原稿は範囲の鋭さ・欠損を別に決定する。相対標準Projは二つのA¹²で覆われる滑らかなsmall解消で、頂点fiberは二重直線。 | CのCM分類・標準解消 |
-| 全欠損と例外集合 | E_h=Ext¹(C_h,ω)を116基本式から有限行列で指定。E29=C(−72)、E30=C[u,v](−62)。被約例外集合の正規化はP¹×A²。h=33,35および全h≥37でdepth0・非CMを証明した。h=31,32,34,36のCM性、台の厚みは未決定。 | Cの欠損・例外集合 |
+| E7のCM範囲と標準解消 | C_hがMCMとなるのは0≤h≤28。h≥29ではdepth11、h=−4,−3,−2ではdepth4、それ以外の負hではdepth2。MCM十分性はVan den Berghの既知判定でも回収でき、全整数のdepthと欠損は別に決定する。相対標準Projは二つのA¹²で覆われる滑らかなsmall解消で、頂点fiberは二重直線。 | CのCM分類・標準解消・biduality |
+| 全欠損と例外集合 | E_h=Ext¹(C_h,ω)を116基本式から有限行列で指定。E29=C(−72)、E30=C[u,v](−62)。h≥30で二次元CMとなるのはh=30,31,32だけで、全h≥33はdepth0。全H⁰を導分の有限余核として同定し、H¹は零、H⁰を除いた商はCM。境界一般点での長さと冪零化の上界も決定した。被約例外集合の正規化はP¹×A²。全annihilatorと各点の局所構造は残る。 | Cの欠損・例外集合 |
 
 **先行研究との差分。** 非多項式性・一般的な非CM現象・反射形式・Looijengaの一般構成・quartic HKLの解決自体は既知である。CではVan den Berghのstrongly critical条件を明示的な有理係数で照合し、十分CM範囲の既知性を明記した。Bの価値は、具体的な境界の局所環・相対ampleness・標準類を用いた模型の同定にある。個別の具体的成果について網羅的な新規性確認は未完である。
 
@@ -65,4 +65,4 @@ python scripts/restore_certificates.py --output-dir build/certified
 
 1. 三稿の中心定理について、一次文献との差分と証明の重要な依存を点検する。Aの有限帰着・認証、Bの全境界への延長と相対ampleness、Cの主束・双対性を優先する。
 2. 序論と各定理の仮定・記号・引用を揃え、人間が確認すべき箇所を明確にする。AI statementの未確認表示を維持する。
-3. 追加研究はCのh=31,32,34,36の欠損行列の境界上での簡約、Bの指定HKL閉包と最後のBB収縮の同定を候補とする。未計算の巨大な関係表の全展開を公表準備の一律の条件にしない。
+3. Cでは欠損の有限長部分とCM商を結ぶ拡大のR7加群構造、全annihilator、特殊境界点での厚みを調べる。Bでは指定HKL閉包と最後のBB収縮の同定を優先する。未計算の巨大な関係表の全展開を公表準備の一律の条件にしない。
