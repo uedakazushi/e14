@@ -1,5 +1,5 @@
 % !TeX root = ../e14-e7.tex
-% 現行稿 2026-11-29 / v0.2
+% 現行稿 2026-11-30 / v0.3
 \section{序論}
 \label{e7intro:section}
 
@@ -180,8 +180,19 @@ $\Spec\bigl(\C\oplus(u,v)^2\C[u,v]\bigr)$ である。
 （定理\ref{e7def:torsion-cm-quotient}、系\ref{e7def:torsion-character}）。
 従って $H^1_{\mathfrak m}(E_h)=0$ であり、
 $E_{30},E_{31},E_{32}$ はCM、全ての $h\ge33$ は深さ0となる。
-さらに一般境界点での長さと、$\overline E_h$ を消す境界idealの冪の上界を求める。
-これらは有限次数での観察の外挿によらず、局所sliceと有限濾過から導かれる。
+さらに $I=(a_5,b_7)B_7$、$\mathfrak p=R_7\cap I$ と置くと、全ての $n\ge2$ に対し
+\[
+ \operatorname{Ann}_{R_7}\overline E_{28+n}=R_7\cap I^{n-1},\qquad
+ \mathfrak p^{n-1}\overline E_{28+n}=0,\quad
+ \mathfrak p^{n-2}\overline E_{28+n}\ne0
+\]
+となる。このannihilatorは $\mathfrak p$-primaryであり、消滅指数は一般境界点でも鋭い
+（系\ref{e7def:generic-length}）。同じ系で一般点の長さを生成函数により指定する。
+標準完全列は $29\le h\le32$ でのみ分裂し、$h\ge33$ では
+次数を忘れて頂点で局所化しても分裂しない。
+また $\overline E_h$ も $2h-57$ 個の同じ重さの最小生成元を持つ
+（命題\ref{e7def:extension-nonsplit}）。
+これらは有限次数での観察の外挿によらず、純分母の不変類、有限濾過と生成次数から導かれる。
 
 \subsection{構成、依存関係と計算の範囲}
 第\ref{e7base:section}節で外部入力を固定し、

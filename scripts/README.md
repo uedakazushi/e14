@@ -1,6 +1,6 @@
 # 計算・証明書の再現案内
 
-2026-11-29 / v1.16
+2026-11-30 / v1.17
 
 本稿の計算は、保存入力の整合性、有限範囲の整数・有理数計算、数学的な停止上界の三層からなる。以下のコマンドはすべて **リポジトリ直下** で実行する。`scripts/` へ移動する必要はない。
 
@@ -89,6 +89,15 @@ python scripts/verify_e7_deficiency_torsion.py
 出力 `build/e7/deficiency-torsion.json` は全Hodge表・余核代表・検査範囲を含む。`--s 2 3 5 7` で範囲を選び、`--include-bases` で源核・標的核・像・制限核の全基底も出力できる。全基底を含むs=0,…,10のJSONは約20.8MBとなるため、再生成物としてGitでは追跡しない。既定の軽量出力は2026-11-29の独立再実行で全PASS、約21.0秒・最大25.1MiBだった。
 
 全Čech余核の次元はs=0,…,10の順に1,0,0,0,2,1,7,6,18,23,47。s=7の負制限余核は4次元で、全Čech余核の6次元とは異なる。両者を同一視しない。全h≥33のdepth0の論証には、有限個のlowest証人の積で全s≥4を覆うことを用いる。従来の `verify_e7_canonical_resolution.py` が扱うquartic式I,J,Tの非lift証人も有効であり、特定のHodge重さの類として本文に保持する。
+
+### CM商のannihilatorと鋭い消滅指数
+
+```bash
+python scripts/verify_e7_deficiency_annihilator.py --max-n 12 --output build/e7/deficiency-annihilator.json
+python scripts/verify_e7_deficiency_torsion.py --s 5 7 11 --output build/e7/deficiency-torsion-exceptions.json
+```
+
+第一のcheckerは標準ライブラリだけの整数疎多項式計算で、追加入力を要しない。四つの不変式f,g,k,Θ20のD7消滅と二重次数、Θ20のb7=0制限とI=(a5,b7)進位数1、n=2,…,12のČech非消滅証人及び次の冪による消滅を確認する。各nについて11個の不変式でも純分母によるannihilator検出を照合する。全nに対する `Ann_R7 barE_(28+n)=R7∩I^(n−1)` とp-primary性・一般点での鋭さはCの `e7def:generic-length` の証明による。69変数での最小ideal生成表や、有限長部分を含む全E_hのannihilatorを計算するものではない。第二のコマンドは最初のHodge重さの例外s=5,7,11を既存の独立なQQ線形代数で再現する。2026-11-30に両コマンドを実行して全PASSし、後者は46負制限ブロック・41Čechブロックを確認した。shift後の最初の重さは82,82,86、全Čech余核の次元は1,6,64である。全範囲の最初の重さと非分裂性は `e7def:torsion-initial-weight`、`e7def:extension-nonsplit` の数学的証明を用いる。
 
 ## modular stack・粗空間・双有理模型の局所計算
 

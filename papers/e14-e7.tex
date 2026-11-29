@@ -1,4 +1,4 @@
-% 日本語LuaLaTeX現行稿。2026-11-29 / v0.2
+% 日本語LuaLaTeX現行稿。2026-11-30 / v0.3
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \input{styles/common}
@@ -9,7 +9,7 @@
 \newcommand{\ESevenBoundaryRatioNumber}{10.3}
 \title{\texorpdfstring{$U\perp E_7(-1)$}{U⊕E7(−1)} 偏極K3曲面の\texorpdfstring{\\}{ }保型形式環・半不変加群と標準解消}
 \author{}
-\date{2026年11月29日\quad v0.2（公表準備稿）}
+\date{2026年11月30日\quad v0.3（公表準備稿）}
 \hypersetup{pdfauthor={}}
 \begin{document}
 \maketitle
@@ -24,6 +24,8 @@ $E_6$ からの制限の全重さでの全射性と、$E_8$ への制限の唯�
 全欠損を有限長部分と二次元Cohen--Macaulay商に分け、有限長部分の文字公式を与える。
 二次元の欠損がCohen--Macaulayとなるのは重さ $30,31,32$ に限られ、
 重さ33以上では深さ0となる。
+CM商のannihilatorと境界idealの正確な消滅指数を求め、
+有限長部分が非零の場合にはこの完全列が頂点で局所化しても分裂しないことを示す。
 また、既知のBorcherds積を係数判別式と比較し、determinant指標を含む全環の
 最小生成元、全加群関係と最小関係の最高重さを求める。
 \end{abstract}
@@ -45,9 +47,15 @@ $E_6$ からの制限の全重さでの全射性と、$E_8$ への制限の唯�
 有限長部分は全ての $h$ で有限な文字公式を持つ。
 全欠損の深さと、負の重さを含む全半不変加群の深さは
 系\ref{e7def:depth-classification}と系\ref{e7def:negative-depth-classification}で決定した。
-系\ref{e7def:generic-length}は一般境界点での長さと、CM商の消滅冪の上界も与える。
-残るのは全annihilator ideal、各境界点での局所同型型と最小関係の全重さである。
-二chartの有限表示と、有限長部分・CM商に分けた表示を併用して調べられる。
+系\ref{e7def:generic-length}は一般境界点での長さ、CM商のannihilator
+$R_7\cap(a_5,b_7)^{h-29}B_7$、境界idealの正確な消滅指数 $h-29$ を与える。
+命題\ref{e7def:extension-nonsplit}により、$h\ge33$ では有限長部分とCM商を結ぶ
+完全列は頂点で局所化しても分裂せず、CM商の最小生成系は元の欠損から受け継がれる。
+有限長部分の最初のHodge重さも系\ref{e7def:torsion-initial-weight}で決定した。
+残るのは、$h\ge33$ の有限長部分を含む $E_h$ 全体のannihilator、
+非零拡大類の具体的な同型型、各境界点での局所同型型と最小関係の全重さである。
+二chartの有限表示と導分余核の表示を併用し、CM商を消す元が
+有限長部分へのどの写像を誘導するかを調べることが具体的な次の課題となる。
 
 \paragraph{最小関係の展開と判別形式の規格化。}
 $R_7$ の69変数による全関係は重さ166以下の有限行列式で指定した。

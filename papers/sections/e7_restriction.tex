@@ -1,5 +1,5 @@
 % !TeX root = ../e14-e7.tex
-% 現行稿 2026-11-29 / v0.2
+% 現行稿 2026-11-30 / v0.3
 \section{\texorpdfstring{$E_7$}{E7} の全保型形式環と制限の全射性}
 \label{e7ring:section}
 
@@ -3584,14 +3584,26 @@ Hilbert級数だけから加群同型を推定しているわけではない。
 \cite[Definition~1.1]{HerzogSbarra2002Sequentially}を満たす。
 \end{proof}
 
-\begin{corollary}[境界の一般点での長さと消滅冪の上界]
+\begin{corollary}[CM商のannihilator、鋭い消滅冪と一般点の長さ]
 \label{e7def:generic-length}
-$\mathfrak p=\ker\rho_0$、$n\ge2$ とする。
+$I=(a,b)B$、$\mathfrak p=\ker\rho_0=R_7\cap I$、$n\ge2$ とする。
 $\overline E_{28+n}=E_{28+n}/H^0_{\mathfrak m}(E_{28+n})$ と置くと
+そのannihilatorは係数環内の収縮として
+\begin{equation}
+ \operatorname{Ann}_{R_7}\overline E_{28+n}
+ =\operatorname{Ann}_{R_7}\mathcal Z_n
+ =R_7\cap I^{n-1}
+ \label{e7def:cm-annihilator}
+\end{equation}
+で与えられ、これは $\mathfrak p$-primary idealである。
+境界idealの消滅指数は正確に $n-1$、すなわち
 \[
- \mathfrak p^{n-1}\overline E_{28+n}=0.
+ \mathfrak p^{n-1}\overline E_{28+n}=0,
+ \qquad
+ \mathfrak p^{n-2}\overline E_{28+n}\ne0
 \]
-整数 $r_n$ を
+であり、この消滅・非消滅は $\mathfrak p$ で局所化した後にも成り立つ。
+また、整数 $r_n$ を
 \[
  \sum_{n\ge0}r_nq^n
  =\frac{q^2}{(1-q)^4(1-q^2)^2(1-q^3)^2(1-q^4)^2(1-q^5)(1-q^6)}
@@ -3604,12 +3616,58 @@ $\overline E_{28+n}=E_{28+n}/H^0_{\mathfrak m}(E_{28+n})$ と置くと
 最初の四つの長さは、$n=2,3,4,5$ に対して $1,3,8,18$ である。
 \end{corollary}
 \begin{proof}
+式\eqref{e7def:polynomial-cech-basis}の各基底の分母指数和は高々 $n$ である。
+従って $I^{n-1}$ は $\mathcal H_n$ を消し、その部分加群 $\mathcal Z_n$ も消す。
+逆に、$q\in R_7$ が $I^{n-1}$ に属さないとする。$a,b$ に関して
+\[
+ q=\sum_{r,s\ge0}a^rb^s q_{r,s}(u,v,\mathbf z)
+\]
+と一意的に展開すると、$r+s\le n-2$ かつ $q_{r,s}\ne0$ となる項がある。
+$i\ge r+1$、$j\ge s+1$、$i+j=n$ を満たす正整数 $i,j$ を選ぶ。
+$D_7a=D_7b=0$ なので
+\[
+ z_{i,j}=[a^{-i}b^{-j}]\in\mathcal Z_n.
+\]
+積 $qz_{i,j}$ の $a^{r-i}b^{s-j}$ の係数は非零の $q_{r,s}$ である。
+両指数は負であり、他の $a,b$ 指数の項と打ち消し合わないため、
+この積は $H^2_{(a,b)}(B)$ で非零である。
+従って $q$ は $\mathcal Z_n$ を消さず、式\eqref{e7def:cm-annihilator}を得る。
+$B$ は $a,b$ 及び他の独立変数の多項式環であるから、
+$I$-進位数は非零元の積に対して加法的である。
+よって $I^{n-1}$ は $I$-primaryであり、その $R_7$ への収縮は
+$\mathfrak p$-primaryとなる。
+
+$\mathfrak p^{n-1}\subset R_7\cap I^{n-1}$ より消滅が従う。
+鋭さは一つの不変式で全ての $n$ に対して示せる。
+$x=a_3$、$y=b_5$ とし、前定理の $f,g$ に加えて
+\[
+ k=42xb-24uv+20ay,\qquad
+ \Theta_{20}=k^2-96fg
+\]
+と置く。直接微分すれば $D_7k=0$ であり、
+$\rho_0(k)=-24uv$、$\rho_0(f)=2u^2$、$\rho_0(g)=3v^2$ なので
+$\Theta_{20}\in\mathfrak p$ である。添字はHodge重さを表す。
+$b=0$ への制限は
+\[
+ \left.\Theta_{20}\right|_{b=0}
+ =480av(3vx-2uy)+400a^2y^2
+\]
+である。従って $z_n=[a^{-(n-1)}b^{-1}]\in\mathcal Z_n$ に対して
+\begin{equation}
+ \Theta_{20}^{n-2}z_n
+ =\left[\frac{\{480v(3vx-2uy)\}^{n-2}}{ab}\right]\ne0.
+ \label{e7def:sharp-annihilation-witness}
+\end{equation}
+実際、$b$ を含む項と、分子の $a$ の指数が $n-1$ 以上となる項は
+\v Cech商で零となり、残る項が表示した式である。
+この元は分母指数和2の最低濾過部分に属する。
+そこは $\rho_0$ を通じた作用を持つ $\C[u,v]$ の直和であり、
+表示した非零元は $Q_0$ 上torsion-freeな部分に入るので
+$\mathfrak p$ で局所化しても零にならない。
+これにより消滅指数の大域的及び一般点での鋭さを得る。
+
 $r_n$ は式\eqref{e7def:polynomial-cech-basis}の基底の個数である。
 二つの正の分母指数と十個の負重み変数を数えると、表示した生成函数を得る。
-$\mathfrak p$ の元は分母指数和の濾過を少なくとも1下げるため、
-$\mathfrak p^{n-1}\mathcal H_n=0$ となり、その部分加群 $\mathcal Z_n$ にも同じ式が成り立つ。
-これが $\overline E_{28+n}=\mathcal Z_n(-72)$ の消滅冪の上界を与える。
-
 $\mathfrak p$ で局所化すると $\C[u,v]$ は $Q_0$ の分数体となり、
 各濾過商の一つの基底は長さ1の加群になる。
 従って $\mathcal H_n$ の局所化の長さは $r_n$ である。
@@ -3617,8 +3675,10 @@ $D_7$ の全射による完全列から $\mathcal Z_n$ の長さは $r_n-r_{n-1}
 有限長部分 $\mathsf T_{n-1}$ はこの一般点で消えるので、$E_{28+n}$ にも同じ値を得る。
 \end{proof}
 
-この長さは加群の一般境界点での長さであり、全annihilator idealや
-各境界点における局所同型型を決定するものではない。
+式\eqref{e7def:cm-annihilator}はCM商のannihilatorを全ての $n$ に対して指定する。
+これは $R_7$ の69個の生成元による最小ideal生成表や、有限長部分を含む
+$E_h$ 全体のannihilatorを求めたという主張ではない。
+また、境界の各点における加群の局所同型型は別の問題である。
 
 \begin{remark}[負の重さの制限には有限長の障害がある]
 \label{e7def:negative-obstruction}
@@ -3844,6 +3904,114 @@ $m\ge5$ では $H^2\ne0$ となる。
 第4局所cohomologyの非消滅には、$m\ge2$ の $E_{28+m}$ が次元2を持つことを用いた。
 以上を命題\ref{e7cm:window}の非負重さの結果と合わせると
 式\eqref{e7def:all-integral-depths}を得る。
+\end{proof}
+
+\begin{proposition}[欠損の完全列の局所非分裂とCM商の最小生成系]
+\label{e7def:extension-nonsplit}
+$n\ge2$、$h=28+n$ とし、
+$\overline E_h=E_h/H^0_{\mathfrak m}(E_h)=\mathcal Z_n(-72)$ と置く。
+自然な全射は次数付き同型
+\begin{equation}
+ E_h/\mathfrak m E_h\ \xrightarrow{\ \sim\ }
+ \overline E_h/\mathfrak m\overline E_h
+ \label{e7def:cm-generator-space}
+\end{equation}
+を誘導する。従って $\overline E_h$ の最小生成数も $2h-57=2n-1$ であり、
+式\eqref{e7def:generator-weights}の $e_i,f_i$ の像が、同じHodge重さを持つ
+最小生成系となる。
+さらに $(E_h)_{\mathfrak m}$ は非零の有限長直和因子を持たない。
+また、全ての $h\ge29$ を対象にすると、
+式\eqref{e7def:torsion-cm-sequence}が分裂するのは正確に
+$29\le h\le32$ の場合であり、$h\ge33$ では次数を忘れ、
+頂点で局所化しても分裂しない。
+\end{proposition}
+\begin{proof}
+$T=H^0_{\mathfrak m}(E_h)=\mathsf T_{n-1}(-72)$ と置く。
+$\mathsf T_{n-1}$ は非負Hodge次数の多項式環の成分の商なので、
+$T$ の非零成分の重さは全て72以上である。
+一方、定理\ref{e7def:all-presentations}によれば、
+$E_h/\mathfrak mE_h$ に現れる最大の重さは
+\[
+ \max\{72-4n-2,\,76-4n\}=76-4n\le68
+\]
+である。従って次数を保つ合成
+$T\hookrightarrow E_h\twoheadrightarrow E_h/\mathfrak mE_h$ は零であり、
+\begin{equation}
+ T\subset\mathfrak mE_h
+ \label{e7def:torsion-in-radical}
+\end{equation}
+を得る。これと $\overline E_h=E_h/T$ から
+式\eqref{e7def:cm-generator-space}及び最小生成系についての主張が従う。
+
+$M=(E_h)_{\mathfrak m}$ が有限長直和因子 $N$ を持つとする。
+有限長部分加群は $H^0_{\mathfrak m}(M)=T_{\mathfrak m}$ に含まれるので、
+式\eqref{e7def:torsion-in-radical}より $N\subset\mathfrak mM$ である。
+直和分解 $M=N\oplus N'$ は
+$N\cap\mathfrak mM=\mathfrak mN$ を与えるから、$N=\mathfrak mN$ となる。
+Nakayamaの補題\cite[Tag~00DV]{StacksProject}により $N=0$ である。
+$h\ge33$ では系\ref{e7def:depth-classification}により
+$T_{\mathfrak m}\ne0$ なので、完全列は局所化後にも分裂しない。
+$h=29$ では商が零、$h=30,31,32$ では有限長部分が零であり、
+いずれも完全列は自明に分裂する。
+\end{proof}
+
+\begin{corollary}[有限長部分の最初のHodge重さ]
+\label{e7def:torsion-initial-weight}
+$s\ge4$ に対して
+$\alpha_s=\min\{d\mid(\mathsf T_s)_d\ne0\}$ と置くと、
+\begin{equation}
+ \alpha_s=
+ \begin{cases}
+ s,&s\text{ が偶数},\\
+ s+1,&s=9\text{ または奇数 }s\ge13,\\
+ 10,&s=5,7,\\
+ 14,&s=11
+ \end{cases}
+ \label{e7def:torsion-initial-formula}
+\end{equation}
+である。従って $H^0_{\mathfrak m}(E_{29+s})$ の最初のHodge重さは
+$72+\alpha_s$ である。
+\end{corollary}
+\begin{proof}
+係数次数 $(A,B')$ の単項式のHodge重さは $d=4A+6B'$ である。
+その半不変重さが $-s$ なら、各係数 $a_i,b_j$ の添字を重複込みで足した値は
+\[
+ q=d-s\ge0
+\]
+となる。従って $d\ge s$ であり、$d$ は偶数である。
+$q=0$ の成分は $a_0^Ab_0^{B'}$ で張られ、
+$D_7$ の源に当たる添字和 $-1$ の成分は存在しない。
+全ての偶数 $s\ge4$ は $s=4A+6B'$ と書けるので、$\alpha_s=s$ を得る。
+
+$s$ が奇数の場合、最初の候補は $d=s+1$、すなわち $q=1$ である。
+固定した $(A,B')$ において、添字和0の源は $a_0^Ab_0^{B'}$ で張られ、
+添字和1の標的は $A>0$ なら $a_0^{A-1}a_1b_0^{B'}$、
+$B'>0$ なら $a_0^Ab_0^{B'-1}b_1$ を基底に持つ。
+その像は
+\[
+ D_7(a_0^Ab_0^{B'})
+ =A a_0^{A-1}a_1b_0^{B'}+B'a_0^Ab_0^{B'-1}b_1
+\]
+であり、指数が負になる項は省く。
+従って余核は $A,B'>0$ の場合に限り一次元となる。
+そのような $d=4A+6B'$ は正確に10及び14以上の偶数なので、
+$s=9$ と全ての奇数 $s\ge13$ に対して $\alpha_s=s+1$ を得る。
+
+残る $s=5,7,11$ では、この議論によりそれぞれ重さ6、8、12の余核が零である。
+$s=5$ の重さ8では $(A,B')=(2,0)$ だけを考えればよく、
+添字和2から3への写像は
+\[
+ D_7(a_0a_2)=3a_0a_3+a_1a_2,
+ \qquad D_7(a_1^2)=4a_1a_2
+\]
+より全射である。これで例外三値の必要な下界が全て得られた。
+上界には、系\ref{e7def:depth-classification}の証明中の
+$G_5,G_7,a_0G_7$ を順に用いる。
+それらは非零で下降作用素 $L$ により消え、
+半不変重さは $-5,-7,-11$、Hodge重さは $10,10,14$ である。
+有限次元 $\mathfrak{sl}_2$ 加群における
+$\ker L\cap\operatorname{im}D_7=0$ により、いずれも余核に非零類を与える。
+従って例外値についても式\eqref{e7def:torsion-initial-formula}が成立する。
 \end{proof}
 
 \subsection{被約例外集合の正規化}
