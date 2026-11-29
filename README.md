@@ -24,12 +24,12 @@ E7の加群論とアフィン錐の解消は一つの論理的な主題をなす
 | --- | --- | --- |
 | E6の環と欠損 | 自明指標環Rは232最小生成・最大重さ51。全関係は重さ168以下の有限行列式で指定する。中間局所コホモロジーはH²=C(−3)のみ。Buchsbaum不変量66、非CMなVeroneseはr=1,3。detを含む全環では不変量67、非CMはr=1,3,9、Gorensteinはr=2,4,6,12。 | Aの序論・標準加群・局所コホモロジー・有限表示 |
 | 判別式 | Φ168の零因子はH2+27H6、係数判別式は非零定数倍でΦ168²。H6は原始ノルム−6・divisibility3の鏡である。反射形式の存在は既知の入力と区別する。 | AのBorcherds節 |
-| Looijenga模型 | 全semitoric模型をBB6の正の鏡因子環の相対Proj・canonical modificationと同定。正規化arrangement模型は二段階変更W2で、標準graph射はsmall収縮h。W2全域のcanonical性は未確認。 | Bのboundary_chambers・looijenga_comparison |
+| Looijenga模型 | 全semitoric模型をBB6の正の鏡因子環の相対Proj・canonical modificationと同定。E7の誘導配置によるsemitoric模型も鏡閉包Δ7・BB7のcanonical modificationと同定し、BB8はBB6⁺へ閉埋め込みとなる。正規化arrangement模型は二段階変更W2で、標準graph射はsmall収縮h。W2全域のcanonical性は未確認。 | Bのboundary_chambers・looijenga_comparison |
 | 境界とstack | orbifold、Hodge相対coarse、粗空間を区別し、E7/E8の慣性・Cartier flag・BB閉包を記述。全被約cusp fiberは正規。特殊cuspのambientなscheme構造や全境界stackは未完成。 | Bのmodular_strata・coarse_modular_varieties・cusp各節 |
 | E7・E8の環 | R6→R7は全重さで全射、R7は12次元正規CM・69最小生成。全関係上界166、最小関係735本のQQ認証は重さ54まで。E8制限余核はC(−4)のみ、像は22最小生成・121最小二項関係で全表示。 | Cの制限環・E8制限・有限表示 |
 | E7の加群と全指標環 | C_hはh≥0で2h+1最小生成・116h最小関係。det加群は57元・3248関係、全指標環は126元・Gorensteinで、最高最小関係重さ510。1653積の全係数展開は未実施。 | Cの半不変加群・全指標環 |
 | E7のCM範囲と標準解消 | C_hがMCMとなるのは0≤h≤28。h≥29ではdepth11、h=−4,−3,−2ではdepth4、それ以外の負hではdepth2。MCM十分性はVan den Berghの既知判定でも回収でき、全整数のdepthと欠損は別に決定する。相対標準Projは二つのA¹²で覆われる滑らかなsmall解消で、頂点fiberは二重直線。 | CのCM分類・標準解消・biduality |
-| 全欠損と例外集合 | E_h=Ext¹(C_h,ω)を116基本式から有限行列で指定。E29=C(−72)、E30=C[u,v](−62)。h≥30で二次元CMとなるのはh=30,31,32だけで、全h≥33はdepth0。全H⁰を導分の有限余核として同定し、H¹は零、H⁰を除いた商はCM。境界一般点での長さと冪零化の上界も決定した。被約例外集合の正規化はP¹×A²。全annihilatorと各点の局所構造は残る。 | Cの欠損・例外集合 |
+| 全欠損と例外集合 | E_h=Ext¹(C_h,ω)を116基本式から有限行列で指定。E29=C(−72)、`E30=C[u,v](−62)`。h≥30で二次元CMとなるのはh=30,31,32だけで、全h≥33はdepth0。全H⁰を導分の有限余核として同定し、H¹は零、H⁰を除いた商はCM。境界一般点での長さと冪零化の上界も決定した。被約例外集合の正規化はP¹×A²。全annihilatorと各点の局所構造は残る。 | Cの欠損・例外集合 |
 
 **先行研究との差分。** 非多項式性・一般的な非CM現象・反射形式・Looijengaの一般構成・quartic HKLの解決自体は既知である。CではVan den Berghのstrongly critical条件を明示的な有理係数で照合し、十分CM範囲の既知性を明記した。Bの価値は、具体的な境界の局所環・相対ampleness・標準類を用いた模型の同定にある。個別の具体的成果について網羅的な新規性確認は未完である。
 
@@ -65,4 +65,4 @@ python scripts/restore_certificates.py --output-dir build/certified
 
 1. 三稿の中心定理について、一次文献との差分と証明の重要な依存を点検する。Aの有限帰着・認証、Bの全境界への延長と相対ampleness、Cの主束・双対性を優先する。
 2. 序論と各定理の仮定・記号・引用を揃え、人間が確認すべき箇所を明確にする。AI statementの未確認表示を維持する。
-3. Cでは欠損の有限長部分とCM商を結ぶ拡大のR7加群構造、全annihilator、特殊境界点での厚みを調べる。Bでは指定HKL閉包と最後のBB収縮の同定を優先する。未計算の巨大な関係表の全展開を公表準備の一律の条件にしない。
+3. Cでは欠損の有限長部分とCM商を結ぶ拡大のR7加群構造、全annihilator、特殊境界点での厚みを調べる。Bではquartic側の配置をZ7=M6へproper restrictionしたときの格子・群を確認し、指定HKL閉包と最後のBB収縮を比較する。未計算の巨大な関係表の全展開を公表準備の一律の条件にしない。

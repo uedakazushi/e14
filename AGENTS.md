@@ -23,6 +23,7 @@
 
 - `looglobal:arrangement-is-w2` は全arrangement模型=W2を証明する。境界での実際の三鏡ideal、fiber次元≤1、境界次元≤3、有限商の分岐指数を保持した−Eのamplenessを入力とし、flat base changeや被約中心idealの二生成性を仮定しない。
 - `loosemi:*` のsemitoric同定には境界support次元と正の鏡のamplenessを用いる。鏡交叉の閉包・誘導配置はLooijenga2003 §5A・§7、有限延長はYu–Zheng2020 Theorem A.10の仮定と安定化群を明記する。normalizationの追加条件A.3を無確認で援用せず、一般点単射は本件で示す。2003年著者版Cor7.5の一次元交叉条件を無確認で援用しない。`hkl:*` の形式的な部分族比較と大域HKL閉包の同定を区別し、quartic側の一般μ2を保持する。
+- `loosemi:nested-positive-models` はE7の誘導配置semitoric=Δ7、及びBB8→BB6⁺の閉埋め込みを与える。これは粗空間の主張で、CのHodge粗商応用は証明入力にしない。quartic HKLへの拡張ではambient配置のproper restrictionと群を改めて確認する。鏡内にあるZ7へarrangement complementの埋め込み定理を直接適用しない。
 - 編集後は三稿の必要な範囲を再組版し、外部引用番号と移設した証明を照合する。実際のページ数・画像確認・警告・計算の再実行は研究ノート第5節を正本とする。組版、数学的検証、ソース保存、人間の最終確認を区別する。
 
 - Bの `phase:*` は正負の鏡の相対Proj、BB6/BB7のcanonical modifications、W2の正の模型への(1,3)変更、グラフのCox wallを扱う。正の模型とΔ7のterminal/canonical性と、未確認のW2全域のcanonical性を区別する。一般j（∞を含む）のh scheme fiberは全閉点で被約と証明したが、特殊j0/1728へ無条件に拡張しない。

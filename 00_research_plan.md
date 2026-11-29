@@ -42,7 +42,7 @@ B前半のBB閉埋め込みと十分高いVeronese制限は、Aの定性的入�
 | --- | --- | --- |
 | E6の有限表示 | 232最小生成、関係重さ168以下、全核の有限行列式指定。偶数153元・奇数103加群元、全5356奇数積。 | 巨大な全核指定と疎な全最小関係表は別。全重さ168の単項式列挙は目的にしない。 |
 | E6の欠損・判別式 | H²=C(−3)、Buchsbaum性、det被覆と全Veroneseの分類、Φ168との定数倍までの一致。 | Fourier絶対規格化・det部分の全最小族は追加課題。 |
-| Looijengaの全比較 | semitoric=BB6⁺、正規化arrangement=W2、収縮標的W14、標準graph射h。BB6⁺とΔ7はcanonical modifications。 | W2の全域canonical性は未確認。一般理論の新規性を主張しない。 |
+| Looijengaの全比較 | semitoric=BB6⁺、正規化arrangement=W2、収縮標的W14、標準graph射h。E7の誘導配置semitoric=Δ7、BB8→BB6⁺は閉埋め込み。BB6⁺とΔ7はcanonical modifications。 | W2の全域canonical性は未確認。一般理論の新規性を主張しない。 |
 | 境界・HKL | 全被約cusp fiberの正規性、一般j（∞を含む）のh scheme fiber、三壁の接表現・明示部分族のRees模型。 | 特殊j=0,1728の全scheme構造、πの全scheme fiber、全境界stack、指定HKL閉包と最後のBB収縮。 |
 | E7環と制限 | R6→R7全射、69最小生成、関係上界166、重さ54以下735最小関係。E8像22元121最小関係、余核C(−4)。 | 自明指標の高重さの最小表は未計算。有限重さから全次数を推定しない。 |
 | E7加群と指標環 | C_hの2h+1元・116h関係、det57元・3248関係、全指標環126元・Gorenstein・最高関係重さ510。 | 1653積の69変数全展開は未実施で、既存の三族公式と全核性とは別。 |
@@ -55,7 +55,7 @@ B前半のBB閉埋め込みと十分高いVeronese制限は、Aの定性的入�
 
 ### 優先0：中心定理の主張・証明・先行研究を揃える
 
-三稿の序論を入口に、各結論が既知入力、具体的適用、新たに証明した構成のいずれかを明記する。CではVdB1991 Theorem1.3(1)の安定点仮定とstrongly critical条件を明示的な有理証人で確認した。十分性だけを新判定としない。1999年の局所コホモロジー論文のCondition(*)は本表現で未確認なので、比較候補として扱い証明入力には加えない。
+三稿の序論を入口に、各結論が既知入力、具体的適用、新たに証明した構成のいずれかを明記する。CではVdB1991 Theorem1.3(1)の安定点仮定とstrongly critical条件を明示的な有理証人で確認した。十分性だけを新判定としない。Weitzenböck導分とSL2文字計算はBedratyuk2010を引用して既知の背景とし、R7上の局所cohomology・CM商・全整数depthとの具体的な接続を中心に置く。VdB1999のCondition(*)は追加トーラスを含む本表現で未確認、Broer1994の分類定理は本文未確認なので、比較候補として扱い証明入力には加えない。
 
 BではLooijenga2003 §5A pp.22–23と§7 p.32の閉包・restriction、Proposition7.3の大域生成、Lemma3.1・Proposition5.3のStein性を分けて引用する。誘導配置のsemitoric模型から鏡交叉の閉包への有限射はYu–Zheng2020 Theorem A.10と格子・安定化群の条件を明記する。大域生成のみからamplenessを結論せず、本文のcompact fiber排除と有限性の議論を保持する。Looijenga–Swierstra2008 Theorem4.4の二次元条件と符号規約、ADLによるquartic HKLの既知の解決を明示する。
 
@@ -68,7 +68,7 @@ BではLooijenga2003 §5A pp.22–23と§7 p.32の閉包・restriction、Proposi
 ### 優先2：価値のある追加研究
 
 - C：CM判定は二chartのČech複体と分母の有限濾過で全hについて解決した。h≥30ではh=30,31,32がCM、h≥33がdepth0であり、有限長部分を除いた商は常に二次元CMである。次は `e7def:all-presentations` の小さいnをČech表示と結び、全annihilatorとR7加群としての拡大を求める。一般点の長さと冪零化の上界を既知の入力とし、全局所構造を決定済みとはしない。負制限の余核と全H⁰は異なるため、その一部の計算だけで全有限長部分を同定しない。
-- B：E13/E12の明示部分族と、指定大域層のstrict transformの形式的閉包の一致を調べる。次に標識・有限商・正規化の順序を揃え、最後のBB収縮のStein因子を比較する。接表現の一致だけでは大域同定としない。
+- B：E7の誘導配置semitoric=Δ7まで同定した。quartic HKLの最後のchamberについて、まずambientなhyperelliptic・unigonal配置のZ7=M6へのproper restrictionがH6となることを格子・安定化群込みで確認する。ADL Theorem1.1(3)のQ-Cartier化とYu–Zheng Theorem A.10の有限延長を比較し、指定閉包の正規化とBB6⁺の一致を調べる。Z7を含む鏡を除く操作とarrangement complementの包含を混同しない。E13/E12の明示部分族と大域層のstrict transformも比較し、最後のBB収縮のStein因子を揃える。接表現の一致だけでは大域同定としない。
 - A/C：幾何・算術応用が必要とする疎な関係、E6のdet最小族、Fourier規格化を選ぶ。全高次syzygyや巨大な全係数展開を公表の一律の条件にしない。
 
 追加課題が未解決でも、主張範囲を正しく定めた他の稿の推敲を進める。数学的誤りが見つかった場合は、依存する本文・摘要・方針・hubを同時に見直す。

@@ -117,6 +117,8 @@ $L$ は有理でsignature $(2,\dim L-2)$ を持つ。
 誘導配置はそれぞれ元の配置、$E_8$ 型の配置、空配置である
 （補題\ref{stk:long-mirror-intersections}、定理\ref{stk:e-strata-theorem}）。
 従って各 $\mathcal H_L$ は算術配置である。
+\cite[Theorem~6.7]{Looijenga2003Arrangements}とcusp局所模型のproper性により、
+$Y_L$ は正規compact複素解析空間である。
 
 領域の閉包が誘導配置のsemitoric extensionと一致することは
 \cite[Section~7, Lemma~7.1直後]{Looijenga2003Arrangements}による。
@@ -271,6 +273,84 @@ $\mathbb Q$-Cartierかつ $p$-ampleである。
 semitoric境界の余次元は補題\ref{loosemi:boundary-dimension}で直接評価している。
 \cite[Corollaries~3.2, 5.5]{Looijenga2003Arrangements}のfractional idealの
 blowupと、反射的divisorial powersによる相対Projは、定義の段階では区別する。
+
+\begin{corollary}[正の模型におけるE7・E8閉包]
+\label{loosemi:nested-positive-models}
+$\mathcal H_7$ を $\mathcal H_6$ の $\mathbb D_7$ へのproper restrictionとする。
+これは平方 $-2$、divisibility $2$ の根による $E_8$ 鏡の配置である。
+$Y_7=M_7^{\Sigma(\mathcal H_7)}$ と書くと、$\overline M_7$ 上の自然な同型
+\[
+\begin{split}
+ \operatorname{Nor}(D_6^{\mathcal H})
+ &\cong Y_7\cong\Delta_7\\
+ &\cong\operatorname{Proj}_{\overline M_7}
+       \bigoplus_{m\ge0}\mathcal O_{\overline M_7}(m\overline M_8)
+\end{split}
+\]
+が存在する。特に $Y_7\to\overline M_7$ はcanonical modificationである。
+また、$M_8$ の $X^{\mathcal H}=\overline M_6^+$ における像の被約閉包は、
+$\overline M_6$ 上で自然に $\overline M_8$ と同型であり、その射は閉埋め込みである。
+これらは粗空間についての主張である。
+\end{corollary}
+\begin{proof}
+命題\ref{stk:e-normalizers}により、$\mathbb D_7$ の $\Gamma_6$ 内のstabilizerは
+本稿の $\Gamma_7$ である。定理\ref{stk:e-strata-theorem}の証明が与える通り、
+誘導配置は上記の $E_8$ 鏡からなり、その相異なる鏡は内部で交わらない。
+従って、補題\ref{loosemi:intersection-normalization}を有限levelから下降すれば、
+$Y_7\to X^{\mathcal H}$ は $D_6^{\mathcal H}$ の正規化を与える有限射となる。
+命題\ref{loosemi:positive-mirror}により標的はprojectiveなので、$Y_7$ もprojectiveである。
+自然な射 $p_7:Y_7\to\overline M_7$ は内部上恒等である。
+さらに $Y_7$ の境界は有限射により $X^{\mathcal H}$ の境界へ写るから、
+補題\ref{loosemi:boundary-dimension}により次元高々三である。
+$\dim Y_7=11$ なので $p_7$ はsmallである。
+
+$D_{8|7}^{Y_7}$ を $\overline M_8\subset\overline M_7$ のstrict transformとする。
+この因子の $\mathbb Q$-Cartier性と $p_7$-amplenessを確認する。
+自己交叉を除いたneat levelでは、各誘導鏡閉包 $K_i$ はCartierであり、
+共通の十分大きい $k$ について
+$\mathcal L_7^k(kK_i)$ は大域生成される
+\cite[Propositions~7.2--7.3]{Looijenga2003Arrangements}。
+$\mathcal L_7^k$ はBaily--Borel上のline bundleのpullbackとなるように取る。
+これらのsectionsと、このlevelの $p_7$ との積で定まるproper射に正次元fiberがあれば、
+その正次元既約成分の被約構造を $F$ とする。
+命題\ref{loosemi:positive-mirror}と同じcanonical sectionの議論により、
+各 $K_i$ に対して $F\subset K_i$ または $F\cap K_i=\varnothing$ である。
+前者の場合、$K_i$ の正規化は誘導配置が空の $E_8$ Baily--Borel模型であり、
+その $E_7$ Baily--Borel模型への射は有限であるから、正次元fiberは存在しない。
+後者が全ての $i$ に対して成り立つ場合、
+$F$ は補題\ref{loosemi:intersection-normalization}のSteinなfiber補集合に含まれ、
+やはり正次元compact解析部分空間をなすことはできない。
+従ってこの積の射は有限である。
+そのprojective space成分の $\mathcal O(1,\ldots,1)$ のpullbackから、
+Baily--BorelからのHodge lineのpowerを除くと、$\sum_i K_i$ の正の倍が相対ampleとなる。
+有限群商への十分可除なpowerの下降と有限全射によるamplenessの下降により、
+$D_{8|7}^{Y_7}$ は $\mathbb Q$-Cartierかつ $p_7$-ampleである。
+
+正規性、projectivity、smallness及びこのamplenessを用いて
+命題\ref{canonmodel:small-divisorial-proj}を適用すると、全ての $m\ge0$ で
+\[
+ (p_7)_*\mathcal O_{Y_7}(mD_{8|7}^{Y_7})
+ =\mathcal O_{\overline M_7}(m\overline M_8)
+\]
+となり、乗法も一致する。従って $Y_7$ は表示したreflexive divisorial algebraの
+相対Projである。定理\ref{phase:canonical-modifications}は $\Delta_7$ を同じ相対Projと
+同定しているので、$Y_7\cong\Delta_7$ を得る。
+さらに定理\ref{phase:w2-positive-factorization}によれば
+$q|_{\Delta_7}:\Delta_7\to D_6^{\mathcal H}$ 自体が同型であるため、
+この場合には鏡の閉包も既に正規である。
+
+$E_8$ では誘導配置は空であり、そのstabilizerは
+$\Gamma_8\times S_3$、$S_3$ は領域上自明に作用する。
+従って同じ有限延長の粗空間は
+$\nu_8:\overline M_8\to X^{\mathcal H}$ である。
+合成 $p\circ\nu_8$ は定理\ref{coarse:bb-closed}の閉埋め込み
+$i_8:\overline M_8\hookrightarrow\overline M_6$ に一致する。
+そこで $(\nu_8,\operatorname{id})$ は
+$X^{\mathcal H}\times_{\overline M_6}\overline M_8\to\overline M_8$
+のsectionであり、この射がseparatedであるため閉埋め込みである。
+第一射影も $i_8$ の基底変換なので閉埋め込みである。
+その合成 $\nu_8$ が閉埋め込みとなり、最後の主張を得る。
+\end{proof}
 
 \subsection{一次元交叉の条件に依存しない収縮標的の同定}
 

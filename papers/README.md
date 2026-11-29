@@ -50,7 +50,7 @@
 | Luna局所商と特殊scheme fiber | [cusp_local_models](sections/cusp_local_models.tex) |
 | 正負の反射的因子環・canonical modifications・実際のCox wall | [boundary_chambers](sections/boundary_chambers.tex) |
 | Cの標準解消のHodge粗商とΔ7 | [e7_hodge_quotient](sections/e7_hodge_quotient.tex) |
-| 全semitoric模型・収縮標的・負の鏡因子環 | [looijenga_comparison](sections/looijenga_comparison.tex) |
+| 全semitoric模型・E7誘導配置と入れ子閉包・収縮標的・負の鏡因子環 | [looijenga_comparison](sections/looijenga_comparison.tex) |
 | Quartic HKLの完全接表現・有限群・明示部分族のRees模型 | [hkl_transverse_models](sections/hkl_transverse_models.tex) |
 
 ## Cの読む順序
