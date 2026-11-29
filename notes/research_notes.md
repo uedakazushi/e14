@@ -1,6 +1,6 @@
 # E14：現在有効な研究ノート
 
-2026-11-29 / ノートv0.47。入口は [研究方針](../00_research_plan.md)。
+2026-11-29 / ノートv0.48。入口は [研究方針](../00_research_plan.md)。
 証明の正本は [環の主原稿A](../papers/e14.tex)、[幾何の独立稿B](../papers/e14-compactifications.tex) と各分割節。ここには論文に重複しない着手情報、障害、検証範囲を置く。
 
 ## 1. 主張の依存と次の作業
@@ -24,6 +24,8 @@
 | E7の最小生成・全関係の有限指定 | R7は12次元の正規CM環で、69最小生成・最大46。重さ54以下に735最小関係があり、全関係は166以下で生成される。源係数による有限行列式で全核を指定済み。54を超える疎な最小関係表は未計算 | `e7ring:minimal-generators`, `e7ring:low-minimal-relations`, `e7can:relations-166`, `e7can:border-determinants` |
 | E7の全determinant加群 | C_h^(7)=(ker D7)_(ell=h)としてM7^det=ξC28^(7)、ξ²=a5Q7、deg ξ=(83,−28)。全指標環はR7[Φ195]の有限正規化。最小重さ195、全最小生成系は29個のtop族と28個のK族の計57個、最大255。全h≥0でC_hの最小数2h+1 | `e7det:full-module`, `e7det:noncyclic`, `e7det:minimal-generators`, `e7det:hilbert` |
 | E7の全最小加群関係と全指標環の関係 | C1は116最小関係、C_hは116h。det57元は3248最小関係・209〜301。C_+は117最小相対関係。N7は自明指標関係・3248加群関係・1653積関係で全表示、最高510は鋭い。 | `e7pres:c1-relations`, `e7pres:all-module-relations`, `e7pres:positive-algebra`, `e7full:sharp510` |
+| E7の因子類群とMCM加群 | R7の大域・頂点のClはZ、標準類28、全標準反射冪の最小数56m+1で非Q-Gorenstein。C_hは0≤h≤28でのみMCM、頂点の階数1 MCMは29種類。K1は階数2の直既約MCM加群。 | `e7plus:r7-class-group`, `e7cm:window`, `e7cm:rank-one-and-indecomposable` |
+| 非負半不変式環の標準類 | C_+は13次元正規CM、type59・a=−188。標準成分C_(h+28)(−72)、Cl=Z[P]・標準類29、通常冪=symbolic power。階数1 MCMはP^0,…,P^29の30種類。全標準反射冪の最小数58m+1で頂点は非Q-Gorenstein。 | `e7plus:canonical`, `e7plus:class-group`, `e7pos:mcm-classes` |
 | E7の標準加群と全指標環 | ωR7=C28^(7)(−72)、a(R7)=−184、CM type=57。M7^det=ωR7(−11)で、全指標環N7は12次元Gorenstein、ωN7=N7(11)、a(N7)=11。N7の最小代数生成数は126 | `e7can:canonical`, `e7can:type57`, `e7can:all-character-gorenstein` |
 | E8制限像の全最小表示 | R8は既知の11変数多項式環。像S8=C[u²,u³,x_i,ux_i]は22最小生成・121最小二項関係、最大関係重さ92。正規化はR8、導手S8,+、欠損C(−4)、頂点depth1、Projは一致 | `e7e8:polynomial-slice`, `e7e8:image-relations`, `e7e8:conductor` |
 | stable/fullの射影商一致と偶数部分 | 格子による証明。群・重さの規約を独立点検済み | `bor:projective-groups`, `grp:even-part` |
@@ -105,6 +107,16 @@ Iの高さは69−12=57であるから、上記の関係数だけでもR7は完�
 
 **全指標環の全関係。** det57元には3248最小R7加群関係があり、最小209・最大301はいずれも一つの関係で実現する。全N7の最小関係は `I_R7` の最小式、この3248式、57元の対称積に対応する1653式に分かれる。`N7/R7,+N7=C⊕(M/R7,+M)` の二次零性により積関係は全て最小に残り、最高関係重さは510ちょうど、最高成分は一次元。総数は `μ(I_R7)+4901≥5636`。69変数環上のMの関係には既存I_R7の倍も含まれるため、R7上の3248という数と混同しない。積の係数三族は `e7full:source-products` で判別式Q7とa5,b7,Kにより指定する。全1653個の69変数での疎な展開は未実施。
 
+**標準類と半不変加群の正確なCM範囲。** 大きなGL2主束を使う `e7plus:r7-class-group` は、全整数hのC_hが階数1反射的で、積の反射化が添字の加算、標準双対が `h↦28−h` になることを証明する。大域と頂点の類群はZ[C1]。`ω_R7^[m]=C_(28m)(−72m)` の最小数56m+1から、頂点で非Q-Gorensteinと分かる。`e7cm:window` のMCM範囲は全整数で0≤h≤28。h=29の双対完全列は両側がR(−68)→R8(−68)であり、高さ1のDVRでconnecting mapの非零性を確かめると、余核はC(−72)となる。従って局所cohomologyは `H¹¹(C29)=C(72)`、重さ−72である。h≥29ではdepth11で、重さ4h−188の非零成分が持続するが、これだけで欠損全体を決めたとはしない。C_−1はdepth2で中間cohomologyはH²=Cだけ。m≥2の標準反射冪はdepth11である。
+
+**階数1の分類と基本関係核。** 類群とCM範囲から、R7の頂点で階数1 MCM加群はC0,…,C28の29種類となる。`det K1=C_−1(−20)` の類は−1であるため、二つの階数1 MCM類（0,…,28）の和にはならず、K1は局所でも大域でも直既約である。既存のK_hのshift直和は、この一つの階数2 MCM加群で全てを記述する。分解のKrull–Schmidt一意性や高次自由分解の全Betti表は主張しない。最小重複度やscroll型は数値的な類似だけでは結論できず、採用した定理ではない。
+
+**C_+の標準加群と30個のMCM類。** `e7plus:canonical` ではT7にトーラス重さ−2のzを加える。最高次微分形式のトーラス重さ−58、Hodge重さ72に加え、dzがellを1増やすため、標準成分はh≥1でC_(h+28)(−72)となる。h+29としない。最低成分C29の59元は重さ188,…,246（30個）と194,…,250（29個）であり、type59・a=−188を得る。P=ell正次数idealの通常冪はsymbolic power及びtailと等しく、`ω_C+^[m]=P^(29m)(−72m,28m)`、最小数58m+1。類群は大域・頂点ともZ[P]で、Weil因子D=V(P)の符号ではK=−29D。C_+/P^nをR7上の有限直和として局所cohomologyを計算すると、P^nは0≤n≤29でのみMCM、n≥30でdepth12となり、負の類は標準双対で排除される。最初の欠損H¹²(P30)は二重次数(−72,29)の一次元である。
+
+**全指標環との両立と次の構造問題。** R7の非Q-Gorenstein性とN7のGorenstein性は両立する。determinant被覆には因子に沿う分岐があり、非Q-Gorenstein環のindex-one coverとは呼ばない。R7の反射的標準環はHodge次数を72mだけ移動したC_+の28次Veroneseで、非負半不変式の積の全射性からcanonical次数1で生成される。次の幾何比較にはこの具体的な代数と既存の境界canonical modificationを使えるが、新しい相対Projの特異点や既存模型との大域同定はここでは主張しない。
+
+**一次資料と確認範囲。** Stacks Project [023T](https://stacks.math.columbia.edu/tag/023T)、[0EBJ](https://stacks.math.columbia.edu/tag/0EBJ)、[0EBM](https://stacks.math.columbia.edu/tag/0EBM)、[0AVB](https://stacks.math.columbia.edu/tag/0AVB)、[0A7M](https://stacks.math.columbia.edu/tag/0A7M)、[0B5A](https://stacks.math.columbia.edu/tag/0B5A)、[0DW4](https://stacks.math.columbia.edu/tag/0DW4)の本文を確認した。fpqc降下・反射的延長・CM双対性は既知の一般論である。Van den Bergh1991の[著者版](https://cantate.be/site/stanley.pdf) Theorems1.2–1.3は一般のcovariant加群のCM性の十分条件を与える。本件の具体的な類群・正確なCM範囲・直既約性の先行性は未確認。新設証明を独立AI点検し、既存checkerのh29/30・逆半不変Hilbert係数・二重Hilbert相反性も照合したが、形式証明・人間の最終確認ではない。
+
 **標準加群とGorenstein性。** `e7can:canonical` は還元群模型の有効GL2作用の自由閉軌道の主部分、余次元評価、最高次微分形式の降下から
 
 \[
@@ -129,7 +141,7 @@ Iの高さは69−12=57であるから、上記の関係数だけでもR7は完�
 
 `Phi195²=D390, Phi252²=D504, t²=a5/b7` の係数規格化では、29個のtop族のt^(57−2j)係数は共通符号の±27i Phi252、28個のK族のt^(55−2j)係数は±189i uPhi252である。通常のdet形式の制限は零だが、一次準引き戻しには `0→ξa5C27→M7det→M8det(1)→0` が成立する（`e7semi:first-normal`）。periodの線形法線による準引き戻しは非零定数倍で比較し、指定した係数法線の定数とFourier絶対規格化を同一視しない。
 
-**残る計算と再開方法。** E7のdet57元の最小加群関係は3248本と決定し、非負半不変式代数の117最小相対関係と全指標環の最高関係重さ510も本文に証明した。未完なのは自明指標の重さ54を超える疎な最小関係・高次syzygy、1653積を69変数で全展開する計算、具体的成果の先行性の確定である。116基本式の再生成は `compute_e7_semicharacter_relations.py` を使い、det3248式はその28個の配置から回復する。自明指標の延長は既存69源多項式と `compute_e7_relations.py --estimate-only --max-weight <上限>` で規模を見積もり、必要な二重次数へ絞る。166までの総当たりの実用性は未確認。Φ195・Φ252とE8環の既知性を明記し、具体的な2h+1表示・最小生成数・係数比較の先行性は未確認とする。
+**残る計算と再開方法。** E7のdet57元の最小加群関係は3248本と決定し、非負半不変式代数の117最小相対関係と全指標環の最高関係重さ510も本文に証明した。因子類群、標準反射冪、29/30個の階数1 MCM類とK1の直既約性も確定した。h≥30の欠損全体には `e7cm:window` の双対完全列を用い、反射的標準環の幾何比較にはC_+の28次Veroneseを使う。未完なのは自明指標の重さ54を超える疎な最小関係・高次syzygy、1653積を69変数で全展開する計算、具体的成果の先行性の確定である。116基本式の再生成は `compute_e7_semicharacter_relations.py` を使い、det3248式はその28個の配置から回復する。自明指標の延長は既存69源多項式と `compute_e7_relations.py --estimate-only --max-weight <上限>` で規模を見積もり、必要な二重次数へ絞る。166までの総当たりの実用性は未確認。Φ195・Φ252とE8環の既知性を明記し、具体的な2h+1表示・最小生成数・係数比較の先行性は未確認とする。
 
 ### 現在の核心
 
@@ -1009,9 +1021,9 @@ canonical modificationsの証明と原典GHS Cor2.16・Morrison–Stevens Theore
 
 ### 現行稿の組版状態
 
-A v0.40の208頁の組版・既存視認範囲を保持する。2026-11-29にB v0.46を151頁としてLuaLaTeX・latexmkで再組版し、終了コード0でPDFとSyncTeXを生成した。最終logに未解決参照・引用とOverfull boxはない。Bの摘要1頁、改訂序論6頁、全最小加群表示48–52頁、det3248関係58頁、全指標環の三部分表示とsharp510の69–71頁を画像で確認した。今回はAを再組版せず、Bの全151頁を視認したという主張もしない。
+2026-11-29にA v0.40を208頁、B v0.47を160頁としてLuaLaTeX・latexmkで再組版し、両方が終了コード0でPDFとSyncTeXを生成した。両稿の最終logに未解決参照・引用とOverfull boxはない。Bの摘要1頁、改訂序論7–8頁、新しい標準加群・類群・CM範囲と関係核の66–73頁、文献160頁、Aの文献208頁の計13頁を画像で確認した。そのうちBの67・69・70・71・72・73頁は頁全体を拡大して確認した。全368頁の目視や数学的な全稿監査を実施したという意味ではない。
 
-A本文の版・定理番号は維持し、BはAのv0.40の固定版引用を用いる。共有文献を更新した後のAも再組版した。保存済みの69生成元・重さ54までの関係認証と既存判別式の確認範囲を保持し、改訂det checkerとE8判別式tower checkerを独立に再実行した。半不変加群の生成・最小性とE8の判別式証明は独立AI担当間で点検した。既存の境界・HKL checker、E6の大規模全生成checkerと重さ54の関係計算はこの追補では再実行していない。組版成功、有限計算、主要証明の論理点検、形式証明器による検証を区別する。
+A本文の版・定理番号は維持し、BはAのv0.40の固定版引用を用いる。保存済みの69生成元・重さ54までの関係認証・116加群関係・判別式の既存確認を保持する。今回は主束の補集合の余次元、類群の大域/局所同型、h=29のconnecting mapの非零性、負の類の排除、K1の直既約性、C_+の30個のCM類を独立AI担当が新設本文で点検した。`verify_e8_discriminant_tower.py` を拡張してh=1,…,30のHilbert再帰を重さ196まで、C_−1の欠損を重さ192まで、二重Hilbert相反性・標準生成重さ・双対shiftを厳密検算し、全PASSした。既存の116式・735式のQQ再生成、E6の大規模全生成、境界・HKL checkerは今回は再実行していない。組版成功、有限計算、主要証明の論理点検、形式証明器による検証を区別する。
 
 この実行環境ではhostのTeX検索データベースが不完全だったため、TeX Live・LuaTeX-jaのローカルoverlayとlualatex formatを環境変数で指定した。通常の完全なTeX Live / MacTeXではrepoのlatexmk設定を用いる。overlay、PDF、SyncTeX、生成中間物をGitへ追加しない。人間の最終確認、公表承認、形式証明器による検証は未実施である。
 

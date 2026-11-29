@@ -1,5 +1,5 @@
 % !TeX root = ../e14-compactifications.tex
-% 2026-11-29 / v1.4
+% 2026-11-29 / v1.5
 \section{\texorpdfstring{$E_7$}{E7} の全保型形式環と制限の全射性}
 \label{e7ring:section}
 
@@ -2082,7 +2082,7 @@ $\Upsilon_{27}=\xi Kb_7^{27}$（重さ255）であり、
 これは $R_8$ が $R_7$ 加群として $1,u$ を必要とすることと一致する。
 一方、$\Phi_{195}=\Xi_0$ からは57次の消失を除いて $\Phi_{252}$ を得る。
 
-\subsection{標準加群と全関係の生成重さ}
+\subsection{標準加群}
 \label{e7can:section}
 
 この小節では $R_7=T_7=A(\Gamma_7)$ と略記し、
@@ -2232,6 +2232,576 @@ $a_5^{28}\in C^{(7)}_{28}$ は重さ112を持つので下限は達成される�
 その単項式は $a_5^{28}$ だけである。
 標準形式の重さ72を加えると主張を得る。
 \end{proof}
+
+\subsection{非負半不変式代数の標準加群と因子類群}
+\label{e7plus:canonical-section}
+
+$\mathcal C=C_+=\bigoplus_{h\ge0}C_h$、$Y=\Spec\mathcal C$ と置き、
+正の半不変重さのidealとHodge次数の斉次極大idealを
+\[
+ P=\bigoplus_{h\ge1}C_h,
+ \qquad \mathfrak n=R_{7,+}\oplus P
+\]
+と書く。従って $\mathcal C/P=R_7$ である。
+二重次数のshiftは
+$M(p,q)_{k,h}=M_{k+p,h+q}$ とする。
+以下の類群はWeil因子類群であり、階数1の反射的加群の同型類と
+反射的テンソル積で同一視する。
+
+\begin{lemma}[追加変数を含む大きな主束開部分]
+\label{e7plus:principal-locus}
+$\mathcal T_7=\C[V_5\oplus V_7\oplus V_1]$ に変数 $z$ を加え、
+$\mathrm{SL}_2$ は $z$ に自明に作用し、可換トーラス重さを $-2$ とする。
+$G=(\mathrm{SL}_2\times\Gm)/\boldsymbol\mu_2\simeq\mathrm{GL}_2$ と置くと、
+\[
+ \mathcal C=(\mathcal T_7[z])^G
+\]
+である。$X=\Spec\mathcal T_7[z]\simeq\mathbb A^{17}$ に
+$G$ 不変な開部分 $E$、$Y$ に滑らかな開部分 $U$ が存在し、
+$E\to U$ は主 $G$ 束となる。
+$X\setminus E$ の余次元は2以上、$Y\setminus U$ の余次元は3以上である。
+\end{lemma}
+\begin{proof}
+不変式表示は命題\ref{e7pres:positive-cm}による。
+補題\ref{e7can:principal-locus}の $E_7\to U_7$ を用い、
+$E=E_7\times\mathbb A^1_z$ と置く。
+同補題の証明は、商の補集合について
+\[
+ \dim(\Spec R_7\setminus U_7)\le8
+\]
+を与えている。この、単なる余次元2以上より強い評価をここでは使う。
+
+自然な射 $f:Y\to\Spec R_7$ に対して $U=f^{-1}(U_7)$ とする。
+good quotientは不変な主開部分への局所化と可換であるため、
+$E$ は商写像による $U$ の逆像である。
+$E_7\to U_7$ を主束として自明化すれば、
+$E_7\times\mathbb A^1_z$ の商は、その一次元表現に付随する線束の全空間となる。
+従って $E\to U$ は主 $G$ 束であり、$U$ は滑らかである。
+
+source側の補集合の余次元は、$\mathbb A^1$ との積を取っても変わらない。
+商側では、$\mathcal C=R_7[a_5,b_7,K]$ と
+式\eqref{e7semi:quadratic-identity}の $K$ に関するモニック二次式から、
+$\mathcal C$ は $R_7[a_5,b_7]$ 上有限である。
+したがって $f$ の全てのfiberの次元は高々2である。
+ゆえに
+\[
+ \dim(Y\setminus U)\le8+2=10.
+\]
+$\dim Y=13$ により商側の余次元は3以上となる。
+\end{proof}
+
+\begin{theorem}[標準加群、type59と $a=-188$]
+\label{e7plus:canonical}
+二重次数付き $\mathcal C$ 加群として
+\begin{equation}
+ (\omega_{\mathcal C})_{k,h}=
+ \begin{cases}
+ (C_{h+28})_{k-72},&h\ge1,\\
+ 0,&h\le0
+ \end{cases}
+ \label{e7plus:canonical-components}
+\end{equation}
+という、乗法と両立する同定がある。
+標準加群は $\ell=1$ 部分 $C_{29}(-72)$ から生成される。
+その全最小生成元のHodge重さは
+\[
+ 188,190,\ldots,246\quad(30\text{個}),
+ \qquad194,196,\ldots,250\quad(29\text{個})
+\]
+である。従って斉次頂点でのCohen--Macaulay typeは59であり、
+Hodge次数について $a(\mathcal C)=-188$ である。
+\end{theorem}
+\begin{proof}
+前補題の主束上の余接完全列を使う。
+$G=\mathrm{GL}_2$ の随伴表現の行列式は自明なので、
+$\pi^*\omega_U\simeq\omega_E$ が $G$ 同変に成り立つ。
+Hodge作用および $z$ の拡大作用は $G$ と可換であり、
+縦方向の基本ベクトル場は両次数について零次なので、この同型は二重次数を保つ。
+sourceと商の両側の補集合が余次元2以上であることから、
+反射的加群の延長と大域切断により
+\[
+ \omega_{\mathcal C}\simeq(\omega_{\mathcal T_7[z]})^G
+\]
+を得る。ここで余次元2の延長には
+\cite[Tag 0EBJ]{StacksProject}を使う。
+
+$\mathcal T_7$ の変数には補助的な $\ell$ 次数を零、
+$z$ には $\ell$ 次数1、Hodge重さ零を与える。
+最高次微分形式 $\Omega$ のHodge重さは72、$\ell$ 次数は1、
+可換トーラス重さは
+\[
+ 6(-3)+8(-5)+2-2=-58
+\]
+である。従って $f_jz^j\Omega$ が $G$ 不変となる条件は、
+$f_j\in\mathcal T_7^{\mathrm{SL}_2}$ のトーラス重さが $58+2j$ となることである。
+Roberts同型により、これは源係数 $C_{j+29}$ に対応する。
+微分 $dz$ の寄与により、標準形式の $\ell$ 次数は $h=j+1$ である。
+ゆえに源係数の半不変重さは $j+29=h+28$ となり、
+式\eqref{e7plus:canonical-components}を得る。
+
+$\mathcal C$ は $\ell=1$ 部分から $R_7$ 代数として生成されるため、
+$C_rC_s=C_{r+s}$ が全ての $r,s\ge0$ について成立する。
+従って標準加群は最低の $\ell$ 次数1、すなわち $C_{29}(-72)$ から生成される。
+これを $\mathfrak n\omega_{\mathcal C}$ で割った商は
+\[
+ C_{29}/R_{7,+}C_{29}
+\]
+のHodge重さを72だけ増やしたものに等しい。
+定理\ref{e7semi:minimal-generators}へ $h=29$ を代入すれば、
+表示した59個の全最小生成元とその重さを得る。
+CM環の斉次頂点でのtypeは標準加群の最小生成元数であり、
+$a$ 不変量は標準加群の最低次数の負なので、残りの主張も従う。
+\end{proof}
+
+\begin{proposition}[正の半不変idealの通常冪とsymbolic power]
+\label{e7plus:positive-ideal-powers}
+$P$ は高さ1の素idealであり、全ての $n\ge1$ に対して
+\begin{equation}
+ P^n=P^{(n)}=\bigoplus_{h\ge n}C_h.
+ \label{e7plus:ordinary-symbolic}
+\end{equation}
+これらは階数1の反射的 $\mathcal C$ 加群であり、
+$\mu_{\mathcal C_{\mathfrak n}}((P^n)_{\mathfrak n})=2n+1$ である。
+\end{proposition}
+\begin{proof}
+$\mathcal C/P=R_7$ は12次元整域、$\dim\mathcal C=13$ なので、
+$P$ は高さ1の素idealである。
+$\ell=1$ での代数生成性から、通常冪 $P^n$ は表示した次数切断に等しい。
+
+$F=\Frac(R_7)$ とする。式\eqref{e7semi:exact}を $F$ 上へ移すと
+$\mathcal C\otimes_{R_7}F=F[a_5]$ であり、
+従って $\mathcal C_P=F[a_5]_{(a_5)}$ である。
+このDVRの付値は、任意の非零な $\mathcal C$ の元に対して、
+その最低の非零 $\ell$ 成分の次数を与える。
+従って $P^{(n)}=P^n\mathcal C_P\cap\mathcal C$ も同じ次数切断である。
+また、これらのidealは全ての高さ1の局所化の交叉として記述できるので、
+\cite[Tag 0AVB]{StacksProject}により反射的である。
+
+$P^n$ は最低の $\ell$ 次数 $n$ の $C_n$ から生成され、
+$P^n/\mathfrak nP^n=C_n/R_{7,+}C_n$ である。
+その次元は既証の $2n+1$ なので、局所化後の最小生成数も同じである。
+\end{proof}
+
+\begin{corollary}[標準加群の全反射冪と非 $\mathbb Q$-Gorenstein性]
+\label{e7plus:canonical-powers}
+全ての $m\ge1$ に対し、二重次数付き加群として
+\begin{equation}
+ \omega_{\mathcal C}^{[m]}
+ \simeq P^{29m}(-72m,28m)
+ \label{e7plus:canonical-powers-formula}
+\end{equation}
+であり、斉次頂点での最小生成数は $58m+1$ である。
+従って $Y$ は斉次頂点で $\mathbb Q$-Gorensteinではなく、
+有限の $\mathbb Q$-Gorenstein指数は存在しない。
+\end{corollary}
+\begin{proof}
+式\eqref{e7plus:canonical-components}と式\eqref{e7plus:ordinary-symbolic}を比較すると
+$\omega_{\mathcal C}\simeq P^{29}(-72,28)$ となる。
+全ての通常冪が既に反射的であるため、反射的テンソル冪を取れば表示式を得る。
+その最小生成数は $2(29m)+1=58m+1$ である。
+これは1より大きいので、どの正の反射冪も頂点で自由な階数1の加群にはならない。
+局所環上で可逆な階数1の加群は自由であるから、主張を得る。
+\end{proof}
+
+\begin{theorem}[大域と頂点の因子類群]
+\label{e7plus:class-group}
+$\mathcal C$ とその斉次頂点での局所環の因子類群は
+\begin{equation}
+ \operatorname{Cl}(\mathcal C)
+ \xrightarrow{\ \sim\ }
+ \operatorname{Cl}(\mathcal C_{\mathfrak n})
+ \simeq\mathbb Z[P]
+ \label{e7plus:class-group-formula}
+\end{equation}
+である。ここで $[P]$ は反射的idealとしての加群の類を表す。
+標準加群の類は $29[P]$ である。
+従って $D=V(P)$ をWeil因子として書く規約では、$K_Y\sim-29D$ となる。
+\end{theorem}
+\begin{proof}
+補題\ref{e7plus:principal-locus}の $E\to U$ を用いる。
+余次元2以上の補集合を除いても因子類群は変わらず、$U$ は滑らかなので
+\[
+ \operatorname{Cl}(Y)=\operatorname{Cl}(U)=\operatorname{Pic}(U).
+\]
+階数1反射的加群とWeil因子類群の対応、およびこの制限については
+\cite[Tags 0EBM, 0EBJ]{StacksProject}を用いる。
+主束に関するfpqc降下から
+$\operatorname{Pic}(U)=\operatorname{Pic}^G(E)$ である
+\cite[Tag 023T]{StacksProject}。
+
+$E$ は $\mathbb A^{17}$ の余次元2以上の部分を除いた滑らかな開部分である。
+多項式環が一意分解整域であることから
+$\operatorname{Pic}(E)=\operatorname{Cl}(E)=0$ であり、
+Hartogs延長により $\Gamma(E,\mathcal O_E)^*=\C^*$ である。
+従って $G$ 線形化付き線束は、自明な線束の線形化だけを調べればよい。
+また $G\times E$ は $G\times\mathbb A^{17}$ の余次元2以上の部分を除いた開部分なので、
+\[
+ \Gamma(G\times E,\mathcal O)^*
+ =\C^*\det^{\mathbb Z}.
+\]
+ここでは $\C[G]=\C[g_{11},g_{12},g_{21},g_{22},\det^{-1}]$ を使った。
+線形化はこの単元として与えられ、単位元での条件から定数因子は1となる。
+従ってそれは必ず $\det^n$ であり、
+自明化の変更は定数倍だけなので異なる指標を同一視しない。
+ゆえに
+\[
+ \operatorname{Pic}^G(E)=X^*(G)=\mathbb Z.
+\]
+
+この同型での $P$ の位置を確認する。
+$U$ は $E_7\to U_7$ に付随する一次元表現の全空間であり、
+$P|_U$ はその零切断のidealである。
+従って $E$ へ引き戻すと $z\mathcal O_E$ となる。
+$z$ の座標指標は $\det^{-1}$ なので、$[P]$ は上の無限巡回群の生成元である。
+同様に最高次微分形式の指標は $\det^{-29}$ であり、
+$[\omega_{\mathcal C}]=29[P]$ と一致する。
+
+局所化による因子類群の写像は全射である。
+もし非零な $n[P]$ がその核に入るなら、必要なら符号を反転して $n>0$ としてよい。
+その場合、$(P^n)_{\mathfrak n}$ は自由な階数1の加群となる。
+しかし前命題の最小生成数 $2n+1>1$ に反する。
+したがって局所化の写像は単射でもあり、式\eqref{e7plus:class-group-formula}を得る。
+最後の符号は $P=\mathcal O_Y(-D)$ というidealと因子の対応による。
+\end{proof}
+
+\begin{corollary}[$R_7$ 自身の因子類群と標準反射冪]
+\label{e7plus:r7-class-group}
+$\mathfrak m=R_{7,+}$ とすると
+\[
+ \operatorname{Cl}(R_7)\xrightarrow{\ \sim\ }
+ \operatorname{Cl}((R_7)_{\mathfrak m})
+ =\mathbb Z[C_1],\qquad [\omega_{R_7}]=28[C_1].
+\]
+全ての $h\in\mathbb Z$ について $C_h$ は有限生成の階数1反射的加群であり、
+$[C_h]=h[C_1]$ である。さらに全ての整数 $h,j$ に対して、
+源係数の積から誘導される同型
+\[
+ (C_h\otimes_{R_7}C_j)^{**}\simeq C_{h+j},\qquad
+ \operatorname{Hom}_{R_7}(C_h,R_7)\simeq C_{-h},\qquad
+ \operatorname{Hom}_{R_7}(C_h,\omega_{R_7})\simeq C_{28-h}(-72)
+\]
+がある。
+さらに全ての $m\ge1$ について
+\[
+ \omega_{R_7}^{[m]}\simeq C_{28m}(-72m),\qquad
+ \mu_{(R_7)_{\mathfrak m}}((\omega_{R_7}^{[m]})_{\mathfrak m})=56m+1.
+\]
+従って $\Spec R_7$ も斉次頂点で $\mathbb Q$-Gorensteinではない。
+\end{corollary}
+\begin{proof}
+同じ線束降下と単元の議論を $E_7\to U_7$ に適用する。
+$E_7$ の補集合は $\mathbb A^{16}$ で余次元2以上であり、
+商側の補集合も余次元2以上なので、因子類群は $X^*(G)=\mathbb Z$ となる。
+任意の整数 $h$ に対し、指標 $\det^{-h}$ の線束の大域切断は、
+source側のHartogs延長とRoberts同型によって $C_h$ に等しい。
+この線束を $U_7$ から $\Spec R_7$ へ押し出すと、
+\cite[Tag 0EBJ]{StacksProject}によりコヒーレントな階数1反射的加群となる。
+従って $C_h$ は負の $h$ も含めて有限生成かつ反射的である。
+指標の積および双対を主束上で比較し、再び反射的に延長すれば、
+表示した反射的積と二つのHomの同型を得る。
+したがって $[C_1]$ が生成元であり、反射的積では指標が加算される。
+既証の $\omega_{R_7}=C_{28}(-72)$ と合わせて標準反射冪の式を得る。
+最小生成数は定理\ref{e7semi:minimal-generators}による。
+全ての正の $h$ で $\mu(C_h)=2h+1>1$ なので、
+前定理と同じ議論により局所化の類群写像も単射となる。
+標準反射冪がどれも頂点で可逆でないことから、最後の主張を得る。
+\end{proof}
+
+\begin{remark}[二重Hilbert級数による次数の独立照合]
+\label{e7plus:hilbert-check}
+$s$ を $\ell$ 次数、$t$ をHodge重さの変数とする。
+既証の完全列から
+\[
+ H_{\mathcal C}(s,t)=\frac{H_{R_7}(t)}{1-st^4}
+ +\frac{st^6H_{R_8}(t)}{(1-st^4)(1-st^6)}
+\]
+である。一方、式\eqref{e7plus:canonical-components}は
+\[
+ H_{\omega_{\mathcal C}}(s,t)=
+ \frac{st^{76}H_{C_{28}}(t)}{1-st^4}
+ +\frac{st^{246}H_{R_8}(t)}{(1-st^4)(1-st^6)}
+\]
+を与える。
+$R_7$ の次元12と標準加群の既証の式から
+$H_{R_7}(t^{-1})=t^{72}H_{C_{28}}(t)$ であり、
+$R_8$ の11生成元の重さの和は242なので
+$H_{R_8}(t^{-1})=-t^{242}H_{R_8}(t)$ である。
+これらを代入すると
+\[
+ H_{\omega_{\mathcal C}}(s,t)
+ =-H_{\mathcal C}(s^{-1},t^{-1})
+\]
+となり、次元13の標準加群の相反性と一致する。
+これは二つの次数と符号の照合であり、
+Hilbert級数の一致だけから加群同型を推定しているわけではない。
+主束降下、類群と反射的加群の対応自体は標準的な一般論であり、
+ここでの具体的な類群・標準加群の同定の先行性は未確認である。
+\end{remark}
+
+\subsection{半不変加群のCohen--Macaulay範囲と関係核}
+\label{e7cm:section}
+
+以下では $R=R_7$、$\mathfrak m=R_+$、$C_h=C_h^{(7)}$ と略記する。
+Van den Bergh\cite[Theorems 1.2--1.3]{VanDenBergh1991Covariants}は、
+一般の還元群のcovariant加群がCohen--Macaulayとなる十分条件を与える。
+ここでは既証の標準加群と $E_8$ 制限完全列を使い、
+本件の一変数の指標族について必要十分条件を求める。
+一般のcovariant加群に対する新しい判定定理を主張するものではない。
+
+\begin{proposition}[半不変式加群のCohen--Macaulay範囲]
+\label{e7cm:window}
+$\mathfrak m=R_{7,+}$ とし、$h\ge0$ とする。このとき
+\[
+ \operatorname{depth}_{\mathfrak m}C_h^{(7)}=
+ \begin{cases}
+  12,&0\le h\le28,\\
+  11,&h\ge29.
+ \end{cases}
+\]
+最初の欠損は
+\begin{equation}
+ \operatorname{Ext}^1_{R_7}(C_{29}^{(7)},\omega_{R_7})
+ \simeq\C(-72),\qquad
+ H^{11}_{\mathfrak m}(C_{29}^{(7)})\simeq\C(72)
+ \label{e7cm:first-deficiency}
+\end{equation}
+であり、後者はHodge重さ $-72$ に集中する。
+全ての $h\ge29$ に対して
+\begin{equation}
+ \C(188-4h)\lhook\joinrel\longrightarrow
+ H^{11}_{\mathfrak m}(C_h^{(7)})
+ \label{e7cm:persistent-deficiency}
+\end{equation}
+が存在し、その像はHodge重さ $4h-188$ にある。
+また、$K_1$ は階数2のmaximal Cohen--Macaulay $R_7$ 加群である。
+整数全体についても、$C_h^{(7)}$ がmaximal Cohen--Macaulayであるための
+必要十分条件は $0\le h\le28$ である。
+\end{proposition}
+\begin{proof}
+$R=R_7$、$C_h=C_h^{(7)}$ と略記する。
+$R_8$ は $R$ 上有限な11次元Cohen--Macaulay加群である。
+実際、$\mathfrak mR_8=(u^2,u^3,x_i,ux_i)$ の根基は
+$R_{8,+}=(u,x_1,\ldots,x_{10})$ であり、$R_8$ は11変数の多項式環である。
+また $C_{28}\simeq\omega_R(72)$ はmaximal Cohen--Macaulayである。
+完全列
+\[
+ 0\longrightarrow C_{h-1}(-4)\longrightarrow C_h
+ \longrightarrow R_8(-6h)\longrightarrow0
+\]
+へdepth lemmaを適用すると、$h=28$ からの下降帰納法によって
+$C_0,\ldots,C_{28}$ は全てdepth 12を持つ。
+さらに $0\to K_{28}\to F_{28}\to C_{28}\to0$ により $K_{28}$ も
+maximal Cohen--Macaulayである。
+定理\ref{e7pres:all-module-relations}の直和分解から $K_1$ も同じ性質を持ち、
+その階数は $\operatorname{rank}F_1-\operatorname{rank}C_1=3-1=2$ である。
+同じ直和分解と $0\to K_h\to F_h\to C_h\to0$ により、
+全ての $h\ge1$ について $\operatorname{depth}_{\mathfrak m}C_h\ge11$ を得る。
+
+次に $h=29$ を調べる。
+補題\ref{e7can:principal-locus}の大きな主束開部分上では
+$C_h$ はトーラス指標 $2h$ に対応する線束である。
+source側のHartogs延長により $C_h$ はその線束の反射的延長となるので、
+全ての整数 $h$ について階数1の反射的加群であり、
+\[
+ \operatorname{Hom}_R(C_h,\omega_R)\simeq C_{28-h}(-72).
+\]
+有限射に対する双対性\cite[Section 47.16, Lemma 47.16.1]{StacksProject}と
+$\dim R-\dim R_8=1$ から
+\[
+ \operatorname{Ext}^1_R(R_8,\omega_R)\simeq\omega_{R_8}=R_8(-242),
+ \qquad \operatorname{Ext}^i_R(R_8,\omega_R)=0\quad(i\ne1).
+\]
+ここで $242=4+10+12+16+18+22+24+28+30+36+42$ である。
+従って $h=29$ の完全列を $\operatorname{Hom}_R(-,\omega_R)$ で双対化すると
+\[
+ 0\longrightarrow C_{-1}(-72)\longrightarrow R(-68)
+ \xrightarrow{\delta}R_8(-68)
+ \longrightarrow\operatorname{Ext}^1_R(C_{29},\omega_R)
+ \longrightarrow0
+\]
+を得る。最後の零には $C_{28}$ のmaximal Cohen--Macaulay性を用いた。
+
+$\delta$ は重さを保つ $R$ 線形写像であるため、移動を除くと
+$\delta(1)\in(R_8)_0=\C$ で決まり、定数倍の制限写像である。
+この定数が非零であることを確認する。
+$\mathfrak p=\ker(R\to S_8)$ は高さ1の素idealであり、
+$R_8$ は $S_8$ の有限双有理正規化だから
+$(R_8)_{\mathfrak p}=\operatorname{Frac}(S_8)=\kappa(\mathfrak p)$ である。
+$R_{\mathfrak p}$ はDVRで、$C_{28},C_{29}$ の局所化は自由加群である。
+この点に局所化した完全列は、自由な階数1加群の間の単射と、
+長さ1の余核 $\kappa(\mathfrak p)$ からなる。
+その双対完全列のconnecting mapは剰余体への全射である。
+従って $\delta\ne0$ であり、
+\[
+ \operatorname{Ext}^1_R(C_{29},\omega_R)
+  \simeq(R_8/S_8)(-68)=\C(-72).
+\]
+次数付き局所双対性で式\eqref{e7cm:first-deficiency}を得る。
+なお、本稿の移動規約では $\C(-72)$ は重さ72、
+その次数付き双対 $\C(72)$ は重さ $-72$ に集中する。
+
+$E_h=\operatorname{Ext}^1_R(C_h,\omega_R)$ と置く。
+一般の $h$ の完全列を双対化すると、
+$\operatorname{Ext}^2_R(R_8,\omega_R)=0$ により全射
+\[
+ E_h\twoheadrightarrow E_{h-1}(4)
+\]
+を得る。従って $h\ge29$ では
+$E_h\twoheadrightarrow\C(-72+4(h-29))$ となり、$E_h\ne0$ である。
+局所双対性とdepthの下界によりdepthは正確に11である。
+この全射の次数付き双対が式\eqref{e7cm:persistent-deficiency}を与える。
+最後に $h<0$ で $C_h$ がmaximal Cohen--Macaulayなら、
+標準加群によるmaximal Cohen--Macaulay加群の双対性
+\cite[Tag 0B5A]{StacksProject}によって
+$\operatorname{Hom}_R(C_h,\omega_R)=C_{28-h}(-72)$ も同じ性質を持つ。
+これは $28-h\ge29$ の場合の結論に反する。
+\end{proof}
+
+\begin{corollary}[逆半不変式と反射的多重標準加群]
+\label{e7cm:inverse-and-pluricanonical}
+$C_{-1}^{(7)}$ はdepth 2であり、$i<12$ に対して
+\[
+ H^i_{\mathfrak m}(C_{-1}^{(7)})=
+ \begin{cases}\C,&i=2,\\0,&i\ne2\end{cases}
+\]
+となる。
+また $m\ge2$ に対して
+\[
+ \omega_R^{[m]}\simeq C_{28m}^{(7)}(-72m),\qquad
+ \operatorname{depth}_{\mathfrak m}\omega_R^{[m]}=11.
+\]
+その $H^{11}_{\mathfrak m}$ はHodge重さ $184m-188$ に非零成分を持つ。
+\end{corollary}
+\begin{proof}
+$J=\ker(R\to S_8)$ とすると、係数 $a_5$ による割り算から
+$J\simeq C_{-1}^{(7)}(-4)$ である。
+完全列 $0\to S_8\to R_8\to\C(-4)\to0$ と $R_8$ のdepth 11から、
+$i<11$ における $S_8$ の局所cohomologyは $H^1_{\mathfrak m}(S_8)=\C(-4)$ のみである。
+これを $0\to J\to R\to S_8\to0$ と組み合わせると、
+$i<12$ で $H^2_{\mathfrak m}(J)=\C(-4)$ のみが残る。
+移動を除けば最初の主張を得る。
+
+反射的積の指標は加法的であるから
+$\omega_R^{[m]}\simeq C_{28m}(-72m)$ である。
+$m\ge2$ なら $28m\ge29$ なので、前命題のdepth公式を適用できる。
+式\eqref{e7cm:persistent-deficiency}の重さに移動 $72m$ を加えると
+$4(28m)-188+72m=184m-188$ となる。
+\end{proof}
+
+\begin{corollary}[階数1の分類と基本関係加群の直既約性]
+\label{e7cm:rank-one-and-indecomposable}
+$R=R_7$、$\mathfrak m=R_+$ とする。$R_{\mathfrak m}$ 上の階数1のmaximal Cohen--Macaulay加群は、
+同型を除いて正確に
+\[
+ (C_0)_{\mathfrak m},\ (C_1)_{\mathfrak m},\ldots,(C_{28})_{\mathfrak m}
+\]
+の29個である。標準加群による双対性は $h$ を $28-h$ へ移す。
+さらに $(K_1)_{\mathfrak m}$ は直既約であり、$K_1$ 自身も直既約である。
+\end{corollary}
+\begin{proof}
+系\ref{e7plus:r7-class-group}の大域と局所の因子類群の同型を使う。
+ここで、正規CM局所整域上のmaximal Cohen--Macaulay加群は
+捩れなしであり、その局所化もmaximal Cohen--MacaulayであるためSerre条件 $(S_2)$ を満たす。
+従って階数1の場合は反射的である。
+その同型類は因子類群で分類されるので、前命題の範囲が正確に29個の同型類を与える。
+双対性の記述は $\operatorname{Hom}_R(C_h,\omega_R)=C_{28-h}(-72)$ による。
+
+基本関係の完全列を階数1加群が可逆な余次元1の点で見ると、行列式から
+\[
+ \left(\bigwedge^2 K_1\right)^{**}\simeq C_{-1}(-20)
+\]
+を得る。従って $K_1$ の行列式の因子類は $-1$ である。
+仮に $(K_1)_{\mathfrak m}$ が非自明に直和分解すると、
+$K_1$ は捩れなしの階数2なので、二つの非零因子はいずれも階数1となる。
+両因子はmaximal Cohen--Macaulayだから、その因子類はそれぞれ $0,\ldots,28$ に属する。
+行列式の因子類の和が $-1$ になることはないため矛盾する。
+大域的な非自明直和分解の各因子は捩れなしの非零加群であり正の階数を持つので、
+$\mathfrak m$ で局所化しても零にならない。従って局所化後にも非自明な分解が残り、
+上の結論に反する。これで $K_1$ 自身の直既約性も得る。
+\end{proof}
+
+\begin{theorem}[非負半不変式環の階数1 MCM加群]
+\label{e7pos:mcm-classes}
+$R=R_7$、$\mathcal C=C_+$、$\mathfrak n=\mathcal C_{k>0}$、
+$P=\bigoplus_{h\ge1}C_h$ と置く。
+$P^{[0]}=\mathcal C$ とし、$n>0$ に対して
+$P^{[n]}=(P^{\otimes n})^{**}$、
+$P^{[-n]}=\operatorname{Hom}_{\mathcal C}(P^{[n]},\mathcal C)$ と書く。
+符号を $[P]$ が正の生成元となるように取ると
+\[
+ \operatorname{Cl}(\mathcal C_{\mathfrak n})=\mathbb Z[P].
+\]
+この局所環の階数1反射的加群のうちmaximal Cohen--Macaulayであるものは、
+同型を除いて正確に
+\[
+ (P^{[n]})_{\mathfrak n}\qquad(0\le n\le29)
+\]
+の30個である。$n\ge0$ では $P^{[n]}=P^n$ であり、
+その最小生成数は $2n+1$ である。さらに
+\[
+ \operatorname{depth}_{\mathcal C_{\mathfrak n}}(P^n)_{\mathfrak n}
+ =\begin{cases}
+  13,&0\le n\le29,\\
+  12,&n\ge30.
+ \end{cases}
+\]
+従って全ての $m\ge2$ について、$\omega_{\mathcal C}^{[m]}$ は
+頂点でdepth 12を持ち、maximal Cohen--Macaulayではない。
+\end{theorem}
+\begin{proof}
+式\eqref{e7plus:ordinary-symbolic}により、$n\ge1$ に対して
+\[
+ \mathcal C/P^n=\bigoplus_{h=0}^{n-1}C_h
+\]
+が次数付き $R$ 加群として成り立つ。
+右辺は有限 $R$ 加群であり、商環における正の $h$ 次数のidealは冪零である。
+従って $\mathfrak n$ と $R_+$ の像は同じ根基を持ち、
+$\mathcal C/P^n$ の局所コホモロジーは右辺各 $C_h$ の $R_+$ に関する
+局所コホモロジーの直和である。
+$C_0,\ldots,C_{28}$ のdepthは12、$h\ge29$ の $C_h$ のdepthは11なので、
+\[
+ \operatorname{depth}(\mathcal C/P^n)=
+ \begin{cases}12,&1\le n\le29,\\11,&n\ge30.\end{cases}
+\]
+$\mathcal C$ は13次元Cohen--Macaulayであるから、完全列
+\[
+ 0\longrightarrow P^n\longrightarrow\mathcal C\longrightarrow \mathcal C/P^n
+ \longrightarrow0
+\]
+とdepth lemmaにより表示したdepthを得る。$n=0$ は $P^0=\mathcal C$ である。
+
+最小生成数と局所因子類群は、
+命題\ref{e7plus:positive-ideal-powers}と定理\ref{e7plus:class-group}による。
+
+負の $n$ に対して $(P^{[n]})_{\mathfrak n}$ がMCMであると仮定する。
+CM局所環の標準加群に関する双対はMCM加群をMCM加群へ送る
+\cite[Tag 0B5A]{StacksProject}。
+一方、標準類は $29[P]$ なので、この双対の階数1反射的加群としての類は
+$(29-n)[P]$ である。$29-n\ge30$ となり、上で得たdepth 12に矛盾する。
+従って負の類にはMCM加群がない。
+最後に $\omega_{\mathcal C}^{[m]}$ は次数のshiftを除いて $P^{29m}$ であり、
+$m\ge2$ では $29m\ge30$ となる。
+\end{proof}
+
+\begin{corollary}[最初の欠損]
+\label{e7pos:first-deficiency}
+$P^{30}$ の第12局所コホモロジーは一次元であり、
+唯一の非零な二重次数は $(k,h)=(-72,29)$ である。
+\end{corollary}
+\begin{proof}
+$\mathcal C/P^{30}=C_0\oplus\cdots\oplus C_{29}$ のうち、
+第11局所コホモロジーが非零なのは $C_{29}$ だけである。
+式\eqref{e7cm:first-deficiency}の $H^{11}_{R_+}(C_{29})=\mathbb C(72)$ と、
+$\mathcal C$ のCM性から得る
+\[
+ H^{12}_{\mathfrak n}(P^{30})
+ \simeq H^{11}_{\mathfrak n}(\mathcal C/P^{30})
+\]
+を合わせれば、表示した二重次数と次元を得る。
+\end{proof}
+
+\subsection{全関係の有限生成重さ}
+\label{e7can:finite-bound-section}
 
 \begin{lemma}[有限CM加群のシフト上界]
 \label{e7can:weighted-module-shifts}

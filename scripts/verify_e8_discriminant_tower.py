@@ -114,7 +114,7 @@ def check_theta_and_weights():
     print("PASS: theta contraction, root counts, Fourier coefficients, all tower weights")
 
 
-def check_semicharacter_hilbert(max_weight=196):
+def check_semicharacter_hilbert(max_weight=196, max_h=30):
     # Independent count of monomials followed by the sl2 highest-weight difference.
     monomials = [defaultdict(int) for _ in range(max_weight + 1)]
     monomials[0][0] = 1
@@ -132,14 +132,14 @@ def check_semicharacter_hilbert(max_weight=196):
     for k in [4, 10, 12, 16, 18, 22, 24, 28, 30, 36, 42]:
         for w in range(k, max_weight + 1):
             e8[w] += e8[w - k]
-    for h in range(1, 29):
+    for h in range(1, max_h + 1):
         for w in range(max_weight + 1):
             expected = c(h - 1, w - 4) + (e8[w - 6 * h] if w >= 6 * h else 0)
             assert c(h, w) == expected, (h, w, c(h, w), expected)
 
     # First-jet images of the proposed 2h+1 generators are independent:
     # p_j occupy distinct constant jets; q_j have distinct a4 coefficients.
-    for h in range(29):
+    for h in range(max_h + 1):
         p_images = {(h - j, j, 0, 0) for j in range(h + 1)}
         q_a4_images = {(h - j, j, 1, 0) for j in range(1, h + 1)}
         assert len(p_images | q_a4_images) == 2 * h + 1
@@ -147,8 +147,42 @@ def check_semicharacter_hilbert(max_weight=196):
                                     + [201 + 2 * j for j in range(28)])
     assert sum(det_generator_weights.values()) == 57
     assert min(det_generator_weights) == 195 and max(det_generator_weights) == 255
-    print(f"PASS: 28 positive-eigenspace Hilbert recurrences through weight {max_weight}")
+    # For h=-1 the highest-weight difference applies in every positive
+    # coefficient degree; the constant representation contributes zero.
+    for w in range(max_weight - 3):
+        inverse_dimension = 0 if w == 0 else c(-1, w)
+        assert inverse_dimension == c(0, w + 4) - e8[w + 4] + int(w == 0)
+    canonical_weights = Counter([72 + 4*29 + 2*j for j in range(30)]
+                                + [72 + 4*29 + 6 + 2*j for j in range(29)])
+    assert sum(canonical_weights.values()) == 59
+    assert (min(canonical_weights), max(canonical_weights)) == (188, 250)
+    assert c(29, 116) == 1
+    print(f"PASS: {max_h} positive-eigenspace Hilbert recurrences through weight {max_weight}")
     print("PASS: 57 minimal-generator first jets; determinant weights 195 through 255")
+    print("PASS: inverse-eigenspace Hilbert defect and 59 canonical-generator weights")
+
+
+def check_positive_canonical_reciprocity():
+    # This is a conditional rational-function check of grading and signs.
+    # Module isomorphisms, class groups, depth and Q-Gorenstein claims are
+    # proved geometrically in the manuscript, not inferred from this check.
+    s, q, hr, he8 = sp.symbols("s q hr he8")
+    hc28 = q**112 * hr + sum(q**(112 + 2*j) for j in range(1, 29)) * he8
+    inverse_hr = q**72 * hc28
+    inverse_he8 = -q**242 * he8
+    inverse_hc = (inverse_hr / (1 - 1/(s*q**4))
+                  + inverse_he8 / (s*q**6 * (1 - 1/(s*q**4))
+                                                    * (1 - 1/(s*q**6))))
+    hcanonical = (s*q**76*hc28 / (1 - s*q**4)
+                  + s*q**246*he8 / ((1 - s*q**4)*(1 - s*q**6)))
+    assert sp.cancel(hcanonical + inverse_hc) == 0
+    assert 6*(-3) + 8*(-5) + 2 == -56
+    assert 6*(-3) + 8*(-5) + 2 - 2 == -58
+    assert 6*4 + 8*6 == 72
+    assert sum([4, 10, 12, 16, 18, 22, 24, 28, 30, 36, 42]) == 242
+    assert -242 + 6*29 == -72 + 4 == -68
+    assert -68 - 4 == -72
+    print("PASS: bigraded canonical reciprocity and first-deficiency shifts")
 
 
 if __name__ == "__main__":
@@ -156,4 +190,5 @@ if __name__ == "__main__":
     check_actual_e7_e8()
     check_theta_and_weights()
     check_semicharacter_hilbert()
+    check_positive_canonical_reciprocity()
     print("ALL CHECKS PASSED")

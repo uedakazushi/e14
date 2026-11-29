@@ -1,12 +1,12 @@
 # U⊕E6 偏極K3曲面の保型形式環：研究方針
 
-2026-11-29 / v1.45
+2026-11-29 / v1.46
 
 ## 1. 研究固有の目標と公表方針
 
 `P=U⊕E6(-1)`、`Q=P^⊥=2U⊕E8(-1)⊕A2(-1)`、`Γ=Õ⁺(Q)` とする。自明指標環 `R=A(Γ)`、偶数部分 `A`、奇数部分 `M`、determinant指標を含む全環 `𝒜` を区別する。目標は、この具体例を通して、保型形式環の構造と周期空間のコンパクト化の関係を、再利用できる定理と検証可能な構成で明らかにすることである。
 
-**二本の独立した公表稿へ分割した。** A「保型形式環とCohen–Macaulay欠損」の主原稿は [papers/e14.tex](papers/e14.tex)、B「modular stacksとコンパクト化」は [papers/e14-compactifications.tex](papers/e14-compactifications.tex) で、Aはv0.40、Bはv0.46である。各稿に本文、abstract、序論、残る問題、AI statement、文献を備える。長い証明を重複させず、Aの共通基礎をBの短い準備節で仮定・記法・定理番号付きで引用する。各稿を単独で組版でき、相手のauxファイルを必要としない。
+**二本の独立した公表稿へ分割した。** A「保型形式環とCohen–Macaulay欠損」の主原稿は [papers/e14.tex](papers/e14.tex)、B「modular stacksとコンパクト化」は [papers/e14-compactifications.tex](papers/e14-compactifications.tex) で、Aはv0.40、Bはv0.47である。各稿に本文、abstract、序論、残る問題、AI statement、文献を備える。長い証明を重複させず、Aの共通基礎をBの短い準備節で仮定・記法・定理番号付きで引用する。各稿を単独で組版でき、相手のauxファイルを必要としない。
 
 分割の理由は、環の次数付き欠損と最小生成、全境界でのsmall収縮と慣性が異なる中心問題を持つことである。Aの本文は周期比較、係数環、欠損、生成の認証、判別形式、有限表示を中心にし、Plücker模型・境界の導手・純八次・固定係数次数の有効な証明は査読対象の数学的補論として保持する。Bの大域幾何とE7の構造定理は定性的な係数表示から進み、E7の69最小生成にはAの232生成定理、全関係上界166にはAの偶数環の有限表示・八元正則列を追加で使う。E7の全関係を全展開する大規模計算は使わない。Aの証明はBを使わず、Aの序論でBを紹介する文献参照は証明の依存ではない。
 
@@ -41,6 +41,8 @@ Aの有限表示は零式・重複を含む41,885,662,469個の行列式添字�
 
 **全半不変加群の最小関係と全指標環の表示。** C1の三元a5,b7,Kには116本の全最小関係があり、重さは18〜56である。その関係核K1に対し、C_hの関係核は `K_h=⊕_(j=0)^(h−1) K1(−4(h−1)−2j)` と分解する。従って全hの最小関係数は116h、det57元の最小加群関係は3248本・重さ209〜301である。非負半不変式代数は三元に対する116一次式とK²の一二次式、計117最小相対関係で表示できる。全指標環の最小関係は自明指標環の最小関係、3248加群関係、1653積関係の三部分に分かれ、最高重さは510ちょうど、最小関係総数は `μ(I_R7)+4901` である。116基本式は既存69生成元でQQ展開・検算済み。1653積は係数判別式による三族の公式で指定し、69生成元による全係数展開は未実施である。証明はBの `e7pres:*` と `e7full:*`。
 
+**因子類群・CM範囲と直既約関係核。** R7の大域と頂点の因子類群は `Z[C1]`、標準類は28倍で、`ω_R7^[m]=C_(28m)(−72m)` の最小数は56m+1。従って頂点は非Q-Gorensteinである。全整数hについてC_hがMCMとなる条件はちょうど0≤h≤28であり、正のh≥29ではdepth 11。最初の欠損は `H¹¹(C29)=C(72)`（重さ−72）で、E8制限の余核C(−4)を有限双対性で移したものである。頂点の階数1 MCM加群は29種類、基本関係核K1は階数2の直既約MCM加群となる。C_+は標準成分 `(ω_C+)_(k,h)=(C_(h+28))_(k−72)`（h≥1）を持ち、type59・a=−188。正ell ideal Pは通常冪とsymbolic powerが等しく、類群は大域・頂点ともZ[P]、標準類は29倍。頂点の階数1 MCM加群はP^0,…,P^29の30種類で、こちらも非Q-Gorensteinである。証明はBの `e7plus:*`、`e7cm:*`、`e7pos:*`。これらは主束・双対性による証明であり、有限Hilbert係数だけからの推定ではない。
+
 ### 公表可能と判断する条件
 
 - 各論文の中心定理と仮定が独立して読め、既知結果との差分を一次資料の具体的な定理・版と比較できる。
@@ -62,6 +64,8 @@ Aの有限表示は零式・重複を含む41,885,662,469個の行列式添字�
 | E7の有限表示と判別式 | 全重さ制限R6→R7は全射、69最小生成・最大46。全関係は166以下の有限行列式、最小関係は54以下735個をQQ認証。非完全交叉。Phi195の鏡位数1/57、D390=a5^57 Q7=C Phi195²。 | `e7ring:modular-surjection`, `e7ring:minimal-generators`, `e7ring:low-minimal-relations`, `e7can:relations-166`, `e7can:border-determinants`, `e7d:discriminant` |
 | E7の全det環と標準加群 | 全det加群ξC7,28、全環はR7[Phi195]の正規化。det57最小生成・最大255、全指標環126最小生成。ωR7=C7,28(-72)、a=-184、type=57。全det環はGorensteinでa=11。 | `e7semi:minimal-generators`, `e7det:minimal-generators`, `e7can:canonical`, `e7can:type57`, `e7can:all-character-gorenstein` |
 | E7の全最小加群関係と全指標環の関係 | C1は116最小関係、C_hは116h。det57元は3248最小関係・209〜301。C_+は117最小相対関係。N7は自明指標関係・3248加群関係・1653積関係で全表示、最高510は鋭い。 | `e7pres:c1-relations`, `e7pres:all-module-relations`, `e7pres:positive-algebra`, `e7full:sharp510` |
+| E7の因子類群とMCM加群 | R7の大域・頂点のClはZ、標準類28、全標準反射冪の最小数56m+1で非Q-Gorenstein。C_hは0≤h≤28でのみMCM、頂点の階数1 MCMは29種類。K1は階数2の直既約MCM加群。 | `e7plus:r7-class-group`, `e7cm:window`, `e7cm:rank-one-and-indecomposable` |
+| 非負半不変式環の標準類 | C_+は13次元正規CM、type59・a=−188。標準成分C_(h+28)(−72)、Cl=Z[P]・標準類29、通常冪=symbolic power。階数1 MCMはP^0,…,P^29の30種類。全標準反射冪の最小数58m+1で頂点は非Q-Gorenstein。 | `e7plus:canonical`, `e7plus:class-group`, `e7pos:mcm-classes` |
 | E7→E8の制限像 | 余核はC(-4)のみ。像は22最小生成・121最小二項関係、最大関係重さ92。正規化の欠損は頂点だけ、導手は正次数ideal、depth 1、Projは同型。 | `e7e8:restriction`, `e7e8:image-relations`, `e7e8:conductor` |
 | 全内部と射影的な双有理グラフ | pure-bidegree invariantのloweringから全最小E8を覆うplinth sliceを構成。内部グラフはCartier flagの(2,3) filtrationの変更の粗空間であり、通常orbifold arrangement blowupの粗空間にも一致する。両方向の不定集合はBB8とC。全グラフの二因子はBB7とBB8×C。W側の全被約fiberはpでBB7、Cの他の点でBB8、C外で一点。 | `e8global:interior-graph`, `loo:interior-arrangement`, `e8global:compactified-divisors`, `e8global:global-indeterminacy` |
 | 二段階の大域的解消射と例外曲面 | pのE7重みとC1のE8重みの二段階変更W2から、全グラフへのprojective small Q-factorialization hを構成。例外集合はS7=Nor Bl_(r³,b²)P(1,2,3)で、全境界点へ被約P¹を収縮する。一般収縮曲線でK_W2·F=29、全グラフは有理特異点を持ちCMだが非Q-Gorenstein。R^i h_*O_W2=0 (i>0)。K_W2のh-amplenessからW2は全反射的標準環の相対Projで、この性質を持つsmall Q-Gorenstein模型として一意。 | `e8global:projective-resolution`, `e8global:qfactorialization`, `e7bd:section`, `cusp:graph-rational-singularities` |
@@ -124,12 +128,14 @@ Aの主定理・有限帰着・認証原理を本文に、詳細な部分環と�
 
 ### 発展課題と再開に必要な入力
 
+E7の生成・関係・判別式という当初の目標は全次数の有限表示として解決し、その構造を説明する因子類群・CM範囲・直既約関係核まで確定した。現在は表示の無差別な拡大より、先行研究との差分、C_hのh≥30での欠損全体、反射的標準環の相対Projと既存境界模型の関係を優先する。着手には `e7cm:window` の双対完全列を使い、標準反射環はC_+の28次Veroneseとして扱う。幾何的同定はまだ定理化していない。
+
 - E7の57元の最小加群関係は3248本として解決し、全指標環の最小関係の最高重さ510も確定した。全hの関係核の直和分解により、必要な基本計算はC1の116式・重さ56までに帰着する。次は、この具体的な構成と先行研究の比較、自明指標の重さ56以上の最小関係のうち応用に必要な部分、1653積の効率的な69変数表示を優先する。積の三族の係数公式と全核性は既にあり、全展開や高次syzygyの一律列挙を公表の必須条件にしない。
 - Looijengaの全粗模型の同定とquartic HKLの接表現・制限Rees模型は完成した。指定HKL閉包とBB収縮を比較した後に、weighted stable elliptic K3やKSBAとのmoduli的同定・全境界stackを検討する。
 - 疎な関係は混合一次A_1の210自由基底から1260列を復元・検算する手法を保持する。純八次32元342関係と全5356奇数積を再利用する。全重さ168の215,958,656,370単項式の列挙は行わない。詳細は研究ノート第2節を正本とする。
 - E6のdet部分の最小族とFourier–Jacobi絶対規格化は、特定の幾何・算術応用が必要とする時に優先度を上げる。現状の定数倍までの判別式定理や全指標環の構造の公表を止めない。
 
-再開は本方針→研究ノートの公表比較→A/Bの序論と該当証明。`certificates/manifest.json` と `scripts/restore_certificates.py` により現行18入力を復元し、依存はrequirements.txt、任意の高速化だけC++17を使う。既存の重さ58全関係・syzygyの再生成には約2.6GiB出力・約7.6GiB最大メモリの計測があり、目的なく全再実行しない。旧会話や旧bundleを再開の前提にしない。A v0.40（208頁）は既存のLuaLaTeX組版を保持する。2026-11-29にB v0.46を151頁としてLuaLaTeX・latexmkで再組版し、最終logの未解決参照・引用とOverfull boxがないことを確認した。Bの摘要・序論・116基本関係・関係核の直和・117相対関係・3248関係・全指標環の最高重さ510の該当頁を画像確認した。個別の数学的確認範囲は研究ノート第5節を正本とする。
+再開は本方針→研究ノートの公表比較→A/Bの序論と該当証明。`certificates/manifest.json` と `scripts/restore_certificates.py` により現行18入力を復元し、依存はrequirements.txt、任意の高速化だけC++17を使う。既存の重さ58全関係・syzygyの再生成には約2.6GiB出力・約7.6GiB最大メモリの計測があり、目的なく全再実行しない。旧会話や旧bundleを再開の前提にしない。2026-11-29にA v0.40を208頁、B v0.47を160頁としてLuaLaTeX・latexmkで再組版し、両稿の最終logに未解決参照・引用とOverfull boxがないことを確認した。Bの摘要・改訂序論・標準加群・類群・CM範囲と直既約性・文献の12頁、Aの文献1頁を画像確認した。全頁の目視や全証明の再監査とは区別する。個別の数学的確認範囲は研究ノート第5節を正本とする。
 
 ## 4. 一般原則・保存許可（研究固有の課題とは区別）
 
