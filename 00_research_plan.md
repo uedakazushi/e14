@@ -1,6 +1,6 @@
 # E6・E7偏極K3曲面：研究方針
 
-2026-11-30 / v1.53
+2026-11-30 / v1.54
 
 ## 1. 研究固有の目標と公表方針
 
@@ -20,9 +20,9 @@ E6の環・欠損、全コンパクト化、E7の加群・標準解消につい�
 
 | 稿 | 中心に置く結果 | 正本 |
 | --- | --- | --- |
-| A v0.42 | E6環の全中間局所コホモロジー・Buchsbaum性・全Veronese分類、232最小生成・全有限表示、係数判別式とBorcherds積 | [papers/e14.tex](papers/e14.tex) |
-| B v0.52 | 全semitoric模型・正規化arrangement模型の具体的同定、small収縮と境界局所環、modular stacksとHodge粗商 | [papers/e14-compactifications.tex](papers/e14-compactifications.tex) |
-| C v0.5 | E7環とE8制限、全半不変加群・MCM範囲、欠損の完全CM分類とCM濾過、滑らかな相対標準解消 | [papers/e14-e7.tex](papers/e14-e7.tex) |
+| A v0.43 | E6環の全中間局所コホモロジー・Buchsbaum性・全Veronese分類、232最小生成・全有限表示、係数判別式とBorcherds積 | [papers/e14.tex](papers/e14.tex) |
+| B v0.53 | 全semitoric模型・正規化arrangement模型の具体的同定、small収縮と境界局所環、modular stacksとHodge粗商 | [papers/e14-compactifications.tex](papers/e14-compactifications.tex) |
+| C v0.6 | E7環とE8制限、全半不変加群・MCM範囲、欠損の完全CM分類とCM濾過、滑らかな相対標準解消 | [papers/e14-e7.tex](papers/e14-e7.tex) |
 
 Bの大域的なコンパクト化と、E7の環・加群・アフィン錐の解消は中心問題と読者が異なる。E7の証明をCへまとめ、BにはHodge粗商としての境界への応用を置く。AのPlücker模型・導手・純八次・固定係数次数の有効な証明は査読対象の数学的補論として保持する。証明は一か所を正本とし、各稿に摘要・序論・必要な準備・証明・残る問題・AI statement・文献を備える。主原稿の規約は本文を持つ `papers/e14.tex` で満たす。
 
@@ -73,7 +73,7 @@ BではLooijenga2003 §5A pp.22–23と§7 p.32の閉包・restriction、Proposi
 
 Cの全重さ制限では整性と分数体への所属を分離し、標準解消では全整数の押出しを二chartの交叉で補強した。標準解消から高次消滅・双対性・負のdepthへの鎖と、B前半からCへの定性的入力を限定点検済みである。Aのsmall cone・相対Weierstrass回復・Hartogsの推論を読み、Alexeev–Engel v4の適用仮定とGHS刊行版のKoecher原理を照合した。Cの69最小生成・735関係の限定再実行と、129＋24の入力結合を確認し、166上界に必要な214加群生成族を明示した。
 
-次はAの `per:h6`・`h6:unit-form` を起点に、H6の局所周期微分と同時解消の同変性を原典・局所式から精査する。その後、偶数153の `inv:finite-fiber-generation` → `inv:direct-even-generation-certified` と、214の `inv:parameter-module-completion` の有限帰着・証明書の結合を順に追う。奇数全生成の再検証をCの先行公表準備の一律の前提にはしない。Bの全境界への延長・正規性・相対amplenessも重点監査対象とする。全稿の包括的監査・形式証明・新規性確認が完了したとはしない。既存の大規模計算は、具体的な残るリスクがある場合に必要な部分だけ再実行する。
+Aの `h6:unit-form`・`h6:hodge-sign` では標識被覆、周期の一次項、分岐曲線の半普遍変形に遡って証明を補い、Bの `coarse:bb-closed`・`loosemi:positive-mirror` では閉像の既約性と正次元の収縮成分を排除する箇所を補った。公表判断時には、Aの局所比較を全域へ貼る段階、七式商を用いる有限帰着、Bの二種類のcuspにおけるsupport spaceおよび鏡閉包の正規化、Cの相対標準Projと欠損加群の双対性を重点的に読む。対応する定理番号と有限検算の範囲は研究ノート第5節に置く。
 
 ### 優先1：三稿を読み通せる公表原稿へ整える
 

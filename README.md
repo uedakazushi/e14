@@ -1,6 +1,6 @@
 # E6・E7偏極K3曲面の保型形式環とコンパクト化
 
-2026-11-30 / v1.53。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
+2026-11-30 / v1.54。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
 
 **再開時は [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を最初に読む。** 現在は、以下の三稿を公表に向けて推敲している。各稿の著者欄・PDF著者メタデータと本シリーズの草稿引用の著者欄は空白である。人間による最終確認と公表判断は未了で、リポジトリのprivate設定を維持する。
 
@@ -10,15 +10,15 @@
 
 | 稿・現行版 | 中心となる問題 | 原稿 |
 | --- | --- | --- |
-| A / v0.42 | E6の保型形式環の次数付き欠損、最小生成と全有限表示、Borcherds判別式 | [papers/e14.tex](papers/e14.tex) |
-| B / v0.52 | Looijenga模型の具体的な全域同定、canonical modifications、境界とmodular stacks | [papers/e14-compactifications.tex](papers/e14-compactifications.tex) |
-| C / v0.5 | E7の保型形式環・半不変加群、欠損の完全CM分類、標準解消とE8への制限 | [papers/e14-e7.tex](papers/e14-e7.tex) |
+| A / v0.43 | E6の保型形式環の次数付き欠損、最小生成と全有限表示、Borcherds判別式 | [papers/e14.tex](papers/e14.tex) |
+| B / v0.53 | Looijenga模型の具体的な全域同定、canonical modifications、境界とmodular stacks | [papers/e14-compactifications.tex](papers/e14-compactifications.tex) |
+| C / v0.6 | E7の保型形式環・半不変加群、欠損の完全CM分類、標準解消とE8への制限 | [papers/e14-e7.tex](papers/e14-e7.tex) |
 
 E7の加群論とアフィン錐の解消は一つの論理的な主題をなすため、Cに証明をまとめる。BにはHodge粗商と既存の境界模型を比較する応用を置く。長い証明は複製せず、Aの有効な数学的補論も保持する。各稿は独立に組版できる。
 
 **証明の依存順序：** Aの周期・係数比較 → B前半のBB閉埋め込みと十分高いVeroneseの制限 → Cの全重さ制限・環と解消 → B後半のHodge粗商への応用。Bのsemitoric・arrangement同定と境界の主定理は、この最後の応用を使わない。Cの69最小生成にはAの偶数環153元による全生成を用い、奇数部分全体の生成定理は必要ない。全関係上界166にはAの八元正則列、元23式上の214加群生成族と有限表示も用いる。論文間の相互紹介と定理の証明依存を区別する。
 
-公表準備の限定点検では、Aのsmall cone・相対Weierstrass回復・Hartogsの適用と一次資料を照合し、固定埋め込み型の説明とKoecher原理の引用を補った。Cの69生成元と重さ54以下の735最小関係を再実行して一致を確認し、153族の内訳129＋24も保存入力と結合した。次はAのH6局所周期微分・同時解消の同変性、および153・214の有限認証への鎖を重点的に点検する。全稿の包括的監査とは区別する。
+Aの命題4.17では、標識したCartan空間上の周期同型から鏡の横断微分を取り出し、分岐平面曲線の局所座標から楕円反転との同変性を示す。Bの定理6.6では、境界を含む閉像の正規性を正次数の座標環で証明する。Cの序論では、E8制限の重さ4の余核と、半不変加群の双対性が与える欠損をそれぞれ定義した。有限認証・組版の実施範囲と、人間の最終確認の対象は[研究ノート第5節](notes/research_notes.md#現行稿の編集検証状態)にまとめた。
 
 ## 主要到達点
 
@@ -68,6 +68,6 @@ python scripts/restore_certificates.py --output-dir build/certified
 
 ## 優先する次の作業
 
-1. Cの全重さ制限と、標準解消から双対性・負のdepthへの鎖は限定点検し、整性と分数体の分離、全整数の押出しを本文で補強した。次はその入力であるAの周期比較の幾何学的仮定と、Cの有限表示・最小性を優先する。Aの有限帰着・認証、Bの全境界への延長と相対amplenessも順に点検する。
+1. 公表判断に向けて、Aの周期・係数比較と全生成の有限帰着、Bの両種cuspにおける延長と相対ampleness、Cの全重さ制限と標準解消からの双対性を、各稿の定理・証明と照合する。
 2. 序論と各定理の仮定・記号・引用を揃え、人間が確認すべき箇所を明確にする。AI statementの未確認表示を維持する。
 3. CではCM商のannihilatorと非分裂性を入力に、有限長部分を含む全annihilatorと非零拡大類、特殊境界点での局所同型型を調べる。Bでは最後のchamberの閉包正規化を入力に、途中の壁のstrict transformと明示部分族・共通模型を比較する。正規化前の閉包と特殊cuspのscheme構造も課題である。未計算の巨大な関係表の全展開を公表準備の一律の条件にしない。

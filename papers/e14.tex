@@ -1,11 +1,11 @@
-% 日本語LuaLaTeX現行稿。2026-11-30 / v0.42
+% 日本語LuaLaTeX現行稿。2026-11-30 / v0.43
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \input{styles/common}
 \title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の\texorpdfstring{\\}{ }保型形式環とCohen--Macaulay欠損}
 \author{}
 \hypersetup{pdfauthor={}}
-\date{2026年11月30日\quad v0.42（公表準備稿）}
+\date{2026年11月30日\quad v0.43（公表準備稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -17,7 +17,8 @@ $H^2_{R_+}(R)=\C(-3)$ となる。
 頂点はBuchsbaumで、$R^{(r)}$ がCohen--Macaulayでないのは $r=1,3$ に限る。
 determinant指標を含む環の二つの欠損も決定し、
 その全Veronese部分環のCohen--Macaulay性とGorenstein性を分類する。
-二つの欠損はHodge線束のコホモロジーとしてSerre双対性で結ばれる。
+全指標環の二つの欠損はHodge重さ3と9に現れ、
+射影スタック上のHodge線束のコホモロジーとしてSerre双対となる。
 
 局所コホモロジーによる有限次数への帰着と厳密な計算証明書を組み合わせ、
 $R$ の最小斉次代数生成元が232個、最大重さが51であることを示す。
@@ -38,7 +39,7 @@ Hodge線束の重さと反射の指標が次数付き環の構造に反映され
 本稿の中心問題は、その環がCohen--Macaulay性からどの程度隔たるかを決定し、
 幾何学的な係数座標を用いて生成元と関係式を与えることである。
 
-$P=U\perp E_6(-1)$ とし、$E_6,E_8,A_2$ は正定値根格子とする。
+$U$ を偶ユニモジュラー双曲平面、$E_6,E_8,A_2$ を正定値根格子とし、$P=U\perp E_6(-1)$ と置く。
 K3格子 $\Lambda=3U\perp2E_8(-1)$ 内の標準的な原始埋め込みに対して
 \[
  Q=P^\perp\cong2U\perp E_8(-1)\perp A_2(-1),\qquad

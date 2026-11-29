@@ -1,5 +1,5 @@
 % !TeX root = ../e14-e7.tex
-% 現行稿 2026-11-30 / v0.5
+% 現行稿 2026-11-30 / v0.6
 \section{\texorpdfstring{$E_7$}{E7} の全保型形式環と制限の全射性}
 \label{e7ring:section}
 
@@ -1463,7 +1463,7 @@ E6側では $c=0$ によって $h$ の次数が16から15に下がるので、
 \]
 商を取って式\eqref{e7d:specialization}を得る。
 式\eqref{e7d:ambient195}の正則性は
-\cite[第10節、重さ195の形式に関する系]{HashimotoUeda2026Rings}による。
+\cite[系~10.22]{HashimotoUeda2026Rings}による。
 同所の係数平方根表示では $d^2=\mathscr Q_6$、$\Phi_{168}=c^{27}d$ であり、
 $\Psi_{195}^{(6)}=a_5^{27}d$ である。
 係数模型と周期模型の共通稠密開では、$c=0$ への特殊化は
@@ -2622,13 +2622,21 @@ source側のHartogs延長により $C_h$ はその線束の反射的延長とな
 \[
  \operatorname{Hom}_R(C_h,\omega_R)\simeq C_{28-h}(-72).
 \]
-有限射に対する双対性\cite[Section 47.16, Lemma 47.16.1]{StacksProject}と
-$\dim R-\dim R_8=1$ から
+有限な次数付き $R$ 加群 $R_8$ に対して、$\dim R=12$ の次数付き局所双対性を使う。
+式\eqref{e7e8:image-ring}により $u^2,x_1,\ldots,x_{10}$ は $R_+$ の像に含まれるから、
+$\sqrt{R_+R_8}=(u,x_1,\ldots,x_{10})$ である。
+この十一変数による\v Cech複体で $H^j_{R_+}(R_8)$ を計算すると、
+$j=11$ だけが非零で、各変数の指数がすべて負のLaurent単項式がその基底となる。
+次数付き双対は $1/(u x_1\cdots x_{10})$ に双対な元を基底とする自由 $R_8$ 加群である。
+そのHodge重さは $4+10+12+16+18+22+24+28+30+36+42=242$ となる。従って
 \[
- \operatorname{Ext}^1_R(R_8,\omega_R)\simeq\omega_{R_8}=R_8(-242),
- \qquad \operatorname{Ext}^i_R(R_8,\omega_R)=0\quad(i\ne1).
+ \operatorname{Ext}^i_R(R_8,\omega_R)
+ \cong H^{12-i}_{R_+}(R_8)^\vee
+ \cong
+ \begin{cases}R_8(-242),&i=1,\\0,&i\ne1.\end{cases}
 \]
-ここで $242=4+10+12+16+18+22+24+28+30+36+42$ である。
+ここで $(-)^\vee$ は各重さの符号を反転する次数付きベクトル空間の双対を表す。
+有限局所射に関する双対化複体の規約は\cite[Lemma~47.16.1, Tag~0AX1]{StacksProject}に従う。
 従って $h=29$ の完全列を $\operatorname{Hom}_R(-,\omega_R)$ で双対化すると
 \[
  0\longrightarrow C_{-1}(-72)\longrightarrow R(-68)

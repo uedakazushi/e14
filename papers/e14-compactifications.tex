@@ -1,16 +1,16 @@
-% 日本語LuaLaTeX現行稿。2026-11-30 / v0.52
+% 日本語LuaLaTeX現行稿。2026-11-30 / v0.53
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \input{styles/common}
 \title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の\texorpdfstring{\\}{ }Looijengaコンパクト化とmodular stacks}
 \author{}
 \hypersetup{pdfauthor={}}
-\date{2026年11月30日\quad v0.52（公表準備稿）}
+\date{2026年11月30日\quad v0.53（公表準備稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
 $U\perp E_6(-1)$ 偏極K3曲面のBaily--Borel模型と、
-長根鏡に極を許す保型形式環の重み付き射影模型を比較する。
+ノルム $-6$、divisibility $3$ の原始ベクトルに直交する鏡に極を許す保型形式環の重み付き射影模型を比較する。
 Looijengaのsemitoric模型を正の鏡因子環の相対Projと同定し、
 それがBaily--Borel空間のcanonical modificationであることを示す。
 $E_7$ の誘導配置によるsemitoric模型も、正の模型の鏡閉包及び $E_7$ のcanonical modificationと同定する。
@@ -22,8 +22,10 @@ Luna sliceと重み付きRees座標を用い、被約境界全体の正規性、
 全ての被約cusp fiber、及び特殊な $j$ 値での横断的な非被約構造を決定する。
 周期orbifoldと保型形式環のstacky Projの差をHodge線束への慣性作用として記述し、
 $E_7,E_8$ 層のCartier性が粗空間で失われる点も明示する。
-quartic HKLの最後のchamberにおける三つの周期層の閉包の正規化を、
-本稿の正の模型とその二つの部分模型に同定し、正規化後のHodge収縮のStein因子も求める。
+四次K3曲面のHassett--Keel--Looijengaプログラムの最後のchamberでは、
+周期層 $Z^7,Z^8,Z^9$ の被約閉包を正規化し、それぞれ $E_6$ の正の模型、
+その $E_7$ 鏡閉包、$E_8$ のBaily--Borel模型と同定する。
+これらの正規化からのHodge収縮のStein因子は各格子のBaily--Borel模型である。
 さらに三壁の接表現を求め、明示部分族の局所Rees模型を比較する。
 途中の壁でのstrict transformとの同定と特殊fiberの全scheme構造は残る問題である。
 \end{abstract}
@@ -38,7 +40,7 @@ quartic HKLの最後のchamberにおける三つの周期層の閉包の正規�
 $U\perp E_6(-1)$ 偏極K3曲面では、既知のLooijenga構成を具体的な係数座標で記述し、
 semitoric模型の標準因子による特徴付けと、arrangement模型からグラフへのsmall収縮を得る。
 有限慣性は変更の重みとCartier性を左右するため、周期orbifold、Hodge stack、粗空間を区別する。
-$E_j$ は正定値根格子とし、K3格子 $\Lambda=3U\perp2E_8(-1)$ の中で
+$U$ は偶ユニモジュラー双曲平面、$E_j$ は正定値根格子とする。K3格子 $\Lambda=3U\perp2E_8(-1)$ の中で
 $P_j=U\perp E_j(-1)$ ($j=6,7,8$) を原始的に埋め込む。
 その直交補格子は
 \[
@@ -50,6 +52,7 @@ $P_j=U\perp E_j(-1)$ ($j=6,7,8$) を原始的に埋め込む。
 $Q=Q_6$、$\D=\D_6$、$\Gamma=\Gamma_6$、$R=A(\Gamma)$ と略記する。
 $H_2$ はノルム $-2$ の原始ベクトルの鏡、
 $H_6$ はノルム $-6$、divisibility $3$ の原始ベクトルの鏡の和を表す。
+ここでdivisibilityは、格子の全ての元との内積が生成する整数イデアルの正の生成元である。
 係数とHodge重さの比較は別論文 \cite{HashimotoUeda2026Rings} の定性的結果を用い、
 必要な式と仮定を第\ref{base:section}節にまとめる。
 本稿の双有理構成に、同論文の232生成元の認証や全関係式の計算は用いない。

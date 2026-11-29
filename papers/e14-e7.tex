@@ -1,33 +1,40 @@
-% 日本語LuaLaTeX現行稿。2026-11-30 / v0.5
+% 日本語LuaLaTeX現行稿。2026-11-30 / v0.6
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \input{styles/common}
-% 外部引用番号はB v0.52に固定し、相手のauxには依存しない。
+% 外部引用番号はB v0.53に固定し、相手のauxには依存しない。
 \newcommand{\ESevenBBClosedNumber}{6.6}
 \newcommand{\ESevenBBRestrictionNumber}{6.8}
 \newcommand{\ESevenEEightSliceNumber}{7.1}
 \newcommand{\ESevenBoundaryRatioNumber}{10.3}
 \title{\texorpdfstring{$U\perp E_7(-1)$}{U⊕E7(−1)} 偏極K3曲面の\texorpdfstring{\\}{ }保型形式環・半不変加群と標準解消}
 \author{}
-\date{2026年11月30日\quad v0.5（公表準備稿）}
+\date{2026年11月30日\quad v0.6（公表準備稿）}
 \hypersetup{pdfauthor={}}
 \begin{document}
 \maketitle
 \begin{abstract}
-$U\perp E_7(-1)$ 偏極K3曲面の自明指標保型形式環を、五次式・七次式の
-係数に付随する還元群不変式環として記述する。
-$E_6$ からの制限の全重さでの全射性と、$E_8$ への制限の唯一の欠損を決定する。
-非負半不変加群の全最小表示、全整数半不変重さにおける深さ、因子類群と標準加群を求める。
-標準反射環の相対Projは二つのアフィン空間で覆われる滑らかなsmall解消であり、
-頂点のfiberは二重直線となる。その双対性から全ての高い半不変重さの
-欠損加群を有限行列で指定し、最小生成数、二番目の欠損の加群構造及び全欠損の台を決定する。
-全欠損を有限長部分と二次元Cohen--Macaulay商に分け、有限長部分の文字公式を与える。
-二次元の欠損がCohen--Macaulayとなるのは重さ $30,31,32$ に限られ、
-重さ33以上では深さ0となる。
-CM商のannihilatorと境界idealの正確な消滅指数を求め、
-重さ33以上ではこの完全列が頂点で局所化しても分裂しないことを示す。
-また、既知のBorcherds積を係数判別式と比較し、determinant指標を含む全環の
-最小生成元、全加群関係と最小関係の最高重さを求める。
+$U\perp E_7(-1)$ 偏極K3曲面の自明指標保型形式環 $R_7$ を、
+五次と七次の二元形式に付随する不変式環として記述する。
+$E_6$ から $E_7$ への制限は全てのHodge重さで全射であり、
+$E_7$ から $E_8$ への制限の余核は重さ4の一次元空間である。
+$R_7$ は十二次元の正規Cohen--Macaulay整域で、最小斉次代数生成元は69個である。
+
+半不変重さ $h$ の階数一反射的加群を $C_h$ とする。
+$h\ge0$ では、$C_h$ は $R_7$ 上で $2h+1$ 個の最小生成元と
+$116h$ 本の最小関係を持つ。全ての整数 $h$ で頂点における深さを求め、
+$C_h$ が極大Cohen--Macaulayとなる範囲が $0\le h\le28$ であることを示す。
+この範囲の十分性はVan den Berghの判定からも従う。
+
+標準加群の反射的冪が定める相対Projは、二つのアフィン空間で覆われる
+滑らかなsmall解消であり、頂点のスキーム論的ファイバーは二重直線である。
+この解消上の双対性を用いて、$h\ge29$ の欠損加群
+$E_h=\operatorname{Ext}^1_{R_7}(C_h,\omega_{R_7})$ を記述する。
+$E_{29}$ は一次元のベクトル空間であり、$h\ge30$ では頂点の有限長部分を除いた商が
+二次元Cohen--Macaulayとなる。その商の零化イデアルを求め、
+$h\ge33$ では対応する完全列が頂点でも分裂しないことを示す。
+また、係数判別式と既知のBorcherds積を比較し、determinant指標を含む環の
+最小生成元数126と、最小関係の最高Hodge重さ510を決定する。
 \end{abstract}
 
 \tableofcontents
