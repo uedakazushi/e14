@@ -1,8 +1,8 @@
 # 二つの公表稿と組版
 
-2026-11-29 / v1.11
+2026-11-29 / v1.12
 
-主原稿Aは [e14.tex](e14.tex)、独立稿Bは [e14-compactifications.tex](e14-compactifications.tex)。いずれも日本語LuaLaTeXの公表準備稿で、Aはv0.40、Bはv0.44。著者は Kenji Hashimoto、Kazushi Ueda。二稿とも本文・abstract・序論・残る問題・AI statement・文献を備える。
+主原稿Aは [e14.tex](e14.tex)、独立稿Bは [e14-compactifications.tex](e14-compactifications.tex)。いずれも日本語LuaLaTeXの公表準備稿で、Aはv0.40、Bはv0.45。著者は Kenji Hashimoto、Kazushi Ueda。二稿とも本文・abstract・序論・残る問題・AI statement・文献を備える。
 
 ## 各稿の役割
 
@@ -50,11 +50,11 @@ Bの大域的幾何とE7の全射性・環構造の同定は、Aの定性的入�
 | 全semitoric模型・収縮標的・負の鏡因子環 | [looijenga_comparison](sections/looijenga_comparison.tex) |
 | Quartic HKLの完全接表現・有限群・明示部分族のRees模型 | [hkl_transverse_models](sections/hkl_transverse_models.tex) |
 
-E7節では、69生成元の全関係を重さ166以下の有限border行列式で指定する。厳密QQ計算による735最小関係は重さ54以下の結果であり、全次数の疎な最小関係表は未構成である。この関係数からR7は完全交叉でない。`C^(7)_h=(ker D7)_(ell=h)` と置くと全det加群は `ξ C^(7)_28`、`ξ²=a5 Q7`、`deg ξ=(83,−28)` であり、全指標環は `R7[Phi195]` の正規化である。det加群はΦ195一元では生成されず、最小生成数は少なくとも30。標準加群は `ω_R7=C^(7)_28(−72)`、`a(R7)=−184`、typeは少なくとも30なのでR7はGorensteinでない。一方、全指標環N7はGorensteinで `ω_N7=N7(11)`、`a(N7)=11` となる。
+E7節では、69生成元の全関係を重さ166以下の有限border行列式で指定する。厳密QQ計算による735最小関係は重さ54以下の結果であり、全次数の疎な最小関係表は未構成である。この関係数からR7は完全交叉でない。`C^(7)_h=(ker D7)_(ell=h)` と置くと全det加群は `ξ C^(7)_28`、`ξ²=a5 Q7`、`deg ξ=(83,−28)` であり、全指標環は `R7[Phi195]` の正規化である。det加群はΦ195一元では生成されず、29個の `ξa5^(28−j)b7^j` と28個の `ξK a5^(27−j)b7^j`（K=7a4b7−5a5b6）の計57個が全最小生成系である。全指標環は126最小生成・最大重さ255。標準加群は `ω_R7=C^(7)_28(−72)`、`a(R7)=−184`、typeは57なのでR7はGorensteinでない。一方、全指標環N7はGorensteinで `ω_N7=N7(11)`、`a(N7)=11` となる。
 
-同じ節の `e7e8:*` では、E8制限の余核を正確に `C(−4)` と決定する。制限像 `S8=C[u²,u³,xi,u xi]` は22個で最小生成され、全関係の最小生成系は121個の二項式、最大重さは92である。正規化は既知の11変数多項式環 `R8=S8[u]`、導手は `(u²,x1,…,x10)R8=S8,+`。S8の頂点の深さは1で、`H¹_(S8,+)(S8)=C(−4)`、ProjはR8と同型である。E7の全次数の有限表示、有限範囲の最小関係計算、E8制限像の全最小表示を区別する。
+同じ節の `e7e8:*` では、E8制限の余核を正確に `C(−4)` と決定する。制限像 `S8=C[u²,u³,xi,u xi]` は22個で最小生成され、全関係の最小生成系は121個の二項式、最大重さは92である。正規化は既知の11変数多項式環 `R8=S8[u]`、導手は `(u²,x1,…,x10)R8=S8,+`。S8の頂点の深さは1で、`H¹_(S8,+)(S8)=C(−4)`、ProjはR8と同型である。全h≥1の制限完全列 `e7semi:exact` と二次零の評価商から、C_hの2h+1最小生成を証明する。`e8disc:*` は普遍係数のQ8からb7²を除いた既約因子、特殊化定数−729、Phi252への準引き戻し、既知のE8全指標環を扱う。E7の全次数の有限表示、有限範囲の最小関係計算、E8制限像の全最小表示を区別する。
 
-`loo:interior-arrangement` は内部の通常orbifold blowupと粗グラフを同定する。`phase:*` はcanonical modificationsと実際のCox wall、`loosemi:positive-proj` はLooijengaの全semitoric模型の同定、`looglobal:arrangement-is-w2` は全arrangement模型=W2と両射の整合を証明し、hを標準graph射として同定する。`hkl:*` は完全接表現と明示部分族の局所模型を与え、大域HKL閉包とは区別する。全被約境界の正規性と有理特異点の証明は `cusp:*` に保持する。2026-11-29に現行A v0.40（208頁）とB v0.44（138頁）をLuaLaTeX・latexmkで組版した。最終logに未解決参照・引用とOverfull boxはなく、Bの摘要と新規関係表・det/canonical・E8表示の頁を画像で確認した。実際の計算・組版・視認の確認範囲は研究ノート第5節に記す。
+`loo:interior-arrangement` は内部の通常orbifold blowupと粗グラフを同定する。`phase:*` はcanonical modificationsと実際のCox wall、`loosemi:positive-proj` はLooijengaの全semitoric模型の同定、`looglobal:arrangement-is-w2` は全arrangement模型=W2と両射の整合を証明し、hを標準graph射として同定する。`hkl:*` は完全接表現と明示部分族の局所模型を与え、大域HKL閉包とは区別する。全被約境界の正規性と有理特異点の証明は `cusp:*` に保持する。2026-11-29に現行A v0.40（208頁）とB v0.45（144頁）をLuaLaTeX・latexmkで組版した。最終logに未解決参照・引用とOverfull boxはなく、Bの摘要・全h生成定理・57生成元・type・E8判別式towerの該当頁を画像で確認した。実際の計算・組版・視認の確認範囲は研究ノート第5節に記す。
 
 ## 編集・引用の規約
 

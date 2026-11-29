@@ -1,10 +1,10 @@
-% 日本語LuaLaTeX現行稿。2026-11-29 / v0.44
+% 日本語LuaLaTeX現行稿。2026-11-29 / v0.45
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \input{styles/common}
 \title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の\texorpdfstring{\\}{ }modular stacksとコンパクト化}
 \author{Kenji Hashimoto \and Kazushi Ueda}
-\date{2026年11月29日\quad v0.44（公表準備稿）}
+\date{2026年11月29日\quad v0.45（公表準備稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -17,9 +17,12 @@ Hodge stackのCartier flag、粗空間の非Cartier性を区別する。
 さらに $E_6$ から $E_7$ への保型形式の制限は全重さで全射であり、
 後者の環がCohen--Macaulayで、最小69生成元と重さ166以下の有限関係表示を持つことを示す。
 既知の重さ195のBorcherds積を準引き戻し及び係数判別式と比較し、
-determinant指標の全加群を係数半不変式で記述する。
-自明指標環は非Gorensteinで、determinant指標を加えた全環はGorensteinである。
+determinant指標の全加群の57最小生成元を明示する。
+自明指標環のCohen--Macaulay typeは57であり、
+determinant指標を加えた全環は126最小生成元を持つGorenstein環である。
 $E_8$ への制限の余核は重さ4の一次元だけであり、その像の22生成元・121最小関係を決定する。
+正の半不変重さに対する制限完全列から全最小生成系を求め、
+判別形式の準引き戻しを既知の重さ252のBorcherds積と比較する。
 Looijengaの重み付き射影模型との双有理対応では、両方向の不定集合と正規化グラフを記述し、
 内部のグラフを既知のarrangement blowupの粗空間と同定する。
 点と曲線に沿う二段階の重み付き変更は、全グラフのprojective small $\Q$-factorializationを与える。
@@ -128,8 +131,8 @@ $E_8$ への制限の余核は定理\ref{e7e8:restriction}で重さ4の一次元
 $E_7$ の69変数の全関係は重さ166以下の有限行列式で指定した。
 最小関係は重さ54まで735個を有理数上で計算したが、
 それを越える最小関係の個数・最大重さは未決定である。
-determinant加群は係数表示により全体を決定し、
-最小生成元数30以上を得たが、その正確な最小生成表は残る。
+determinant加群の57最小生成元と全指標環の126最小生成元は決定した。
+残るのは、これらの間の疎な最小加群関係と、全指標環の最小関係表である。
 Borcherds積と係数判別式を結ぶ絶対的なFourier規格化も別の課題である。
 
 

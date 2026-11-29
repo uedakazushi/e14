@@ -1,12 +1,12 @@
 # U⊕E6 偏極K3曲面の保型形式環：研究方針
 
-2026-11-29 / v1.43
+2026-11-29 / v1.44
 
 ## 1. 研究固有の目標と公表方針
 
 `P=U⊕E6(-1)`、`Q=P^⊥=2U⊕E8(-1)⊕A2(-1)`、`Γ=Õ⁺(Q)` とする。自明指標環 `R=A(Γ)`、偶数部分 `A`、奇数部分 `M`、determinant指標を含む全環 `𝒜` を区別する。目標は、この具体例を通して、保型形式環の構造と周期空間のコンパクト化の関係を、再利用できる定理と検証可能な構成で明らかにすることである。
 
-**二本の独立した公表稿へ分割した。** A「保型形式環とCohen–Macaulay欠損」の主原稿は [papers/e14.tex](papers/e14.tex)、B「modular stacksとコンパクト化」は [papers/e14-compactifications.tex](papers/e14-compactifications.tex) で、Aはv0.40、Bはv0.44である。各稿に本文、abstract、序論、残る問題、AI statement、文献を備える。長い証明を重複させず、Aの共通基礎をBの短い準備節で仮定・記法・定理番号付きで引用する。各稿を単独で組版でき、相手のauxファイルを必要としない。
+**二本の独立した公表稿へ分割した。** A「保型形式環とCohen–Macaulay欠損」の主原稿は [papers/e14.tex](papers/e14.tex)、B「modular stacksとコンパクト化」は [papers/e14-compactifications.tex](papers/e14-compactifications.tex) で、Aはv0.40、Bはv0.45である。各稿に本文、abstract、序論、残る問題、AI statement、文献を備える。長い証明を重複させず、Aの共通基礎をBの短い準備節で仮定・記法・定理番号付きで引用する。各稿を単独で組版でき、相手のauxファイルを必要としない。
 
 分割の理由は、環の次数付き欠損と最小生成、全境界でのsmall収縮と慣性が異なる中心問題を持つことである。Aの本文は周期比較、係数環、欠損、生成の認証、判別形式、有限表示を中心にし、Plücker模型・境界の導手・純八次・固定係数次数の有効な証明は査読対象の数学的補論として保持する。Bの大域幾何とE7の構造定理は定性的な係数表示から進み、E7の69最小生成にはAの232生成定理、全関係上界166にはAの偶数環の有限表示・八元正則列を追加で使う。E7の全関係を全展開する大規模計算は使わない。Aの証明はBを使わず、Aの序論でBを紹介する文献参照は証明の依存ではない。
 
@@ -22,11 +22,13 @@
 
 既存232生成元のうち偶数129元が制限後の全生成系を与え、厳密QQ計算により69個の最小生成元（最大重さ46）へ簡約した。全二重次数の文字次元、分解可能部分の階数、60個の省略恒等式を照合した。最初の関係は重さ28で二次元である。重さ54以下の全評価核をQQ上で求め、下位関係の積を除いて735個の最小関係を認証した。全2452核基底恒等式を独立な積順で再展開し、別実行の全JSON一致も確認した。関係idealの高さ57より、完全交叉ではない。全関係は重さ166以下で生成され、有限なborder行列式で全核を指定する。これは理論による全表示であり、重さ56以上の最小関係表の展開・最小化は未実施。
 
-既知のWangのBorcherds積Φ195は `Theta_(E8⊕E7)/Delta` を入力とし、二つの根鏡で位数1と57を持つ。Φ168から27次の消失を除いて準引き戻すと得られる。係数側では `D390=a5^57 disc15(4f^3+27g^2)/Res_(5,7)(f,g)^3`、`Q6|c=0=16 a5^3 Q7` を証明し、`D390=C Phi195^2` と同定した。Φ195の存在は既知である。全det指標加群は `M7det=ξ C7,28`、`ξ²=a5 Q7`、`deg ξ=(83,-28)` と同定し、全環は `R7[Φ195]` の正規化となる。重さ197の `Φ195 b7/a5` はこの未正規化環に属さず、det加群は非一元生成である。最小生成元数は30以上、全環の最小代数生成数は99以上で、正確な最小表は未決定。
+既知のWangのBorcherds積Φ195は `Theta_(E8⊕E7)/Delta` を入力とし、二つの根鏡で位数1と57を持つ。Φ168から27次の消失を除いて準引き戻すと得られる。係数側では `D390=a5^57 disc15(4f^3+27g^2)/Res_(5,7)(f,g)^3`、`Q6|c=0=16 a5^3 Q7` を証明し、`D390=C Phi195^2` と同定した。Φ195の存在は既知である。全det指標加群は `M7det=ξ C7,28`、`ξ²=a5 Q7`、`deg ξ=(83,-28)` と同定し、全環は `R7[Φ195]` の正規化となる。重さ197の `Φ195 b7/a5` はこの未正規化環に属さず、det加群は非一元生成である。det加群の最小生成元は、`K=7a4b7−5a5b6` として `ξa5^(28−j)b7^j`（0≤j≤28）と `ξK a5^(27−j)b7^j`（0≤j≤27）の57個と決定した。最大重さは255、全指標環の最小代数生成数は126である。
 
-標準加群は `ωR7=C7,28(-72)`、`a(R7)=-184`、typeは30以上なのでR7は非Gorensteinである。一方、det指標を含む全環N7はCMかつGorensteinで、`ωN7=N7(11)`。標準加群は大きなGL2主束開部分で計算し、全環の双対性は積のdet成分への完全pairingによる。これをE6偶数環の八元正則列と組み合わせ、制限核の生成上界136から関係上界166を得る。
+標準加群は `ωR7=C7,28(-72)`、`a(R7)=-184`、typeは57なのでR7は非Gorensteinである。一方、det指標を含む全環N7はCMかつGorensteinで、`ωN7=N7(11)`。標準加群は大きなGL2主束開部分で計算し、全環の双対性は積のdet成分への完全pairingによる。これをE6偶数環の八元正則列と組み合わせ、制限核の生成上界136から関係上界166を得る。
 
-E7→E8の制限の余核は正確に `C(-4)` である。既知の多項式環 `R8=C[u,x1,...,x10]`、`deg u=4` に対し、像 `S8=C[u²,u³,xi,u xi]` は22最小生成元・121最小二項関係（最大重さ92）を持つ。正規化はR8、導手はS8の正次数idealで、Projは同型だが錐の頂点でdepth 1となる。これらの具体的制限・最小表示・標準加群・係数比較の新規性は未確認。
+E7→E8の制限の余核は正確に `C(-4)` である。既知の多項式環 `R8=C[u,x1,...,x10]`、`deg u=4` に対し、像 `S8=C[u²,u³,xi,u xi]` は22最小生成元・121最小二項関係（最大重さ92）を持つ。正規化はR8、導手はS8の正次数idealで、Projは同型だが錐の頂点でdepth 1となる。全h≥1で `0→C7,h−1(−4)→C7,h→R8(−6h)→0` を得る。R8のR7加群生成元1,uのliftを帰納すると、全h≥0のC7,hの最小生成数は2h+1となる。最小性は `(a4,b6)^2=0` とする評価商で証明し、有限次数の外挿は使わない。
+
+E8係数の商判別式 `Q8=disc14(4f³+27g²)/Res_(4,7)(f,g)³` はb7²を因子に持ち、`P8=Q8/b7²` は既約である。`Q7|a5=0=−729 b7 Q8`、`D504=b7^60 P8`、既知の `Phi252=Borch(E4²/Delta)` への57次準引き戻しを比較した。57生成元は、係数法線 `t²=a5/b7` でPhi252の29本とuPhi252の28本へ写る。Phi252・E8全指標環の一元添加自体は既知であり、これらの具体的制限・最小表示・標準加群・係数比較の新規性は未確認。
 
 ### 二つの論文の中心定理
 
@@ -56,7 +58,7 @@ Aの有限表示は零式・重複を含む41,885,662,469個の行列式添字�
 | 有理型環とweighted blowup | H6に極を許す環はLooijengaの既知の13変数多項式環T。t1 chartの一点pのstacky weighted blowup（重み2,6,8,10,12,14,16,18,20,22,26,30）の開部分を、Rのstacky Projのn≠0部分と同定。正則環への線形系にはP(1,3)型の基底曲線がある。 | `loo:polynomial-ring`, `loo:weighted-blowup`, `loo:base-curve` |
 | 粗空間とBBコンパクト化 | 内部M8⊂M7⊂M6はLO2019の既知結果で、現行稿ではBB境界までの閉埋め込みを別に証明。還元群のincidence商の正規性とYu–Zhengの有限延長を使用。三者は有理・有理特異点を持ち、被約境界は共通のP¹。内部はQ-factorialだがμ4周期点ではCartier指数2、codim2 idealは13最小生成元。 | `coarse:bb-closed`, `coarse:cusps`, `var:rational-singularities`, `var:mu4-counterexample` |
 | E7の有限表示と判別式 | 全重さ制限R6→R7は全射、69最小生成・最大46。全関係は166以下の有限行列式、最小関係は54以下735個をQQ認証。非完全交叉。Phi195の鏡位数1/57、D390=a5^57 Q7=C Phi195²。 | `e7ring:modular-surjection`, `e7ring:minimal-generators`, `e7ring:low-minimal-relations`, `e7can:relations-166`, `e7can:border-determinants`, `e7d:discriminant` |
-| E7の全det環と標準加群 | 全det加群ξC7,28、全環はR7[Phi195]の正規化。det最小重さ195、一元生成でなく30生成以上。ωR7=C7,28(-72)、a=-184、type≥30。全det環はGorensteinでa=11。 | `e7det:full-module`, `e7det:noncyclic`, `e7can:canonical`, `e7can:all-character-gorenstein` |
+| E7の全det環と標準加群 | 全det加群ξC7,28、全環はR7[Phi195]の正規化。det57最小生成・最大255、全指標環126最小生成。ωR7=C7,28(-72)、a=-184、type=57。全det環はGorensteinでa=11。 | `e7semi:minimal-generators`, `e7det:minimal-generators`, `e7can:canonical`, `e7can:type57`, `e7can:all-character-gorenstein` |
 | E7→E8の制限像 | 余核はC(-4)のみ。像は22最小生成・121最小二項関係、最大関係重さ92。正規化の欠損は頂点だけ、導手は正次数ideal、depth 1、Projは同型。 | `e7e8:restriction`, `e7e8:image-relations`, `e7e8:conductor` |
 | 全内部と射影的な双有理グラフ | pure-bidegree invariantのloweringから全最小E8を覆うplinth sliceを構成。内部グラフはCartier flagの(2,3) filtrationの変更の粗空間であり、通常orbifold arrangement blowupの粗空間にも一致する。両方向の不定集合はBB8とC。全グラフの二因子はBB7とBB8×C。W側の全被約fiberはpでBB7、Cの他の点でBB8、C外で一点。 | `e8global:interior-graph`, `loo:interior-arrangement`, `e8global:compactified-divisors`, `e8global:global-indeterminacy` |
 | 二段階の大域的解消射と例外曲面 | pのE7重みとC1のE8重みの二段階変更W2から、全グラフへのprojective small Q-factorialization hを構成。例外集合はS7=Nor Bl_(r³,b²)P(1,2,3)で、全境界点へ被約P¹を収縮する。一般収縮曲線でK_W2·F=29、全グラフは有理特異点を持ちCMだが非Q-Gorenstein。R^i h_*O_W2=0 (i>0)。K_W2のh-amplenessからW2は全反射的標準環の相対Projで、この性質を持つsmall Q-Gorenstein模型として一意。 | `e8global:projective-resolution`, `e8global:qfactorialization`, `e7bd:section`, `cusp:graph-rational-singularities` |
@@ -73,7 +75,7 @@ Aの有限表示は零式・重複を含む41,885,662,469個の行列式添字�
 | 環の構造 | AはCM。R・Mの中間局所コホモロジーはH²=C(−3)だけで、標準加群は深さ12。RはBuchsbaum不変量66。𝒜はH²=C(−3), H¹²=C(−9)、不変量67。全VeroneseのCM・Gorenstein性を決定する。 | `can:modules`, `odd:full-local-cohomology`, `odd:veronese-cm`, `can:det-cover-buchsbaum` |
 | 奇偶被覆と境界 | `J=(q5²A:V14)=q5M` からRを回復する。A[q5]と導手はCM、その正規化Rは非CM。局所模型・有限基礎環・正規化の停止保証を保持する。 | `can:odd-colon-reconstruction`, `can:cm-order-noncm-normalization`, `inv:fixed-colon-effective-steps` |
 | 具体的な小さい表示 | 全5356奇数積、Jの103生成式、AのP23最小214元、純八次全環32元342最小関係、偶数環の混合一次部分A_1の210自由基底を構成。A_2の735自由基底の存在・シフトは理論による。A_3は非CM。 | `odd:all-products-certified`, `inv:parameter-module-completion`, `inv:pure-octic-full-ring`, `inv:mixed-one-free-certified` |
-| determinant部分 | 全指標環にも生成重さ304・全関係608以下の冗長な有限表示がある。det部分の最小族は未決定。 | `bor:short-cover-tor`, `bor:source-full-cover` |
+| E6のdeterminant部分 | 全指標環にも生成重さ304・全関係608以下の冗長な有限表示がある。det部分の最小族は未決定。 | `bor:short-cover-tor`, `bor:source-full-cover` |
 
 全次数の最小関係表・全syzygyを計算したという主張はしない。混合係数を含む全Rの重さ別の明示計算は58以下であり、全核を指定する行列式表示は別の数学的論証による。純八次全環には全最小表示がある。局所コホモロジーの論証、有限体小行列式によるQQ独立性、源の整数恒等式、保存入力のhash検査をそれぞれ区別する。
 
@@ -119,12 +121,12 @@ Aの主定理・有限帰着・認証原理を本文に、詳細な部分環と�
 
 ### 発展課題と再開に必要な入力
 
-- E7の次の限定課題はdet加群の正確な最小生成表とtype、重さ56以上の最小関係の必要な範囲、Fourier規格化である。まず既存69多項式と `compute_e7_relations.py --estimate-only --max-weight 56` で規模を把握し、標準加群の二重次数を用いる。全関係の理論的停止は166、E8の全余核・22/121表示は解決済みで、これを再び未解決課題に戻さない。全次数の最小表の一律展開は公表の必須条件にしない。
+- E7のdet加群57最小生成・type57・全指標環126生成、全hの2h+1生成定理は解決済みである。次は57式を用いた最小加群関係と全指標環の疎な関係、重さ56以上の自明指標関係の必要な範囲、先行性の比較を調べる。まず `e7semi:exact` と二次零の特殊fiberを使い、未知の関係をE8側の二生成加群の関係へ落とす。全関係の理論的停止166とE8の全余核・22/121表示も保持し、全次数の最小表の一律展開は公表の必須条件にしない。
 - Looijengaの全粗模型の同定とquartic HKLの接表現・制限Rees模型は完成した。指定HKL閉包とBB収縮を比較した後に、weighted stable elliptic K3やKSBAとのmoduli的同定・全境界stackを検討する。
 - 疎な関係は混合一次A_1の210自由基底から1260列を復元・検算する手法を保持する。純八次32元342関係と全5356奇数積を再利用する。全重さ168の215,958,656,370単項式の列挙は行わない。詳細は研究ノート第2節を正本とする。
-- det部分の最小族とFourier–Jacobi絶対規格化は、特定の幾何・算術応用が必要とする時に優先度を上げる。現状の定数倍までの判別式定理や全指標環の構造の公表を止めない。
+- E6のdet部分の最小族とFourier–Jacobi絶対規格化は、特定の幾何・算術応用が必要とする時に優先度を上げる。現状の定数倍までの判別式定理や全指標環の構造の公表を止めない。
 
-再開は本方針→研究ノートの公表比較→A/Bの序論と該当証明。`certificates/manifest.json` と `scripts/restore_certificates.py` により現行18入力を復元し、依存はrequirements.txt、任意の高速化だけC++17を使う。既存の重さ58全関係・syzygyの再生成には約2.6GiB出力・約7.6GiB最大メモリの計測があり、目的なく全再実行しない。旧会話や旧bundleを再開の前提にしない。2026-11-29にA v0.40（208頁）とB v0.44（138頁）をLuaLaTeX・latexmkで組版した。最終logに未解決参照・引用とOverfull boxはなく、Bの摘要と追加した関係表・det加群・標準加群・E8表示の頁を画像で確認した。個別の数学的確認範囲は研究ノート第5節を正本とする。
+再開は本方針→研究ノートの公表比較→A/Bの序論と該当証明。`certificates/manifest.json` と `scripts/restore_certificates.py` により現行18入力を復元し、依存はrequirements.txt、任意の高速化だけC++17を使う。既存の重さ58全関係・syzygyの再生成には約2.6GiB出力・約7.6GiB最大メモリの計測があり、目的なく全再実行しない。旧会話や旧bundleを再開の前提にしない。2026-11-29にA v0.40（208頁）とB v0.45（144頁）をLuaLaTeX・latexmkで組版した。最終logに未解決参照・引用とOverfull boxはなく、Bの摘要・全h生成定理・57生成元・type・E8判別式towerの該当頁を画像で確認した。個別の数学的確認範囲は研究ノート第5節を正本とする。
 
 ## 4. 一般原則・保存許可（研究固有の課題とは区別）
 

@@ -1,6 +1,6 @@
 # 計算・証明書の再現案内
 
-2026-11-29 / v1.10
+2026-11-29 / v1.11
 
 本稿の計算は、保存入力の整合性、有限範囲の整数・有理数計算、数学的な停止上界の三層からなる。以下のコマンドはすべて **リポジトリ直下** で実行する。`scripts/` へ移動する必要はない。
 
@@ -40,15 +40,18 @@ python scripts/verify_e7_discriminant.py
 python scripts/compute_e7_relations.py --max-weight 54 --output build/e7/relations-w54.json.gz
 python scripts/verify_e7_determinant.py
 python scripts/verify_e7_e8_restriction.py
+python scripts/verify_e8_discriminant_tower.py
 ```
 
 第一のコマンドは上の `minimal-generators.json` を入力とするPython標準ライブラリのQQ計算である。既存gzip入力のhashと69元の係数を照合し、各二重次数で全源単項式の評価核を計算した後、下位核の生成元倍の厳密な線形包を除く。重さ54までに735最小関係、2452個の全核基底恒等式を得る。恒等式は積の順序を反転した別展開で全て確認する。2026-11-29には独立に再実行した全JSONが一致した。計測例は約68秒・最大209MiB、圧縮出力約0.37MBであり、出力は再生成してGitでは追跡しない。`--estimate-only --max-weight 56` で次の範囲の単項式数を見積もれる。
 
 全関係が166以下で生成されることはBの `e7can:relations-166`、有限border行列式による全核性は `e7can:border-determinants` の数学的証明による。54までの計算から全関係を生成すると主張しない。166までの一律列挙は既定の再現手順に含めない。
 
-`verify_e7_determinant.py` はSymPyを用い、分母を除く半不変式H、追加生成元h、各重さと導分不変性、determinant Hilbert係数を厳密に検算する。29個のtop monomialと追加hを検査し、生成数下界30に使う有限算術を確認する。出力に記したa値とGorenstein性は原稿の標準加群・双対性の証明に依存し、checkerがその一般論を証明するわけではない。
+`verify_e7_determinant.py` はSymPyを用い、分母消去用Hに加え、正ell形式 `K=7a4b7−5a5b6` と全57個の最小候補式を検算する。導分不変性・係数/ell/det/canonicalの重さ、K²恒等式、二次零の評価商における57×57対角小行列式7^28、独立なdet Hilbert係数195〜225を確認する。出力は57式の係数と重さを含む。全生成57・type57・全指標環126生成という結論には、本文の全h制限完全列・最小性・標準加群・既存69生成定理を用いる。checkerの有限算術をそれらの形式証明とは扱わない。
 
 `verify_e7_e8_restriction.py` はSymPyを用い、11個の多項式slice座標と導分・次数を確認する。重さ100までの全234二重次数で制限余核の文字計算を照合し、22生成元の非分解性と121関係の二点fiber・互いに素な二単項式を列挙する。E8の全重さ余核C(-4)、121関係の全核性、導手・局所コホモロジーはBの証明による。両checkerは2026-11-29にPASSした。
+
+`verify_e8_discriminant_tower.py` はSymPyを用い、Sylvester determinantの次数低下の符号、実際の次数(5,7)→(4,7)の特殊化定数−729（b7=1,2,−3）、b7²因子の正確な位数を検算する。E8根数、theta contraction、入力E4²/Deltaの初項、全57元の準引き戻し重さも確認する。h=1,…,28の半不変Hilbert再帰を係数重さ196まで独立な単項式計数と照合する。一般の既約性・準引き戻し・全重さ完全列はBの証明を参照する。2026-11-29に両checkerを独立再実行してPASSした。
 
 ## modular stack・粗空間・双有理模型の局所計算
 
