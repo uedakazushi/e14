@@ -1,10 +1,10 @@
-% 日本語LuaLaTeX現行稿。2026-11-29 / v0.40
+% 日本語LuaLaTeX現行稿。2026-11-29 / v0.41
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \input{styles/common}
 \title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の\texorpdfstring{\\}{ }modular stacksとコンパクト化}
 \author{Kenji Hashimoto \and Kazushi Ueda}
-\date{2026年11月29日\quad v0.40（公表準備稿）}
+\date{2026年11月29日\quad v0.41（公表準備稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -14,14 +14,17 @@ $U\perp E_6(-1)$ 偏極K3曲面に付随する周期orbifold、保型形式環�
 $E_7,E_8$ の周期部分空間について、orbifoldの正規化と余次元二の $S_3$ 慣性、
 Hodge stackのCartier flag、粗空間の非Cartier性を区別する。
 内部の既知の粗包含をBaily--Borel閉包まで延長し、その像の正規性を示す。
-Looijengaの重み付き射影模型との双有理対応では、両方向の不定集合と正規化グラフを記述する。
+Looijengaの重み付き射影模型との双有理対応では、両方向の不定集合と正規化グラフを記述し、
+内部のグラフを既知のarrangement blowupの粗空間と同定する。
 点と曲線に沿う二段階の重み付き変更は、全グラフのprojective small $\Q$-factorializationを与える。
 その例外曲面と全ての被約収縮fiberを決定し、標準因子の相対正値から、
 この模型をグラフの反射的標準環の相対Projとして特徴付ける。
 Luna sliceはBaily--Borel境界での非 $\Q$-Gorenstein性、
 特殊な $j$ 値での有限慣性及び横断scheme fiberの厚みを与える。
-全cusp fiberの被約台の正規化も決定し、各正規化射が一点の外で同型であることを示す。
-被約境界全体は余次元二の曲線の外で正規であり、残る正規性はその曲線上の $S_2$ 条件に帰着する。
+実際のweighted Rees座標とtameな商の形式函数を用いて、被約境界全体の正規性を示す。
+従って全ての被約cusp fiberは正規な重み付き射影曲面であり、特殊な $j$ 値も含めて決定できる。
+同じ余法束の消滅からsmall射の構造層の高次像も零となり、
+正規化グラフ全域の有理特異点とCohen--Macaulay性が従う。
 正規化・被約化を行わない全scheme fiberは別の問題として扱う。
 \end{abstract}
 
@@ -80,8 +83,8 @@ modular interiorの全ての特殊 $E_8$ 点を含む正規化グラフ、
 両方向の不定集合、コンパクト化された二つの因子は決定し、
 二段階weighted modificationによる全グラフのsmall $\Q$-factorializationを構成した。
 また $W_{14}$ 側の全被約fiber、第一例外因子内の例外曲面と全被約収縮fiber、
-$\overline M_6$ 側の全cusp fiberの被約台の正規化を決定した。
-残るのは、各境界fiberの一点での $S_2$ 条件とambientなscheme構造、
+$\overline M_6$ 側の被約境界と全ての被約cusp fiberの正規性を証明した。
+残るのはambientなscheme構造と、
 必要なrootと慣性を保持するstackの共通模型である。
 $\Delta_7\to\overline M_7$ と $h$ の特殊fiberの一般点では長さ4・2を得たが、
 重さ1の座標が消える閉点での追加構造と、$\pi$ のscheme fiberは未決定である。
@@ -94,6 +97,8 @@ $\Delta_7\to\overline M_7$ と $h$ の特殊fiberの一般点では長さ4・2�
 
 
 \paragraph{既知のquartic HKL模型との射の比較。}
+内部のグラフは命題\ref{loo:interior-arrangement}でLooijengaのarrangement blowupと同定した。
+境界を含むsemitoric模型との同定は、内部の比較だけからは従わない。
 Laza--O'Grady及びAscher--DeVleming--Liuの模型に現れる三つの格子と壁は、本稿のものと一致する。
 横断sliceの有限群、weighted Rees algebra、閉包と正規化の順序を揃え、
 本稿の射を既知のambient模型から内在的に回復できるかを調べることが課題である。

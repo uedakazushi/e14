@@ -3,8 +3,10 @@
 
 This checks polynomial identities, slice weights, primitive toric facets,
 and the invariant monomials giving the generic special-fiber Artin rings.
-It also checks the coefficient and Rees identities for normality away from p.
-It does not prove Luna's theorem, finiteness, or the global chart identifications.
+It also checks the coefficient and Rees identities, special stabilizers,
+quotient weights and exact zero-section parametrizations used for normality.
+It does not prove Luna's theorem, formal functions, tame descent,
+finiteness, or the global chart identifications.
 """
 
 from math import gcd
@@ -78,6 +80,141 @@ def verify_boundary_rees_charts():
     reduced = sp.expand(residue.subs(e**3, kappa * s * e**2))
     assert reduced == f * e - kappa**2 * s**2 * g * e**2
     print("PASS: generic-j image coefficients and conductor residue test")
+
+
+def verify_boundary_formal_normality_local_algebra():
+    x, s, eps, t, u, v = sp.symbols("x s eps t u v")
+    delta = u * eps**2 / 5
+    f = sp.Poly(sp.expand((x - delta)**5 + 5 * delta * (x - delta)**4), x)
+    g = sp.Poly(sp.expand(
+        (x - delta)**8 + 8 * (s + delta) * (x - delta)**7
+        + v * eps**3 * (x - delta)**6
+    ), x)
+
+    # The first modification has the weights 10-2i and 15-2j.
+    for polynomial, upper, intercept in [(f, 3, 10), (g, 7, 15)]:
+        for i in range(upper + 1):
+            for (es, ee), coefficient in sp.Poly(polynomial.nth(i), s, eps).terms():
+                if coefficient:
+                    assert es + ee >= intercept - 2 * i
+    assert g.nth(7) == 8 * s
+    assert f.nth(3) == -2 * u**2 * eps**4 / 5
+    assert f.nth(2) == 4 * u**3 * eps**6 / 25
+    assert sp.expand(g.nth(6).subs(u, 0)) == v * eps**3
+
+    # eps chart: the first radial coordinate is eps.
+    ef = sp.Poly(sp.expand((x - u / 5)**5 + u * (x - u / 5)**4), x)
+    eg = sp.Poly(sp.expand(
+        eps * (x - u / 5)**8 + 8 * (t + u * eps / 5) * (x - u / 5)**7
+        + v * (x - u / 5)**6
+    ), x)
+    for i in range(4):
+        assert sp.cancel(f.nth(i).subs(s, eps * t) / eps**(10 - 2 * i) - ef.nth(i)) == 0
+    for j in range(8):
+        assert sp.cancel(g.nth(j).subs(s, eps * t) / eps**(15 - 2 * j) - eg.nth(j)) == 0
+    assert eg.nth(8) == eps and eg.nth(7) == 8 * t
+    e5 = sp.expand(eg.nth(5).subs(eps, 0))
+    e6 = sp.expand(eg.nth(6).subs(eps, 0))
+    assert e5 == -6 * u * v / 5 + 168 * t * u**2 / 25
+    assert e6 == v - 56 * t * u / 5
+    assert sp.diff(e5, u).subs({u: 0, v: 1}) == -sp.Rational(6, 5)
+    assert sp.diff(e6, v) == 1
+    assert ef.nth(3) == -2 * u**2 / 5 and ef.nth(2) == 4 * u**3 / 25
+    for point, functions in [
+        ({eps: 0, t: 0, u: 0, v: 1}, [eps, eg.nth(7), eg.nth(5), eg.nth(6)]),
+        ({eps: 0, t: 0, u: 1, v: 0}, [eps, eg.nth(7), ef.nth(3), eg.nth(6)]),
+    ]:
+        assert sp.Matrix(functions).jacobian([eps, t, u, v]).subs(point).det() != 0
+
+    def first_stabilizer(point):
+        weights = [10 - 2 * i for i in range(4) if ef.nth(i).subs(point) != 0]
+        weights += [15 - 2 * j for j in range(8) if eg.nth(j).subs(point) != 0]
+        return reduce(gcd, weights)
+
+    assert first_stabilizer({eps: 0, t: 0, u: 0, v: 1}) == 3
+    assert first_stabilizer({eps: 0, t: 0, u: 1, v: 0}) == 2
+
+    # s chart after the unique etale translation eliminating the sixth term.
+    lam, t0, gamma, beta, zeta = sp.symbols("lam t0 gamma beta zeta")
+    sf = sp.Poly(sp.expand((x - gamma)**4 * (x + 5 * t0 + 4 * gamma)), x)
+    sg = sp.Poly(sp.expand(
+        (x - gamma)**6 * (
+            lam * (x - gamma)**2 + (beta + 8 * lam * gamma) * (x - gamma)
+            + 7 * beta * gamma + 28 * lam * gamma**2
+        )
+    ), x)
+    assert sf.nth(4) == 5 * t0
+    assert sf.nth(3) == -20 * t0 * gamma - 10 * gamma**2
+    assert sg.nth(8) == lam and sg.nth(7) == beta and sg.nth(6) == 0
+    assert sg.nth(5) == -21 * beta * gamma**2 - 56 * lam * gamma**3
+    assert sg.nth(4) == 70 * beta * gamma**3 + 210 * lam * gamma**4
+    for polynomial, upper, intercept in [(sf, 4, 14), (sg, 5, 21)]:
+        for i in range(upper + 1):
+            for (et, er), coefficient in sp.Poly(polynomial.nth(i), t0, gamma).terms():
+                if coefficient:
+                    assert 2 * et + 3 * er >= intercept - 3 * i
+
+    d = u * zeta**2 / 5
+    raw_g = (x - d)**6 * (lam * (x - d)**2 + 8 * (1 + lam * d) * (x - d) + v * zeta**3)
+    shifted = sp.Poly(sp.expand(raw_g.subs(x, x + d - gamma)), x)
+    assert sp.expand(shifted.nth(6) - (28 * lam * gamma**2 - 56 * (1 + lam * d) * gamma + v * zeta**3)) == 0
+    assert sp.diff(shifted.nth(6), gamma).subs({gamma: 0, zeta: 0}) == -56
+
+    # Leading values of every second exceptional coordinate e_d.
+    leading = {}
+    for polynomial, upper, intercept, k_intercept, d_intercept in [
+        (sf, 4, 14, 10, 28), (sg, 5, 21, 15, 42)
+    ]:
+        for i in range(upper + 1):
+            n = intercept - 3 * i
+            expression = sp.expand(polynomial.nth(i).subs({
+                t0: u * zeta**2 / 5,
+                gamma: v * zeta**3 / 56,
+                beta: 8,
+            }) / sp.Integer(8)**(k_intercept - 2 * i))
+            leading[d_intercept - 6 * i] = sp.Poly(expression, zeta).nth(n)
+    assert leading[4] == u / 64
+    assert leading[10] == -u * v / (14 * sp.Integer(8)**4)
+    assert leading[12] == -21 * v**2 / (sp.Integer(8)**4 * 56**2)
+    assert leading[18] == 70 * v**3 / (sp.Integer(8)**6 * 56**3)
+    assert sp.cancel(leading[18] / leading[4]**4) == 5 * v**3 / (196 * u**4)
+    assert 9 >= 4 * 2  # V18/V4^4 is an actual degree-zero Rees function.
+    assert sp.diff(leading[4], u) == sp.Rational(1, 64)
+    assert sp.diff(leading[10], v).subs(u, 1) == -sp.Rational(1, 14 * 8**4)
+    for point, functions in [
+        ({u: 0, v: 1}, [leading[4], leading[12]]),
+        ({u: 1, v: 0}, [leading[4], leading[10]]),
+    ]:
+        assert sp.Matrix(functions).jacobian([u, v]).subs(point).det() != 0
+    for point, order in [({u: 0, v: 1}, 3), ({u: 1, v: 0}, 2)]:
+        weights = [d // 2 for d, value in leading.items() if value.subs(point) != 0]
+        assert reduce(gcd, weights) == order
+
+    # Exact zero-section representatives, not just their leading terms.
+    assert sp.expand(ef.as_expr().subs(x, x + u / 5) - (x**5 + u * x**4)) == 0
+    assert sp.expand(eg.as_expr().subs({eps: 0}).subs(x, x + u / 5) - (8 * t * x**7 + v * x**6)) == 0
+    gam0 = v * zeta**3 / 56
+    shift0 = d - gam0
+    f0 = (x - d)**4 * (x + 4 * d)
+    g0 = (x - d)**6 * (8 * (x - d) + v * zeta**3)
+    scaled_f = sp.cancel(f0.subs(x, 64 * zeta**3 * x + shift0) / (sp.Integer(8)**10 * zeta**14))
+    scaled_g = sp.cancel(g0.subs(x, 64 * zeta**3 * x + shift0) / (sp.Integer(8)**15 * zeta**21))
+    r_e = v / 3584
+    assert sp.expand(scaled_f - (x - r_e)**4 * (zeta * (x - r_e) + u / 64)) == 0
+    assert sp.expand(scaled_g - (x - r_e)**6 * ((x - r_e) + v / 512)) == 0
+    assert sp.expand(scaled_f.subs(x, x + r_e) - (zeta * x**5 + u * x**4 / 64)) == 0
+    assert sp.expand(scaled_g.subs(x, x + r_e) - (x**7 + v * x**6 / 512)) == 0
+
+    # Effective Hodge q=k^2 gauges identify the two quotient stacks.
+    assert [(-2) * (i - 4) + 2 for i in range(4)] == [10 - 2 * i for i in range(4)]
+    assert [(-2) * (j - 6) + 3 for j in range(8)] == [15 - 2 * j for j in range(8)]
+    assert (-3) * (5 - 4) + 2 == -1
+    assert [(-3) * (i - 4) + 2 for i in range(5)] == [14 - 3 * i for i in range(5)]
+    assert [(-3) * (j - 6) + 3 for j in range(6)] == [21 - 3 * j for j in range(6)]
+    print("PASS: two-stage coefficient orders and exact translated polynomials")
+    print("PASS: Rees tangent coefficient 5/196 and special cotangent derivatives")
+    print("PASS: special stabilizer orders 3,2 in both exceptional charts")
+    print("PASS: exact zero-section parametrizations and effective quotient weights")
 
 
 def main():
@@ -164,6 +301,7 @@ def main():
     print("PASS: canonical classes 26/28, positive-phase canonical degree 28")
     print("PASS: special E7 fiber Artin lengths j=0:4 and j=1728:2")
     verify_boundary_rees_charts()
+    verify_boundary_formal_normality_local_algebra()
 
 
 if __name__ == "__main__":

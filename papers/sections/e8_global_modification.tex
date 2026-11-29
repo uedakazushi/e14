@@ -307,6 +307,136 @@ fiberのidealは一般に非被約な厚みを持つ。
 被約fiberの同定とは区別する。
 \end{remark}
 
+\subsection{内部グラフとLooijengaのarrangement blowup}
+
+本稿の内部グラフは、Looijengaの既知のarrangement blowupを
+本格子の係数とHodge重さで記述したものとして特徴付けられる。
+以下はBaily--Borel境界を含まない同定である。
+
+\begin{proposition}[内部でのarrangement blowupとの同定]
+\label{loo:interior-arrangement}
+$\mathscr Z_8=(\operatorname{Sing}\mathscr H_6)_{\mathrm{red}}\subset\mathscr X_6$
+を定理\ref{stk:e-strata-theorem}の滑らかな閉部分stackとし、
+\[
+ \mathscr A=\operatorname{Bl}_{\mathscr Z_8}\mathscr X_6
+\]
+を通常のblowupとする。$\mathscr A$ 上のHodge線束は
+$\mathscr X_6$ からのpullbackとする。
+そのdual frameの粗空間を取ったrelative coarse stackは、
+命題\ref{e8bir:intrinsic-filtration}のfiltrationによる
+representableな重み付き変更
+\[
+ \mathscr B=
+ \operatorname{Nor}\operatorname{Proj}_{\mathscr Y_6}
+ \left(\bigoplus_{m\ge0}\mathcal I_m\right),
+ \qquad
+ \mathcal I_m=(\alpha^i\gamma^j:2i+3j\ge m)
+\]
+に自然に同型である。その粗空間は
+定理\ref{e8global:interior-graph}の正規化グラフ $B$ である。
+
+また、Looijenga \cite[Section~7, arrangement blowupの定義と
+Theorem~7.4]{Looijenga2003Arrangements}の
+$X^{\Sigma(\mathcal H_6)}$ 上のarrangement blowupを
+$M_6\subset X^{\Sigma(\mathcal H_6)}$ に制限した粗空間も $B$ に同型である。
+この同型は $M_6$ への射及び $W_{14}=\Proj T$ への射と両立する。
+\end{proposition}
+\begin{proof}
+補題\ref{stk:long-mirror-intersections}によれば、内部での長鏡の交差は
+相異なる三本の鏡が交わる余次元二の場所に限られ、
+異なる $\D_8$ のtranslateは交わらない。
+従って周期領域上で交差部分を次元の小さい順にblowupする
+arrangement blowupは、これらの余次元二の部分の通常blowupである。
+一本の鏡そのもののblowupはCartier因子のblowupなので変更を与えない。
+この構成を $\Gamma_6$ で割ったstackが $\mathscr A$ である。
+原典のLemma~7.1における自己交差を除く有限指数部分群への移行は、
+必要ならその正規なneat部分群を取ってから有限商で戻すことで扱う。
+中心の集合とblowupは $\Gamma_6$-同変なので、この移行は上の商を変えない。
+Looijengaの構成はこの領域上の構成の $\Gamma_6$ 商として定義され、
+semitoric変更は $M_6$ 上で恒等であるから、その内部の粗空間は
+$\mathscr A$ の粗空間になる。
+
+Hodge frameを取った後のblowupの粗空間を計算する。
+$x\in\mathscr X_8$ の安定化群を $G_8$、そのHodge characterを $\chi$、
+$K_8=\ker\chi$ と置く。命題\ref{stk:e-normalizers}より
+ambientな安定化群は $G_8\times S_3$ で、frameを固定する群は
+$K_8\times S_3$ である。$S_3$ は接方向とframe方向には自明、
+二次元法線 $V$ には標準表現で作用する。
+$G_8$ の法線への作用はHodge characterの逆数によるスカラー作用なので、
+$K_8$ は法線に自明に作用する。
+
+有限群の同変線形化を用いると、frame上の点の完備局所環と中心のidealは
+\[
+ A[[x,y]],\qquad \mathfrak m=(x,y),
+ \qquad A=\C[[t_1,\ldots,t_{10},a]],
+\]
+という形になる。$K_8$ は $A$ のみに作用し、$S_3$ は $x,y$ の標準表現に作用する。
+$a$ はframe方向の局所座標である。
+標準表現を $x_1+x_2+x_3=0$ で表し、
+\[
+ u=x_1x_2+x_2x_3+x_3x_1,\qquad v=x_1x_2x_3
+\]
+と置けば、通常の多項式次数について $\deg u=2$, $\deg v=3$ であり、
+\[
+ A[[x,y]]^{S_3}=A[[u,v]].
+\]
+三本の長鏡の被約和は $v=0$、その交点は $(u,v)=0$ である。
+従って、ここでの $(u,v)$ はCartier flagの局所方程式 $(\alpha,\gamma)$ として選べる。
+
+通常次数の斉次部分ごとに不変式を取ることにより、全ての $m\ge0$ について
+\begin{equation}
+ \bigl(\mathfrak m^m\bigr)^{K_8\times S_3}
+ =\bigl(u^iv^j:2i+3j\ge m\bigr)
+       \subset A^{K_8}[[u,v]]
+ \label{loo:invariant-rees-filtration}
+\end{equation}
+を得る。完備化の場合も各通常次数の斉次展開から同じ等式が従う。
+ここで $K_8$ の不変部分を取っても $u,v$ の重みは変わらない。
+
+有限群が非負次数付き代数に次数を保って作用するとき、
+relative Projの粗商はその次数付き不変代数のrelative Projである。
+実際、斉次不変元で定まる標準開集合では、局所化の次数零部分と
+有限群の不変部分が可換なので、両者は同じaffine商になる。
+そのような開集合が覆うことは、有限群の積を取った斉次不変元、
+又は元の代数が不変代数上整であることから従う。
+これを通常のRees代数に適用すれば、式\eqref{loo:invariant-rees-filtration}は
+frame上のblowupの粗空間を重み $(2,3)$ のrelative Projとして記述する。
+通常blowupの源は滑らかなstackなので、その有限群による粗商は正規であり、
+表示したrelative Projにさらに正規化を施しても変わらない。
+
+貼合せには個々の同変座標を固定する必要はない。
+frame stackの中心のidealの各冪から不変部分を取って得るcoherent idealは
+大域的に定義される。上の完備局所計算と完備化の忠実平坦性により、
+それらは命題\ref{e8bir:intrinsic-filtration}の $\mathcal I_m$ と一致する。
+同命題の $\gamma'=w\gamma$, $\alpha'=u_0\alpha+v_0\gamma$ による
+座標変更はfiltrationを保つので、重み付きRees代数の同定は重なりで一致する。
+残るframeの $\Gm$ 作用にも両構成は自然である。
+その商を取ることで、主張したrelative coarse stackと $\mathscr B$ の同型を得る。
+さらに粗空間を取れば、定理\ref{e8global:interior-graph}により $B$ を得る。
+
+$M_6$ への射との両立は構成から明らかである。
+Looijengaの収縮の標的は定理\ref{loo:polynomial-ring}により $W_{14}$ と同定でき、
+その射と本稿の $\rho:B\to W_{14}$ は、共通稠密開集合
+$M_6\setminus D_6$ 上で同じperiod比較から定まる。
+源が被約で標的がseparatedなので両射は全域で一致する。
+\end{proof}
+
+\begin{remark}[残余群と比較の範囲]
+上の $S_3$ 商で得る重みは $(2,3)$ であり、これはHodge frame上の重みである。
+$M_8$ の一般点ではさらに $-1\in\Gamma_8$ が残り、
+$(u,v)\mapsto(u,-v)$ と作用する。
+従って一般の粗座標 $(u,w=v^2)$ では重みが $(2,6)$、
+原始重みは $(1,3)$ になる。特殊周期点では残る有限群をそのまま保持する。
+これは通常のblowupを行ったorbifold、Hodge frameによるrelative coarse stack、
+追加の慣性を持つstacky weighted blowupを同一視する主張ではない。
+
+この命題により、内部での変更の抽象的な構成はLooijengaの既知の
+arrangement理論の具体化として位置付けられる。
+Baily--Borel境界ではsemitoric変更が非自明であり、
+その全arrangement blowupと $W_2$ 又は $\overline B$ の同定はここからは従わない。
+quartic HKLの壁越えの制限との同定にも、横断sliceと境界への延長の比較が別に必要である。
+\end{remark}
+
 \subsection{コンパクト化されたグラフの二つの因子}
 
 $\overline B$ を、$\overline M_6\times W_{14}$ における

@@ -1,10 +1,10 @@
 % !TeX root = ../e14-compactifications.tex
-% 2026-11-29 / v0.40
-\section{全グラフのcusp fiberと境界の正規化}
+% 2026-11-29 / v0.41
+\section{全グラフのcusp fiberと境界の正規性}
 \label{cusp:section}
 
 本節では有理型模型側の全被約fiberの決定を用いて、
-Baily--Borel側の全ての境界点の上にあるfiberの台とその正規化を求める。
+Baily--Borel側の被約境界逆像と全ての被約cusp fiberを求め、その正規性を証明する。
 一般の一次元境界点だけでなく、楕円曲線の追加自己同型を持つ二点と
 零次元cuspも含める。
 ただし、境界の正規化上で計算する多重度と、
@@ -284,7 +284,7 @@ $L'(0)=-10/3$ であるから $dL$ は例外因子の各点で $dR$ を生成す
 これで全ての $|C|\setminus\{p\}$ の上での主張が従う。
 \end{proof}
 
-\begin{corollary}[残る正規性問題は余次元二の条件である]
+\begin{corollary}[正規性の余次元二への帰着]
 \label{cusp:s2-reduction}
 $Z_\partial$ はSerre条件 $R_1$ を満たす。
 従って $Z_\partial$ が正規であることと、Serre条件 $S_2$ を満たすことは同値である。
@@ -294,8 +294,8 @@ $Z_\partial$ はSerre条件 $R_1$ を満たす。
 \]
 の台と、導手 $\operatorname{Ann}_{\mathcal O_{Z_\partial}}\mathcal Q$ が定める閉部分集合は、
 曲線 $B_{\mathrm{BB}}\times\{p\}$ に含まれる。
-これは台の包含であり、この曲線の全体または一部で
-$\mathcal Q\ne0$ であることを主張するものではない。
+この段階では台の包含であり、定理\ref{cusp:boundary-normality}でさらに
+$\mathcal Q=0$ を示す。
 \end{corollary}
 \begin{proof}
 $Z_\partial$ は三次元で、上の曲線の余次元は二である。
@@ -340,34 +340,690 @@ $Z_\partial$ は整なので $\mathcal H^0_\Sigma(\mathcal O_{Z_\partial})=0$ �
 同じHartogs延長により構造層の押出しは $\iota_*\mathcal O_U$ となり、相対Specが一致する。
 \end{proof}
 
+\subsection{収縮曲線上の形式函数と境界正規性}
+
+以下では $\Sigma=B_{\mathrm{BB}}\times\{p\}$ と置く。
+被収縮曲線を $L_j$ と書き、後で現れるcusp曲面 $F_y$ と区別する。
+
+\begin{lemma}[tameな粗空間へのidealと進位商の降下]
+\label{cusp:tame-ideal-descent}
+$p:\mathcal X\to X$ を複素数体上有限型のseparated tame
+Deligne--Mumford stackの粗空間射とし、$X$ はschemeであるとする。
+$\mathcal Y\subset\mathcal X$ をideal $\mathcal I$ で定まる閉部分stackとする。
+このとき、$\mathcal Y$ の粗空間 $Y$ は $X$ の閉部分schemeであり、
+\[
+ p_*\mathcal I=\mathcal I_Y,\qquad
+ p_*\mathcal O_{\mathcal Y}=\mathcal O_Y
+\]
+となる。$\mathcal Y$ が被約又は正規なら、$Y$ もそれぞれ被約又は正規である。
+また、$\mathfrak a\subset\mathcal O_X$ をcoherent ideal、
+$\mathcal M$ を $\mathcal X$ 上のcoherent sheafとすると、全ての $n\ge1$ について
+\[
+ p_*\bigl((p^{-1}\mathfrak a\cdot\mathcal O_{\mathcal X})^n\mathcal M\bigr)
+       =\mathfrak a^n p_*\mathcal M,
+ \qquad
+ p_*\left(\frac{\mathcal M}
+ {(p^{-1}\mathfrak a\cdot\mathcal O_{\mathcal X})^n\mathcal M}\right)
+       =\frac{p_*\mathcal M}{\mathfrak a^n p_*\mathcal M}.
+\]
+\end{lemma}
+\begin{proof}
+tame性により $p_*$ はquasi-coherent sheaf上exactである
+\cite[Definition~3.1 and Theorem~3.2]{AbramovichOlssonVistoli2008}。
+$X$ 上\'etale局所的に
+$\mathcal X=[\Spec R/G]$ と書け、$G$ は有限の線形還元群である。
+$\mathcal I$ に対応する $G$-不変idealを $I$ とすると、
+\[
+ 0\longrightarrow I^G\longrightarrow R^G
+ \longrightarrow(R/I)^G\longrightarrow0
+\]
+がexactである。従って $\Spec(R/I)^G$ が $\mathcal Y$ の粗空間であり、
+$X$ 内でideal $I^G$ により閉埋め込みされる。
+不変式環は被約性と正規性を保つので、前半の主張を得る。
+
+後半も局所的に確認する。$N$ を $\mathcal M$ に対応する同変 $R$-加群とし、
+$\mathfrak a^n\subset R^G$ の有限個の生成元を $f_1,\ldots,f_s$ とする。
+写像 $N^{\oplus s}\to N$, $(n_i)\mapsto\sum f_in_i$ は $G$-同変である。
+不変部分を取る関手がexactなので、その像の不変部分は
+$\sum f_iN^G=\mathfrak a^nN^G$ となる。
+商についての等式もexactnessから従う。
+これらの等式は自然なので\'etale降下する。
+\end{proof}
+
+\begin{lemma}[tame stack上で検証する像の正規性]
+\label{cusp:tame-formal-normality}
+\label{cusp:formal-normality-criterion}
+$h:X\to Z$ を正規な複素代数多様体の間のproper birational morphism、
+$p:\mathcal X\to X$ を上の補題の粗空間射とする。
+$z\in Z$ を閉点、
+$\mathcal F=((h\circ p)^{-1}(z))_{\mathrm{red}}$ と置く。
+$\mathcal Y\subset\mathcal X$ は $\mathcal F$ を含む閉部分stackであり、
+$\mathcal F$ の近傍で正規とする。
+$Y\subset X$ をその粗空間、$W=h(Y)_{\mathrm{red}}$ とし、
+$Y\to W$ は双有理とする。
+$\mathcal F\hookrightarrow\mathcal Y\hookrightarrow\mathcal X$ は
+$\mathcal F$ の近傍でregular immersionであると仮定する。
+\[
+ \mathcal K=N^*_{\mathcal Y/\mathcal X}|_{\mathcal F},\qquad
+ \mathcal E_Y=N^*_{\mathcal F/\mathcal Y}
+\]
+と置き、全ての $a\ge1$, $b\ge0$ について
+\begin{equation}
+ H^1\!\left(\mathcal F,
+      \operatorname{Sym}^a\mathcal K\otimes
+      \operatorname{Sym}^b\mathcal E_Y\right)=0
+ \label{cusp:tame-conormal-vanishing}
+\end{equation}
+を仮定する。このとき
+$(R^1h_*\mathcal I_Y)_z=0$ であり、$W$ は $z$ の近傍で正規である。
+
+特に $\mathcal F\cong[\mathbb P^1/G]$ と書け、$G$ が有限で、
+$\mathbb P^1$ へ引き戻した $\mathcal K$ と $\mathcal E_Y$ がともに
+非負次数の線束の直和なら、式\eqref{cusp:tame-conormal-vanishing}は成り立つ。
+群の線形化のcharacterは任意でよい。
+\end{lemma}
+\begin{proof}
+$\mathcal I=\mathcal I_{\mathcal Y}$、
+$\mathcal J=\mathcal I_{\mathcal F}$ とする。
+regular immersionの余法完全列と局所regular sequenceにより、各 $m\ge1$ に対し
+\[
+ \frac{\mathcal I\cap\mathcal J^m}
+      {\mathcal I\cap\mathcal J^{m+1}}
+ \cong\ker\!\left(
+ \operatorname{Sym}^m N^*_{\mathcal F/\mathcal X}
+ \longrightarrow\operatorname{Sym}^m\mathcal E_Y\right).
+\]
+右辺は $1\le a\le m$ に対する
+$\operatorname{Sym}^a\mathcal K\otimes
+\operatorname{Sym}^{m-a}\mathcal E_Y$ を随伴因子とするfiltrationを持つ。
+仮定と帰納法から
+\[
+ H^1\!\left(\mathcal X,
+     \mathcal I/(\mathcal I\cap\mathcal J^m)\right)=0
+ \quad(m\ge1)
+\]
+を得る。ここでは $z$ のaffine近傍へ制限している。
+
+$\mathfrak m_z\mathcal O_{\mathcal X}$ と $\mathcal J$ の根基は同じなので、
+その冪はcofinalである。
+Artin--Reesを有限個のatlas上で用いると、
+$\mathcal I\cap\mathcal J^m$ と $\mathcal J^m\mathcal I$ もcofinalである。
+従って
+\[
+ \varprojlim_n H^1\!\left(\mathcal X,
+              \mathcal I/\mathfrak m_z^n\mathcal I\right)=0.
+\]
+なお、この段階で各 $n$ の群が零であるとは主張しておらず、
+cofinalな逆系の極限が零であることだけを用いる。
+
+前補題から
+\[
+ p_*(\mathcal I/\mathfrak m_z^n\mathcal I)
+     =\mathcal I_Y/\mathfrak m_z^n\mathcal I_Y
+\]
+である。またtame性により $p$ はcohomologically affineであり、Lerayから
+\[
+ H^1\!\left(\mathcal X,\mathcal I/\mathfrak m_z^n\mathcal I\right)
+ =H^1\!\left(X,\mathcal I_Y/\mathfrak m_z^n\mathcal I_Y\right)
+\]
+となる。従って、ここではschemeの射 $h:X\to Z$ に対する通常の形式函数定理
+\cite[Tag \texttt{02OC}]{StacksProject}を適用でき、
+\[
+ \widehat{(R^1h_*\mathcal I_Y)_z}=0
+\]
+を得る。coherenceと完備化の忠実平坦性からstalkも零となる。
+
+$Z$ は正規なので $h_*\mathcal O_X=\mathcal O_Z$ である。
+idealの完全列を押し下げると $\mathcal O_Z\to h_*\mathcal O_Y$ は
+$z$ の近傍で全射になる。
+$\mathcal Y$ の正規でない部分は $\mathcal F$ と交わらない閉部分であり、
+$h\circ p$ のpropernessによりその像を除ける。
+従って $Z$ を縮めて $\mathcal Y$、従って $Y$ を正規としてよい。
+$Y\to W$ はproper birationalなので、正規化
+$\nu:W^\nu\to W$ を通じて因子分解し、
+$Y\to W^\nu$ もproper birationalとなる。
+正規な標的へのproper birational morphismの構造層の押し下げから
+\[
+ h_*\mathcal O_Y=\nu_*\mathcal O_{W^\nu}
+\]
+を得る。$Y$ は被約なので、そのscheme-theoretic imageは $W$ である。
+先の全射と併せて
+$\mathcal O_W=\nu_*\mathcal O_{W^\nu}$、すなわち $W$ の正規性を得る。
+
+最後の十分条件では
+\[
+ H^1(\mathcal F,\mathcal V)
+   =H^1(\mathbb P^1,\widetilde{\mathcal V})^G
+\]
+を使う。非負次数の線束の対称積とtensor積は非負次数の線束の直和なので、
+右辺は零となる。characterの選択はこの消滅を変えない。
+\end{proof}
+
+\begin{lemma}[追加自己同型を持たない境界でのregular strict transform]
+\label{cusp:regular-transform-generic-j}
+$J^\circ=B_{\mathrm{BB}}\setminus\{0,1728\}$ とし、
+$\Sigma^\circ=J^\circ\times\{p\}$ とする。
+$J_{14}$ における $\Sigma^\circ$ の逆像も $\Sigma^\circ$ と書く。
+この曲線の近傍で、$Z_\partial$ の $W_2$ における被約strict transform $Y$
+は滑らかであり、次の同型がある：
+\[
+ Y\simeq\operatorname{Bl}_{\Sigma^\circ}J_{14}.
+\]
+この同型は $h$ の収縮曲線の近傍についてのものである。
+$Y$ は $\Delta_7$ と横断し、$Y\cap\Delta_7=S_7$ はscheme-theoreticな等式である。
+各被収縮曲線 $L_j\cong\mathbb P^1$ に対し、
+\[
+ N^*_{Y/W_2}|_{L_j}\cong
+ \bigoplus_{d\in(1,2,2,3,3,4,4,5,6)}\mathcal O_{\mathbb P^1}(d),
+ \qquad
+ N^*_{L_j/Y}\cong\mathcal O_{\mathbb P^1}\oplus\mathcal O_{\mathbb P^1}(1).
+\]
+ここには $j=\infty$ も含まれる。
+\end{lemma}
+
+\begin{proof}
+必要なら $J^\circ$ の\'etale近傍を取り、その座標を $z$ とする。
+トーラス表示\eqref{cusp:torus-maps}で $A=1$ とし、
+$u=u(z),v=v(z)$ をともに単元となるように選べる。
+$(u,v)$ の重さは $(2,3)$ で、両者が非零のとき安定化群は自明である。
+従って $J_{14}$ の該当する近傍は $(z,s,\varepsilon)$ で滑らかに記述できる。
+ここで $r=s+u\varepsilon^2/5$ であり、$\Sigma^\circ=(s,\varepsilon)$ である。
+
+まず $\widetilde J=\operatorname{Bl}_{(s,\varepsilon)}J_{14}$ から
+$W_1$ への射を構成する。
+$\delta=u\varepsilon^2/5$ とすれば、$W_{14}$ の $t_1=1$ chartへの写像は
+\[
+ F=(X-\delta)^5+5\delta(X-\delta)^4,\qquad
+ G=(X-\delta)^8+8(s+\delta)(X-\delta)^7+v\varepsilon^3(X-\delta)^6
+\]
+である。
+第一のweighted blowupの粗重みは、$F_i$ に対して $10-2i$、
+$G_j$ に対して $15-2j$ である。
+全ての係数の $(s,\varepsilon)$ 進位数は対応する重み以上であり、
+そのinitial formは $G_7=8s$ と $F_3=-2u^2\varepsilon^4/5$ により
+例外曲線 $\mathbb P(s:\varepsilon)$ 上で共通零点を持たない。
+従ってweighted Rees代数の普遍性、または次の二chartの商表示から、
+$\widetilde J\to W_1$ を得る。
+
+$\varepsilon$-chartを $s=\varepsilon t$ とすると、$X=\varepsilon^2T$
+による規格化後の係数は
+\begin{align*}
+ \widehat F&=(T-u/5)^5+u(T-u/5)^4,\\
+ \widehat G&=\varepsilon(T-u/5)^8+
+       8(t+u\varepsilon/5)(T-u/5)^7+v(T-u/5)^6.
+\end{align*}
+$\varepsilon=0$ 上の $P_7$ の点は、命題\ref{e7bd:normalization}の記法で
+$r=u/5,b=v,B=8t$ である。
+$u,v$ が単元なので、この点は $o$ と異なり、第二変更の中心を避ける。
+またこの曲線上で $\mathcal O_{P_7}(1)$ は可逆である。
+実際、$t\ne0$ では重さ1の座標が非零であり、$t=0$ では
+重さ3の $G_6=v$ と重さ4の $F_3=-2u^2/5$ が非零である。
+従って重み付き射影stackの安定化群は自明である。
+第一例外因子のpullbackは単純な $\varepsilon=0$ となる。
+命題\ref{e7bd:normalization}と定理\ref{e7bd:normal-transform}により、
+$\varepsilon=0$ 上の写像は $S_7$ の該当部分への同型である。
+よって $z,t$ の二方向と横断する $\varepsilon$ 方向は全て余接空間上で回収でき、
+このchartでの写像は例外曲線に沿ってunramifiedである。
+
+残る点は $s$-chart、すなわち $\varepsilon=s\zeta$ の $\zeta=0$ にある。
+ここでは第一変更のweight-one座標は $\lambda=s$ である。
+$\delta=u\zeta^2/5$ と置くと、その係数は厳密に
+\[
+ \widehat F=(X-\delta)^4(X+4\delta),\qquad
+ \widehat G=(X-\delta)^6
+ \bigl(s(X-\delta)^2+8(1+s\delta)(X-\delta)+v\zeta^3\bigr)
+\]
+となる。
+定理\ref{curve:two-step}の平行移動量を $t_0=\delta-\gamma$ と書く。
+$\widehat G(X+t_0)$ の六次係数が零である条件は
+\[
+ 28s\gamma^2-56(1+s\delta)\gamma+v\zeta^3=0.
+\]
+$\gamma=\zeta=0$ での $\gamma$ 微分は $-56$ なので、
+\'etale近傍で解を選べ、
+\[
+ \gamma=\frac v{56}\zeta^3+O(\zeta^5),\qquad
+ t_0=\frac u5\zeta^2+O(\zeta^3)
+\]
+となる。
+$\kappa=(8+8st_0)^{-1}$ と置く。
+法線座標\eqref{curve:second-normal-coordinates}は
+\[
+ V_4=\frac u{64}\zeta^2+O(\zeta^3),\qquad
+ V_{18}=\frac{70v^3}{8^6\,56^3}\zeta^9+O(\zeta^{10})
+\]
+を満たす。
+全ての $V_d$ は $\zeta^{d/2}$ で割り切れる。
+これは、$\operatorname{ord}_\zeta(t_0)=2$、
+$\operatorname{ord}_\zeta(\gamma)=3$ と、
+\[
+ \begin{aligned}
+ [X^4]\widehat F(X+t_0)&=5t_0,\\
+ [X^3]\widehat F(X+t_0)&=-20t_0\gamma-10\gamma^2,\\
+ [X^5]\widehat G(X+t_0)&=-21\kappa^{-1}\gamma^2-56s\gamma^3,\\
+ [X^4]\widehat G(X+t_0)&=70\kappa^{-1}\gamma^3+210s\gamma^4
+ \end{aligned}
+\]
+および残る係数の展開から従う。
+従ってこのchartにも第二weighted blowupへのliftがある。
+$u,v$ は単元なので、例外方向では重さ2の $e_4$ と重さ9の $e_{18}$ が非零となり、
+第二weighted blowupの安定化群も自明である。
+さらに実際のdegree-zero Rees関数
+\[
+ \Theta=\frac{V_{18}}{V_4^4}
+       =\frac{5v^3}{196u^4}\zeta+O(\zeta^2)
+\]
+が存在する。分子を $V_{18}T^8$、分母を $(V_4T^2)^4$ と読めば、
+$V_{18}\in\mathcal I_9\subset\mathcal I_8$ により両者のRees次数は8である。
+これと $\lambda=s$、境界座標 $z$ により、$\zeta=0$ で余接空間の全方向を回収できる。
+従って第二変更後の写像もunramifiedである。
+ここでは $\Delta_7=(s=0)$ なので、境界の源とは横断している。
+
+以上のliftは同じ稠密開集合上の写像を延長するので貼り合わさる。
+その $\overline B$ への合成は、既存の $J_{14}\to Z_\partial\subset\overline B$
+と一致する。
+ここで近傍を縮める際は、全ての $L_j$ を含む良い源の開集合を取り、
+その閉補集合のproperな像を標的から除く。これによりpropernessを保てる。
+源は $\overline B$ 上properであり、$W_2$ はその上separatedなので、
+$\widetilde J\to W_2$ もproperである。
+$\Sigma^\circ$ の外では既知の正規性により同型であり、
+その上では各例外 $\mathbb P^1$ を $L_j$ へ同型に写す。
+従って像への射はfiniteかつuniversally injectiveである。
+上で確認したunramified性と合わせると閉埋め込みとなり
+\cite[Tag \texttt{04XV}]{StacksProject}、その被約像はstrict transform $Y$ である。
+よって正規化された源だけでなく、実際の像 $Y$ が滑らかである。
+
+また $\Delta_7$ は $L_j$ の近傍でCartierであり、
+命題\ref{csl:positive-phase}によりそこで滑らかである。
+滑らかなCartier因子を持つ局所環は正則なので、$W_2$ も $L_j$ に沿って滑らかである。
+$Y\cap\Delta_7=S_7$ が横断的であることから
+\[
+ N_{Y/W_2}|_{L_j}\cong N_{S_7/\Delta_7}|_{L_j}
+ \cong\bigoplus_{d\in\boldsymbol d}\mathcal O_{\mathbb P^1}(-d).
+\]
+最後の等式はpositive-phase模型の零切断から従う。
+$Y$ は滑らかな曲線に沿う通常のblowupなので
+$N_{L_j/Y}=\mathcal O\oplus\mathcal O(-1)$ であり、結論を得る。
+以上は $u,v$ の非零性だけを用い、$4u^3+27v^2\ne0$ を仮定していない。
+\end{proof}
+
+\begin{proposition}[二つの特殊値を除く境界の正規性]
+\label{cusp:normal-away-special-j}
+$n:J_{14}\to Z_\partial$ は
+\[
+ Z_\partial\setminus\{(0,p),(1728,p)\}
+\]
+上で同型である。
+従って $\mathcal Q=n_*\mathcal O_{J_{14}}/\mathcal O_{Z_\partial}$ の台は
+この二点に含まれる。
+
+\end{proposition}
+\begin{proof}
+命題\ref{cusp:normal-away-p}により、確認すべき点は
+$x=(j,p)$、$j\notin\{0,1728\}$ のみである。
+前補題のregular strict transform $Y$ と $L_j$ に、
+$p=\mathrm{id}$ として補題\ref{cusp:formal-normality-criterion}を適用する。
+そのconormal列は、正の線束の直和をkernelとし、
+商は $\mathcal O\oplus\mathcal O(1)$ である。
+従ってidealの付随次数付き加群は、正の線束を少なくとも一因子含む
+対称積からなるfiltrationを持ち、全ての次数で $H^1$ が消える。
+Artin--Reesによるfiltrationの比較と形式函数定理
+\cite[Tag \texttt{02OC}]{StacksProject}により
+$(R^1h_*\mathcal I_Y)_x=0$ を得る。
+従って $\mathcal O_{\overline B}\to h_*\mathcal O_Y$ は $x$ で全射である。
+$Y\to J_{14}$ は通常のblowupであり、
+$h_*\mathcal O_Y=n_*\mathcal O_{J_{14}}$ だから、
+この全射の像は $\mathcal O_{Z_\partial}$ と正規化環の両方に等しい。
+よって $n$ は $x$ で同型となる。
+
+\end{proof}
+
+\begin{lemma}[全ての境界値におけるregular strict transform]
+\label{cusp:regular-transform-all-j}
+$z=(j,p)\in\Sigma$ とする。
+$W_2$ の $h^{-1}(z)$ を含む近傍には、粗空間がその近傍である
+滑らかなseparated tame DM stack $\mathcal W_2$ がある。
+その粗空間射を $\varpi:\mathcal W_2\to W_2$ と書く。
+$Z_\partial$ の被約strict transformの対応する閉部分stack
+$\mathcal Y\subset\mathcal W_2$ は、
+$\mathcal F=((h\circ\varpi)^{-1}(z))_{\mathrm{red}}$ の近傍で滑らかであり、
+第一例外因子 $\mathcal\Delta_7$ と横断する。
+さらに
+\[
+ \mathcal F\simeq[\mathbb P^1/\mu_\ell],
+ \qquad
+ \ell=\begin{cases}3&j=0,\\2&j=1728,\\1&j\notin\{0,1728\},\end{cases}
+\]
+である。有限\'etale被覆 $\mathbb P^1\to\mathcal F$ に引き戻すと
+\[
+ N^*_{\mathcal Y/\mathcal W_2}|_{\mathbb P^1}
+   \simeq\bigoplus_{d\in(1,2,2,3,3,4,4,5,6)}\mathcal O(d),
+ \qquad
+ N^*_{\mathcal F/\mathcal Y}|_{\mathbb P^1}
+   \simeq\mathcal O\oplus\mathcal O(1).
+\]
+特に二つの埋め込み
+$\mathcal F\hookrightarrow\mathcal Y\hookrightarrow\mathcal W_2$
+はregularである。
+\end{lemma}
+
+\begin{proof}
+一般 $j$ は補題\ref{cusp:regular-transform-generic-j}で確認した。
+以下では有限群を保持して同じ計算を行う。
+
+\paragraph{源と標的のstackを構成する。}
+境界正規化のトーラス表示で $A=1$ とすると、その自然な滑らかなstackは
+\[
+ \mathcal J=
+ \left[
+ \{(s,\varepsilon,u,v):(u,v)\ne(0,0)\}/\mathbb G_m
+ \right],
+ \qquad
+ \operatorname{wt}(s,\varepsilon,u,v)=(0,-1,2,3).
+\]
+その粗空間は $J_{14}$ のこの開部分である。
+ここで $a=\varepsilon^2u$、$b=\varepsilon^3v$、
+$r=s+u\varepsilon^2/5$ である。
+$\mathcal\Sigma=(s,\varepsilon)$ を通常のblowupで変更し、
+$\widetilde{\mathcal J}=\operatorname{Bl}_{\mathcal\Sigma}\mathcal J$ と置く。
+その二つのchartは
+\[
+\begin{array}{c|c|c}
+ &\text{座標}&\mathbb G_m\text{重さ}\\ \hline
+ s=\varepsilon t&(\varepsilon,t,u,v)&(-1,1,2,3)\\
+ \varepsilon=s\zeta&(s,\zeta,u,v)&(0,-1,2,3)
+\end{array}
+\]
+である。$j=0$ では $v=1$ として残る $\mu_3$ が
+$(\varepsilon,t,u)\mapsto(\xi^{-1}\varepsilon,\xi t,\xi^2u)$ と作用し、
+$j=1728$ では $u=1$ として残る $\mu_2$ が
+$(\varepsilon,t,v)\mapsto(-\varepsilon,-t,-v)$ と作用する。
+従って源の被約例外fiberは表示した
+$[\mathbb P^1/\mu_\ell]$ であり、その作用はaffine座標 $t$ に標準character、
+$\zeta$ にその逆characterで与えられる。
+粗曲線が $\mathbb P^1$ であることだけからこのstackの表示を推測してはいない。
+
+標的のstackも明示的である。
+滑らかなaffine空間の座標 $x_1,\ldots,x_N$ に正の重さ $w_i$ を付けた
+weighted blowupのsmooth stackは
+\[
+ \left[
+ \bigl((\mathbb A^N_{\boldsymbol e}\setminus\{0\})\times
+       \mathbb A^1_\rho\bigr)/\mathbb G_m
+ \right],
+ \qquad
+ \operatorname{wt}(e_i,\rho)=(w_i,-1),\qquad x_i=\rho^{w_i}e_i.
+\]
+各 $e_i\ne0$ chartで有限群 $\mu_{w_i}$ の商として表されるためsmooth DMであり、
+その粗空間は重み付きmonomial filtrationのnormalized Rees Projである。
+これを第一段階の十二重み
+$(1,3,4,5,6,7,8,9,10,11,13,15)$ に適用する。
+第二中心は第一段階の通常のweight-one chart内にあり、
+定理\ref{curve:two-step}の独立な\'etale座標 $(\lambda,V_d)$ を用いれば、
+第二段階は
+\[
+ \left[
+ \bigl(\mathbb A^1_\lambda\times
+       (\mathbb A^{11}_{\boldsymbol e}\setminus\{0\})\times
+       \mathbb A^1_\zeta\bigr)/\mathbb G_m
+ \right],
+ \quad
+ \operatorname{wt}(\lambda,e_d,\zeta)=(0,d/2,-1),
+ \quad V_d=\zeta^{d/2}e_d
+\]
+となる。この粗空間は、定義された $W_2$ の該当するRees chartそのものである。
+
+これらのchartは一つのstackへ貼り合う。
+実際、両重み列の最大公約数は1であり、radial座標の重さは $-1$ である。
+非自明な慣性の固定集合はradial座標の零点に含まれ、さらに少なくとも
+一つの非自明なcharacterの係数も零にするから余次元二以上である。
+従って表示したstackは各粗空間のcanonical stackである。
+$W_2$ は有限商特異点を持つので、そのcanonical stackを取れば、
+上記の\'etaleなchartと重なりの同定は一意に降下する
+\cite[\S2, Remark~1]{GeraschenkoSatriano2017}。
+従って、個別の点の有限商coverを選んだだけでなく、
+被収縮curve全体を含む一つの滑らかなtame stack $\mathcal W_2$ を得る。
+第一例外因子のstrict transformを $\mathcal\Delta_7$ と書く。
+
+\paragraph{二つのchartで実際の射を得る。}
+一般 $j$ の証明の第一段階の係数式は全て上の $\mathbb G_m$ 作用について同変である。
+$u=0$ の場合でも第一blowupのinitial formsは
+$G_7=8s$ と $G_6=v\varepsilon^3$ により共通零点を持たない。
+$u\ne0$ では $G_7=8s$ と $F_3=-2u^2\varepsilon^4/5$ が同じ役割を果たす。
+従って全ての境界値に第一段階のliftが存在する。
+
+$\varepsilon$-chartでは第一radial座標を $\varepsilon$ とし、
+\[
+ \widehat F=(X-u/5)^5+u(X-u/5)^4,\qquad
+ \widehat G=\varepsilon(X-u/5)^8+
+ 8(t+u\varepsilon/5)(X-u/5)^7+v(X-u/5)^6
+\]
+を用いる。$\varepsilon=0$ 上は $(u,v)\ne(0,0)$ なので第二中心を避ける。
+係数の厳密な式は
+\[
+\begin{gathered}
+ G_7=8t,\qquad
+ G_5|_{\varepsilon=0}=-6uv/5+168tu^2/25,\qquad
+ G_6|_{\varepsilon=0}=v-56tu/5,\\
+ F_3=-2u^2/5,\qquad F_2=4u^3/25
+\end{gathered}
+\]
+である。
+$j=0$ の $u=0,v=1$ では $G_5$ の $u$ 微分は $-6/5$、
+$j=1728$ の $u=1,v=0$ では $G_6$ の $v$ 微分は1である。
+同変atlas上では、前者は
+$(\varepsilon,G_7,G_5,G_6)$、後者は
+$(\varepsilon,G_7,F_3,G_6)$ が四つの源座標の余接方向を回収する。
+従って商stackへの射はunramifiedである。
+源と標的のトーラスの準同型は恒等なので安定化群への射は単射であり、
+射はrepresentableでもある。
+
+安定化群の一致も確認できる。
+$t\ne0$ では重さ1の $G_7$ が非零なので両群とも自明である。
+$t=0,j=0$ では非零係数 $G_6$ の重さが3で、残る群はちょうど $\mu_3$ である。
+$t=0,j=1728$ では $F_3,F_2$ が非零で重さ4,6の最大公約数が2だから、
+残る群はちょうど $\mu_2$ である。
+第一例外因子のpullbackは単純な $\varepsilon=0$ である。
+
+$s$-chartでは $\lambda=s$ であり、
+一般 $j$ の証明と同じ一意な\'etale解 $\gamma$ を用いる。
+全ての $V_d$ は $\zeta^{d/2}$ で割り切れ、
+$e_d=V_d/\zeta^{d/2}$ は正則である。$\zeta=0$ 上の厳密な値は
+\[
+ e_4=u/64,\qquad
+ e_{10}=-uv/(14\cdot8^4),\qquad
+ e_{12}=-21v^2/(8^4\cdot56^2),\qquad
+ e_{18}=70v^3/(8^6\cdot56^3)
+\]
+である。
+$u=0,v=1$ では $e_{12},e_{18}$ が非零で重さ6,9の最大公約数が3、
+$u=1,v=0$ では $e_4$ だけが非零でその重さが2である。
+前者では残る非零座標は全て重さが3の倍数であり、後者では他の座標は零だから、
+標的の安定化群はそれぞれちょうど $\mu_3,\mu_2$ で、源と一致する。
+同変atlas上で $s,\zeta$ はそのまま回収される。
+前者では $(e_4,e_{12})$ の $(u,v)$ Jacobian、
+後者では $(e_4,e_{10})$ の $(u,v)$ Jacobianが非退化である。
+特に $e_4$ の $u$ 微分は $1/64$、
+$u=1$ における $e_{10}$ の $v$ 微分は $-1/(14\cdot8^4)$ である。
+よってここでもrepresentableかつunramifiedな射を得る。
+$\mathcal\Delta_7=(s=0)$ のpullbackも単純である。
+両chartの共通部分では $t,\zeta$ は単元である。
+その像は第一weight-one chart内かつ第二例外因子の外にあり、標的はschemeである。
+従って同じ係数式から来る両射はそこで一致し、stack liftの貼合せにも追加の選択はない。
+
+\paragraph{局所計算から実際の閉埋め込みへ移る。}
+propernessを保った縮小を明記する。
+properな射 $g:S\to T$ と $g^{-1}(z)$ を含む開集合 $U\subset S$ に対し、
+$T\setminus g(S\setminus U)$ へ縮めれば、その逆像は $U$ に含まれ、
+射はなおproperである。
+まずfiniteな $J_{14}\to Z_\partial$ にこれを適用して $A=1$ の開部分へ制限する。
+その粗空間の上の $\mathcal J$ はproperであり、blowupもproperなので、
+$\widetilde{\mathcal J}\to Z_\partial$ はこの縮小後もproperである。
+構成したliftと余接空間の検証が有効な源の開部分は
+被約fiber $\mathcal F$ 全体を含む。
+もう一度上の縮小を行い、さらに $h$ にも同じ縮小を適用すれば、
+実際のlift $\widetilde{\mathcal J}\to\mathcal W_2$ をproperな射として扱える。
+ここではstackの粗射のpropernessを使っており、
+粗射をrepresentableなfinite morphismと呼んでいるのではない。
+
+既知の $h$ のfiber記述と上の係数表示により、
+この射は各被収縮fiberの幾何学的点を一対一に対応させる。
+上で計算した安定化群も一致するので、representableな射の幾何学的fiberも一点である。
+従ってproper quasi-finite、すなわちfiniteであり、
+unramifiedかつuniversally injectiveだから閉埋め込みである
+\cite[Tag \texttt{04XV}]{StacksProject}。
+その像は稠密開集合上で境界と一致するため実際の被約strict transform $\mathcal Y$ である。
+従って $\mathcal Y$ の滑らかさと $\mathcal\Delta_7$ への横断性が確定する。
+正規化された候補だけの滑らかさから結論してはいない。
+
+\paragraph{positive phaseのstack同定を商構成で確認する。}
+$c=0$ の係数表示
+$f=\sum_{i=0}^5a_ix^i$、$g=\sum_{j=0}^7b_jx^j$ を考える。
+平行移動と二つのトーラスで割るが、
+Hodgeトーラス $k$ の全係数に自明な $\mu_2$ を除き、$q=k^2$ と置く。
+この有効な二重次数は
+\[
+ \operatorname{wt}_{(\tau,q)}(a_i)=(i-4,2),\qquad
+ \operatorname{wt}_{(\tau,q)}(b_j)=(j-6,3)
+\]
+である。
+正次数不変式の非零chart上で $(a_5,b_7)\ne(0,0)$ を課した係数空間の
+この有効群による商stackを取る。
+$a_5\ne0$ では $a_5=1,a_4=0$ に規格化し、
+残るトーラスは $\tau=q^{-2}$ である。
+残る係数の重さは
+\[
+ 10-2i\ (0\le i\le3),\qquad 15-2j\ (0\le j\le7)
+\]
+なので、このchartは第一weighted projective stackそのものである。
+$b_7\ne0$ では $b_7=1,b_6=0$ に規格化し、
+残るトーラスは $\tau=q^{-3}$ である。
+すると $\alpha=a_5$ の重さは $-1$、他の十一係数の重さは
+\[
+ 14-3i\ (0\le i\le4),\qquad 21-3j\ (0\le j\le5),
+\]
+すなわち $d/2$ となる。
+全ての十一係数が零の部分は選んだ不変式の非零chartに含まれない。
+従ってこのchartは第二weighted-blowup stackの $\lambda=0$ そのものである。
+両chartの遷移は同じ平行移動と係数の規格化であり、
+定理\ref{curve:two-step}の $\lambda=0$ の遷移と一致する。
+これにより商stackと $\mathcal\Delta_7$ が実際に同定される。
+coarse空間の同型を根拠なくstackへ持ち上げているのではない。
+
+定理\ref{csl:slice}の強\'etaleなsliceをこの同じ商構成へ適用すると、
+局所模型は
+\[
+ [\,V_7^+/(\mathbb G_m\times\mu_\ell)\,].
+\]
+ここには二つの重さ1の正座標、零重さの境界座標一つ、
+負の重さ $-(1,2,2,3,3,4,4,5,6)$ の座標九つがある。
+有限群 $\mu_\ell$ は上で除いた共通の $\mu_2$ とは異なり、保持している。
+
+\paragraph{零切断とのscheme-theoreticな一致を確認する。}
+$\mathcal Y\cap\mathcal\Delta_7$ の二つのchartで、非最小根を原点へ移す。
+$\varepsilon=0$ では厳密に
+\[
+ f=x^5+u x^4,\qquad g=8t x^7+v x^6
+\]
+を得る。
+$s=0$ では一般 $j$ の計算の
+$\kappa=1/8$、$\gamma=v\zeta^3/56$ が近似でなく厳密な等式になる。
+$X=64\zeta^3x$ によるE8の規格化の後の式は、$r_e=v/3584$ と置いて
+\[
+ f=(x-r_e)^4\bigl(\zeta(x-r_e)+u/64\bigr),\qquad
+ g=(x-r_e)^6\bigl((x-r_e)+v/512\bigr).
+\]
+従って非最小根を原点へ移すと厳密に
+\[
+ f=\zeta x^5+(u/64)x^4,\qquad
+ g=x^7+(v/512)x^6
+\]
+となる。
+いずれもLuna sliceの九つの負座標は恒等的に零であり、
+正座標対はそれぞれ $(1,8t)$ と $(\zeta,1)$ だから零切断全体を覆う。
+なお $\varepsilon=0$ と $s=0$ は源の滑らかな被約例外因子を切り出す。
+既に実際の閉埋め込みと横断性を得ているので、
+その像は単に点集合としてではなく、
+scheme-theoreticallyにpositive phaseの零切断族に等しい。
+
+従って横断性と余法列から
+\[
+ N^*_{\mathcal Y/\mathcal W_2}|_{\mathcal F}
+ \simeq
+ N^*_{(\mathcal Y\cap\mathcal\Delta_7)/\mathcal\Delta_7}|_{\mathcal F}.
+\]
+$\mu_\ell$ を忘れる有限\'etale被覆 $\mathbb P^1\to\mathcal F$ に引けば、
+右辺は正の二座標の通常の $\mathbb G_m$ 商上で
+$\bigoplus_d\mathcal O_{\mathbb P^1}(d)$ となる。
+一方、$\widetilde{\mathcal J}$ の同じ被覆上の模型は、
+境界座標の滑らかな一変数と $\operatorname{Bl}_0\mathbb A^2$ の積である。
+従って $N^*_{\mathcal F/\mathcal Y}$ の引き戻しは
+$\mathcal O\oplus\mathcal O(1)$ である。
+有限群のlinearizationは残るが、次数と $H^1$ の消滅には影響しない。
+これで全ての主張を得る。
+\end{proof}
+
+\begin{theorem}[被約境界の正規性]
+\label{cusp:boundary-normality}
+被約境界 $Z_\partial$ は正規であり、その有限双有理射
+\[
+ n:J_{14}\longrightarrow Z_\partial
+\]
+は同型である。
+\end{theorem}
+\begin{proof}
+命題\ref{cusp:normal-away-p}により $\Sigma$ の点だけを調べればよい。
+前補題の $\mathcal W_2,\mathcal Y,\mathcal F$ に
+補題\ref{cusp:tame-formal-normality}を適用する。
+余法列のkernelとquotientの対称積を $\mathbb P^1$ に引くと
+非負次数の線束の直和なので、必要な全ての $H^1$ は零である。
+標数零では有限群の不変部分を取る関手が完全だから、stack上でも同じ消滅が成り立つ。
+
+降下の順序を明記すれば、まずstack上で
+$\mathcal I_{\mathcal Y}\cap\mathcal I_{\mathcal F}^{\,m}$ のfiltrationと
+$\mathfrak m_z$-adic filtrationをArtin--Reesによりcofinal比較する。
+その後、tameな粗射の完全性により
+\[
+ \varpi_*\mathcal I_{\mathcal Y}=\mathcal I_Y,\qquad
+ \varpi_*(\mathfrak m_z^m\mathcal I_{\mathcal Y})
+       =\mathfrak m_z^m\mathcal I_Y
+\]
+を使い、通常のscheme上の形式函数定理へ移る。
+粗空間へ押してから $\mathcal I_{\mathcal F}$ の冪を比較してはいない。
+これで $(R^1h_*\mathcal I_Y)_z=0$ を得る。
+$h_*\mathcal O_{W_2}=\mathcal O_{\overline B}$ と
+$h_*\mathcal O_Y=n_*\mathcal O_{J_{14}}$ から、
+$\mathcal O_{\overline B}\to n_*\mathcal O_{J_{14}}$ は全射となる。
+そのscheme-theoretic imageは被約境界なので、
+$\mathcal O_{Z_\partial}=n_*\mathcal O_{J_{14}}$ である。
+\end{proof}
+
 \subsection{特別な\texorpdfstring{$j$}{j}値を含む全fiber}
 
-\begin{theorem}[cusp fiberの正規化]
+\begin{theorem}[全ての被約cusp fiberの同定]
 \label{cusp:fibers}
 全ての $y\in B_{\mathrm{BB}}$ に対して
 \[
  F_y:=(\overline\pi^{-1}(y))_{\mathrm{red}}
 \]
-は既約な射影曲面である。
-その正規化は $f^{-1}(y)_{\mathrm{red}}$ であり、次の表で与えられる。
+は正規な既約射影曲面である。
+これは $f^{-1}(y)_{\mathrm{red}}$ に同型であり、次の表で与えられる。
 \[
 \begin{array}{c|c|c}
- j(y)&\text{正規化の自然な座標}&\operatorname{Nor}(F_y)\\\hline
+ j(y)&\text{自然な座標}&F_y\\\hline
  j(y)\notin\{0,1728\}&(A,\varepsilon,r)&\mathbb P(1,2,3)\\
  0&(A,r,\varepsilon^3)&\mathbb P(1,3,6)\cong\mathbb P(1,1,2)\\
  1728&(A,r,\varepsilon^2)&\mathbb P(1,3,4)
 \end{array}
 \]
 第一行は零次元cusp $j=\infty$ も含む。
-正規化射は $F_y\setminus\{(y,p)\}$ で同型であり、
 被約交叉は
 \[
  (F_y\cap\overline E)_{\mathrm{red}}\cong |C|,
  \qquad
  (F_y\cap\overline D_7)_{\mathrm{red}}=\{(y,p)\}
 \]
-となる。正規化された曲面では第一の曲線は $\varepsilon=0$ であり、
-この曲線上でも正規化射の制限は同型である。
+となる。この同定の下で第一の曲線は $\varepsilon=0$ である。
 \end{theorem}
 \begin{proof}
 補題\ref{cusp:torus-model}を用いる。
@@ -396,25 +1052,23 @@ $\varepsilon$ の符号だけを変える。
 源は既約であり、$\varepsilon\ne0$ の稠密な開集合では
 定理\ref{cusp:boundary-normalization}により同型である。
 従って $F_y$ も既約で、この射はその正規化である。
-命題\ref{cusp:normal-away-p}の同型をfiberへ制限して被約化すれば、
-この射は $(y,p)$ の外で同型である。
-従って各 $F_y$ も $R_1$ を満たし、その正規性の残る問題は
-一点 $(y,p)$ における $S_2$ 条件に限られる。
+定理\ref{cusp:boundary-normality}の同型をfiberへ制限して被約化すれば、
+この射は全域で同型である。従って各 $F_y$ は正規である。
 交叉の主張は同定済みの
 $\overline E\cong\overline M_8\times|C|$ および
 $\overline D_7\cong\overline M_7\times\{p\}$ から従う。
 \end{proof}
 
-\begin{corollary}[被約cusp fiberの非正規性と不正則数]
+\begin{corollary}[被約cusp fiberの構造層コホモロジー]
 \label{cusp:fiber-defect-cohomology}
 $\nu_y:\widetilde F_y=\operatorname{Nor}(F_y)\to F_y$ とし、
 $\mathcal Q_y=(\nu_y)_*\mathcal O_{\widetilde F_y}/\mathcal O_{F_y}$、
 $\delta_y=\operatorname{length}\mathcal Q_y$ と置く。
-この長さは有限であり、
+この欠損は零であり、
 \[
- h^1(F_y,\mathcal O_{F_y})=\delta_y,\qquad
+ h^1(F_y,\mathcal O_{F_y})=\delta_y=0,\qquad
  H^2(F_y,\mathcal O_{F_y})=0,\qquad
- \chi(\mathcal O_{F_y})=1-\delta_y.
+ \chi(\mathcal O_{F_y})=1-\delta_y=1.
 \]
 従って $F_y$ が正規であることと $H^1(F_y,\mathcal O_{F_y})=0$ は同値である。
 また $x=(y,p)$ での局所環に対し
@@ -425,7 +1079,8 @@ $\delta_y=\operatorname{length}\mathcal Q_y$ と置く。
 が成り立つ。
 \end{corollary}
 \begin{proof}
-定理\ref{cusp:fibers}により $\mathcal Q_y$ は一点 $x$ に支持されるcoherent sheafである。
+定理\ref{cusp:fibers}により $\mathcal Q_y=0$ である。
+以下の完全列は、この消滅以前にも不正則数と正規化欠損の関係を与える。
 表に現れる重み付き射影曲面 $\widetilde F_y=\Proj\C[x_0,x_1,x_2]$ では
 $H^1(\mathcal O)=H^2(\mathcal O)=0$ である。
 実際、三変数多項式環の\v{C}ech複体で中間局所コホモロジーは零であり、
@@ -444,10 +1099,8 @@ $H^i(\mathcal Q_y)=0$ ($i>0$) だから、長完全列が表示式を与える�
 \cite[Tag \texttt{0BK0}]{StacksProject}の完全列から従う。
 \end{proof}
 \begin{remark}
-$\delta_y$ の値はまだ求めていない。
-これは各被約fiberの欠損であり、特殊な $j$ での非被約scheme fiberの厚みではない。
-また $\mathcal Q\otimes\kappa(y)$ と $\mathcal Q_y$ の同一視は主張しない。
-特殊fiberではtensor積、被約化、正規化欠損の形成の可換性を別に調べる必要がある。
+$\delta_y=0$ は被約fiberの正規化欠損がないことを意味する。
+特殊な $j$ での非被約scheme fiberの厚みを零とする主張ではない。
 \end{remark}
 
 \begin{proposition}[正規化された境界射の多重fiber]
@@ -481,7 +1134,126 @@ $uv\ne0$ の上では $[u^3:v^2]$ の固定fiberは被約な一つのトーラ�
 残る重み付き射影空間のfiberも被約である。
 \end{proof}
 
-\subsection{一般境界点で残る二生成加群の計算}
+\subsection{正規化グラフの有理特異点}
+
+\begin{theorem}[構造層の高次像と有理特異点]
+\label{cusp:graph-rational-singularities}
+二段階変更から正規化グラフへの射
+$h:W_2\to\overline B$ について
+\[
+ h_*\mathcal O_{W_2}=\mathcal O_{\overline B},\qquad
+ R^ih_*\mathcal O_{W_2}=0\quad(i>0)
+\]
+が成り立つ。正規化グラフ $\overline B$ は全ての点で有理特異点を持ち、
+従ってCohen--Macaulayである。
+\end{theorem}
+\begin{proof}
+定理\ref{e7bd:exceptional-locus}により、$h$ は
+$B_{\mathrm{BB}}\times\{p\}$ の外で同型であり、その曲線上の各被約fiberは
+$L_j\cong\mathbb P^1$ である。
+従って全てのfiberの次元は高々一であり、
+\[
+ R^ih_*\mathcal O_{W_2}=0\quad(i>1)
+\]
+はproper射のfiber次元による高次像の消滅
+\cite[Tag \texttt{02V7}]{StacksProject}から従う。
+$\overline B$ は正規であるから、$h_*\mathcal O_{W_2}=\mathcal O_{\overline B}$
+も成り立つ。残るのは $R^1h_*\mathcal O_{W_2}=0$ である。
+
+$x=(j,p)$ とする。
+補題\ref{cusp:regular-transform-all-j}の
+tame stack近傍 $\rho:\mathcal W\to W_2$ と
+$\mathcal F=((h\rho)^{-1}(x))_{\mathrm{red}}$ を使う。
+一般 $j$ ではstack近傍として通常の多様体を使えばよい。
+ここで必要な近傍は全fiberを含むものとし、閉補集合のproperな像を
+標的から除くことで $h$ のpropernessを保つ。
+$\mathcal F=[\mathbb P^1/G_j]$ であり、
+$G_j$ は一般には自明、$j=0,1728$ ではそれぞれ $\mu_3,\mu_2$ である。
+その余法完全列を
+\[
+ 0\longrightarrow\mathcal K\longrightarrow
+ \mathcal E:=N^*_{\mathcal F/\mathcal W}
+ \longrightarrow\mathcal E_Y\longrightarrow0
+\]
+と書く。有限\'etale被覆 $\mathbb P^1\to\mathcal F$ 上では
+\[
+ \mathcal K|_{\mathbb P^1}
+ =\bigoplus_{d\in(1,2,2,3,3,4,4,5,6)}\mathcal O(d),\qquad
+ \mathcal E_Y|_{\mathbb P^1}=\mathcal O\oplus\mathcal O(1)
+\]
+である。
+各 $m\ge0$ に対して $\operatorname{Sym}^m\mathcal E$ は
+\[
+ \operatorname{Sym}^a\mathcal K\otimes
+ \operatorname{Sym}^{m-a}\mathcal E_Y,\qquad 0\le a\le m,
+\]
+を随伴因子とするfiltrationを持つ。
+被覆に引いた各因子は非負次数の線束の直和であり、
+有限群の不変部分を取る操作は完全なので、
+\[
+ H^1(\mathcal F,\operatorname{Sym}^m\mathcal E)=0
+ \quad(m\ge0)
+\]
+となる。ここには $a=0$ の因子と $m=0$ の構造層も含まれる。
+
+$\mathcal J=\mathcal I_{\mathcal F}$ とする。
+$\mathcal F\hookrightarrow\mathcal W$ はregular immersionなので
+$\mathcal J^m/\mathcal J^{m+1}=\operatorname{Sym}^m\mathcal E$ であり、
+完全列による帰納法から
+\[
+ H^1(\mathcal W,\mathcal O_{\mathcal W}/\mathcal J^n)=0
+ \quad(n\ge1)
+\]
+を得る。
+$\mathcal J$ と $\mathfrak m_x\mathcal O_{\mathcal W}$ は同じ根基を持つので、
+その冪はcofinalである。
+補題\ref{cusp:tame-ideal-descent}のtameな粗空間への降下により
+\[
+ \rho_*(\mathcal O_{\mathcal W}/\mathfrak m_x^n\mathcal O_{\mathcal W})
+ =\mathcal O_{W_2}/\mathfrak m_x^n\mathcal O_{W_2},
+ \qquad R^{>0}\rho_*=0
+\]
+である。従って通常のschemeに対する形式函数定理
+\cite[Tag \texttt{02OC}]{StacksProject}を使って
+\[
+ \widehat{(R^1h_*\mathcal O_{W_2})_x}
+ \cong
+ \varprojlim_n
+ H^1(\mathcal W,\mathcal O_{\mathcal W}/\mathfrak m_x^n\mathcal O_{\mathcal W})
+ =0
+\]
+を得る。coherenceと完備化の忠実平坦性から元のstalkも零である。
+これは全ての $j$ について成り立ち、曲線の外では $h$ は同型なので、
+所望の高次像の消滅が従う。
+
+定理\ref{curve:global-candidate}により、$W_2$ は全域で滑らかな
+chartの有限群商で覆われる。従って
+\cite[Theorem~4.3]{Greb2011}により $W_2$ は有理特異点を持つ。
+$g:\widetilde W_2\to W_2$ を解消とすると、
+$g_*\mathcal O_{\widetilde W_2}=\mathcal O_{W_2}$、
+$R^{>0}g_*\mathcal O_{\widetilde W_2}=0$ である。
+$h\circ g$ に対するLeray spectral sequenceと上の消滅から
+\[
+ (h\circ g)_*\mathcal O_{\widetilde W_2}=\mathcal O_{\overline B},\qquad
+ R^i(h\circ g)_*\mathcal O_{\widetilde W_2}=0\quad(i>0)
+\]
+となる。これは $\overline B$ が有理特異点を持つことを意味する
+\cite[Section~2.1]{Greb2011}。
+有理特異点はCohen--Macaulayである
+\cite[Remark~2.1]{Greb2011}。
+\end{proof}
+
+\begin{remark}
+この消滅では、境界idealの議論に現れる
+$\mathcal I\cap\mathcal J^n$ を比較する必要がない。
+構造層の場合は二つのidealの冪のcofinal性だけで十分であり、
+追加のArtin--Reesによる比較は不要である。
+また、有理特異点の定義も上の証明も $\mathbb Q$-Gorenstein性を仮定しない。
+従ってこの定理は、$B_{\mathrm{BB}}\times\{p\}$ 上での
+$\overline B$ の非$\mathbb Q$-Gorenstein性と両立する。
+\end{remark}
+
+\subsection{未正規化像と実際の境界環の比較}
 
 \begin{lemma}[一般境界点での未正規化グラフの像環]
 \label{cusp:generic-image-ring}
@@ -535,41 +1307,31 @@ $f(s)=0$ および $\kappa^2s^2g(s)=0$ を得る。
 $K[[s]]$ は整域で $\kappa\ne0$ なので $g(s)=0$ であり、導手は正確に $\varepsilon^4C$ である。
 \end{proof}
 
-\begin{remark}[正規化されたambient graphで残る計算]
+\begin{remark}[ambient graphの正規化が境界環に与える効果]
 $B$ を $Z_\partial$ の同じ一般点の完備局所環とすれば、有限な中間環
 \[
  B_0\subset B\subset C
 \]
-を得る。命題\ref{cusp:normal-away-p}により $C/B$ は有限長である。
-この有限長を決めるには、ambient graphの整閉包から得る追加関数を境界へ制限し、
-$\varepsilon^4=0$ と
-$[\varepsilon^3]=\kappa s[\varepsilon^2]$ により
-\[
- (C/B_0)\cong K[[s]]^{\oplus2}
-\]
-へ写せばよい。その $K[[s]]$ 部分加群 $L=B/B_0$ の指数が正規化の欠損である。
-$L$ の二つのelementary divisorを $s^{a_1},s^{a_2}$ とすれば
-$\operatorname{length}_K(C/B)=a_1+a_2$ であり、
-$B$ が正規である条件は $a_1=a_2=0$ である。
-追加関数の積も含めて $L$ を求める必要がある。
-この帰着は $B=B_0$ と同一視するものでも、$B=C$ を証明するものでもない。
-また特殊な $j$ における閉点の問題には、有限群と境界方向を保持した追加計算が必要である。
+を得る。定理\ref{cusp:boundary-normality}により、ここでは $B=C$ である。
+従って $B/B_0=C/B_0\cong K[[s]]^{\oplus2}$ であり、
+二つのelementary divisorの指数はともに零である。
+この一致は $B_0$ の係数表示や正規化の有限全単射性だけからは従わず、
+実際のstrict transformと形式函数の消滅を使って証明した。
+未正規化の境界グラフの非正規性と、正規化されたambient graph内の
+被約境界の正規性を区別する必要がある。
 \end{remark}
 
 \begin{remark}[正規化とambientなscheme fiberの区別]
 \label{cusp:scope}
-本節で正規化した対象は、全グラフの被約境界逆像 $Z_\partial$ 自身である。
-従って単に有理型模型内の境界グラフを計算しただけではなく、
-$\overline\pi$ の全境界fiberの次元・既約性・正規化を決定している。
-命題\ref{cusp:normal-away-p}により、正規化射は
-$B_{\mathrm{BB}}\times\{p\}$ の外で同型である。
-残る曲線上での同型性、すなわち系\ref{cusp:s2-reduction}の $S_2$ 条件は未決定である。
-源と標的の全ての幾何学的点が一致しても、標的の非正規性は排除されない。
-$\overline B$ が正規であることも、その高余次元の閉部分多様体 $Z_\partial$ の正規性を含意しない。
-また各被約fiber $F_y$ の正規性は、残る一点 $(y,p)$ での $S_2$ 条件に帰着する。
+本節で同定した対象は、全グラフの実際の被約境界逆像 $Z_\partial$ である。
+定理\ref{cusp:boundary-normality}により $Z_\partial\cong J_{14}$ であり、
+各被約fiber $F_y$ も全域で正規である。
+この結論には実際のRees座標、regular immersion、tameな形式函数を用いた。
+$\overline B$ 自身の正規性や、正規化射の幾何学的点上での全単射性だけから
+高余次元の閉部分 $Z_\partial$ の正規性を推論したものではない。
 
 命題\ref{cusp:multiplicities}の三と二は
-$f:J_{14}\to B_{\mathrm{BB}}$ のscheme fiberの多重度である。
+$f:Z_\partial\cong J_{14}\to B_{\mathrm{BB}}$ のscheme fiberの多重度である。
 これを十二次元の射 $\overline\pi$ のscheme fiberの厚みと同一視することはできない。
 後者には $B_{\mathrm{BB}}\subset\overline M_6$ の横断idealも関与するため、
 別に局所環を計算する必要がある。

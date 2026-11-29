@@ -1,15 +1,15 @@
 # 二つの公表稿と組版
 
-2026-11-29 / v1.7
+2026-11-29 / v1.8
 
-主原稿Aは [e14.tex](e14.tex)、独立稿Bは [e14-compactifications.tex](e14-compactifications.tex)。いずれも日本語LuaLaTeXの公表準備稿v0.40で、著者は Kenji Hashimoto、Kazushi Ueda。二稿とも本文・abstract・序論・残る問題・AI statement・文献を備える。
+主原稿Aは [e14.tex](e14.tex)、独立稿Bは [e14-compactifications.tex](e14-compactifications.tex)。いずれも日本語LuaLaTeXの公表準備稿で、Aはv0.40、Bはv0.41。著者は Kenji Hashimoto、Kazushi Ueda。二稿とも本文・abstract・序論・残る問題・AI statement・文献を備える。
 
 ## 各稿の役割
 
 | 原稿 | 中心結果 | 独立読解のための基礎 |
 | --- | --- | --- |
 | A：保型形式環とCohen–Macaulay欠損 | 全中間局所コホモロジー・Buchsbaum性・全Veronese分類、232最小生成と全核の行列式表示、係数判別式とBorcherds積 | 群・small cone・Weierstrass模型・周期比較・係数半不変式環を証明する |
-| B：modular stacksとコンパクト化 | 全域の二段階変更とsmall収縮、全jの境界局所商・正規化・余次元二のS2問題、orbifold/Hodge stack/coarseでのE7/E8層 | [geometry_foundations](sections/geometry_foundations.tex) にAの定性的入力・係数・最小性・Hodge重さ・二つのchartを再述し、Aのv0.40の定理番号を指定する |
+| B：modular stacksとコンパクト化 | 全域の二段階変更とsmall収縮・有理特異点、内部arrangement比較・全jの境界局所商・全被約境界の正規性、orbifold/Hodge stack/coarseでのE7/E8層 | [geometry_foundations](sections/geometry_foundations.tex) にAの定性的入力・係数・最小性・Hodge重さ・二つのchartを再述し、Aのv0.40の定理番号を指定する |
 
 Bの大域的幾何は232生成元や全関係の大規模計算に依存しない。AからBへの証明上の依存はない。Aの序論によるBの紹介は証明への入力ではない。長い証明は一か所に保持し、二稿で共有するソースは組版の [common.tex](styles/common.tex) と [references.bib](references.bib) だけである。
 
@@ -43,10 +43,10 @@ Bの大域的幾何は232生成元や全関係の大規模計算に依存しな�
 | E8局所模型・端点・大域的グラフ | [e8_birational](sections/e8_birational.tex)、[curve_endpoint_models](sections/curve_endpoint_models.tex)、[e8_global_modification](sections/e8_global_modification.tex) |
 | 鏡のQ-Cartier比と境界 | [boundary_modifications](sections/boundary_modifications.tex) |
 | small収縮と反射的標準環 | [e7_boundary_contraction](sections/e7_boundary_contraction.tex) |
-| 全cusp fiber・境界のR1・有限Hartogs拡張・残る欠損 | [cusp_fibers](sections/cusp_fibers.tex) |
+| 全被約境界の正規性・全cusp fiber・tameな形式函数 | [cusp_fibers](sections/cusp_fibers.tex) |
 | Luna局所商と特殊scheme fiber | [cusp_local_models](sections/cusp_local_models.tex) |
 
-`cusp:normal-away-p` は被約境界がBB境界×pの外で正規であることを証明し、各被約fiberも一点(j,p)の外で正規となる。正規化欠損はそのfiberのH¹(O)と一致する。一般jの未正規化像の環と導手を計算するが、これを正規化されたambient graphの実際の境界環と同一視しない。全scheme fiber・全境界stackの未決定範囲を保持する。
+`loo:interior-arrangement` は内部の通常orbifold blowup、Hodge frame上の(2,3) filtration、粗グラフの一致を証明する。`cusp:boundary-normality` は実際のstrict transformとtameな形式函数から、全被約境界と全cusp fiberの正規性を証明する。`cusp:graph-rational-singularities` は構造層の全高次像の消滅から全グラフの有理特異点・CM性を与える。未正規化像B0と実際の境界環B=Cは異なり、この区別を局所表示とともに保持する。全scheme fiber・全境界stackの未決定範囲を保持する。
 
 ## 編集・引用の規約
 

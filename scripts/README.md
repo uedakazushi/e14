@@ -1,6 +1,6 @@
 # 計算・証明書の再現案内
 
-2026-11-29 / v1.6
+2026-11-29 / v1.7
 
 本稿の計算は、保存入力の整合性、有限範囲の整数・有理数計算、数学的な停止上界の三層からなる。以下のコマンドはすべて **リポジトリ直下** で実行する。`scripts/` へ移動する必要はない。
 
@@ -50,7 +50,7 @@ python scripts/verify_cusp_local_models.py
 
 最初の四本はv0.36、続く二本はv0.37について2026-11-28に実行してPASSした。最後の二本はv0.38について2026-11-29に独立実行してPASSした。整数格子・有限群・多項式恒等式の検算であり、Torelli・代数化・GIT・実在周期点のexact stabilizer・グラフの正規化をコードで証明するものではない。有限次数の単項式列挙を、無限次数のideal生成性の代用にはしない。数学的証明は主原稿の `stk:*`、`loo:*`、`var:*`、`coarse:*`、`e8bir:*`、`curve:*`、`e8global:*`、`bdry:*`、`e7bd:*`、`cusp:*`、`csl:*` を参照する。
 
-新しい境界正規性の有限代数は `verify_cusp_local_models.py` の `verify_boundary_rees_charts` に統合した。非最小根の係数展開、全係数の法線重み下界、二つのambient Rees chart、cotangentの係数84と−10/3、一般jの像環の係数と導手の剰余計算を厳密に検算する。境界の正規性の幾何学的証明（有限性・unramified性・有限群商）とは区別する。
+境界正規性の有限代数は `verify_cusp_local_models.py` の `verify_boundary_rees_charts` と `verify_boundary_formal_normality_local_algebra` に統合した。前者は非最小根の係数、二つのambient Rees chart、cotangentの係数84・−10/3と未正規化像の導手を確認する。後者は二段階の全係数の重み下界、平行移動、Θの係数5/196、特殊jの余接写像、両端のstabilizer gcd 3・2、零切断の二つの厳密式、effective Hodge gaugeの重みをQQ上で検算する。2026-11-29の統合版は10項目全てPASS。正規性・tame降下・形式函数・有理特異点は本文の数学的証明であり、計算による機械証明とは区別する。
 
 ## 2. 現行入力18件を復元する
 

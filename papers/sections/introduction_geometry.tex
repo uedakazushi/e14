@@ -1,5 +1,5 @@
 % !TeX root = ../e14-compactifications.tex
-% 現行稿 2026-11-29 / v0.40。B公表単位の序論。独立した公表稿。
+% 現行稿 2026-11-29 / v0.41。B公表単位の序論。独立した公表稿。
 \subsection{二つのコンパクト化と先行研究}
 同じ周期空間に付随する模型を比較する際には、粗空間の双有理写像と、
 Hodge線束に対する安定化群の作用を同時に扱う必要がある。
@@ -20,6 +20,12 @@ Looijenga \cite[Section~10, Corollary~10.1]{Looijenga2003Arrangements}
 抽象的な比較は既知である
 \cite[Theorem~7.4 and Corollary~7.5]{Looijenga2003Arrangements}。
 本稿では、これらを係数座標、正規化グラフ、及び慣性の作用と結び付ける。
+特に命題\ref{loo:interior-arrangement}では、内部のグラフを
+Looijengaのarrangement blowupの粗空間として明示的に同定する。
+通常のorbifold blowupの $S_3$ 不変Rees代数がHodge frame上の重み $(2,3)$ を与え、
+一般の粗空間では残余 involution により原始重み $(1,3)$ となる。
+従って内部の変更の抽象的な存在は既知理論の具体化として位置付け、
+境界でのsmall収縮、実際の被約境界の正規性、有限慣性を保持した比較を詳しく調べる。
 逆周期写像の被約基底曲線を $C\cong\mathbb P(1,3)$、
 その粗空間を $|C|\cong\mathbb P^1$、$[t_1]$ に対応する点を $p$ と書く。
 
@@ -60,6 +66,11 @@ weighted Rees algebra及びBB境界への延長を比較する必要がある。
 $\mathscr Y_8\subset\mathscr Y_7\subset\mathscr Y_6$ の法線重み $(2,3)$ の
 intrinsic filtrationによる変更の粗空間である。
 これは特殊な $E_8$ 周期点も全て含む。
+また周期orbifold上の通常blowup
+$\operatorname{Bl}_{(\operatorname{Sing}\mathscr H_6)_{\mathrm{red}}}\mathscr X_6$
+からHodge frameによるrelative coarseを取っても同じ変更を得る。
+その粗空間はLooijengaのarrangement blowupの内部への制限に一致し、
+二つの模型への射とも両立する。
 
 全射影グラフの正規化を $\overline B$ とすると、その中に閉因子
 \[
@@ -87,6 +98,8 @@ $h$ の例外集合は、第一例外因子内の正規曲面
 である。これは共通のBB境界の各点へ被約fiber $\mathbb P^1$ を収縮する。
 一般の収縮曲線 $F$ に対して $K_{W_2}\cdot F=29$ であり、
 $\overline B$ 自体は $\Q$-Gorensteinでない。
+一方、$R^ih_*\mathcal O_{W_2}=0$ ($i>0$) であり、
+$\overline B$ は全域で有理特異点を持つ。特にCohen--Macaulayである。
 さらに $K_{W_2}$ は $h$-ampleで、反射的標準環は有限生成であり、
 \[
  W_2\cong\operatorname{Proj}_{\overline B}
@@ -95,7 +108,7 @@ $\overline B$ 自体は $\Q$-Gorensteinでない。
 従って $W_2$ は、正規な $\Q$-Gorenstein多様体から $\overline B$ への
 projective small birational射で標準因子が相対ampleとなる模型の中で一意である。
 \end{theorem}
-証明は定理\ref{e8global:interior-graph}、
+証明は定理\ref{e8global:interior-graph}、命題\ref{loo:interior-arrangement}、
 系\ref{e8global:interior-fibers}と
 定理\ref{e8global:compactified-divisors}にある。
 二段階変更の構成と射の延長は定理\ref{curve:global-candidate}と
@@ -118,6 +131,8 @@ $29,29/3,29/2$ の計算から従う。
 内在的なProj表示と一意性は系\ref{canonmodel:graph-canonical-proj}で証明する。
 small射と相対ampleな $\Q$-Cartier因子からの一般的な回復原理を、
 この具体的な二段階変更へ適用したものであり、$W_2$ のcanonical singularityは主張しない。
+高次像の消滅と全グラフの有理特異点は定理\ref{cusp:graph-rational-singularities}で証明する。
+この性質は $\Q$-Gorenstein性を仮定せず、境界での非 $\Q$-Gorenstein性と両立する。
 
 Looijengaの既知の有理型保型形式環は本稿の多項式環 $T$ と一致し、
 その重さは
@@ -136,46 +151,43 @@ $E_7$ 因子の一般点を含む $\mathscr P(R)$ の開集合と同型である
 第\ref{e8global:section}節では正次数不変式によるplinth coverを使って
 全ての最小 $E_8$ 点を覆い、粗空間への射を内部全体で貼り合わせる。
 stackを標的とする射の全慣性と境界上の追加の変更は区別する。
-これらの座標的記述と既存のarrangement模型との比較を、定理ごとに区別する。
+内部のarrangement比較は命題\ref{loo:interior-arrangement}で行い、
+境界を含むsemitoric模型やquartic HKLの射との同定は別の問題として残る。
 
 \subsection{境界fiberと局所商}
 共通のBB境界を $\mathcal C_{\mathrm{BB}}\cong\mathbb P^1_j$ と書き、
 $\pi:\overline B\to\overline M_6$ を第一射影とする。
 $\mathcal C_{\mathrm{BB}}$ と有理型模型の基底曲線 $|C|$ は異なる曲線である。
-\begin{theorem}[全cuspの被約fiberの正規化]
+\begin{theorem}[被約境界の正規性と全cusp fiber]
 \label{intro:boundary-fibers}
-$Z=(\pi^{-1}\mathcal C_{\mathrm{BB}})_{\mathrm{red}}$ は既約で、その正規化は
+$Z=(\pi^{-1}\mathcal C_{\mathrm{BB}})_{\mathrm{red}}$ は既約かつ正規で、自然な同型
 \[
- J=\operatorname{Nor}\operatorname{Bl}_{(a^3,b^2)}
+ Z\cong J=\operatorname{Nor}\operatorname{Bl}_{(a^3,b^2)}
        \mathbb P(1,3,4,6)
 \]
-である。正規化射は $Z\setminus(\mathcal C_{\mathrm{BB}}\times\{p\})$ で同型であり、
-$Z$ はSerre条件 $R_1$ を満たす。従って残る正規性の問題は、
-この余次元二の曲線上の $S_2$ 条件に帰着する。
-各 $j$ に対して $(\pi^{-1}(j))_{\mathrm{red}}$ は既約曲面であり、
-その正規化は次の通りである。
+がある。各 $j$ に対して $(\pi^{-1}(j))_{\mathrm{red}}$ は正規な既約曲面であり、
+粗多様体として次のように同定される。
 \[
 \begin{array}{c|c}
- j & \text{被約fiberの正規化}\\\hline
+ j & \text{被約fiber}\\\hline
  j\notin\{0,1728\}\ (j=\infty\text{を含む}) & \mathbb P(1,2,3)\\
  j=0 & \mathbb P(1,3,6)\cong\mathbb P(1,1,2)\\
  j=1728 & \mathbb P(1,3,4)
 \end{array}
 \]
-各被約fiberの正規化射も一点 $(j,p)$ の外で同型である。
-その正規化の欠損長 $\delta_j$ は $h^1(\mathcal O)$ に一致し、
-被約fiberが正規であることと $H^1(\mathcal O)=0$ は同値である。
-$\delta_j$ の値自体は未決定である。
+各被約fiberでは $H^1(\mathcal O)=H^2(\mathcal O)=0$、$\chi(\mathcal O)=1$ である。
 射 $J\to\mathbb P^1_j$ のfiberは、$j=0$ で重複度3、
 $j=1728$ で重複度2を持ち、それ以外では被約である。
-これは正規化された境界三次元多様体についてのscheme構造であり、
+これは被約境界三次元多様体 $Z$ からの射についてのscheme構造であり、
 ambientな $\pi$ のscheme fiberの完全な記述ではない。
 \end{theorem}
 証明は第\ref{cusp:section}節にある。
-正規性の主張は、有限全単射な正規化のunramified性をambientなweighted Rees座標から証明する
-命題\ref{cusp:normal-away-p}と系\ref{cusp:s2-reduction}による。
-欠損のコホモロジー表示は系\ref{cusp:hartogs-hull}と
-系\ref{cusp:fiber-defect-cohomology}で与え、
+正規性の主張は定理\ref{cusp:boundary-normality}による。
+$p$ の上を除く部分ではambientなweighted Rees座標から有限正規化のunramified性を示す。
+$p$ の上では実際のstrict transformが滑らかな商stackに正則に埋め込まれることを確認し、
+余法束の対称積の $H^1$ 消滅、Artin--Rees補題及び形式函数定理を適用する。
+特殊な二つの $j$ でも有限群を保持するので、全ての境界点を扱える。
+構造層のコホモロジーは系\ref{cusp:fiber-defect-cohomology}で与え、
 補題\ref{cusp:generic-image-ring}で一般の $j$ における未正規化像の環と導手を計算する。
 正規化されたambient graphの像の環と、この未正規化像の環は区別する。
 第\ref{csl:section}節では、Lunaのslice定理により、
