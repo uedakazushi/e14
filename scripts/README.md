@@ -1,6 +1,6 @@
 # 計算・証明書の再現案内
 
-2026-11-29 / v1.8
+2026-11-29 / v1.9
 
 本稿の計算は、保存入力の整合性、有限範囲の整数・有理数計算、数学的な停止上界の三層からなる。以下のコマンドはすべて **リポジトリ直下** で実行する。`scripts/` へ移動する必要はない。
 
@@ -20,6 +20,19 @@ mkdir -p build/checks build/generated
 `build/` と `.venv/` は Git の追跡対象外である。圧縮入力・証明書は `certificates/` に保持し、展開物、再計算結果、ログをそこへ混在させない。TeX の組版は repo 直下の `latexmk` でA/B両稿を対象とする。一方だけなら `latexmk papers/e14.tex` または `latexmk papers/e14-compactifications.tex` を使い、相手のauxなしで組版できる。
 
 C++17 コンパイラは `--native` による任意の高速化だけに必要である。`source_quotient_kernel.py` が `CXX`（未指定なら `g++`）を使い、共有ライブラリを `build/native/` に作る。`--compact` は native 実装の圧縮格納を選ぶ。`--exact-blas` は演算前に整数範囲と内積上界を検査した binary64 演算による高速化であり、全生成の最終 checker は整数演算を用いる。
+
+## E7の最小生成と判別式
+
+二つのcheckerはPython標準ライブラリだけで実行できる。
+
+```bash
+python scripts/verify_e7_generators.py --output build/e7/minimal-generators.json
+python scripts/verify_e7_discriminant.py
+```
+
+第一の入力は既存 `certificates/inputs/generators.json.gz` 一つだけ。c=0で残る129個をQQ上で簡約し、69最小生成元・最大重さ46を認証する。全二重次数の文字次元と分解可能部分の階数を照合し、60個の省略恒等式と最初の重さ28の二関係、合計62恒等式を独立に展開する。重さ28未満に関係がないことも照合する。出力には選択した69個の係数多項式・元の名前・重さと省略恒等式、および重さ28の二関係を含む。全次数の生成性はAの232生成定理とBの全重さ制限定理による。69元間の全関係表を生成するコマンドではない。
+
+第二はE8根の射影、theta主部、Weyl重みと判別式の二重次数を検算する。標準Sylvester determinantと座標交換を使って二つの普遍次数低下の例を厳密に確認し、E8増強上の非消失例も確認する。一般の割切れ・既約性と保型形式への同定はBの証明を参照する。両出力は短時間で再生成できるためGitで追跡しない。
 
 ## modular stack・粗空間・双有理模型の局所計算
 
@@ -243,3 +256,4 @@ OPENBLAS_NUM_THREADS=1 python scripts/compute_odd_fiber_generation.py --generato
 | 二次座標・境界加群 | `compute_quadratic_coordinates.py`, `compute_boundary_module.py` | 指定した有限重さの構成 |
 
 計算結果を引用する際は、入力証明書、コマンドの切断範囲、checkerの成功、依存する主稿の定理を併記する。生成処理の成功、独立検算、数式による全次数の証明、形式証明器による検証は別々の状態として扱う。本リポジトリの checker は形式証明器ではない。
+

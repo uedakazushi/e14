@@ -2,13 +2,21 @@
 
 Kenji Hashimoto、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 
-2026-11-29 / v1.41。原稿Aは **v0.40**、原稿Bは **v0.42** の公表準備稿。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
+2026-11-29 / v1.42。原稿Aは **v0.40**、原稿Bは **v0.43** の公表準備稿。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
 
 **研究を再開するときは [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を最初に読む。** 論文の読者は [環の論文A](papers/e14.tex)、[コンパクト化の論文B](papers/e14-compactifications.tex) の序論から入れる。
 
 対象は `P=U⊕E6(-1)` 偏極K3曲面と、周期格子 `Q=2U⊕E8(-1)⊕A2(-1)` の保型形式環である。`Γ=Õ⁺(Q)` の自明指標環を `R`、その偶数部分を `A`、奇数部分を `M`、determinant指標を含む全環を `𝒜` とする。奇偶被覆とdeterminant被覆は異なる。
 
 **公表方針：** A＝保型形式環・Cohen–Macaulay欠損・判別形式、B＝modular stacks・Looijenga模型・境界の双有理幾何の二本とする。Aは共通基礎と環の証明を持ち、Bは定性的入力を短い準備節で正確に引用する。BではLooijengaのsemitoric模型を正の鏡因子環の相対Proj、さらにBB6のcanonical modificationと同定し、正規化した全arrangement模型をW2として二段階変更・small収縮と結び付けた。quartic HKLの三壁の完全接表現と二つの明示部分族も比較した。長い証明を複製せず、独立に組版できる二稿を維持する。具体的結果の先行性・人間と共著者の確認を、公表準備から区別する。
+
+## E7の保型形式環・制限と判別式
+
+証明の正本はBの [E7節](papers/sections/e7_restriction.tex)。自明指標の制限 `R6→R7` は全重さで全射で、`R7=C[V5⊕V7⊕V1]^(SL2×Gm)`、可換トーラス重さは `(-3,-5,1)` である。従ってR7は12次元の正規Cohen–Macaulay環。核は `b8 C_(ell=-2) ⊕ c C_(ell=-1)` であり、c自身は保型形式でない。全射性は上昇作用素の余核消滅と、既存BB閉埋め込み・高Veronese全射性・正規性から証明する。
+
+既存232生成元のうち偶数129元が制限後の全生成系を与え、厳密QQ計算により69個の最小生成元（最大重さ46）へ簡約した。全二重次数の文字次元、分解可能部分の階数、60個の省略恒等式を照合した。全関係idealは69個の源多項式のグラフidealの消去で指定するが、疎な全関係表の展開・最小化は未実施。
+
+既知のWangのBorcherds積Φ195は `Theta_(E8⊕E7)/Delta` を入力とし、二つの根鏡で位数1と57を持つ。Φ168から27次の消失を除いて準引き戻すと得られる。係数側では `D390=a5^57 disc15(4f^3+27g^2)/Res_(5,7)(f,g)^3`、`Q6|c=0=16 a5^3 Q7` を証明し、`D390=C Phi195^2` と同定した。Φ195の存在は既知、制限と69最小生成・係数比較の新規性は未確認。全det指標加群がΦ195一元で生成されるとは主張しない。
 
 ## 中心的な結果
 
@@ -73,6 +81,7 @@ python scripts/restore_certificates.py --output-dir build/certified
 2. 完成した正規性・Cox局所環・canonical modificationの証明を、既知の構成との具体的な差分として整理する。必要な局所入力と先行性を重点点検する。
 3. 二稿の初出記号・数学的補論・証明の依存を整え、未確認の核心入力と必要な証明書に検証を集中する。全scheme fiber・全境界stack・疎な全最小関係表・Fourier絶対規格化は追加研究として保持する。
 
-両稿のAI statementに、人間による最終チェックが未実施である旨を明記する。B v0.42に正負chamber・canonical modifications・Cox模型・semitoric比較・HKL接表現を統合した。新しい二本のcheckerは実行してPASSしたが、最後の二節追加後は実行環境の切断により全稿の再組版が未実施である。最終成功したBのPDFはcanonical/Coxまでの99頁であり、現行ソース全体のPDFではない。確認範囲は [研究ノート第5節](notes/research_notes.md#5-計算組版の確認範囲) を正本とする。
+両稿のAI statementに、人間による最終チェックが未実施である旨を明記する。B v0.43にはE7全環・69最小生成・Φ195と係数判別式、および既存のcanonical modifications・Cox模型・semitoric比較・HKL接表現を統合した。2026-11-29に現行A（208頁）とB（125頁）をLuaLaTeX・latexmkで組版し、最終logの未解決参照・引用とOverfull boxはない。新E7節の全頁、摘要と修正したHKL数式を画像で確認した。E7の二本のcheckerは厳密算術でPASSし、既存の大規模全生成checkerは今回再実行していない。確認範囲は [研究ノート第5節](notes/research_notes.md#5-計算組版の確認範囲) を正本とする。
 
 本リポジトリはprivateであり、編集・保存を共著者の公表承認や投稿として扱わない。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。証明・詳細todo・計算の正本は本repoに置く。
+

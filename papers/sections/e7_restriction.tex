@@ -1,0 +1,716 @@
+% !TeX root = ../e14-compactifications.tex
+% 2026-11-29 / v1.1
+\section{\texorpdfstring{$E_7$}{E7} の全保型形式環と制限の全射性}
+\label{e7ring:section}
+
+本節では、系\ref{coarse:restriction-eventual}の十分高い次数での全射性を、
+$E_7$ に対して全ての重さへ強める。
+そのために、制限の像を五次式・七次式の還元群不変式環と同定する。
+構造定理の入力は定理\ref{base:coefficient-ring}の周期比較と
+系\ref{coarse:restriction-eventual}であり、
+$E_6$ の232生成元の認証には依存しない。
+具体的な69最小生成元と消去表示には、その生成定理を追加で用いる。
+後半では判別形式のBorcherds積と係数判別式を比較する。
+
+\subsection{係数環の制限とその核}
+\label{e7ring:coefficient-subsection}
+
+独立変数 $b_8$ を用いて
+\[
+ B_0=\C[a_0,\ldots,a_5,b_0,\ldots,b_8],\qquad
+ B_7=B_0/(b_8)=\C[a_0,\ldots,a_5,b_0,\ldots,b_7]
+\]
+と置く。$B_0$ の導分 $D_0$ は
+\[
+ D_0(a_i)=(i+1)a_{i+1}\ (i<5),\quad D_0(a_5)=0,
+ \qquad
+ D_0(b_j)=(j+1)b_{j+1}\ (j<8),\quad D_0(b_8)=0
+\]
+で定め、$B_7$ に誘導される導分を $D_7$ とする。
+二重次数は前節までと同じ
+\[
+ \deg(a_i)=(4,i-4),\qquad \deg(b_j)=(6,j-6)
+\]
+とし、成分を $(k,\ell)$ と書く。
+とくに $\deg b_8=(6,2)$ である。
+\[
+ C=\ker D_0,\qquad C_h=C_{\ell=h},\qquad
+ T_7=(\ker D_7)_{\ell=0}
+\]
+と置く。$C_h$ はHodge重さ $k$ に関しては全ての次数の直和とする。
+定理\ref{base:coefficient-ring}と $b_8=c^2$ により
+\begin{equation}
+ R=C_0\oplus cC_{-1},\qquad A=C_0
+ \label{e7ring:e6-decomposition}
+\end{equation}
+であり、第二項は奇数重さの部分に等しい。
+
+\begin{lemma}[上昇作用素の全射範囲]
+\label{e7ring:raising-surjective}
+有限次元 $\mathfrak{sl}_2$ 加群 $V$ のCartan重さ空間を $V_h$ とし、
+上昇作用素を $D$ とする。$h\ge-1$ ならば
+$D:V_h\to V_{h+2}$ は全射である。
+\end{lemma}
+\begin{proof}
+既約加群への直和分解で確認すればよい。
+最高重さ $n\ge0$ の既約加群の重さは $-n,-n+2,\ldots,n$ であり、
+隣接する二つの存在する重さ空間の間では $D$ は非零である。
+標的が存在して始域が存在しないのは、標的が最低重さである場合だけで、
+そのとき $h=-n-2\le-2$ である。
+\end{proof}
+
+\begin{proposition}[係数環の全次数制限]
+\label{e7ring:coefficient-surjection}
+$c=0$ による制限は次数付き全射
+\[
+ R\twoheadrightarrow T_7,\qquad A\twoheadrightarrow T_7
+\]
+を与える。その核はそれぞれ
+\begin{equation}
+ I_7=b_8C_{-2}\oplus cC_{-1},\qquad
+ J_7=b_8C_{-2}.
+ \label{e7ring:kernel}
+\end{equation}
+第一式は $R$ の部分空間としての直和表示であり、$I_7$ 全体は斉次idealである。
+\end{proposition}
+\begin{proof}
+$a_i$ に関する通常の次数を $a$、$b_j$ に関する通常の次数を $b$ とする。
+$b\ge1$ を固定する。$D_0(b_8)=0$ なので、次の二つの完全列は
+それぞれの項に作用する $D_0,D_0,D_7$ により可換な図式をなす：
+\begin{align*}
+ 0&\longrightarrow(B_0)_{a,b-1;-2}
+   \xrightarrow{\ b_8\ }(B_0)_{a,b;0}
+   \longrightarrow(B_7)_{a,b;0}\longrightarrow0,\\
+ 0&\longrightarrow(B_0)_{a,b-1;-1}
+   \xrightarrow{\ b_8\ }(B_0)_{a,b;1}
+   \longrightarrow(B_7)_{a,b;1}\longrightarrow0.
+\end{align*}
+最後の添字は $\ell$ であり、Hodge重さは $4a+6b$ に固定されている。
+乗法前の左端のHodge重さだけは $4a+6b-6$ である。
+
+$a_i,b_j$ 上の標準Cartan作用は
+$H(a_i)=(2i-5)a_i$、$H(b_j)=(2j-8)b_j$ である。
+従って $(B_0)_{a,b-1}$ において
+\[
+ H=2\ell+3a+4(b-1).
+\]
+左端の縦写像はCartan重さ $3a+4b-8$ から
+$3a+4b-6$ への上昇作用素となる。
+$a\ge0,b\ge1$ の下で $3a+4b-8<-1$ となるのは
+$(a,b)=(0,1)$ だけである。
+それ以外は補題\ref{e7ring:raising-surjective}により全射である。
+例外の場合は $(B_0)_{0,0}=\C$ の重さ $-4,-2$ の空間であり、
+両方とも零だから、やはり全射である。
+
+Snake lemmaにより、中項と右端の縦写像の核の間の写像は全射であり、
+その核は $b_8C_{a,b-1;-2}$ である。
+$b=0$ では制限は同型なので、全ての $(a,b)$ の直和を取れば
+$A\twoheadrightarrow T_7$ とその核の表示を得る。
+式\eqref{e7ring:e6-decomposition}の奇数部分は全て $c=0$ で消えるため、
+$R$ についても主張を得る。
+\end{proof}
+
+\subsection{還元群表示と正規性}
+
+\begin{proposition}[五次式・七次式の不変式環]
+\label{e7ring:reductive}
+$V_n$ を $\mathrm{SL}_2$ の最高重さ $n$ の既約表現とし、
+\[
+ \mathcal T_7=\C[V_5\oplus V_7\oplus V_1],\qquad
+ G_7=\mathrm{SL}_2\times\Gm
+\]
+と置く。可換な $\Gm$ の座標重さを、三つの直和因子について
+順に $-3,-5,1$ とし、Hodge重さを $4,6,0$ とする。
+このとき次数付き環の同型
+\begin{equation}
+ T_7\cong\mathcal T_7^{G_7}
+ \label{e7ring:reductive-ring}
+\end{equation}
+がある。従って $T_7$ は正規な有限生成Cohen--Macaulay整域である。
+\end{proposition}
+\begin{proof}
+五次式と七次式の係数に対する下降作用素を
+\[
+ L_7(a_i)=(6-i)a_{i-1},\qquad
+ L_7(b_j)=(8-j)b_{j-1}
+\]
+とする。添字 $-1$ の変数は零とする。
+$H_7=[D_7,L_7]$ は $a_i,b_j$ にそれぞれ
+$2i-5,2j-7$ を掛ける。
+補助変数 $u,v$ に $D_7=-v\partial_u$、$L_7=-u\partial_v$ を作用させる。
+すると普遍二元式と、より一般に源係数 $p\in\ker D_7$ から作る
+\begin{equation}
+ \widetilde p(u,v)=\sum_{r=0}^{m}\frac{L_7^r(p)}{r!}u^{m-r}v^r
+ \label{e7ring:roberts}
+\end{equation}
+が同時作用の不変式となる。ここで $p$ のCartan重さを $m\ge0$ とした。
+実際 $D_7L_7^rp=r(m-r+1)L_7^{r-1}p$ と $L_7^{m+1}p=0$ が
+三つの作用素に関する不変性を与える。
+逆に不変式の係数は $u=1,v=0$ での値からこの式で一意に回復する。
+従って式\eqref{e7ring:roberts}は源係数評価の逆であり、
+積を保つRoberts同型を与える。
+
+$p$ の係数次数を $(a,b)$、トーラス重さを $\ell$ とすると
+$m=2\ell+3a+5b$ である。
+式\eqref{e7ring:roberts}の $\Gm$ 重さは $m-3a-5b=2\ell$ なので、
+さらに $\Gm$ 不変部分を取ると式\eqref{e7ring:reductive-ring}を得る。
+標数零の還元群の不変式環は有限生成であり、
+正規整域の不変式環は正規整域である。
+さらに被作用環 $\mathcal T_7$ は多項式環なので、
+Hochster--Robertsの定理\cite[Main Theorem]{HochsterRoberts1974}により
+不変式環はCohen--Macaulayである。
+\end{proof}
+
+\subsection{全保型形式環との同定}
+
+\begin{theorem}[$E_6$ から $E_7$ への全重さの制限]
+\label{e7ring:modular-surjection}
+$Q_7=2U\perp E_8(-1)\perp A_1(-1)$、
+$\Gamma_7=\mathrm O^+(Q_7)=\widetilde{\mathrm O}^{+}(Q_7)$ とする。
+Hodge重さを保つ同型
+\begin{equation}
+ A(\Gamma_7)=T_7\cong R/I_7\cong A/J_7
+ \label{e7ring:modular-identification}
+\end{equation}
+がある。従って $A(\Gamma_6)\to A(\Gamma_7)$ は全ての重さで全射であり、
+$A(\Gamma_7)$ はCohen--Macaulayである。
+\end{theorem}
+\begin{proof}
+まず命題\ref{base:mirror-comparison}により、一般の $E_7$ 周期点で
+保型形式の制限と $c=0$ による係数の評価は一致する。
+この一般点集合は既約な係数空間 $\Spec B_7$ と $E_7$ 周期空間の
+それぞれで稠密である。
+係数多項式も保型形式もこの稠密部分への制限で定まるので、
+命題\ref{e7ring:coefficient-surjection}の環 $T_7$ は
+保型制限の像そのものと同定される。
+以下では $T_7\subset A(\Gamma_7)$ と見なす。
+
+$-\mathrm{id}_{Q_7}\in\Gamma_7$ なので、自明指標の奇数重さの形式は零である。
+係数環 $T_7$ は、次の非零元を含む：
+\begin{align}
+ F_8&=5a_3a_5-2a_4^2,\notag\\
+ F_{10}&=21a_3b_7-12a_4b_6+10a_5b_5.
+ \label{e7ring:small-forms}
+\end{align}
+添字はHodge重さである。
+各式が $D_7$ で消え、$\ell=0$ となることは直接計算できる。
+さらに $F_8$ はそのまま $A$ に属し、
+$F_{10}-56a_2b_8$ は $D_0$ で消えるので $F_{10}$ の $A$ へのliftとなる。
+
+系\ref{coarse:restriction-eventual}の整数 $N$ を固定する。
+正の偶数重さ $k$ の任意の $s\in A(\Gamma_7)_k$ に対し、
+$mk$ が $N$ で割り切れ、かつ十分大きくなるよう $m>0$ を選べる。
+同系により $s^m\in T_7$ なので、$s$ は $T_7$ 上整である。
+
+他方、$\gcd(8,10)=2$ であり、非負整数 $a,b$ による $8a+10b$ は
+十分大きな全ての偶数を含む。
+従って $d=8a+10b$ を、$d+k$ が $N$ の十分大きな倍数となるように選べる。
+$t=F_8^aF_{10}^b$ は整域 $T_7$ の非零元であり、
+再び同系によって $st\in T_7$ となる。
+ゆえに $s=(st)/t\in\Frac(T_7)$ である。
+命題\ref{e7ring:reductive}の正規性により $s\in T_7$ を得る。
+重さ零は両環とも $\C$ であり、奇数重さは両環とも零だから、
+全次数での等式を得た。
+核は命題\ref{e7ring:coefficient-surjection}による。
+\end{proof}
+
+\begin{remark}[$c=0$ という係数条件の意味]
+式\eqref{e7ring:modular-identification}は保型形式環の商表示を与えるが、
+$c$ 自身は $\ell=1$ なので $R$ の元ではない。
+従って $R/(c)$ という一つの保型形式による商として書くことはできない。
+正確な核は式\eqref{e7ring:kernel}である。
+$R$ の非Cohen--Macaulay性と $A(\Gamma_7)$ のCohen--Macaulay性も、
+この商が一つの正則元による超曲面商ではないことと両立する。
+また本定理は $E_8$ への制限全射性を含まない。
+$A(\Gamma_8)$ には重さ4の非零形式があるが、
+$A(\Gamma_6)_4=A(\Gamma_7)_4=0$ である。
+\end{remark}
+
+\subsection{69個の最小生成元と有限消去表示}
+
+\begin{corollary}[既存の源係数による有限表示]
+\label{e7ring:finite-presentation}
+\cite[第8節の最小生成表、第11節の源係数表示]{HashimotoUeda2026Rings}
+の232個の源係数多項式のうち、偶数重さの129個を
+$F_1,\ldots,F_{129}$ とする。これらの最大重さは46である。
+$G_i=F_i|_{c=0}\in B_7$ と置けば、$G_1,\ldots,G_{129}$ は
+$A(\Gamma_7)$ を生成する。
+従って $P_7=\C[X_1,\ldots,X_{129}]$、$\deg X_i=\deg F_i$ に対し
+\begin{equation}
+ A(\Gamma_7)\cong P_7/\mathcal I_7,\qquad
+ \mathcal I_7=
+ \bigl(X_i-G_i(a_0,\ldots,a_5,b_0,\ldots,b_7):1\le i\le129\bigr)
+ \cap P_7.
+ \label{e7ring:elimination}
+\end{equation}
+交わりは $P_7[a_0,\ldots,a_5,b_0,\ldots,b_7]$ の中で取る。
+\end{corollary}
+\begin{proof}
+引用した最小生成表の偶数部分は129個、最大重さ46である。
+残る103個は奇数重さで、制限すると零となる。
+定理\ref{e7ring:modular-surjection}の全射性により、
+偶数重さの129個の像が全環を生成する。
+評価準同型 $P_7\to B_7$、$X_i\mapsto G_i$ の核は、
+そのグラフidealを係数変数について消去したidealに等しいので
+式\eqref{e7ring:elimination}を得る。
+\end{proof}
+
+源係数表の名前 \texttt{F$k$\_$j$} に対応する形式を $F_{k,j}$、
+その制限を $G_{k,j}=F_{k,j}|_{c=0}$ と書く。
+次の定理では、源係数表の順序で候補を走査し、
+それ以前に選んだ生成元の代数で表せないものだけを残す。
+この規則で定まる69個を $\widetilde G_1,\ldots,\widetilde G_{69}$ とする。
+その源係数名と整数係数多項式の全ては、
+\path{scripts/verify_e7_generators.py} により
+既存入力 \path{certificates/inputs/generators.json.gz} から再生成できる。
+
+\begin{theorem}[最小生成元の厳密認証]
+\label{e7ring:minimal-generators}
+$A(\Gamma_7)$ の最小斉次代数生成元は69個であり、
+その最大重さは46である。
+上で指定した $\widetilde G_i$ は最小生成系をなし、
+重さ別の個数 $n_k$ は次の通りである。
+比較のため、129個の源生成元の重さ別個数 $s_k$ も併記する。
+\[
+\begin{array}{c|rrrrrrrrrr}
+k&8&10&12&14&16&18&20&22&24&26\\\hline
+s_k&1&1&2&3&4&6&8&10&11&13\\
+n_k&1&1&2&2&3&4&5&6&5&6
+\end{array}
+\]
+\[
+\begin{array}{c|rrrrrrrrrr}
+k&28&30&32&34&36&38&40&42&44&46\\\hline
+s_k&13&11&11&12&8&4&5&4&1&1\\
+n_k&6&5&5&4&4&3&3&2&1&1
+\end{array}
+\]
+これ以外の重さに最小生成元はない。
+また $\dim A(\Gamma_7)=12$ であるから、この環は多項式環ではない。
+\end{theorem}
+\begin{proof}
+まず系\ref{e7ring:finite-presentation}により、
+全次数の生成性は129個の像について既に証明されている。
+従って非分解商
+\[
+ Q(A(\Gamma_7))=A(\Gamma_7)_+/A(\Gamma_7)_+^2
+\]
+を重さ46以下で計算すれば十分である。
+この有限帰着は有限次数でのHilbert係数の一致からの推論ではない。
+
+計算では各係数多項式を単項式と整数係数の疎な表として保持する。
+129個全ての制限が非零であり、$D_7$ により消え、所定のHodge重さ、
+torus重さ零、二重次数 $(a,b)$ を持つことを確認する。
+重さの小さい順に、既に得た各次数の基底 $\mathcal B_r$ を用いて
+\[
+ \operatorname{span}_{\Q}
+ \{\widetilde G_iB:
+   \deg\widetilde G_i<k,\ B\in\mathcal B_{k-\deg\widetilde G_i}\}
+ \subset A(\Gamma_7)_k
+\]
+を求める。これは低重さの選択済み生成元による全分解可能部分である。
+次に重さ $k$ の源候補を元の順序で加え、独立な列だけを新しい生成元にする。
+全ての列消去を $\Q$ 上で正確に行い、消去に使った線形結合も保持する。
+帰納的に得る基底の次元は、命題\ref{e7ring:hilbert}の
+$\operatorname{Sym}^aV_5\otimes\operatorname{Sym}^bV_7$ における
+最高重さ $3a+5b$ の重複度と、重さ46以下の全二重次数で一致する。
+
+残った列の個数が上表の $n_k$ であり、合計69である。
+除いた60個については、選んだ元の多項式としての表示を記録し、
+係数変数へ代入して各恒等式を $\Q$ 上で別途展開検算する。
+従って選択した69個は129個全てを生成する。
+また、各重さでこれらの像が分解可能部分を法として独立であることも
+同じ有理数上の列消去で確認されるので、この生成系は最小である。
+$n_{46}=1$ から最大重さ46も最小生成系の不変量である。
+$E_7$ 周期領域の次元は11なので、保型形式環のKrull次元は12である。
+非分解商の次元69はKrull次元を超え、多項式環ではあり得ない。
+これは $\operatorname{rank}(E_8\perp A_1)=9$ に対する
+Wangの非自由性基準\cite[Theorem~4.3]{Wang2021}とも整合する。
+
+検証コードは入力hashを現行manifestと照合し、
+69個の多項式、60個の恒等式、二重次数ごとの次元と分解可能部分の階数を
+\texttt{build/e7/minimal-generators.json} へ出力する。
+ここで用いたのは整数係数多項式と有理数上の正確な線形代数であり、
+有限体上の階数だけから有理数上の従属関係を推定してはいない。
+\end{proof}
+
+例えば源候補の三つの重さ14の形式は、制限後には
+\begin{equation}
+ 5G_{14,3}-G_{14,2}+3G_{14,1}=0
+ \label{e7ring:new-kernel-example}
+\end{equation}
+を満たし、$G_{14,1},G_{14,2}$ だけが最小生成系に残る。
+この例は、$E_6$ の最小生成元が全て $E_7$ でも最小であるわけではないことを示す。
+
+\begin{corollary}[69変数による全核の指定]
+\label{e7ring:minimal-presentation}
+$P^{\min}_7=\C[Y_1,\ldots,Y_{69}]$、
+$\deg Y_i=\deg\widetilde G_i$ と置くと
+\begin{equation}
+ A(\Gamma_7)\cong P^{\min}_7/\mathcal I^{\min}_7,\qquad
+ \mathcal I^{\min}_7=
+ \bigl(Y_i-\widetilde G_i(a_0,\ldots,a_5,b_0,\ldots,b_7):1\le i\le69\bigr)
+ \cap P^{\min}_7.
+ \label{e7ring:minimal-elimination}
+\end{equation}
+交わりは $P^{\min}_7[a_0,\ldots,a_5,b_0,\ldots,b_7]$ の中で取る。
+\end{corollary}
+\begin{proof}
+定理\ref{e7ring:minimal-generators}と評価準同型のグラフidealを用いる。
+129変数の式\eqref{e7ring:elimination}から、上記60個の恒等式により
+不要な変数を消去しても同じ表示を得る。
+\end{proof}
+
+式\eqref{e7ring:minimal-elimination}は、明示した69個の整数係数多項式を入力とする
+全関係idealの有限な消去指定である。
+係数変数を全て消去する単項式順序でグラフidealのGr\"obner基底を計算し、
+$P^{\min}_7$ に属する元を取り出せば、有限個の全関係式を得る。
+全関係のGr\"obner基底や最小関係表は本節では全展開していない。
+129個から69個への生成元の最小化と、69個の間の全関係の最小化は別問題である。
+また $E_6$ の既存の関係式において奇数変数を零とするだけでは、
+核 $I_7$ の偶数部分を全て課したことにはならない。
+
+最小生成元の間の関係は重さ28で初めて現れ、その重さの関係空間は二次元である。
+上記checkerは重さ28までの $P^{\min}_7$ の単項式数と
+$A(\Gamma_7)$ の次元を比較し、その二つの基底関係を別途展開検算する。
+その一つを整数係数で書けば
+\begin{align}
+ 0={}&-24G_{8,1}^2G_{12,1}+5G_{8,1}G_{10,1}^2
+       +500G_{8,1}G_{20,1}-12G_{8,1}G_{20,2}\notag\\
+    &+15G_{10,1}G_{18,3}-30G_{10,1}G_{18,4}
+       -24G_{12,2}G_{16,1}\notag\\
+    &-720G_{14,1}^2+180G_{14,1}G_{14,2}.
+ \label{e7ring:first-relation}
+\end{align}
+
+\begin{proposition}[全次数のHilbert係数公式]
+\label{e7ring:hilbert}
+$(a,b)$ 次数の $A(\Gamma_7)$ の次元は、
+$\operatorname{Sym}^aV_5\otimes\operatorname{Sym}^bV_7$ における
+最高重さ $3a+5b$ の既約加群の重複度である。
+従ってHilbert級数は
+\begin{equation}
+ H_7(t)=\operatorname{CT}_{z}
+ \frac{1-z^{-1}}{
+  \displaystyle\prod_{i=0}^{5}(1-t^4z^{i-4})
+  \displaystyle\prod_{j=0}^{7}(1-t^6z^{j-6})}.
+ \label{e7ring:hilbert-ct}
+\end{equation}
+ここでは $t$ の形式冪級数として展開した後、$z$ の定数項を取る。
+\end{proposition}
+\begin{proof}
+$\ell=0$ はCartan重さ $3a+5b\ge0$ に対応する。
+補題\ref{e7ring:raising-surjective}により、この重さの上昇作用素は全射だから、
+核の次元は重さ $3a+5b$ と $3a+5b+2$ の重さ空間の次元の差である。
+これは最高重さ $3a+5b$ の既約加群の重複度に等しい。
+係数単項式の生成函数から $\ell=0$ と $\ell=1$ の係数の差を取れば
+式\eqref{e7ring:hilbert-ct}を得る。
+\end{proof}
+例えばこの全次数公式の初項は
+\[
+\begin{split}
+ H_7(t)={}&1+t^8+t^{10}+2t^{12}+2t^{14}+4t^{16}+5t^{18}
+ +8t^{20}+10t^{22}+14t^{24}\\
+ &+18t^{26}+25t^{28}+32t^{30}+43t^{32}+53t^{34}+70t^{36}
+ +O(t^{38})
+\end{split}
+\]
+となる。有限個の係数の計算と、上記の全次数の証明を区別する。
+
+% To be appended to the E7 restriction section of e14-compactifications.tex.
+% 2026-11-29. Labels use the prefix e7d:.
+\subsection{\texorpdfstring{$E_7$}{E7} のBorcherds積と準引き戻し}
+\label{e7d:borcherds}
+
+$Q_7=2U\perp E_8(-1)\perp A_1(-1)$ とし、
+$\Gamma_7=\widetilde{\mathrm O}^+(Q_7)=\mathrm O^+(Q_7)$ とする。
+以下の鏡は周期領域 $\D_7$ 上で符号を一度だけ数える：
+\[
+ H_{7,d}=\sum_{\substack{r\in Q_7/\{\pm1\}\\
+                  r^2=-2,\ \operatorname{div}_{Q_7}(r)=d}}r^\perp
+ \qquad(d=1,2).
+\]
+$H_{7,2}$ は $E_8$ への増強因子であり、
+$H_{7,1}$ は特別な $\mathrm{III}^*$ fiberと異なる場所に
+一般に $A_1$ 特異点を生じる因子である。
+両者はEichler criterionによってそれぞれ一つの鏡軌道となる。
+
+\begin{theorem}[既知の重さ195の形式と本稿の制限]
+\label{e7d:phi195}
+標準的な埋め込み $Q_7\subset\mathrm{II}_{2,26}$ の
+直交補格子を $(E_8\perp E_7)(-1)$ とする。
+判別群をgluingによって同定すると
+\begin{equation}
+ F_7=\frac{\Theta_{E_8\perp E_7}}{\Delta}
+     =\frac{E_4\Theta_{E_7}}{\Delta}
+     \in M^!_{-9/2}(\rho_{Q_7})
+ \label{e7d:input}
+\end{equation}
+の展開は
+\begin{equation}
+ F_7=(q^{-1}+390+O(q))\mathbf e_0
+       +(56q^{-1/4}+O(q^{3/4}))\mathbf e_1
+ \label{e7d:principal}
+\end{equation}
+である。そのBorcherds積 $\Phi_{195}$ は重さ195、
+determinant指標の正則形式であり、
+\begin{equation}
+ \operatorname{div}_{\D_7}\Phi_{195}=H_{7,1}+57H_{7,2}.
+ \label{e7d:divisor}
+\end{equation}
+第\ref{stk:e-strata}節の $v\in Q_6$、$v^2=-6$、
+$\operatorname{div}_{Q_6}(v)=3$、$Q_7=v^\perp$ に対し、
+非零定数倍を除いて
+\begin{equation}
+ \Phi_{195}
+ =\left.\frac{\Phi_{168}(Z)}{(Z,v)^{27}}\right|_{\D_7^\bullet}
+ \label{e7d:quasi-pullback}
+\end{equation}
+が成り立つ。右辺は27次の消失を除いた後の準引き戻しである。
+\end{theorem}
+\begin{proof}
+$E_8$ と $E_7$ の根数は240と126なので、
+零成分の定数項は $240+126+24=390$ である。
+$E_7^\vee/E_7\cong\Z/2$ の非零剰余類の最小平方は $3/2$ で、
+そのベクトル数は56である。
+これは $E_8$ の根を一つの $A_1$ の方向に射影しても確認できる。
+240本のうち126本は $A_1$ に直交し、2本は $A_1$ の根である。
+残り112本は二つの射影 $\pm r/2$ の各々へ56本ずつ移る。
+両側で得られる直交成分は同じ56個の $E_7$ のweightであり、
+その平方は $2-1/2=3/2$ である。
+判別形式の合同条件から、これより小さい正の平方はない。
+これで式\eqref{e7d:principal}を得る。
+
+Borcherdsの定理\cite[Theorem~13.3]{Borcherds1998}から重さは
+$390/2=195$ である。$q^{-1}\mathbf e_0$ は
+divisibilityが1または2の全ての $(-2)$ 鏡に位数1を与える。
+一方、$q^{-1/4}\mathbf e_1$ に対応する
+$x\in Q_7^\vee$、$x^2=-1/2$ について、$2x$ は
+平方 $-2$、divisibility~2の原始ベクトルであり、逆も成り立つ。
+従って第二項は $H_{7,2}$ にさらに56を与え、合計は57となる。
+位数56と57を混同しない。また $x$ と $-x$ は同じ鏡を与えるので、
+56をもう一度二倍することはない。
+負指数係数が全て非負なので積は正則である。
+
+Maの準引き戻し公式\cite[Theorem~1.1, Example~3.13]{Ma2019}によって、
+この積は $\Phi_{12}$ の $Q_7$ への準引き戻しである。
+その重さは $12+(240+126)/2=195$ とも計算できる。
+$\Gamma_7$ は判別群に自明に作用するため、補格子上恒等的に延長できる。
+従って $\Phi_{12}$ のdeterminant指標は $\Gamma_7$ 上のdeterminantに移る。
+標準的な $E_6\subset E_7\subset E_8$ を使えば、
+$Q_6$ を経由する準引き戻しも同じものとなる。
+追加して取り除く正根の数は $(126-72)/2=27$ であり、
+これは $\Phi_{168}$ の $v^\perp$ 上の位数27に一致する。
+従って式\eqref{e7d:quasi-pullback}を得る。
+\end{proof}
+
+重さ195の反射形式自体は
+Wang\cite[Remark~3.7(a)]{Wang2019Reflective}に既に現れる。
+同所のJacobi入力は $E_4E_{4,1}\Theta_{E_8}/\Delta$ であり、
+$E_8$ のtheta函数を $A_1$ へ制限して得る表示と一致する。
+従ってこの形式の存在や重さを本稿の新規結果として扱わない。
+以下で明記するのは、本稿の $E_6$ 係数と制限写像を用いた比較であり、
+その具体的比較についても先行性は別に確認する。
+
+\begin{remark}[重さと鏡の重複]
+\label{e7d:weight-multiplicity}
+$\Gamma_7$ は $-1$ を含み、$\operatorname{rank}Q_7=13$ なので、
+自明指標の形式は偶数重さ、determinant形式は奇数重さだけを持つ。
+従って重さ195はdeterminant指標と整合する。
+式\eqref{e7d:divisor}の支持は全ての $(-2)$ 鏡であるが、
+被約和 $H_{7,1}+H_{7,2}$ を定義する形式ではない。
+比 $1:57$ は命題\ref{bdry:e7-nonqfactorial}の
+境界での $\Q$-Cartier必要条件とも一致する。
+
+準引き戻しの57は、$E_8$ 部分の $A_2$ 法線平面でも見える。
+固定した長鏡に制限すると、三つの根鏡が同じ $E_8$ 鏡に交わるので
+位数3を与える。他の二つの長鏡は各々位数27を与える。
+従って、固定した長鏡自身の位数27を取り除いた残りは
+$3+2\cdot27=57$ となる。
+\end{remark}
+
+\subsection{積の全指数と係数判別式}
+\label{e7d:coefficient}
+
+無限積の指数も有限格子のtheta級数から指定できる。
+$L_7=E_8\perp A_1$、$r$ を選んだ正の $A_1$ 根とし、
+\[
+ \varphi_7(\tau,z)
+ =\left.\frac{\Theta_{3E_8}(\tau,z)}{\Delta(\tau)}
+     \right|_{z\in L_7\otimes\C}
+ =\sum_{\substack{n\in\Z\\\ell\in L_7^\vee}}
+       c_7(n,\ell)q^n e^{2\pi i(\ell,z)}
+\]
+と置く。
+その $q^0$ 部分は
+\[
+ 390+\sum_{a\in R(E_8)}e^{2\pi i(a,z)}
+   +e^{2\pi i(r,z)}+e^{-2\pi i(r,z)}
+   +56\bigl(e^{\pi i(r,z)}+e^{-\pi i(r,z)}\bigr)
+\]
+である。$p=e^{2\pi i\omega}$、$\rho_{E_8}$ を正根に関するWeyl vectorとすると、
+対応するchamberでは非零定数倍を除いて
+\begin{equation}
+ \Phi_{195}(\tau,z,\omega)
+ =q^{31}e^{2\pi i(\rho_{E_8}+29r/2,z)}p^{30}
+  \prod_{(n,\ell,m)>0}
+   \left(1-q^ne^{2\pi i(\ell,z)}p^m\right)^{c_7(nm,\ell)}.
+ \label{e7d:infinite-product}
+\end{equation}
+ここで正値条件は $m>0$、または $m=0,n>0$、
+または $m=n=0,\ell<0$ である。
+Weyl vectorの二つのスカラー成分は
+\[
+ \frac{390+240+2+56\cdot2}{24}=31,\qquad
+ \frac{2(240+2)+(1/2)56\cdot2}{2\cdot9}=30
+\]
+となる。積の収束と解析接続はBorcherdsの積の定理による。
+
+次に $c=0$ とし、$f(x)=\sum_{i=0}^5a_ix^i$、
+$g(x)=\sum_{j=0}^7b_jx^j$ と書く。
+判別式とresultantの添字は、最高係数が零でも保持する普遍的な次数を表す。
+resultantの符号は標準のSylvester determinantで固定する。
+
+\begin{proposition}[E7係数判別式とE6からの特殊化]
+\label{e7d:discriminant}
+次の商は係数の多項式であり、非零定数倍を除いて既約である：
+\begin{equation}
+ \mathscr Q_7(f,g)=
+ \frac{\operatorname{disc}_{15}(4f^3+27g^2)}
+      {\operatorname{Res}_{5,7}(f,g)^3}.
+ \label{e7d:q7}
+\end{equation}
+その二重次数は $(k,\ell)=(162,-57)$ であり、
+\begin{equation}
+ \mathscr D_{390}=a_5^{57}\mathscr Q_7(f,g)
+ \label{e7d:delta390}
+\end{equation}
+は重さ390の自明指標形式を表す。
+周期領域上で
+\[
+ \operatorname{div}_{\D_7}\mathscr D_{390}
+       =2H_{7,1}+114H_{7,2},\qquad
+ \mathscr D_{390}=C\Phi_{195}^{\,2}\quad(C\in\C^\times)
+\]
+である。
+
+E6側の多項式を
+\[
+ \mathscr Q_6(f,g)=\frac{\operatorname{disc}_{16}(4f^3+27g^2)}
+                     {\operatorname{Res}_{5,8}(f,g)^3}
+\]
+と書けば、$b_8=c^2=0$ への特殊化は厳密に
+\begin{equation}
+ \left.\mathscr Q_6\right|_{c=0}=16a_5^3\mathscr Q_7
+ \label{e7d:specialization}
+\end{equation}
+を満たす。さらにE6側で $\Phi_{168}^2=c^{54}\mathscr Q_6$ と規格化し、
+\begin{equation}
+ \Psi_{195}^{(6)}=\Phi_{168}(a_5/c)^{27}
+ \label{e7d:ambient195}
+\end{equation}
+と置くと、これはE6側の正則determinant形式であり、
+\begin{equation}
+ \left(\left.\Psi_{195}^{(6)}\right|_{\D_7}\right)^2
+       =16\mathscr D_{390}.
+ \label{e7d:ordinary-restriction}
+\end{equation}
+従って $\Phi_{195}$ は、準引き戻しだけでなく、
+この重さ195のE6形式の通常の制限としても得られる。
+\end{proposition}
+\begin{proof}
+まず係数環上で論じる。共通根 $f(p)=g(p)=0$ を持つincidenceは既約であり、
+その像の一般点では共通根は一つの単純根である。
+その横断変形において $4f^3+27g^2$ の局所判別式はちょうど三次消える。
+具体的には $f=f_1x+O(x^2)$、$g=g_1x+\varepsilon+O(x^2)$ とすると、
+対応する臨界値は $-4f_1^3\varepsilon^3/g_1^3+O(\varepsilon^4)$ である。
+従って普遍係数環でresultantの三乗が判別式を割る。
+
+共通根でない重根のincidenceは、$r\ne0$ を使って
+\[
+ f(p)=-3r^2,\qquad g(p)=2r^3,\qquad g'(p)+rf'(p)=0
+\]
+と書ける。$(p,r)$ を固定した三条件は係数への独立なアフィン線形条件であり、
+その像の閉包は既約因子となる。一般点では重根は二重根であり、
+$h''(p)\ne0$ は二次jetの係数を動かして実現できる。
+相異なる $p_1,p_2$ に対する
+$f(p_i),g(p_i),g'(p_i)+r_i f'(p_i)$ の六つのjet条件は独立である。
+二点と二つの $r_i$ を動かしても、そのincidenceの次元は12で、
+一つの重根のincidenceの次元13より小さい。
+従って一般点では重根は一つだけである。
+$g$ の定数係数による臨界値の微分 $54g(p)$ が非零なので、
+判別式のこの因子での重複は1である。
+この一般点はWeierstrass曲面の $A_1$ 特異点に対応する。
+
+無限遠からの余分な因子がないことも必要である。
+$h=4f^3+27g^2$ の最高係数は $4a_5^3$ であるが、
+$a_5=0$ の一般点では $h$ は次数14、最高係数 $27b_7^2$ を持つ。
+普遍判別式の次数低下の公式から
+\[
+ \left.\operatorname{disc}_{15}(h)\right|_{a_5=0}
+       =(27b_7^2)^2\operatorname{disc}_{14}(h)
+\]
+であり、これは恒等的には零でない。
+例えば $f=x^4,g=x^7+1$ ではresultantが非零で、$h$ は平方因子を持たない。
+後者は $h'=378x^{13}+48x^{11}+378x^6$ との最大公約数が1であることでも確認できる。
+従って $a_5$ は $\mathscr Q_7$ の因子ではなく、上記の二つの有限点のincidenceが
+全ての因子を与える。これで $\mathscr Q_7$ の多項式性と既約性を得る。
+
+Hodge重さは
+$12\cdot28-3(7\cdot4+5\cdot6)=162$ であり、
+$\ell$ 重さは
+$14(15-24)-3(5\cdot7-4\cdot7-6\cdot5)=-57$ である。
+平行移動は判別式とresultantを保つので $D_7\mathscr Q_7=0$ である。
+$\deg a_5=(4,1)$ より、$\mathscr D_{390}$ は二重次数 $(390,0)$ を持つ。
+
+E6側では $c=0$ によって $h$ の次数が16から15に下がるので、
+普遍判別式とresultantの積公式から
+\[
+ \left.\operatorname{disc}_{16}(h)\right|_{c=0}
+       =(4a_5^3)^2\operatorname{disc}_{15}(h),\qquad
+ \left.\operatorname{Res}_{5,8}(f,g)\right|_{c=0}
+       =a_5\operatorname{Res}_{5,7}(f,g).
+\]
+商を取って式\eqref{e7d:specialization}を得る。
+式\eqref{e7d:ambient195}の正則性は
+\cite[第10節、重さ195の形式に関する系]{HashimotoUeda2026Rings}による。
+同所の係数平方根表示では $d^2=\mathscr Q_6$、$\Phi_{168}=c^{27}d$ であり、
+$\Psi_{195}^{(6)}=a_5^{27}d$ である。
+係数模型と周期模型の共通稠密開では、$c=0$ への特殊化は
+$\D_7\subset\D_6$ に沿う保型形式の制限と一致する。
+従ってその平方を $c=0$ に制限すると
+$a_5^{54}\cdot16a_5^3\mathscr Q_7=16\mathscr D_{390}$ となる。
+特に $\mathscr D_{390}$ は通常の保型形式の制限であり、全域で正則である。
+
+周期領域上の因子を確認する。
+$H_{7,1}$ の一般点では係数の $A_1$ 平滑化座標は周期法線の平方なので、
+$\mathscr Q_7$ は位数2を持つ。$H_{7,2}$ の一般点では、
+命題\ref{e8bir:geometric-slice}の係数 $a_5$ が $E_8$ 増強の横断座標である。
+$\Gamma_7$ の対応する根反射はHodge frameを固定し、法線の符号を反転するので、
+$a_5$ は周期法線に関して位数2を持つ。
+上で示した通り $\mathscr Q_7$ はこの因子では一般に非零である。
+これで表示した因子を得る。
+他の因子は上のincidence分類から生じない。
+従って $\mathscr D_{390}$ と $\Phi_{195}^2$ は同じ重さと零因子を持つ。
+両者は同じ重さの保型形式なので、その比はBaily--Borelコンパクト化上の
+有理函数である。内部で極を持たず、境界の余次元は10以上なので、
+正規性により全域で正則となる。射影性からその比は非零定数となる。
+最後に $\Psi_{195}^{(6)}|_{\D_7}$ と $\Phi_{195}$ の比の平方は非零定数であり、
+領域の連結性から比自体も定数である。
+\end{proof}
+
+式\eqref{e7d:ordinary-restriction}の16は、普遍判別式とresultantの規約、
+及び $\Phi_{168}^2=c^{54}\mathscr Q_6$ という係数側の規格化から得た値である。
+Borcherds積の最初のFourier係数を1とする絶対規格化との比較を済ませた、
+という意味ではない。また $c$ 自体は $R_6$ の元ではないので、
+式\eqref{e7d:quasi-pullback}を単に $R_6/(c)$ と読み替えることはできない。
+
+
+\begin{remark}[全determinant加群との区別]
+以上は自明指標環 $A(\Gamma_7)$ と判別形式を記述したものであり、
+全determinant指標形式が $A(\Gamma_7)\Phi_{195}$ に一致するとは主張しない。
+determinant指標は根鏡上で少なくとも一重の消失を強制するが、
+$\Phi_{195}$ は $H_{7,2}$ 上で57重に消える。
+従って、その一形式を付加した二次関係だけから
+全指標環の生成元・関係式を結論することはできない。
+\end{remark}

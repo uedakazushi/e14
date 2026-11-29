@@ -1,10 +1,10 @@
-% 日本語LuaLaTeX現行稿。2026-11-29 / v0.42
+% 日本語LuaLaTeX現行稿。2026-11-29 / v0.43
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \input{styles/common}
 \title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の\texorpdfstring{\\}{ }modular stacksとコンパクト化}
 \author{Kenji Hashimoto \and Kazushi Ueda}
-\date{2026年11月29日\quad v0.42（公表準備稿）}
+\date{2026年11月29日\quad v0.43（公表準備稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -14,6 +14,9 @@ $U\perp E_6(-1)$ 偏極K3曲面に付随する周期orbifold、保型形式環�
 $E_7,E_8$ の周期部分空間について、orbifoldの正規化と余次元二の $S_3$ 慣性、
 Hodge stackのCartier flag、粗空間の非Cartier性を区別する。
 内部の既知の粗包含をBaily--Borel閉包まで延長し、その像の正規性を示す。
+さらに $E_6$ から $E_7$ への保型形式の制限は全重さで全射であり、
+後者の環がCohen--Macaulayで、最小69生成元を持つことを示す。
+既知の重さ195のBorcherds積を準引き戻し及び係数判別式と比較する。
 Looijengaの重み付き射影模型との双有理対応では、両方向の不定集合と正規化グラフを記述し、
 内部のグラフを既知のarrangement blowupの粗空間と同定する。
 点と曲線に沿う二段階の重み付き変更は、全グラフのprojective small $\Q$-factorializationを与える。
@@ -69,6 +72,7 @@ $H_6$ はノルム $-6$、divisibility $3$ の原始ベクトルの鏡の和を�
 第\ref{stk:section}--\ref{stk:e-strata}節で周期orbifoldとHodge stackを比較し、
 第\ref{loo:section}節で有理型環と重み付き射影模型を扱う。
 第\ref{var:coarse-strata}節では粗空間とBB閉包の包含を調べる。
+第\ref{e7ring:section}節で $E_7$ の全保型形式環、69最小生成と判別形式を記述する。
 第\ref{e8bir:section}--\ref{e8global:section}節で局所の重み付き変更を全グラフへ延長し、
 第\ref{bdry:section}--\ref{csl:section}節で境界、small収縮、cusp fiber及びLuna局所商を記述する。
 第\ref{phase:section}節では正負の反射的因子環、canonical modifications及びグラフのCox wallを扱う。
@@ -81,6 +85,7 @@ BB閉包への延長、像の正規性、被約fiber及びscheme fiberの計算�
 \input{sections/modular_strata}
 \input{sections/meromorphic_models}
 \input{sections/coarse_modular_varieties}
+\input{sections/e7_restriction}
 \input{sections/e8_birational}
 \input{sections/curve_endpoint_models}
 \input{sections/e8_global_modification}
@@ -110,8 +115,10 @@ $\Delta_7\to\overline M_7$ と $h$ の特殊fiberの一般点では長さ4・2�
 二段階模型から全グラフへの射にも、非 $\Q$-factorialな $E_7$ 因子の
 境界に沿う非自明な収縮がある。その標準因子の相対次数は正であり、
 全グラフは $\Q$-Gorensteinでない。
-また粗空間の境界までの閉埋め込みから、stacky Projの境界での閉埋め込みや
-全重さの保型形式の制限全射性を推定しない。
+粗空間の閉埋め込みだけから全重さの制限全射性を推定しない。
+$E_6$ から $E_7$ への全射性は定理\ref{e7ring:modular-surjection}で別に証明した。
+$E_8$ への全射性は重さ4で成り立たず、境界stackの比較も別問題である。
+$E_7$ の69生成元間の疎な全関係表と全determinant加群の最小表示は未構成である。
 
 
 \paragraph{Arrangement模型と既知のquartic HKL模型との射の比較。}
@@ -144,3 +151,4 @@ weighted Rees algebra及び端点の商を第\ref{hkl:transverse-section}節で�
 \bibliography{references}
 \endgroup
 \end{document}
+

@@ -1,6 +1,6 @@
 # E14：現在有効な研究ノート
 
-2026-11-29 / ノートv0.43（公表稿A v0.40・B v0.42）。入口は [研究方針](../00_research_plan.md)。
+2026-11-29 / ノートv0.44（公表稿A v0.40・B v0.43）。入口は [研究方針](../00_research_plan.md)。
 証明の正本は [環の主原稿A](../papers/e14.tex)、[幾何の独立稿B](../papers/e14-compactifications.tex) と各分割節。ここには論文に重複しない着手情報、障害、検証範囲を置く。
 
 ## 1. 主張の依存と次の作業
@@ -20,7 +20,7 @@
 | 境界の局所商とscheme fiber | 閉軌道とLuna sliceから負重み(1,2,2,3,3,4,4,5,6)、E6/E7/E8の正方向3/2/1を求める。BB6・BB7は境界で非Q-Gorenstein。Δ7→BB7とhのj0 fiberは一般横断長さ4、j1728では2であり、S7上の多重度3とは区別する。 | `csl:section` |
 | 鏡の両符号とcanonical modifications | 正負の反射的因子環は有限生成、BB6のsmall Q-Cartierizationsを与える。正の模型とΔ7は内部でGHSのcanonical、全境界で有限商のage>1によりterminal。両者をBB6/BB7の相対canonical Projと同定。W2→正の模型はE8中心の粗重み(1,3)の変更。 | `phase:divisorial-chambers`, `phase:canonical-modifications`, `phase:w2-positive-factorization` |
 | 正規化グラフの実際のCox模型 | Σ=BB境界×pの近傍は負重み(d,1)、正重み(1,1)のaffine商で、特殊jのμ3/μ2を保持。三gauge・Hodge類・全切断環で同定し、normal bundleだけから推定していない。j≠0,1728のh scheme fiberは全閉点で被約P¹。 | `phase:graph-cox-local`, `phase:graph-local-consequences` |
-| 粗空間の交差とrestriction | 一般E8でD2:(4u³+27w=0),D6:(w=0)。i7*D2=D7,1+3M8はQ-Weil因子の等式。全重さの形式制限は全射でないが、十分高い共通Veroneseでは全射 | `var:triple-contact`, `var:divisor-restriction`, `coarse:restriction-eventual` |
+| 粗空間の交差とrestriction | 一般E8でD2:(4u³+27w=0),D6:(w=0)。i7*D2=D7,1+3M8はQ-Weil因子の等式。E6→E7は全重さで全射（e7ring節）。E8への制限は重さ4で非全射。十分高い共通Veroneseでは全て全射 | `var:triple-contact`, `var:divisor-restriction`, `coarse:restriction-eventual` |
 | stable/fullの射影商一致と偶数部分 | 格子による証明。群・重さの規約を独立点検済み | `bor:projective-groups`, `grp:even-part` |
 | 指標は自明とdetの二つ | GHS2009の条件をrank₂=14、rank₃=13で確認。Γ₀は完全群 | `bor:characters` |
 | H2/H6各一鏡軌道、det被覆の分岐 | Eichler criterionと反射の直接計算。H6はdivisibility 3に限定 | `bor:mirror-orbits` とBorcherds節前半 |
@@ -73,6 +73,14 @@
 
 公表用の新規性は未確認。既知定理の本格子への適用、全核の行列式表示、未実施の疎な最小関係表の展開を区別する。
 形式証明器は使っていない。証明本文、範囲を明示した重点的論理点検、有限計算の成功はそれぞれ別の保証である。
+
+### E7の保型形式環・制限と判別式
+
+証明の正本はBの [E7節](../papers/sections/e7_restriction.tex)。自明指標の制限 `R6→R7` は全重さで全射で、`R7=C[V5⊕V7⊕V1]^(SL2×Gm)`、可換トーラス重さは `(-3,-5,1)` である。従ってR7は12次元の正規Cohen–Macaulay環。核は `b8 C_(ell=-2) ⊕ c C_(ell=-1)` であり、c自身は保型形式でない。全射性は上昇作用素の余核消滅と、既存BB閉埋め込み・高Veronese全射性・正規性から証明する。
+
+既存232生成元のうち偶数129元が制限後の全生成系を与え、厳密QQ計算により69個の最小生成元（最大重さ46）へ簡約した。全二重次数の文字次元、分解可能部分の階数、60個の省略恒等式を照合した。最小生成元間の最初の関係は重さ28で二次元であり、二つともQQ上で展開検算した。全関係idealは69個の源多項式のグラフidealの消去で指定するが、疎な全関係表の展開・最小化は未実施。
+
+既知のWangのBorcherds積Φ195は `Theta_(E8⊕E7)/Delta` を入力とし、二つの根鏡で位数1と57を持つ。Φ168から27次の消失を除いて準引き戻すと得られる。係数側では `D390=a5^57 disc15(4f^3+27g^2)/Res_(5,7)(f,g)^3`、`Q6|c=0=16 a5^3 Q7` を証明し、`D390=C Phi195^2` と同定した。Φ195の存在は既知、制限と69最小生成・係数比較の新規性は未確認。全det指標加群がΦ195一元で生成されるとは主張しない。
 
 ### 現在の核心
 
@@ -776,7 +784,7 @@ t-chartの正重みの和156と係数判別式の重さ336は `−156+336/2=12` 
 - **実際の境界逆像と全cusp fiberの正規化。** Z∂=(π⁻¹BB境界)_redは既約三次元多様体で、J14=Nor Bl_(a³,b²)N14→Z∂は有限双有理かつ幾何学的点上で全単射。Cの外で同型であり、被約例外因子はBB境界×Cへ同型に写る。全fiberの被約台は既約曲面で、その正規化はj∉{0,1728}（∞を含む）でP(1,2,3)、j0でP(1,3,6)≅P(1,1,2)、j1728でP(1,3,4)。J14→P¹上の多重度は3,2、それ以外は被約である。`cusp:boundary-normality` によりnは全域で同型、全被約fiberも正規である。一般semitoric fiber (E⊗A2)/S3/±1=P(1,1,2)から(1,3)変更と一本の収縮でP(1,2,3)を得る既存の曲面比較は保持する。証明は `cusp:boundary-normalization`, `cusp:fibers`, `cusp:multiplicities` と `bdry:cusp-surfaces`。
 - **Luna局所商と有限慣性。** F8=2a4²−5a3a5、F12=15b6²−35b5b7+56b4b8は閉軌道代表q(a,b)で少なくとも一方が非零となる正次数不変式を与える。p=(1,0), b5=0,b6=bのslice（b0ならa3=0,a4=a）を使う。法表現は零方向1、負の九重み−(1,2,2,3,3,4,4,5,6)、正方向3。E7でc0、E8でさらにa50を課す。Hodge残余群は一般μ2、j0でμ6、j1728でμ4。一般μ2はcのみ反転するので、粗E6の正重みは(1,1,2)、E7は(1,1)、E8は(1)。局所Q因子類でK_BB6=13[BB7]、K_BB7=28[BB8]は非零で、特殊点へも非Q-Gorenstein性が続く。係数模型はj∞も含むが、算術境界stackの構成を代用しない。
 - **Δ7のscheme fiber。** marked-minimal条件(a5,b7)≠0の係数商はΔ7と一致し、Lunaのpositive phaseで記述できる。ab≠0では境界方向を除いてTot(⊕O_P¹(−d_i))なのでfiberは被約P¹。j0ではμ3不変単項式から一般横断Artin環K[z,y]/(z³,zy,y²)（長さ4）、j1728ではK[z]/(z²)（長さ2）を得る。Kは一般点剰余体の有限分離拡大。j0のyはS7に横断的であり、y0を課すと曲面上の多重度3に戻る。hのfiber一般点ではv2=λがΔ7を切るため同じArtin環となる。一般j（∞を含む）の全閉点は `phase:graph-local-consequences` で被約と決定した。残る追加構造は特殊二値の閉点とπのscheme fiberである。証明は `csl:positive-phase`, `csl:scheme-fiber`, `csl:h-generic-fiber`。
-- **再開時の区別。** 共通BB境界P¹とCは別の曲線。stacky P(2,3)→P(1,3)のroot2、積へのkernel inertiaは粗graphには残らない。incidence環のstacky Projの境界ではCartier flagが破れるが、全自動形式環のcompactified stackの閉埋め込みや全重さrestriction全射性は独立の問題。Z∂の導手は単位idealで、正規化欠損は零と確定した。次は境界を含む既知模型との比較を優先し、必要な範囲でweight-one座標が零になる閉点のambient fiber idealを求める。
+- **再開時の区別。** 共通BB境界P¹とCは別の曲線。stacky P(2,3)→P(1,3)のroot2、積へのkernel inertiaは粗graphには残らない。incidence環のstacky Projの境界ではCartier flagが破れるが、全保型形式環のcompactified stackの比較は独立の問題。E6→E7の全重さrestriction全射性はe7ring節で別に証明したが、E8への全射性は重さ4で失敗する。Z∂の導手は単位idealで、正規化欠損は零と確定した。次は境界を含む既知模型との比較を優先し、必要な範囲でweight-one座標が零になる閉点のambient fiber idealを求める。
 
 ### 補助例：Cartier指数7の周期点
 
@@ -807,7 +815,8 @@ E8 idealにはu^(21−3b)w^b (b=0,…,7)という八つの独立な最小生成�
 | LooijengaSwierstra2008 | [著者PDF](https://webspace.science.uu.nl/~looij101/periodmap5a.pdf) Appendix Theorem4.4、著者版p.21。type IVの二次元交叉条件を負定値Gramで検証。書誌は出版社でも確認。 |
 | AlperHallRydh2020Slice | [刊行PDF](https://annals.math.princeton.edu/wp-content/uploads/annals-v191-n3-p01-s.pdf) Theorem1.2、p.676。smooth closed point、linearly reductive stabilizer、接表現との共通étale近傍。大域閉包の同定を与える定理ではない。 |
 | Bruinier2014 | Theorem1.2、Theorem4.2(ii)。2Uを含む本格子でspecial divisorを持つ形式の逆定理とintegral principal part。 |
-| Wang2021 | Theorem4.3および分類。rank(E8⊕A2)=10なので多項式環ではない。 |
+| Wang2021 | Theorem4.3および分類。rank(E8⊕A2)=10、rank(E8⊕A1)=9はいずれも上界8を超え、多項式環ではない。 |
+| Wang2019Reflective | [arXiv:1801.09590v3](https://arxiv.org/pdf/1801.09590) Remark3.7(a), p.10にE8⊕A1の重さ195の積。式(3.4)–(3.6)で主部56と鏡位数57の違いを確認。刊行書誌はIMRN2021(3),2081–2107, DOI10.1093/imrn/rnz070。Ma2019 Theorem1.1/Example3.13でtheta入力と準引き戻しを比較する。 |
 | Wang2024 | Theorems4.6/5.1/6.2(b)。Jacobi積のWeyl因子、準引き戻しの指標、Coxeter条件。 |
 | Wang–Williams2024公刊版 | Theorem3.5、Notation3.8、Lemma5.11、(5.9)を加法liftに使用。Theorems1.4/6.8/6.13の非自由環の表示はE8成分を除外し、本件には適用しない。 |
 | Sakai2026, arXiv:2410.12907 | Theorems4.4/4.17/4.18。四次・六次のcovariantsとE8 Jacobi環。対象は本件と異なる。 |
@@ -843,6 +852,12 @@ Greuel–Laplagne–Seelisch, *Normalization of rings*, Journal of Symbolic Comp
 ## 5. 計算・組版の確認範囲
 
 確認日：2026-11-29。以下は現行入力に結び付いた検証範囲であり、作業履歴ではない。全ての計算を公表整理のたびに再実行しているわけではない。実行手順は [scripts/README.md](../scripts/README.md) に集約する。
+
+### E7の全環・生成元と判別式の確認範囲
+
+全重さの係数制限、還元群表示、BBの高Veronese制限から正規性による全次数回復を独立AI担当でも点検した。`verify_e7_generators.py` は129個の制限のD7不変性と重さ、46以下の全二重次数でのQQ階数と独立なsl2文字次元を照合し、69最小元を認証し、60省略恒等式と重さ28の最初の二関係（合計62恒等式）を厳密に再展開して確認した。重さ28未満に関係がないことも文字次元と多項式環の単項式数の比較で確認した。入力は現行 `certificates/inputs/generators.json.gz`（SHA256 `42d9f34f837306d778f4fdd8a36e69d5e74cf9d49ba1cd08652d6c4e69089604`）。全次数性はAの既存232生成定理と新しい制限定理を入力とする。既存の大規模全生成checkerの再実行ではない。
+
+`verify_e7_discriminant.py` はE8根240本のE7/E6への射影、126/72/56、重さ195・鏡位数57・Weyl座標31/30を標準ライブラリの厳密整数・有理数演算で確認した。Sylvester determinantと座標交換で普遍判別式の次数低下を二例、E8増強上の非消失を一例で確認した。多項式の割切れ・既約性、全関係ideal、Borcherds積・周期比較の一般証明は本文にあり、有限例の検算と区別する。新規性・人間の最終確認・形式証明・公表承認は未実施。
 
 ### modular stack・粗空間・双有理模型の確認範囲
 
@@ -929,9 +944,9 @@ canonical modificationsの証明と原典GHS Cor2.16・Morrison–Stevens Theore
 
 ### 現行稿の組版状態
 
-最終成功したLuaLaTeX・latexmkの組版は、A本文v0.40の208頁と、B v0.42のcanonical modifications・Cox局所模型までの99頁である。Bの正の模型・age表を含む組版済み頁も画像で確認した。その後にLooijenga全体比較・HKL横断模型を統合したが、実行環境が unavailable となり、現行ソース全体と共有文献変更後のAの再組版は未実施である。99頁のPDFを現行全原稿の組版結果として扱わない。
+2026-11-29に現行のA v0.40を208頁、B v0.43を125頁としてLuaLaTeX・latexmkで組版した。両方とも終了コード0でPDFとSyncTeXを生成し、最終logに未解決の参照・引用とOverfull boxはない。Bの新E7節36–45頁、摘要、行幅を修正したHKLの数式を画像で確認した。全125頁・208頁を今回視認したという主張ではない。
 
-環境切断前に新しい二本のcheckerはPASSした。候補ソースは保持していた生成コード・読取内容から復元し、参照先と形式的射程の文言を整えた。復元後のchecker再実行は未実施。以後の保存はGitHub APIで行い、現行Bの17 input・211 label・25引用、TeX環境の対応、主要文書の相対リンクを保存先treeと静的に照合し、未定義・重複・欠落はなかった。これはLuaLaTeX実行やPDF全頁の視認の代わりではない。再開時は `latexmk papers/e14.tex` と `latexmk papers/e14-compactifications.tex` を行い、新節の数式表・相互参照・改頁を確認する。BからAへの固定版12引用の番号は、A本文を変更していないため維持されるが、最終auxとの再照合を行う。
+A本文の版・定理番号は維持し、BはAのv0.40の固定版引用を用いる。共有文献を更新した後のAも再組版した。E7の二本のcheckerを現行入力から実行してPASSし、生成元checkerは別担当による再実行でも同じJSONを得た。既存の境界・HKL checkerと大規模全生成checkerは今回再実行していない。組版成功、有限計算、主要証明の論理点検、形式証明器による検証を区別する。
 
 この実行環境ではhostのTeX検索データベースが不完全だったため、TeX Live・LuaTeX-jaのローカルoverlayとlualatex formatを環境変数で指定した。通常の完全なTeX Live / MacTeXではrepoのlatexmk設定を用いる。overlay、PDF、SyncTeX、生成中間物をGitへ追加しない。人間の最終確認、公表承認、形式証明器による検証は未実施である。
 
@@ -1027,3 +1042,4 @@ Sakai, *F-theory on K3 surfaces and orthogonal modular forms*, arXiv:2609.10669v
 Clingher–Malmendier–Williams, *Some applications of the moduli space of U⊕D8(−1)-polarized K3 surfaces* の[著者公開PDF](https://btw-47.github.io/d8.pdf)（52頁、2026-11-27確認）のProposition 2.5は、SakaiとHashimoto–Uedaの係数を規格化を揃えて同定し、共通稠密開上の逆周期写像を扱う。第2.5節の証明の流れとAppendix Gの所在を確認したが、全係数の独立再計算とarXiv版の同定は未実施。Sakai本人の予想としての記述と後続稿の定理を区別する。本研究ではU⊕E8への特殊化での規格化比較に使い、全Rの有限表示を与える文献とはしない。
 
 同稿Theorem 5.2の偏極格子は $\check P=U\perp E_8(-1)\perp A_2(-1)$、直交格子は $2U\perp E_6(-1)$ である。本件の $Q=U\perp\check P$ という分解から、選んだ双曲平面に関するDolgachev型の鏡偏極として比較できる（格子分解からの本研究側の推論）。両モジュライの次元と保型形式環は異なり、鏡側の自由生成定理を本件へ転用しない。これはcuspとWeierstrass模型を比較する後続課題で、全表示の完成条件ではない。
+

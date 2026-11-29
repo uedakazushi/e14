@@ -1,14 +1,14 @@
 # U⊕E6 偏極K3曲面の保型形式環：研究方針
 
-2026-11-29 / v1.41
+2026-11-29 / v1.42
 
 ## 1. 研究固有の目標と公表方針
 
 `P=U⊕E6(-1)`、`Q=P^⊥=2U⊕E8(-1)⊕A2(-1)`、`Γ=Õ⁺(Q)` とする。自明指標環 `R=A(Γ)`、偶数部分 `A`、奇数部分 `M`、determinant指標を含む全環 `𝒜` を区別する。目標は、この具体例を通して、保型形式環の構造と周期空間のコンパクト化の関係を、再利用できる定理と検証可能な構成で明らかにすることである。
 
-**二本の独立した公表稿へ分割した。** A「保型形式環とCohen–Macaulay欠損」の主原稿は [papers/e14.tex](papers/e14.tex)、B「modular stacksとコンパクト化」は [papers/e14-compactifications.tex](papers/e14-compactifications.tex) で、Aはv0.40、Bはv0.42である。各稿に本文、abstract、序論、残る問題、AI statement、文献を備える。長い証明を重複させず、Aの共通基礎をBの短い準備節で仮定・記法・定理番号付きで引用する。各稿を単独で組版でき、相手のauxファイルを必要としない。
+**二本の独立した公表稿へ分割した。** A「保型形式環とCohen–Macaulay欠損」の主原稿は [papers/e14.tex](papers/e14.tex)、B「modular stacksとコンパクト化」は [papers/e14-compactifications.tex](papers/e14-compactifications.tex) で、Aはv0.40、Bはv0.43である。各稿に本文、abstract、序論、残る問題、AI statement、文献を備える。長い証明を重複させず、Aの共通基礎をBの短い準備節で仮定・記法・定理番号付きで引用する。各稿を単独で組版でき、相手のauxファイルを必要としない。
 
-分割の理由は、環の次数付き欠損と最小生成、全境界でのsmall収縮と慣性が異なる中心問題を持つことである。Aの本文は周期比較、係数環、欠損、生成の認証、判別形式、有限表示を中心にし、Plücker模型・境界の導手・純八次・固定係数次数の有効な証明は査読対象の数学的補論として保持する。Bは定性的な係数表示から進み、232生成元や大規模な全関係計算に依存しない。AからBへの証明上の参照はなく、Aの序論でBを紹介する文献参照は証明の依存ではない。
+分割の理由は、環の次数付き欠損と最小生成、全境界でのsmall収縮と慣性が異なる中心問題を持つことである。Aの本文は周期比較、係数環、欠損、生成の認証、判別形式、有限表示を中心にし、Plücker模型・境界の導手・純八次・固定係数次数の有効な証明は査読対象の数学的補論として保持する。Bの大域幾何とE7の構造定理は定性的な係数表示から進み、E7の69最小生成の数値だけがAの232生成定理を追加で使う。Bは大規模な全関係計算に依存しない。Aの証明はBを使わず、Aの序論でBを紹介する文献参照は証明の依存ではない。
 
 元の有限表示目標は232最小生成・全核を指定する有限行列式・判別式の非零定数倍までの同定として原稿に保持した。幾何では全内部グラフと被約境界の正規性を得た上で、Looijengaの全semitoric模型を正の鏡因子環の相対Proj、さらにBB6のcanonical modificationと同定した。正規化した全arrangement模型もW2と同定し、両射との整合からhをLooijengaの標準射として回復した。一般cuspでの非有限性も確定した。quartic HKLでは三つの壁の完全接表現と二つの明示部分族の局所Rees模型を決定した。残る大域HKL閉包、特殊二値の全scheme fiber、全境界stackは、現在の正確な定理の公表を一律には止めない。
 
@@ -16,12 +16,20 @@
 
 著者は Kenji Hashimoto、Kazushi Ueda。具体的成果の先行性・人間による最終チェック・共著者の公表承認は未確定である。現在のproof/checkerの存在を、その完了と読み替えない。公開範囲や著者表示は維持する。
 
+### E7の保型形式環・制限と判別式
+
+証明の正本はBの [E7節](papers/sections/e7_restriction.tex)。自明指標の制限 `R6→R7` は全重さで全射で、`R7=C[V5⊕V7⊕V1]^(SL2×Gm)`、可換トーラス重さは `(-3,-5,1)` である。従ってR7は12次元の正規Cohen–Macaulay環。核は `b8 C_(ell=-2) ⊕ c C_(ell=-1)` であり、c自身は保型形式でない。全射性は上昇作用素の余核消滅と、既存BB閉埋め込み・高Veronese全射性・正規性から証明する。
+
+既存232生成元のうち偶数129元が制限後の全生成系を与え、厳密QQ計算により69個の最小生成元（最大重さ46）へ簡約した。全二重次数の文字次元、分解可能部分の階数、60個の省略恒等式を照合した。最小生成元間の最初の関係は重さ28で二次元であり、二つともQQ上で展開検算した。全関係idealは69個の源多項式のグラフidealの消去で指定するが、疎な全関係表の展開・最小化は未実施。
+
+既知のWangのBorcherds積Φ195は `Theta_(E8⊕E7)/Delta` を入力とし、二つの根鏡で位数1と57を持つ。Φ168から27次の消失を除いて準引き戻すと得られる。係数側では `D390=a5^57 disc15(4f^3+27g^2)/Res_(5,7)(f,g)^3`、`Q6|c=0=16 a5^3 Q7` を証明し、`D390=C Phi195^2` と同定した。Φ195の存在は既知、制限と69最小生成・係数比較の新規性は未確認。全det指標加群がΦ195一元で生成されるとは主張しない。
+
 ### 二つの論文の中心定理
 
 | 論文単位 | 中心に置く三群の結果 | 支える結果・資料 |
 | --- | --- | --- |
 | A：保型形式環とその欠損 | 係数環との同定と232最小生成／全中間局所コホモロジー・Buchsbaum性・全Veronese分類／係数判別式とBorcherds積の同定 | 有限帰着と認証、関係上界168と行列式表示、必要な標準加群・導手の証明。小さい明示例は本文、独立に価値ある部分環・純八次・固定係数次数は数学的補論へ配置する |
-| B：modular stacksと二つのコンパクト化 | semitoric模型の正の鏡因子環・canonical modificationによる特徴付け／二段階変更とsmall収縮・全境界局所環／orbifold・Hodge stack・粗空間の相違とquartic HKL接表現 | 既知の一般構成と具体的な全域同定を区別する。BはAの定性的な係数表示だけを使い、232生成元や大規模syzygy計算に依存しない |
+| B：modular stacksと二つのコンパクト化 | semitoric模型の正の鏡因子環・canonical modificationによる特徴付け／二段階変更とsmall収縮・全境界局所環／orbifold・Hodge stack・粗空間の相違とquartic HKL接表現 | 既知の一般構成と具体的な全域同定を区別する。大域幾何・E7構造はAの定性的入力による。E7の69最小生成だけは232生成定理を追加使用し、大規模syzygy計算は使わない |
 
 Aの有限表示は零式・重複を含む41,885,662,469個の行列式添字を指定する。これは完全性の理論であり、実用的な最小関係表を全展開したという主張ではない。全展開は公表計画から外し、主定理の価値を正確な構造・最小生成・再現可能性で説明する。
 
@@ -43,6 +51,7 @@ Aの有限表示は零式・重複を含む41,885,662,469個の行列式添字�
 | E7/E8部分stack | orbifold上H6の正規化はX7、Sing_red(H6)=X8×BS3は滑らかな余次元2の閉stack。X8からの射は次数6、X7上の逆像はX8×Bμ2で次数3。相対coarse後はY8⊂Y7⊂Y6がCartier因子の列で、合成は余次元2 regular immersion。境界は含まない。 | `stk:e-strata-theorem`, `stk:e-normal-bundle`, `stk:enhancement-closed` |
 | 有理型環とweighted blowup | H6に極を許す環はLooijengaの既知の13変数多項式環T。t1 chartの一点pのstacky weighted blowup（重み2,6,8,10,12,14,16,18,20,22,26,30）の開部分を、Rのstacky Projのn≠0部分と同定。正則環への線形系にはP(1,3)型の基底曲線がある。 | `loo:polynomial-ring`, `loo:weighted-blowup`, `loo:base-curve` |
 | 粗空間とBBコンパクト化 | 内部M8⊂M7⊂M6はLO2019の既知結果で、現行稿ではBB境界までの閉埋め込みを別に証明。還元群のincidence商の正規性とYu–Zhengの有限延長を使用。三者は有理・有理特異点を持ち、被約境界は共通のP¹。内部はQ-factorialだがμ4周期点ではCartier指数2、codim2 idealは13最小生成元。 | `coarse:bb-closed`, `coarse:cusps`, `var:rational-singularities`, `var:mu4-counterexample` |
+| E7の全環・生成と判別式 | 全重さ制限R6→R7は全射、R7は12次元の正規CM環、69最小生成・最大46。最初の関係は重さ28で二次元。全関係idealは消去指定。Phi195の鏡位数1/57、D390=a5^57 Q7=C Phi195²、Q6の特殊化係数16。 | `e7ring:modular-surjection`, `e7ring:minimal-generators`, `e7ring:first-relation`, `e7d:phi195`, `e7d:discriminant` |
 | 全内部と射影的な双有理グラフ | pure-bidegree invariantのloweringから全最小E8を覆うplinth sliceを構成。内部グラフはCartier flagの(2,3) filtrationの変更の粗空間であり、通常orbifold arrangement blowupの粗空間にも一致する。両方向の不定集合はBB8とC。全グラフの二因子はBB7とBB8×C。W側の全被約fiberはpでBB7、Cの他の点でBB8、C外で一点。 | `e8global:interior-graph`, `loo:interior-arrangement`, `e8global:compactified-divisors`, `e8global:global-indeterminacy` |
 | 二段階の大域的解消射と例外曲面 | pのE7重みとC1のE8重みの二段階変更W2から、全グラフへのprojective small Q-factorialization hを構成。例外集合はS7=Nor Bl_(r³,b²)P(1,2,3)で、全境界点へ被約P¹を収縮する。一般収縮曲線でK_W2·F=29、全グラフは有理特異点を持ちCMだが非Q-Gorenstein。R^i h_*O_W2=0 (i>0)。K_W2のh-amplenessからW2は全反射的標準環の相対Projで、この性質を持つsmall Q-Gorenstein模型として一意。 | `e8global:projective-resolution`, `e8global:qfactorialization`, `e7bd:section`, `cusp:graph-rational-singularities` |
 | 端点とscheme fiber | qの粗局所模型はA⁶×(A⁶/μ3)、Cのidealは61最小生成元。内部graphの被約fiberはpでM7、他でM8。一般E8上の横断scheme fiberの長さはC一般点で2、qで3。p近傍は二段階の厳密多項式座標で記述。 | `curve:q-ideal`, `curve:two-step`, `curve:fiber-thickness` |
@@ -104,12 +113,12 @@ Aの主定理・有限帰着・認証原理を本文に、詳細な部分環と�
 
 ### 発展課題と再開に必要な入力
 
-- E7のCM/欠損は、まず係数incidenceの正規化・全正則環との同定・Hodge次数を確認する限定的な試行とする。E8の既知多項式環を基準に、有限重みchamberとHilbert相反を照合する。全次数の環の同定をinterior Cartier flagから推定せず、大規模な新生成元計算へ広げない。
+- E7の全正則環との同定・CM性・制限全射性・69最小生成（最大46）はE7節で証明・認証した。次の限定課題は69元間の重さ30以上の疎な関係とFourier規格化、E8への制限の欠損である。全関係消去の一律展開は公表の必須条件にしない。
 - Looijengaの全粗模型の同定とquartic HKLの接表現・制限Rees模型は完成した。指定HKL閉包とBB収縮を比較した後に、weighted stable elliptic K3やKSBAとのmoduli的同定・全境界stackを検討する。
 - 疎な関係は混合一次A_1の210自由基底から1260列を復元・検算する手法を保持する。純八次32元342関係と全5356奇数積を再利用する。全重さ168の215,958,656,370単項式の列挙は行わない。詳細は研究ノート第2節を正本とする。
 - det部分の最小族とFourier–Jacobi絶対規格化は、特定の幾何・算術応用が必要とする時に優先度を上げる。現状の定数倍までの判別式定理や全指標環の構造の公表を止めない。
 
-再開は本方針→研究ノートの公表比較→A/Bの序論と該当証明。`certificates/manifest.json` と `scripts/restore_certificates.py` により現行18入力を復元し、依存はrequirements.txt、任意の高速化だけC++17を使う。既存の重さ58全関係・syzygyの再生成には約2.6GiB出力・約7.6GiB最大メモリの計測があり、目的なく全再実行しない。旧会話や旧bundleを再開の前提にしない。現行ソースの最終二節追加後に実行環境が unavailable となり、全稿の再組版は未実施である。再開時はまず完全なTeX Live環境でA/Bをlatexmkし、研究ノート第5節の未確認範囲を解消する。
+再開は本方針→研究ノートの公表比較→A/Bの序論と該当証明。`certificates/manifest.json` と `scripts/restore_certificates.py` により現行18入力を復元し、依存はrequirements.txt、任意の高速化だけC++17を使う。既存の重さ58全関係・syzygyの再生成には約2.6GiB出力・約7.6GiB最大メモリの計測があり、目的なく全再実行しない。旧会話や旧bundleを再開の前提にしない。2026-11-29に現行A v0.40（208頁）とB v0.43（125頁）をLuaLaTeX・latexmkで組版した。新E7節の全頁と摘要・修正した数式段落を画像で確認し、未解決の参照・引用とOverfull boxはない。個別の数学的確認範囲は研究ノート第5節を正本とする。
 
 ## 4. 一般原則・保存許可（研究固有の課題とは区別）
 
@@ -120,4 +129,5 @@ Aの主定理・有限帰着・認証原理を本文に、詳細な部分環と�
 本repoのmainを正本とし、通常コミット・mainへの保存は承認不要。長時間作業は15〜30分ごとを目安に保存する。他者の変更を保持し、force pushとActionsは使わない。PDFは非追跡、LuaLaTeX/latexmk/VS Code設定を維持する。
 Libraryへの二重保存・ZIPは不要で、push不能時の緊急保存または明示依頼時だけ用いる。既存Libraryファイルを削除しない。
 研究の区切りでは本repoを先に保存し、植田側でresearch-hubの該当項目を実際の到達点と資料確認日に更新する。詳細の二重管理は避け、保存とhub反映、論理点検・計算・組版の成否をそれぞれ報告する。
+
 
