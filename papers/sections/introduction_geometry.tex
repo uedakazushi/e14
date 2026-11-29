@@ -1,5 +1,5 @@
 % !TeX root = ../e14-compactifications.tex
-% 現行稿 2026-11-29 / v0.46。B公表単位の序論。独立した公表稿。
+% 現行稿 2026-11-29 / v0.48。B公表単位の序論。独立した公表稿。
 \subsection{二つのコンパクト化と先行研究}
 同じ周期空間に付随する模型を比較する際には、粗空間の双有理写像と、
 Hodge線束に対する安定化群の作用を同時に扱う必要がある。
@@ -137,6 +137,30 @@ $\mathbb Z[P]$、標準類は $29[P]$ となり、こちらの頂点も非 $\mat
 一般のcovariant加群に関するCohen--Macaulay性の十分条件は
 Van den Bergh\cite[Theorems~1.2--1.3]{VanDenBergh1991Covariants}による。
 本稿では大きな主束開部分と制限完全列を用いて、本件の指標族の正確な範囲を求める。
+
+さらに、標準反射環の幾何を明示できる。
+$X_7^+=\operatorname{Proj}_{R_7}\bigoplus_{h\ge0}C_h$ は二つの
+$\mathbb A^{12}$ で覆われる滑らかなsmall解消で、
+$\omega_{X_7^+}=\mathcal O_{X_7^+}(28)(-72)$ となる
+（定理\ref{e7cone:smooth-canonical}）。
+従ってこれはcanonical modificationであり、錐の頂点fiberは
+$\operatorname{Proj}\C[A,B,T]/(T^2)$ という二重直線である。
+その全fiberを除いたHodge粗商は既存の $\Delta_7$ に一致し、
+標準類の降下は $K_{\Delta_7}=28E-184\lambda$ を与える。
+さらに、全被約例外集合の正規化は $\mathbb P^1\times\mathbb A^2$ であり、
+その正規化余核は頂点の被約曲線上の $\mathcal O(1)$ となる
+（命題\ref{e7proj:exceptional-normalization}）。
+
+$E_h=\operatorname{Ext}^1_{R_7}(C_h,\omega_{R_7})$ とすると、
+この解消のGrothendieck双対性と二chartの\v Cech表示により、
+全ての $h\ge29$ の $E_h$ を上の116基本式から得る有限行列で完全に指定できる。
+最小生成数は $2h-57$ である（定理\ref{e7def:all-presentations}）。
+特に $E_{30}=\C[u,v](-62)$、$\deg(u,v)=(4,6)$ であり、
+作用は係数評価 $R_7\to\C\oplus(u,v)^2\C[u,v]$ を介する。
+これはHilbert級数だけでなく二変数residueによって同定する。
+$h\ge30$ の全欠損はこの二次元affine境界を台とする。
+元の $2h+1$ 生成と欠損の $2h-57$ 生成は、同じ二重直線の
+第零及び第一cohomologyとして説明される。
 
 $E_7$ から $E_8$ への制限も全重さで調べると、余核は $\C(-4)$ だけである。
 既知の $E_8$ 多項式環を $R_8=\C[u,x_1,\ldots,x_{10}]$、$\deg u=4$ と書けば、

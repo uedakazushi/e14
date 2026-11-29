@@ -1,8 +1,8 @@
 # 二つの公表稿と組版
 
-2026-11-29 / v1.14
+2026-11-29 / v1.15
 
-主原稿Aは [e14.tex](e14.tex)、独立稿Bは [e14-compactifications.tex](e14-compactifications.tex)。いずれも日本語LuaLaTeXの公表準備稿で、Aはv0.40、Bはv0.47。著者は Kenji Hashimoto、Kazushi Ueda。二稿とも本文・abstract・序論・残る問題・AI statement・文献を備える。
+主原稿Aは [e14.tex](e14.tex)、独立稿Bは [e14-compactifications.tex](e14-compactifications.tex)。いずれも日本語LuaLaTeXの公表準備稿で、Aはv0.40、Bはv0.48。著者は Kenji Hashimoto、Kazushi Ueda。二稿とも本文・abstract・序論・残る問題・AI statement・文献を備える。
 
 ## 各稿の役割
 
@@ -58,7 +58,13 @@ E7節では、69生成元の全関係を重さ166以下の有限border行列式�
 
 **因子類群・CM範囲と直既約関係核。** R7の大域と頂点の因子類群は `Z[C1]`、標準類は28倍で、`ω_R7^[m]=C_(28m)(−72m)` の最小数は56m+1。従って頂点は非Q-Gorensteinである。全整数hについてC_hがMCMとなる条件はちょうど0≤h≤28であり、正のh≥29ではdepth 11。最初の欠損は `H¹¹(C29)=C(72)`（重さ−72）で、E8制限の余核C(−4)を有限双対性で移したものである。頂点の階数1 MCM加群は29種類、基本関係核K1は階数2の直既約MCM加群となる。C_+は標準成分 `(ω_C+)_(k,h)=(C_(h+28))_(k−72)`（h≥1）を持ち、type59・a=−188。正ell ideal Pは通常冪とsymbolic powerが等しく、類群は大域・頂点ともZ[P]、標準類は29倍。頂点の階数1 MCM加群はP^0,…,P^29の30種類で、こちらも非Q-Gorensteinである。証明はBの `e7plus:*`、`e7cm:*`、`e7pos:*`。これらは主束・双対性による証明であり、有限Hilbert係数だけからの推定ではない。
 
-`loo:interior-arrangement` は内部の通常orbifold blowupと粗グラフを同定する。`phase:*` はcanonical modificationsと実際のCox wall、`loosemi:positive-proj` はLooijengaの全semitoric模型の同定、`looglobal:arrangement-is-w2` は全arrangement模型=W2と両射の整合を証明し、hを標準graph射として同定する。`hkl:*` は完全接表現と明示部分族の局所模型を与え、大域HKL閉包とは区別する。全被約境界の正規性と有理特異点の証明は `cusp:*` に保持する。2026-11-29にA v0.40を208頁、B v0.47を160頁としてLuaLaTeX・latexmkで再組版し、両稿の最終logに未解決参照・引用とOverfull boxがないことを確認した。Bの摘要・改訂序論・標準加群・類群・CM範囲と直既約性・文献の12頁、Aの文献1頁を画像確認した。全頁の目視や全証明の再監査とは区別する。実際の計算・組版・視認の確認範囲は研究ノート第5節に記す。
+**標準解消と全高次欠損。** `X7+=Proj_R7 C_+` は二つのA¹²で覆われる滑らかなprojective small解消で、`ω_X=O_X(28)(−72)`。R7の反射的標準環の相対Projでもあり、canonical次数1の57元で生成する。頂点のscheme fiberはP²内の二重直線で、被約P¹の法束も決定した。頂点fiberを除いたHodge粗商は既存のΔ7であり、Hodge twistを保持すると `K_Δ7=28E−184λ` を回復する。C_+の正ell ideal Pのblowupも `Tot_X O_X(−1)` という滑らかなsmall canonical modificationとなる。
+
+**欠損加群の全表示。** `E_h=Ext¹_R7(C_h,ω_R7)` はh=28+n≥29に対し、116基本式から作る `(2n−1)×116(2n+1)` 行列の余核で完全に指定でき、最小生成数は2h−57である。行列の列を全て最小関係と主張しない。E29=C(−72)に続き `E30=C[u,v](−62)`（重さu=4,v=6）をR7作用も含めて同定した。h≥30の全台は `Spec Q0`、`Q0=C⊕(u,v)² C[u,v]` で次元2。E30はCMだがh≥31のCM性・台上の厚みは未決定。負の制限には有限長の障害があり、s=4のquartic invariantが非lift例となる。証明はBの `e7cone:*`、`e7def:*`、`e7proj:*`。
+
+**被約例外集合。** 全例外集合は二次元境界Spec Q0の被約逆像であり、その正規化はP¹×A²。正規化余核は頂点の被約曲線F≅P¹上のO_F(1)で、頂点以外では同型となる。これはambientな頂点fiberの二重直線のnilradical O_F(−1)と異なる。二chartの像環 `C[w,z,r²,r³,zr]` と `C[α,t,r²,r³,tr]`、正規化の厳密な貼合せを `e7proj:exceptional-normalization` に記す。全例外集合であることはE29・E30によるfiberのcohomologyとStein連結性から証明する。
+
+`loo:interior-arrangement` は内部の通常orbifold blowupと粗グラフを同定する。`phase:*` はcanonical modificationsと実際のCox wall、`loosemi:positive-proj` はLooijengaの全semitoric模型の同定、`looglobal:arrangement-is-w2` は全arrangement模型=W2と両射の整合を証明し、hを標準graph射として同定する。`hkl:*` は完全接表現と明示部分族の局所模型を与え、大域HKL閉包とは区別する。全被約境界の正規性と有理特異点の証明は `cusp:*` に保持する。2026-11-29にA v0.40を208頁、B v0.48を171頁としてLuaLaTeX・latexmkで再組版し、両稿の最終logに未解決参照・引用とOverfull boxがないことを確認した。Bの摘要・序論・標準解消・欠損・例外集合・Hodge商・文献の16頁、Aの文献1頁を画像確認した。全頁の目視や全証明の再監査とは区別する。実際の計算・組版・視認の確認範囲は研究ノート第5節に記す。
 
 ## 編集・引用の規約
 

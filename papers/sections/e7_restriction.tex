@@ -1,5 +1,5 @@
 % !TeX root = ../e14-compactifications.tex
-% 2026-11-29 / v1.5
+% 2026-11-29 / v1.6
 \section{\texorpdfstring{$E_7$}{E7} の全保型形式環と制限の全射性}
 \label{e7ring:section}
 
@@ -2799,6 +2799,884 @@ $\mathcal C$ のCM性から得る
 \]
 を合わせれば、表示した二重次数と次元を得る。
 \end{proof}
+
+\subsection{係数錐の滑らかな標準模型}
+\label{e7cone:section}
+
+$R=R_7$、$\mathcal C=\bigoplus_{h\ge0}C_h$ とし、
+この小節のrelative Projには半不変重さ $h$ を用いる。
+Hodge重さ $k$ による通常の保型形式環のProjとは区別して
+\[
+ Z_7=\Spec R,\qquad
+ X_7^+=\operatorname{Proj}_{R}\mathcal C,
+ \qquad \pi_7:X_7^+\longrightarrow Z_7
+\]
+と置く。$\mathcal O_{X_7^+}(1)$ は $h=1$ に対応する可逆層である。
+
+\begin{theorem}[二つのaffine chartとsmallな標準解消]
+\label{e7cone:smooth-canonical}
+$X_7^+$ は二つの $\mathbb A^{12}$ で覆われる滑らかな多様体であり、
+$\pi_7$ はprojective small birational morphismである。
+全fiberの次元は高々1であり、非同型部分の次元は高々9である。
+Hodge作用を保持した標準層は
+\begin{equation}
+ \omega_{X_7^+}\simeq\mathcal O_{X_7^+}(28)(-72).
+ \label{e7cone:canonical-line}
+\end{equation}
+従って $K_{X_7^+}$ は $\pi_7$-ampleであり、
+$\pi_7$ は、滑らかな源を持つcanonical modificationである。
+さらに
+\[
+ X_7^+\cong\operatorname{Proj}_{R}
+          \bigoplus_{m\ge0}\omega_R^{[m]}.
+\]
+この標準反射環はcanonical次数1の57元で生成される。
+\end{theorem}
+\begin{proof}
+$a=a_5$、$b=b_7$ と略記する。
+$\mathcal C=R[a,b,K]$ であり、$K^2$ は $R$ 係数の $a,b$ の二次式である。
+従って $\sqrt{(a,b)}=\mathcal C_{h>0}$ であり、
+$D_+(a),D_+(b)$ は $X_7^+$ を覆う。
+また $\mathcal C$ は $R[a,b]$ 上有限である。
+従って $X_7^+$ は $\operatorname{Proj}R[a,b]$ 上有限であり、
+後者を $\mathbb P^1_R$ の閉部分schemeと見ることにより、
+$\pi_7$ の全fiberの次元は高々1である。
+
+二つのchartを明示する。$f(x)=\sum_{i=0}^5a_ix^i$、
+$g(x)=\sum_{j=0}^7b_jx^j$ と書き、
+\begin{align*}
+ \alpha_i&=a^{4-i}[x^i]f\left(x-\frac{a_4}{5a}\right)
+                  &&(0\le i\le3),\\
+ \beta_j&=a^{6-j}[x^j]g\left(x-\frac{a_4}{5a}\right)
+                  &&(0\le j\le7),\\
+ \gamma_i&=b^{4-i}[x^i]f\left(x-\frac{b_6}{7b}\right)
+                  &&(0\le i\le5),\\
+ \delta_j&=b^{6-j}[x^j]g\left(x-\frac{b_6}{7b}\right)
+                  &&(0\le j\le5)
+\end{align*}
+と置く。このとき
+\begin{equation}
+\begin{split}
+ D_+(a)&=\Spec\C[\alpha_0,\ldots,\alpha_3,
+                         \beta_0,\ldots,\beta_7],\\
+ D_+(b)&=\Spec\C[\gamma_0,\ldots,\gamma_5,
+                         \delta_0,\ldots,\delta_5].
+\end{split}
+\label{e7cone:two-charts}
+\end{equation}
+実際、$D_7(a_4/(5a))=1$ であるから、translationによって
+$\ker D_7$ の $a$ 局所化は $a^{\pm1}$ と
+depressed coefficients $\widehat a_0,\ldots,\widehat a_3,
+\widehat b_0,\ldots,\widehat b_7$ の多項式環となる。
+$a$ の半不変重さは1なので、その重さ零部分は表示した
+$\alpha_i,\beta_j$ の多項式環である。
+任意の負の半不変式にも十分大きい $a$ の冪を掛ければ非負になるので、
+$\mathcal C[a^{-1}]=(\ker D_7)[a^{-1}]$ である。
+従ってこれはちょうどrelative Projの $a$-chartである。
+$b_6/(7b)$ をsliceとする同じ議論が第二chartを与える。
+これらのHodge重さは、それぞれ
+\[
+\begin{split}
+ &(20,16,12,8;\ 30,26,22,18,14,10,6,2),\\
+ &(28,22,16,10,4,-2;\ 42,36,30,24,18,12)
+\end{split}
+\]
+である。特に第二chartの $\gamma_5=a/b$ はHodge重さ $-2$ を持つが、
+通常のaffine座標としての正則性には問題がない。
+
+補題\ref{e7can:principal-locus}の $U_7\subset Z_7$ 上で
+$C_1$ は可逆であり、$\mathcal C|_{U_7}$ はその対称代数である。
+従って $\pi_7^{-1}(U_7)\to U_7$ は同型であり、$\pi_7$ はbirationalである。
+同補題の証明にある $\dim(Z_7\setminus U_7)\le8$ とfiber次元の上界から
+\[
+ \dim\pi_7^{-1}(Z_7\setminus U_7)\le9.
+\]
+$\dim X_7^+=12$ なので、非同型部分は余次元3以上であり、特にsmallである。
+
+$U_7$ 上で $\mathcal O_{X_7^+}(1)$ は $C_1$ に対応する。
+既証の $\omega_R=C_{28}(-72)$ をこの開集合へ制限し、
+両側の可逆層を余次元3以上の補集合へ延長すると
+式\eqref{e7cone:canonical-line}を得る。
+$\mathcal O(1)$ は相対ampleであり、Hodge指標によるshiftは
+非同変な可逆層を変えないので、標準因子も相対ampleである。
+源は滑らかなのでcanonicalである。
+
+最後に、$\omega_R^{[m]}=C_{28m}(-72m)$ という乗法と両立する同定を使う。
+Hodge次数を忘れると、この標準反射環は $\mathcal C$ の28次Veroneseである。
+Veroneseはrelative Projを変えず、
+$C_rC_s=C_{r+s}$ によって28次Veroneseは次数1で生成される。
+$C_{28}$ の最小生成数57がそのままcanonical次数1の生成数を与える。
+\end{proof}
+
+\begin{proposition}[頂点の二重直線と法束]
+\label{e7cone:vertex-fiber}
+$\mathfrak m=R_+$ を $Z_7$ の頂点とする。
+そのscheme-theoretic fiberは
+\begin{equation}
+ \pi_7^{-1}(\mathfrak m)
+ =\operatorname{Proj}\C[A,B,T]/(T^2)
+ \subset\mathbb P^2,
+ \qquad \deg A=\deg B=\deg T=1.
+ \label{e7cone:double-line}
+\end{equation}
+従ってその被約部分 $F_\circ$ は $\mathbb P^1$ であり、
+二重構造のnilradicalは $\mathcal O_{\mathbb P^1}(-1)$ である。
+滑らかな $X_7^+$ 内での法束は
+\begin{equation}
+ N_{F_\circ/X_7^+}
+ \simeq\mathcal O(1)
+ \oplus\mathcal O(-1)^{\oplus2}
+ \oplus\mathcal O(-2)^{\oplus2}
+ \oplus\mathcal O(-3)^{\oplus2}
+ \oplus\mathcal O(-4)^{\oplus2}
+ \oplus\mathcal O(-5)\oplus\mathcal O(-6).
+ \label{e7cone:normal-bundle}
+\end{equation}
+特に $K_{X_7^+}\cdot F_\circ=28$ である。
+\end{proposition}
+\begin{proof}
+relative Projのbase changeと既証の
+$\mathcal C/\mathfrak m\mathcal C=\C[A,B,T]/(T^2)$ を使えば
+式\eqref{e7cone:double-line}を得る。
+$T=0$ が被約直線であり、そのideal $(T)/(T^2)$ は
+この直線上の $\mathcal O(-1)$ である。
+
+式\eqref{e7cone:two-charts}の第一chartでは
+$F_\circ$ は $r=\beta_7=b/a$ 以外の11座標を零とした直線である。
+第二chartでは $u=\gamma_5=a/b$ 以外の11座標を零とし、$u=r^{-1}$ で貼る。
+重なりで
+\[
+ F(x)=x^5+\sum_{i=0}^3\alpha_ix^i,\qquad
+ G(x)=rx^7+\sum_{j=0}^6\beta_jx^j,\qquad
+ s=\frac{\beta_6}{7r}
+\]
+と置くと、座標変換そのものは
+\[
+ \gamma_i=r^{4-i}[x^i]F(x-s),\qquad
+ \delta_j=r^{6-j}[x^j]G(x-s)
+\]
+である。$F_\circ$ のidealの二乗を除いて一次部分を取ると
+\[
+ \gamma_i\equiv r^{4-i}\alpha_i\ (0\le i\le3),\qquad
+ \delta_j\equiv r^{6-j}\beta_j\ (0\le j\le5),\qquad
+ \gamma_4=-\frac{5}{7r}\beta_6.
+\]
+従ってconormal bundleは
+$\mathcal O(-1)\oplus\bigoplus_{d=1}^4\mathcal O(d)
+\oplus\bigoplus_{d=1}^6\mathcal O(d)$ となる。
+その双対が式\eqref{e7cone:normal-bundle}である。
+法束の行列式の次数は $1-10-21=-30$ なので、adjunctionから
+$K_{X_7^+}\cdot F_\circ=-2-(-30)=28$ を得る。
+これは標準層の式の独立な次数照合にもなっている。
+\end{proof}
+
+\begin{lemma}[非負twistの消滅と欠損の幾何学的表示]
+\label{e7cone:duality-deficiency}
+全ての整数 $h$ について
+$\pi_{7*}\mathcal O_{X_7^+}(h)=C_h$ である。
+$h\ge0$ なら
+\[
+ R^i\pi_{7*}\mathcal O_{X_7^+}(h)=0\qquad(i>0).
+\]
+従って $h\ge0$、$i\ge0$ に対して
+\begin{equation}
+ \operatorname{Ext}^i_R(C_h,\omega_R)
+ \simeq R^i\pi_{7*}\mathcal O_{X_7^+}(28-h)(-72).
+ \label{e7cone:ext-cohomology}
+\end{equation}
+右辺のHodge shiftとrelative Projのtwist $28-h$ は別の次数である。
+\end{lemma}
+\begin{proof}
+smallnessと反射的延長により、全整数 $h$ で押出しの式が成立する。
+消滅については
+\[
+ Q=\frac{25}{3}G_{12}A^2+\frac{35}{6}F_{10}AB
+                    -\frac{49}{2}F_8B^2,\qquad
+ \mathcal Z=\operatorname{Proj}_R R[A,B,T]/(T^2-Q)
+\]
+と置く。$X_7^+$ は $\mathcal Z$ の閉部分schemeである。
+$\mathcal Z\to\mathbb P^1_R$ は有限平坦次数2であり、
+その構造層の押出しは
+$\mathcal O_{\mathbb P^1_R}\oplus\mathcal O_{\mathbb P^1_R}(-1)$ となる。
+従って $h\ge0$ なら $R^1\pi_{\mathcal Z*}\mathcal O_{\mathcal Z}(h)=0$ である。
+$\mathcal Z$ と $X_7^+$ は $A,B$ に対応する二つのaffine開集合で覆われ、
+重なりもaffineなので、任意の準連接層の二次以上の高次押出しは消える。
+$X_7^+$ の $\mathcal Z$ 内のideal層を $\mathcal I$ とし、
+\[
+ 0\longrightarrow\mathcal I(h)
+ \longrightarrow\mathcal O_{\mathcal Z}(h)
+ \longrightarrow\mathcal O_{X_7^+}(h)\longrightarrow0
+\]
+の高次押出しを取れば、所要の一次の消滅も従う。
+
+proper射に対するGrothendieck双対性
+\cite[Tag 0AU3]{StacksProject}を適用する。
+$X_7^+$ と $Z_7$ はともに12次元であり、前者は滑らか、後者はCMなので、
+正規化した双対化複体はそれぞれ $\omega_{X_7^+}[12]$ と $\omega_R[12]$ である。
+既証の消滅と $\omega_{X_7^+}=\mathcal O(28)(-72)$ により
+\[
+ R\operatorname{Hom}_R(C_h,\omega_R)
+ \simeq R\pi_{7*}\mathcal O_{X_7^+}(28-h)(-72)
+\]
+となり、cohomologyを取れば表示式を得る。
+\end{proof}
+
+\begin{corollary}[正の半不変式錐の標準模型]
+\label{e7cone:positive-blowup}
+$Y=\Spec\mathcal C$、$P=\bigoplus_{h\ge1}C_h$ とすると、
+\[
+ \widetilde Y=\operatorname{Bl}_P Y
+ \cong\operatorname{Tot}_{X_7^+}\mathcal O_{X_7^+}(-1)
+\]
+は滑らかであり、$q:\widetilde Y\to Y$ はprojective small birational morphismである。
+零切断を $E$ とすると、非同変な可逆層として
+\[
+ \omega_{\widetilde Y}\simeq\mathcal O_{\widetilde Y}(-29E).
+\]
+従って $q$ もcanonical modificationであり、
+\[
+ \widetilde Y\cong\operatorname{Proj}_{\mathcal C}
+                  \bigoplus_{m\ge0}\omega_{\mathcal C}^{[m]}.
+\]
+\end{corollary}
+\begin{proof}
+$\mathcal C$ は $h=1$ で生成されるので、$a$ に対応するblowup chartは
+$\mathcal C[P/a]=(\mathcal C[a^{-1}])_0[a]$ である。
+$b$ のchartも同様である。Rees環では $(Kt)^2=Q(at,bt)$ が成り立つので、
+$(at,bt)$ の根基は正次数idealを含む。従ってこの二chartでblowup全体を覆う。
+重なりでfiber座標が $b=(b/a)a$ と変わるので、
+これらは $\mathcal O_{X_7^+}(-1)$ の全空間を与える。
+特に $\widetilde Y$ は滑らかである。
+
+$Y\setminus V(P)$ では $P$ は単位idealであり、$q$ は同型である。
+また $V(P)=Z_7$ の主束開部分 $U_7$ 上では $P$ は可逆なので、やはり同型である。
+従って非同型部分は零切断 $E\simeq X_7^+$ の
+$\pi_7^{-1}(Z_7\setminus U_7)$ に含まれ、その次元は高々9である。
+$\dim\widetilde Y=13$ なので $q$ はsmallである。
+
+線束の全空間の標準層公式と $\omega_{X_7^+}=\mathcal O(28)$ から
+$\omega_{\widetilde Y}=p^*\mathcal O_{X_7^+}(29)$ を得る。
+ここで $p:\widetilde Y\to X_7^+$ は線束射影であり、
+$\mathcal O(-E)=p^*\mathcal O(1)$ である。
+従って標準層は $\mathcal O(-29E)$ である。
+$\mathcal O(-E)=P\mathcal O_{\widetilde Y}$ はblowupの相対ample層なので、
+標準層も相対ampleである。
+最後の同定は $\omega_{\mathcal C}^{[m]}=P^{29m}$
+（二重次数のshiftを忘れる）と、29次VeroneseがProjを変えないことから従う。
+\end{proof}
+
+
+\subsection{全ての高い半不変重さの欠損を指定する行列}
+\label{e7def:presentation-section}
+
+前小節の幾何を用いると、最初の非零成分だけでなく、全ての
+$E_h=\operatorname{Ext}^1_R(C_h,\omega_R)$ を既存の116式から指定できる。
+以下の表示では生成元は最小であるが、表示行列の列が全て最小関係であるとは主張しない。
+
+\begin{theorem}[全欠損の有限表示と最小生成数]
+\label{e7def:all-presentations}
+$n\ge1$ とし、$h=28+n$ と置く。
+定理\ref{e7pres:c1-relations}の116列を $(c_\nu,r_\nu,s_\nu)$ とし、
+\[
+ U=\frac{25}{3}G_{12},\qquad
+ V=\frac{35}{6}F_{10},\qquad
+ W=-\frac{49}{2}F_8
+\]
+と置く。$E_{28+n}$ は次の $2n-1$ 個の元で最小生成される：
+\begin{align}
+ e_i&\quad(1\le i\le n-1),&\deg e_i&=72-6n+2i,\notag\\
+ f_i&\quad(1\le i\le n),&\deg f_i&=76-6n+2i.
+ \label{e7def:generator-weights}
+\end{align}
+添字が上の範囲に入らない $e_i,f_i$ は零と約束する。
+全関係は、$1\le\nu\le116$ に対する
+\begin{align}
+ c_\nu e_{i-1}+r_\nu e_i+s_\nu f_i&=0
+     &&(1\le i\le n),\notag\\
+ c_\nu f_{i-1}+r_\nu f_i
+  +s_\nu(Ue_{i-2}+Ve_{i-1}+We_i)&=0
+     &&(1\le i\le n+1)
+ \label{e7def:all-relations}
+\end{align}
+で生成される。特に $116(2n+1)$ 列、$2n-1$ 行の有限行列の余核が
+$E_{28+n}$ を完全に指定し、
+\[
+ \mu_R E_h=2h-57\qquad(h\ge29)
+\]
+である。局所双対性により $H^{11}_{R_+}(C_h)$ はこの余核の次数付き双対であり、
+そのsocleの次元も $2h-57$、socleの重さは
+式\eqref{e7def:generator-weights}の重さの符号を反転したものとなる。
+\end{theorem}
+\begin{proof}
+$Z$ を前小節の二次模型
+\[
+ Z=\operatorname{Proj}_{R,\ell}
+ R[A,B,T]/(T^2-UA^2-VAB-WB^2)
+\]
+とする。$Z\to\mathbb P^1_R$ は有限平坦二重被覆であり、
+\[
+ g_*\mathcal O_Z(j)=\mathcal O_{\mathbb P^1_R}(j)
+       \oplus T\mathcal O_{\mathbb P^1_R}(j-1)
+\]
+が $R$ 加群として成り立つ。
+ここで $T$ のHodge重さ10を保持する。
+$X\subset Z$ のideal sheaf $\mathcal I$ は
+$L_\nu=c_\nu A+r_\nu B+s_\nu T$ の116式で生成される。
+$Z$ は $\mathbb P^1_R$ 上有限なので、その任意の準連接層の
+第二cohomologyは零である。
+従って $\mathcal I$ の生成全射と $0\to\mathcal I\to\mathcal O_Z\to\mathcal O_X\to0$
+を組み合わせると、Hodge shiftを各 $L_\nu$ の重さに合わせて
+\[
+ \bigoplus_{\nu=1}^{116}H^1(Z,\mathcal O_Z(-n-1))
+ \xrightarrow{(L_\nu)} H^1(Z,\mathcal O_Z(-n))
+ \longrightarrow H^1(X,\mathcal O_X(-n))\longrightarrow0
+\]
+を得る。左端からさらに関係がある可能性は、この右完全性を妨げない。
+
+真ん中の自由 $R$ 加群は、$A,B$ に関する\v Cech表示で
+\[
+ e_i=\frac1{A^iB^{n-i}}\ (1\le i\le n-1),\qquad
+ f_i=\frac{T}{A^iB^{n+1-i}}\ (1\le i\le n)
+\]
+を基底とする。
+左端にも $n$ を $n+1$ に置き換えた同じ基底を用いる。
+$L_\nu$ を掛け、$T^2=UA^2+VAB+WB^2$ で簡約すると、
+二族の基底の像はちょうど式\eqref{e7def:all-relations}となる。
+分母の $A$ または $B$ の指数が非正となる項は\v Cech coboundaryなので零であり、
+これは範囲外の添字を零とする約束に一致する。
+補題\ref{e7cone:duality-deficiency}の同型
+$E_{28+n}=H^1(X,\mathcal O_X(-n))(-72)$ を施せば表示を得る。
+分数のHodge重さへ72を加えたものが
+式\eqref{e7def:generator-weights}である。
+
+全ての $c_\nu,r_\nu,s_\nu$ は $R_+$ に属し、$U,V,W$ も正の重さを持つ。
+従って表示行列を $R_+$ で還元すると零行列となる。
+真ん中の $2n-1$ 個の基底は全て $E_{28+n}/R_+E_{28+n}$ に独立に残るので、
+表示した生成元は最小である。
+最後に次数付きMatlis双対では有限加群の頂点での非分解商が
+双対加群のsocleへ移るため、局所コホモロジーについての主張も従う。
+\end{proof}
+
+\begin{corollary}[多重標準加群のsocle]
+\label{e7def:pluricanonical-socle}
+$m\ge2$ に対し、$H^{11}_{R_+}(\omega_R^{[m]})$ のsocleの次元は
+$56m-57$ である。全てのsocle重さは、
+式\eqref{e7def:generator-weights}に $n=28(m-1)$ を代入し、
+符号を反転して $72m$ を加えたものとなる。
+\end{corollary}
+\begin{proof}
+$\omega_R^{[m]}=C_{28m}(-72m)$ と前定理を合わせる。
+\end{proof}
+
+
+\begin{remark}[二重直線による生成数の説明]
+\label{e7def:double-line-cohomology}
+$\mathcal F=\pi_7^{-1}(\mathfrak m)$ とする。
+式\eqref{e7cone:double-line}から、$h\ge0$ に対して
+$\dim H^0(\mathcal F,\mathcal O_{\mathcal F}(h))=2h+1$ であり、
+これは $C_h/\mathfrak m C_h$ の次元に一致する。
+一方、$n\ge1$ では
+\[
+ H^1(\mathcal F,\mathcal O_{\mathcal F}(-n))
+ =H^1(\mathbb P^1,\mathcal O(-n))
+   \oplus H^1(\mathbb P^1,\mathcal O(-n-1))
+\]
+の次元が $2n-1$ である。
+二つのaffine chartに対する\v Cech複体の末尾の余核はbase changeと可換なので、
+これは正確に $E_{28+n}/\mathfrak mE_{28+n}$ の次元を与える。
+この議論では $\pi_7$ のflatnessを仮定しない。
+従って半不変式とその欠損の最小生成数は、同じ二重直線の
+第零及び第一cohomologyによって説明される。
+\end{remark}
+
+\subsection{二番目の欠損の同定と全欠損の台}
+\label{e7def:boundary-support-section}
+
+\begin{proposition}[二番目の欠損と二変数多項式環]
+\label{e7def:second-deficiency}
+$R=R_7$、$E_h=\operatorname{Ext}^1_R(C_h,\omega_R)$ と置く。
+$u=a_4$、$v=b_6$ とし、係数評価
+\[
+ \rho_0:R\longrightarrow\C[u,v],\qquad
+ a_5=b_7=0
+\]
+を考える。$R$ の元は半不変重さ零であり、残る係数の重さは非正なので、
+この評価の値は実際に $u,v$ だけの多項式となる。
+その像は
+\[
+ Q_0=\C\oplus(u,v)^2\C[u,v]
+\]
+であり、$\deg u=4$、$\deg v=6$ である。
+この $R$ 加群構造に関して
+\begin{equation}
+ E_{30}\simeq\C[u,v](-62)
+ \label{e7def:second-polynomial}
+\end{equation}
+が成り立つ。従って $E_{30}$ は次元2のCohen--Macaulay加群であり、
+最小生成元は重さ $62,66,68$ の3個である。
+そのannihilatorは $\ker\rho_0$ である。
+次数付き双対を ${}^{\vee}$ で表すと
+\[
+ H^{11}_{R_+}(C_{30})\simeq\bigl(\C[u,v](-62)\bigr)^{\vee},\qquad
+ \sum_k\dim H^{11}_{R_+}(C_{30})_k\,t^k
+ =\frac{t^{-62}}{(1-t^{-4})(1-t^{-6})}.
+\]
+\end{proposition}
+\begin{proof}
+まず負の半不変式の制限
+$C_{-1}^{(7)}\to C_{-1}^{(8)}$ が全射であることを示す。
+係数次数を $(a,b)$ とし、$a\ge1$ とする。
+$a_5$ による二行の完全列へ上昇作用素を作用させると、
+左列の始域のCartan重さは $3a+5b-7$ となる。
+これが非負なら既証の上昇作用素の全射性を適用できる。
+残る $(a,b)=(1,0),(2,0)$ では、$E_8$ 側の半不変重さ $-1$ の候補は
+それぞれ $a_3$ と $a_3a_4$ の定数倍であり、
+$D_8a_3=4a_4$、$D_8(a_3a_4)=4a_4^2$ なので核は零である。
+$a=0$ の制限は恒等写像であるから、全射性が従う。
+
+$J_1=R_8\cap b_7B_8$ と置く。
+$b_7$ は $D_8$ 不変で半不変重さ1なので
+\[
+ b_7 C_{-1}^{(8)}=J_1
+ =\ker\bigl(R_8\longrightarrow B_8/(b_7)\bigr).
+\]
+補題\ref{e7e8:polynomial-slice}の座標の評価は
+\[
+ \left.A_i\right|_{b_7=0}
+ =\binom4i u\left(-\frac v7\right)^{4-i},\qquad
+ \left.B_j\right|_{b_7=0}
+ =\frac{(6-j)\binom7j(-1)^{6-j}}{7^{7-j}}v^{7-j}.
+\]
+特に $A_4=u$、$A_3=-4uv/7$、$B_5=-3v^2/7$、$B_4=10v^3/49$ である。
+従って
+\[
+ R_8/J_1=Q=\C[u,uv,v^2,v^3]\subset\C[u,v],\qquad
+ \C[u,v]/Q=\C v.
+\]
+$R\to R_8$ の像は $S_8=\C[u^2,u^3,x_i,ux_i]$ であるから、
+その $Q$ への像は正確に $Q_0$ である。
+実際、$u^2,uv,v^2,u^3,u^2v,uv^2,v^3$ が像に属し、
+一方 $u$ と $v$ は像に属さない。
+
+$h=29,30$ の正の制限完全列を $b_7$ による積で結ぶ。
+双対化の自然性と $h=29$ のconnecting mapが非零定数倍の制限写像であることから、
+$h=30$ のconnecting mapは、同じ非零定数倍を除けば
+\[
+ C_{-1}(-68)\longrightarrow R_8(-62),\qquad
+ p\longmapsto\left.b_7p\right|_{a_5=0}
+\]
+である。上で証明した全射性から、その像は $J_1(-62)$ となる。
+従って双対完全列は
+\begin{equation}
+ 0\longrightarrow Q(-62)\longrightarrow E_{30}
+ \longrightarrow\C(-68)\longrightarrow0
+ \label{e7def:second-extension}
+\end{equation}
+を与える。特に
+\[
+ H_{E_{30}}(t)
+ =t^{62}\left(\frac1{(1-t^4)(1-t^6)}-t^6\right)+t^{68}
+ =\frac{t^{62}}{(1-t^4)(1-t^6)}.
+\]
+この級数計算だけでは、加群同型\eqref{e7def:second-polynomial}は従わない。
+以下で作用も含めて同定する。
+
+$\mathcal C=C_+$、$X=\operatorname{Proj}_{R,\ell}\mathcal C$ とする。
+補題\ref{e7cone:duality-deficiency}により
+\[
+ E_{30}=H^1(X,\mathcal O_X(-2))(-72).
+\]
+$A=a_5$、$B=b_7$、$T=K=7uB-5Av$ と書く。
+定理\ref{e7def:all-presentations}の $n=2$ により、$H^1(X,\mathcal O_X(-2))$ は
+\[
+ e_0=\frac1{AB},\qquad
+ e_u=\frac{T}{AB^2},\qquad
+ e_v=\frac{T}{A^2B}
+\]
+の3個の\v Cech類で $R$ 加群として生成される。
+これらのHodge重さは $-10,-6,-4$ である。
+
+\v Cech cocycleを $B_7[A^{-1},B^{-1}]$ の元とみなし、
+$A^{-1}B^{-1}$ の係数を取る二変数residueを考える。
+$A$ だけ、または $B$ だけを逆転したcoboundaryのresidueは零である。
+半不変重さ $-2$ の元のresidueは重さ零であり、
+残る係数の半不変重さは非正なので、その値は $\C[u,v]$ に属する。
+従って次数を保つ写像
+\[
+ \operatorname{res}_{A,B}:
+ H^1(X,\mathcal O_X(-2))\longrightarrow\C[u,v](10)
+\]
+を得る。三つの生成元の像はそれぞれ $1,7u,-5v$ である。
+さらに任意の $r\in R$ に対し、これら三つの分数に $r$ を掛けたresidueは
+$\rho_0(r)$ とそのresidueの積になる。
+実際、$e_0$ では $r$ の定数項だけが寄与し、
+$e_u,e_v$ では $T$ が $A,B$ の一次式なので、やはり $r$ の定数項だけが寄与する。
+三元生成性により、この写像は $\rho_0$ に関して $R$ 線形である。
+$1,u,v$ は $\C[u,v]$ を $Q_0$ 上生成するので全射である。
+移動 $(-72)$ を施すと $E_{30}\twoheadrightarrow\C[u,v](-62)$ となり、
+既に得たHilbert級数の一致から同型を得る。
+
+$R_+\C[u,v]=(u,v)^2$ であり、その根基は $(u,v)$ である。
+多項式環 $\C[u,v]$ の深さは2なので、$E_{30}$ は次元2のCM加群である。
+$\C[u,v]/(u,v)^2$ の基底 $1,u,v$ が最小生成元の個数と重さを与え、
+$Q_0\subset\C[u,v]$ が単射であることからannihilatorも従う。
+最後の局所cohomologyの記述は次数付き局所双対性による。
+\end{proof}
+
+\begin{proposition}[全ての高次欠損の台]
+\label{e7def:all-supports}
+前命題の $\rho_0:R\to Q_0$ に対し、全ての $h\ge30$ で
+\[
+ \operatorname{Supp}_R E_h=V(\ker\rho_0)=\operatorname{Spec}Q_0.
+\]
+従って $\dim_R E_h=2$ である。
+これに対し $E_{29}=\C(-72)$ の台は錐の頂点だけである。
+\end{proposition}
+\begin{proof}
+$s\ge1$ に対し
+\[
+ J_s=R_8\cap b_7^sB_8,\qquad
+ I_s=b_7^s\operatorname{im}
+       (C_{-s}^{(7)}\longrightarrow C_{-s}^{(8)})
+\]
+と置く。$J_s$ は $R_8$ のidealであり、$I_s$ はその中の $R$ 部分加群である。
+ここでは $I_s$ が $R_8$ のidealであることを仮定しない。
+$b_7$ の不変性と半不変重さから
+\[
+ b_7^sC_{-s}^{(8)}=J_s
+\]
+となる。
+
+負の半不変重さでの制限の余核は有限次元である。
+実際、係数次数 $(a,b)$ を固定すると、$a=0$ では制限は恒等写像である。
+$a\ge1$ の場合、上昇作用素の左列の始域のCartan重さは
+$-2s+3a+5b-5$ である。
+従って $3a+5b\ge2s+5$ なら制限は全射となる。
+残る非負整数対 $(a,b)$ は有限個で、それぞれの係数空間も有限次元である。
+これにより $J_s/I_s$ は有限次元の次数付き $R$ 加群、すなわち頂点に台を持つ有限長加群である。
+
+$J_1$ は前命題の評価写像の核なので素idealである。
+また $J_1^s\subset J_s\subset J_1$ だから $\sqrt{J_s}=J_1$ である。
+従って $R_8/J_s$ を有限 $R$ 加群とみなした台は
+$V(\ker\rho_0)$ となる。
+完全列
+\[
+ 0\longrightarrow J_s/I_s\longrightarrow R_8/I_s
+ \longrightarrow R_8/J_s\longrightarrow0
+\]
+における左端の台もこの閉集合に含まれるので、
+$\operatorname{Supp}_R(R_8/I_s)=V(\ker\rho_0)$ である。
+
+$h=29$ と $h=29+s$ の正の制限完全列を $b_7^s$ による積で結ぶ。
+双対化の自然性から、後者のconnecting mapは非零定数倍を除き
+\[
+ C_{-s}(-68)\longrightarrow R_8(6s-68),\qquad
+ p\longmapsto\left.b_7^sp\right|_{a_5=0}
+\]
+である。
+$\operatorname{Ext}^2_R(R_8,\omega_R)=0$ と合わせると
+\[
+ 0\longrightarrow(R_8/I_s)(6s-68)
+ \longrightarrow E_{29+s}\longrightarrow E_{28+s}(4)
+ \longrightarrow0
+\]
+を得る。$E_{29}$ の台は頂点だけなので、上記の台の計算と帰納法から結論を得る。
+この議論は $h\ge31$ における $E_h$ のCohen--Macaulay性や
+$R_8$ 加群構造を主張しない。
+\end{proof}
+
+
+\begin{remark}[負の重さの制限には有限長の障害がある]
+\label{e7def:negative-obstruction}
+上の議論で使った有限次元の余核は、一般に零ではない。
+例えば $s=4$、係数次数 $(a,b)=(2,0)$ では
+\[
+ 12a_0a_4-3a_1a_3+a_2^2\in C_{-4}^{(8)}
+\]
+は非零であるが $C_{-4}^{(7)}$ からliftしない。
+前者が $D_8$ で消えることは直接計算できる。
+一方、後者の同じ係数次数でのCartan最高重さは
+$2(-4)+3\cdot2=-2$ であり、有限次元 $\mathfrak{sl}_2$ 加群には
+この最高重さの成分がない。
+従って $s=1$ の全射性を全ての負の重さへ拡張することはできない。
+\end{remark}
+
+\subsection{被約例外集合の正規化}
+\label{e7proj:exceptional-section}
+
+\begin{proposition}[affine境界の環と例外集合の正規化]
+\label{e7proj:exceptional-normalization}
+$X=\operatorname{Proj}_R C_+$、$\pi:X\to\Spec R$ とする。
+非最小係数 $F=ax^4,G=bx^6$ による評価の像は
+\[
+ S_{\partial}
+   =\C[a^2,ab,b^2,a^3,a^2b,ab^2,b^3]
+   =\C\oplus(a,b)^2\C[a,b].
+\]
+ここで $a,b$ は前小節の $u,v$ の境界値を表し、
+$\deg_{\mathrm H}(a,b)=(4,6)$ である。従って $S_\partial=Q_0$ である。
+$Z=\Spec S_{\partial}\subset\Spec R$ は被約affine境界であり、
+その正規化は $\mathbb A^2_{a,b}$、非同型部分は錐頂点のみである。
+
+$\pi$ の例外集合を被約構造で $\mathcal E$ と書くと、
+$\mathcal E=\pi^{-1}(Z)_{\mathrm{red}}$ であり、有限正規化射
+\[
+ \nu:\mathbb P^1\times\mathbb A^2_{a,b}\longrightarrow\mathcal E
+\]
+が存在する。$\pi\circ\nu$ は第二因子への射影と
+$\mathbb A^2\to Z$ の合成である。
+正規化射 $\nu$ は $a=b=0$ の外で同型であり、
+$F_\circ=\pi^{-1}(\mathfrak m)_{\mathrm{red}}\simeq\mathbb P^1$ の上でのみ
+正規化の欠損を持つ。$i:F_\circ\hookrightarrow\mathcal E$ とすると
+\[
+ 0\longrightarrow\mathcal O_{\mathcal E}
+ \longrightarrow\nu_*\mathcal O_{\mathbb P^1\times\mathbb A^2}
+ \longrightarrow i_*\mathcal O_{\mathbb P^1}(1)
+ \longrightarrow0
+\]
+が完全である。
+\end{proposition}
+\begin{proof}
+まず境界の環を求める。$R_4=R_6=0$ なので、評価の像には
+$a,b$ の一次項が現れない。一方、次の七つの $D_7$ 不変式を用いる：
+\begin{align*}
+ &2a_4^2-5a_3a_5,\\
+ &10a_5b_5-12a_4b_6+21a_3b_7,\\
+ &3b_6^2-7b_5b_7,\\
+ &4a_4^3-15a_3a_4a_5+25a_2a_5^2,\\
+ &10a_5^2b_4-10a_4a_5b_5+4a_4^2b_6
+       +5a_3a_5b_6-7a_3a_4b_7,\\
+ &25a_5b_5b_6-30a_4b_6^2-105a_5b_4b_7+70a_4b_5b_7,\\
+ &10b_6^3-35b_5b_6b_7+49b_4b_7^2.
+\end{align*}
+各式の $\ell$ 重さは零で、境界への値は順に
+$2a^2,-12ab,3b^2,4a^3,4a^2b,-30ab^2,10b^3$ である。
+二次と三次の全単項式は通常次数二以上の全単項式を生成するので、
+主張した像環を得る。
+$a,b$ はこの環上整であり、$a\ne0$ では
+$a=a^3/a^2$、$b=(ab)/a$ により回復し、$b\ne0$ でも同様である。
+従って正規化についての主張が従う。
+
+$X_a=D_+(a_5)$ では $a_5=1,a_4=0$ のsliceを使う。
+非最小点を持つ係数は
+\[
+ F=(x-r)^4(x+4r),\qquad
+ G=(x-r)^6\bigl(w(x-r)+b\bigr),\qquad a=5r
+\]
+と書ける。$z=b-7wr$ と置くと、
+命題\ref{e7bd:normalization}と同じ係数展開から、その像環は正確に
+\[
+ S_a=\C[w,z,r^2,r^3,zr]\subset\C[w,z,r]
+      =\C[w,a,b]
+\]
+である。ここではHodge商を取る前のaffine環を用いている。
+
+$X_b=D_+(b_7)$ では $b_7=1,b_6=0$ とし、$\alpha=a_5/b_7$ と置く。
+非最小係数は
+\[
+ F=(x-r)^4\bigl(\alpha(x-r)+a\bigr),\qquad
+ G=(x-r)^6(x+6r),\qquad b=7r
+\]
+である。$t=a-5\alpha r$ とすると
+\[
+ [x^4]F=t,\quad [x^3]F=-4tr-10\alpha r^2,
+ \quad [x^5]G=-21r^2,\quad [x^4]G=70r^3.
+\]
+残る係数もこれらの環に属するので、像環は正確に
+\[
+ S_b=\C[\alpha,t,r^2,r^3,tr]\subset\C[\alpha,t,r]
+      =\C[\alpha,a,b]
+\]
+となる。両chartで $r$ はモニック二次式を満たす。
+$r^2\ne0$ 上では $r=r^3/r^2$、$z\ne0$ または $t\ne0$ 上でも
+$r$ を回復できるので、これらは有限双有理な正規化射である。
+
+共通部分では $\alpha=w^{-1}$ であり、$a,b$ は変化しない。
+実際、一般形
+\[
+ F=(x-r)^4\bigl(A(x-r)+a\bigr),\qquad
+ G=(x-r)^6\bigl(B(x-r)+b\bigr)
+\]
+に対し、平行移動は $r$ だけを変える。
+また $\ell$ のトーラス作用は
+$(A,B,r,a,b)\mapsto(qA,qB,q^{-1}r,a,b)$ となる。
+従って正規化は $\mathbb P^1_{[A:B]}\times\mathbb A^2_{a,b}$ に貼り合わさる。
+非最小点を原点に移して $q\to0$ とすると $F=ax^4,G=bx^6$ となるから、
+$R$ の全不変式の評価は $a,b$ のみで決まり、表示した射の可換性も従う。
+
+この閉像が全ての例外集合であることを確認する。
+補題\ref{e7cone:duality-deficiency}の二chartの\v Cech表示では、
+第一cohomologyは複体の末尾の余核であるため任意のbase changeと可換する。
+命題\ref{e7def:second-deficiency}より $Z$ の外では
+$H^1(X_z,\mathcal O_{X_z}(-2))=0$ である。
+もし $X_z$ が正次元なら、中間二次模型 $\mathcal Z_z\subset\mathbb P^2$
+の既約成分である直線またはconicを被約閉部分曲線として含む。
+その曲線の $\mathcal O(-2)$ の第一cohomologyは非零であり、
+$X_z$ の同じcohomologyから全射されるため矛盾する。
+従って $\pi$ は $Z$ の外でquasi-finiteであり、projectiveなので有限である。
+標的の正規性と双有理性からそこで同型となる。
+
+$z\in Z\setminus\{\mathfrak m\}$ では、正規化の一意の点を $(a,b)\ne(0,0)$ と書ける。
+中間二次模型のfiberは
+\[
+ \mathcal Z_z=V\bigl(T^2-(7aB-5bA)^2\bigr)
+\]
+という相異なる二直線であり、上のパラメータ表示は
+$T=7aB-5bA$ という一方の直線を $X_z$ に与える。
+仮に両直線を含めば、$\mathcal Z_z$ は被約なので $X_z=\mathcal Z_z$ となる。
+しかしこのとき $H^1(X_z,\mathcal O_{X_z}(-1))$ は一次元となり、
+$E_{29}=\C(-72)$ の $z$ でのfiberが零であることに反する。
+また $\pi_*\mathcal O_X=\mathcal O_{\Spec R}$ とStein分解からfiberは連結であるため、
+上の直線から離れた孤立点が残ることもない。
+従って $(X_z)_{\mathrm{red}}$ はちょうど表示した直線である。
+頂点では既知の二重直線の被約部分がパラメータ表示に含まれる。
+これで閉像は全ての $\pi^{-1}(Z)_{\mathrm{red}}$ に一致する。
+その各点を通る正規化側の $\mathbb P^1$ は一点へ収縮されるため、
+この閉像は全例外集合でもある。
+この議論は頂点以外のfiberのembeddedなscheme構造を決定するものではない。
+
+最後に正規化の欠損を計算する。
+$\C[w,z,r]/S_a$ は、$\C[w]$ 上 $[r_a]$ 一元で生成される。
+同様に $\C[\alpha,t,r]/S_b$ は $\C[\alpha]$ 上 $[r_b]$ 一元である。
+これらの商はそれぞれ $z=r_a^2=r_a^3=zr_a=0$、
+$t=r_b^2=r_b^3=tr_b=0$ で支えられるため、$F_\circ$ 上の線束である。
+共通部分では
+\[
+ r_b=b/7=z/7+w r_a,
+ \qquad [r_b]=w[r_a].
+\]
+これは $\mathcal O_{\mathbb P^1}(1)$ のtransitionであり、完全列を得る。
+\end{proof}
+
+\begin{remark}[三つの非正規性を区別する]
+affine境界の正規化余核は
+$\C[a,b]/S_{\partial}=\C(-4)\oplus\C(-6)$ である。
+これに対し、例外集合の正規化余核は頂点曲線上の
+$\mathcal O_{\mathbb P^1}(1)$ であり、
+ambient射 $X\to\Spec R$ の頂点fiberは
+nilradical $\mathcal O_{\mathbb P^1}(-1)$ を持つ二重直線である。
+これらは異なるschemeと加群である。
+また頂点fiberを除いてHodge商を取ると、例外集合の正規化欠損は消える。
+これは既存の境界曲面 $S_7\subset\Delta_7$ の正規性と両立する。
+\end{remark}
+
+\subsection{Hodge商と既存の境界模型}
+\label{e7proj:boundary-section}
+
+
+\begin{proposition}[半不変式の相対Projと既存の境界模型]
+\label{e7proj:hodge-quotient}
+$R=R_7$、$\mathfrak m=R_+$、
+$X=\operatorname{Proj}_R\bigoplus_{h\ge0}C_h$ と置き、
+$\pi:X\to\Spec R$ を構造射とする。
+Hodge重さの $\Gm$ 作用に対して、
+\[
+ X^\circ=X\setminus\pi^{-1}(\mathfrak m)
+\]
+の幾何学的粗商が存在し、$\operatorname{Proj}R=\overline M_7$ 上で
+\[
+ X^\circ/\mathbb G_{m,\mathrm H}\ \simeq\ \Delta_7,
+ \qquad
+ \pi/\mathbb G_{m,\mathrm H}=f_7
+\]
+となる。これは粗空間の同定である。
+元のHodge重さを保った商stackは一般慣性 $\mu_2$ を持つので、
+有効作用の粗重さへ移ることをstackの同定と解釈しない。
+また式\eqref{e7cone:double-line}のfiberは錐の斉次頂点上のものであり、
+その全体を除いてからこの商を取る。従ってそれをBaily--Borel境界の
+cusp上のscheme fiberと同一視しない。
+\end{proposition}
+\begin{proof}
+相対Projの二つのaffine chartを $X_a=D_+(a_5)$、$X_b=D_+(b_7)$ とする。
+式\eqref{e7cone:two-charts}の座標表示を用いる。
+$X_a$ では $a_5=1,a_4=0$ に正規化した係数を座標とし、
+そのHodge重さは
+\[
+ (20,16,12,8;30,26,22,18,14,10,6,2)
+\]
+である。$w=b_7/a_5$ は最後の重さ2の座標である。
+特殊fiberの環 $\C[A,B,T]/(T^2)$、または
+$F=x^5,G=wx^7$ への直接代入から、
+$\pi^{-1}(\mathfrak m)_{\mathrm{red}}\cap X_a$ は
+他の十一座標を零とする $w$ 軸である。
+従ってこの軸を除いた $X_a$ のHodge粗商は
+\[
+ P_7\setminus\{o\},\qquad
+ P_7=\mathbb P(1,3,4,5,6,7,8,9,10,11,13,15),
+ \quad o=[s_2]
+\]
+となる。
+
+$X_b$ では $b_7=1,b_6=0$ に正規化する。
+座標は $\alpha=a_5/b_7$ と十一個の $e_d$ であり、
+\[
+ \operatorname{wt}_{\mathrm H}(\alpha)=-2,
+ \qquad
+ d\in\{4,10,12,16,18,22,24,28,30,36,42\}.
+\]
+このchartで特殊fiberの被約部分は $e_d=0$ の $\alpha$ 軸である。
+従ってその補集合の粗商は
+\[
+ \bigl((\mathbb A^{11}_{e_d}\setminus\{0\})
+          \times\mathbb A^1_\alpha\bigr)/\Gm,
+ \qquad \operatorname{wt}(\alpha,e_d)=(-1,d/2)
+\]
+である。この商は、重み付き射影stack上の
+$\mathcal O(-1)$ の全空間の粗空間として解釈する。
+
+二つのchartの共通部分では、平行移動による四次項または六次項の消去と
+最高係数による正規化が一意である。
+$P_7$ のweight-one chart $s_2\ne0$ では、$a_5=b_7=1$ として
+六次項を消すことにより、十一個の $e_d$ 型のaffine座標を取れる。
+この座標で第二の商からweight-one chartへの射は
+$v_d=\alpha^{d/2}e_d$ となる。
+従って貼合せは命題\ref{csl:positive-phase}の証明で用いた二つのsliceと一致し、
+第二のchartは命題\ref{curve:first-exceptional-qfactorial}の
+$o\in P_7$ における重み
+\[
+ (2,5,6,8,9,11,12,14,15,18,21)
+\]
+のweighted blowupの模型になる。
+この二chartを貼り合わせた粗空間は既存の $\Delta_7$ である。
+各chartの不変式への評価が $R$ の同じ元の評価であるから、
+$\overline M_7$ への射も $f_7$ に一致する。
+全Hodge重さの最大公約数は2なので、元の作用の自明な核は $\mu_2$ である。
+\end{proof}
+
+\begin{remark}[鏡の類とHodgeねじれ]
+\label{e7proj:hodge-twist}
+$J=\ker(R\to S_8)$、$D=V(J)\subset\Spec R$ と置く。
+$J=a_5C_{-1}\simeq C_{-1}(-4)$ は高さ一素idealであり、
+階数一反射的加群の積の公式から、乗法と両立する同型
+\[
+ \mathcal O_{\Spec R}(nD)\simeq C_n(4n),
+ \qquad p\longmapsto p/a_5^n
+\]
+を得る。従って $X$ は $D$ の正の反射的因子環の相対Projでもある。
+これは、$\Delta_7$ の正の鏡因子環による
+定理\ref{phase:canonical-modifications}の表示との具体的な整合である。
+
+$E=\Delta_8|_{\Delta_7}$ とし、$\mathcal O_X(1)$ のHodge商で得られる
+$\mathbb Q$-line bundleの類を $L$ とすると、
+上のねじれを保つことで
+\[
+ L=E-4\lambda
+\]
+となる。標準線束の同変同型
+$\omega_X\simeq\mathcal O_X(28)(-72)$ を降下させれば
+\[
+ K_{\Delta_7}=28L-72\lambda=28E-184\lambda
+ \quad\text{in }\operatorname{Cl}(\Delta_7)\otimes\mathbb Q.
+\]
+ここで商の有効 $\Gm$ 作用は余次元一で自由である。
+実際、上の二chartの粗重さのいずれについても、任意の非自明な
+有限部分群の固定部分は少なくとも二つの座標を零とする。
+従って標準因子の降下に余次元一の分岐補正は生じない。
+既存の $\lambda=(H_7-E)/2$ を代入すると
+$K_{\Delta_7}=-92H_7+120E$ を回復する。
+Hodgeねじれを忘れた $K_X=28\mathcal O_X(1)$ だけから、
+$K_{\Delta_7}=28E$ と結論してはならない。
+\end{remark}
 
 \subsection{全関係の有限生成重さ}
 \label{e7can:finite-bound-section}

@@ -1,6 +1,6 @@
 # 計算・証明書の再現案内
 
-2026-11-29 / v1.13
+2026-11-29 / v1.14
 
 本稿の計算は、保存入力の整合性、有限範囲の整数・有理数計算、数学的な停止上界の三層からなる。以下のコマンドはすべて **リポジトリ直下** で実行する。`scripts/` へ移動する必要はない。
 
@@ -67,6 +67,14 @@ python scripts/compute_e7_semicharacter_relations.py
 既定の出力 `build/e7/semicharacter-minimal-relations.json` は116最小式の全整数係数、重さ・二重次数・階数・minor・入力hashを含む約0.26MBの再生成物で、Gitでは追跡しない。全核基底も出力する場合は `--include-kernel-bases` を付ける。通常モードでも2312本全てを計算・検算し、JSONに収録するものだけを最小116本へ絞る。2026-11-29に独立した二実行の全JSON一致を確認した。計測例は約34秒・最大94MiB、最大の二重次数ブロックは361列、各最小式の項数は高々24である。
 
 全次数性にはBの `e7pres:c1-relations` の理論上界56を用いる。`e7pres:kernel-direct-sum` により、各C1関係 `cP0+rP1+sQ0` をj=0,…,27に対して `cXi_j+rXi_(j+1)+sUpsilon_j` へ移すと、det57元の3248全最小関係を得る。出力はこの構成と重さ209〜301の全分布を含む。3248式を個別に再展開する計算や、1653積を69変数の多項式に全展開する計算は行っていない。全指標環の最高関係重さ510・1653積関係の最小性は `e7full:sharp510` の証明による。
+
+### E7の標準解消と欠損の検算
+
+```bash
+python scripts/verify_e7_canonical_resolution.py
+```
+
+Python 3・SymPyと、上記二コマンドの `minimal-generators.json`、`semicharacter-minimal-relations.json` を用いる。入力のhashを結び付け、二chartの一次遷移・法束・Jacobian determinant・Hodge shift、全11個のE8境界座標、負重さ−4の非lift候補のD消滅を厳密に照合する。さらに実際の116基本式から作ったE30の全580関係を境界residueへ送り、すべて零になることを確認する。n=1,…,30の欠損生成重さも照合する。2026-11-29に全PASS、約0.8秒。七つの境界不変式、例外集合の両chartの全係数の像環への所属、正規化の厳密な座標遷移とO(1)のcocycleも同じcheckerで確認する。smallness、全欠損の有限表示・最小性、Grothendieck双対性、Hodge商の大域同定はBの数学的証明による。新たな大量出力や入力は保存しない。
 
 ## modular stack・粗空間・双有理模型の局所計算
 

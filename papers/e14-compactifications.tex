@@ -1,10 +1,10 @@
-% 日本語LuaLaTeX現行稿。2026-11-29 / v0.47
+% 日本語LuaLaTeX現行稿。2026-11-29 / v0.48
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \input{styles/common}
 \title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の\texorpdfstring{\\}{ }modular stacksとコンパクト化}
 \author{Kenji Hashimoto \and Kazushi Ueda}
-\date{2026年11月29日\quad v0.47（公表準備稿）}
+\date{2026年11月29日\quad v0.48（公表準備稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -28,6 +28,11 @@ $E_8$ への制限の余核は重さ4の一次元だけであり、その像の2
 半不変加群がmaximal Cohen--Macaulayとなる範囲は $0\le h\le28$ であり、
 全ての正の関係核を一つの直既約な階数2加群のshiftの直和として記述する。
 非負半不変式環の標準加群と因子類群も求め、type59と階数1のMCM加群の30種類を決定する。
+標準反射環の相対Projは二つのaffine空間で覆われる滑らかなsmall解消であり、
+頂点fiberは二重直線、そのHodge粗商は既存の境界模型となる。
+被約例外集合の正規化と、頂点曲線に沿う正規化欠損も決定する。
+この解消の双対性から全ての高い半不変重さの欠損を有限行列で指定し、
+最小生成数 $2h-57$、二番目の欠損の二変数多項式環表示と全欠損の台を決定する。
 Looijengaの重み付き射影模型との双有理対応では、両方向の不定集合と正規化グラフを記述し、
 内部のグラフを既知のarrangement blowupの粗空間と同定する。
 点と曲線に沿う二段階の重み付き変更は、全グラフのprojective small $\Q$-factorializationを与える。
@@ -132,6 +137,13 @@ $E_6$ から $E_7$ への全射性は定理\ref{e7ring:modular-surjection}で別
 $E_8$ への制限の余核は定理\ref{e7e8:restriction}で重さ4の一次元だけと決定した。
 境界stackの比較は別問題である。
 
+\paragraph{欠損の境界構造。}
+全ての $h\ge29$ の欠損加群は定理\ref{e7def:all-presentations}で完全な有限表示を得た。
+その最小生成数は $2h-57$ であり、$E_{30}=\C[u,v](-62)$ は次元2のCM加群である。
+$h\ge31$ では同じ被約二次元境界を台とするが、
+加群のCM性、境界の非被約な厚み、最小関係の全ての重さはなお調べる余地がある。
+負の制限の有限長余核と二chartのcohomologyを併用する。
+\par
 \paragraph{関係式とdeterminant加群の最小化。}
 $E_7$ の69変数の全関係は重さ166以下の有限行列式で指定した。
 最小関係は重さ54まで735個を有理数上で計算したが、
