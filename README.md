@@ -8,7 +8,7 @@ Kenji Hashimoto、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 
 対象は `P=U⊕E6(-1)` 偏極K3曲面と、周期格子 `Q=2U⊕E8(-1)⊕A2(-1)` の保型形式環である。`Γ=Õ⁺(Q)` の自明指標環を `R`、その偶数部分を `A`、奇数部分を `M`、determinant指標を含む全環を `𝒜` とする。奇偶被覆とdeterminant被覆は異なる。
 
-**公表方針：** A＝保型形式環・Cohen–Macaulay欠損・判別形式、B＝modular stacks・Looijenga模型・境界の双有理幾何の二本へ分割した。Aは共通基礎と環の証明を持ち、Bは定性的入力を短い準備節で正確に引用する。各稿は単独で組版でき、長い証明は重複させない。Plücker模型・導手・純八次・固定係数次数の有効な成果はAの数学的補論へ保持した。内部グラフをLooijengaのarrangement blowupと同定し、実際の被約境界Z∂と全被約cusp fiberの正規性を証明した。公表上の重点は、境界を含む既知模型との比較と、二稿の核心証明の監査である。全scheme fiber・全最小関係表の完成を公表の一律の条件にはしない。
+**公表方針：** A＝保型形式環・Cohen–Macaulay欠損・判別形式、B＝modular stacks・Looijenga模型・境界の双有理幾何の二本とする。Aは共通基礎と環の証明を持ち、Bは定性的入力を短い準備節で正確に引用する。BではLooijengaのsemitoric模型を正の鏡因子環の相対Proj、さらにBB6のcanonical modificationと同定し、正規化した全arrangement模型をW2として二段階変更・small収縮と結び付けた。quartic HKLの三壁の完全接表現と二つの明示部分族も比較した。長い証明を複製せず、独立に組版できる二稿を維持する。具体的結果の先行性・人間と共著者の確認を、公表準備から区別する。
 
 ## 中心的な結果
 
@@ -21,6 +21,8 @@ Kenji Hashimoto、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 | 全cusp fiberと例外集合 | hの例外曲面はS7=Nor Bl_(r³,b²)P(1,2,3)。被約境界は正規でZ∂≅J14=Nor Bl_(a³,b²)P(1,3,4,6)。BB側の全被約cusp fiberも正規で、一般およびj∞ではP(1,2,3)、j0ではP(1,1,2)、j1728ではP(1,3,4)。各fiberはH¹(O)=H²(O)=0。 | [例外曲面](papers/sections/e7_boundary_contraction.tex)、[全cusp fiber](papers/sections/cusp_fibers.tex) |
 | 境界の局所環と非被約構造 | Luna sliceの負重みは(1,2,2,3,3,4,4,5,6)、正方向はE6/E7/E8で3/2/1。BB6・BB7は境界で非Q-Gorenstein。Δ7→BB7とhのj0 fiberの一般横断長さは4、j1728では2。曲面S7上の多重度3・2と区別する。 | [cusp局所商](papers/sections/cusp_local_models.tex) |
 | 正負のchamberとcanonical modifications | BB6の鏡の正負の反射的因子環を構成。正の模型とΔ7→BB7は全境界でterminal、全域でcanonical、相対K-ample。W2は正の模型のE8中心に沿う(1,3)変更であり、グラフは明示Cox wall。j≠0,1728のh scheme fiberは全閉点で被約P¹。 | [境界のchamber](papers/sections/boundary_chambers.tex) |
+| Looijenga全体比較 | semitoric模型=BB6⁺、正規化arrangement模型=W2、収縮標的=W14。全境界で両射と両立し、標準graph射はh。三鏡ideal、境界次元、唯一のE8 valuationと相対amplenessで証明。W2は負の鏡因子環からも回復する。 | [全コンパクト化の比較](papers/sections/looijenga_comparison.tex) |
+| Quartic HKLの三つの壁 | 自己同型群Gm×μ2/Gm/Gmと20次元接表現を決定。明示部分族の有効重み(−1;w)、(−1,−3;n)から本稿と同じ局所Rees模型を得る。一般μ2・端点μ3・大域閉包の未同定を区別する。 | [HKLの横断模型](papers/sections/hkl_transverse_models.tex) |
 | 基底曲線の端点 | qではCのidealが61最小生成元。W側の被約fiberはpでBB7、Cの他の点でBB8。内部の一般横断scheme fiberには長さ2・3の厚みがある。 | [端点の二段階模型](papers/sections/curve_endpoint_models.tex) |
 | 係数表示と有限表示 | Weierstrass係数の半不変式環を `R=A(Γ)` と同定する。Rは232元・最大重さ51で最小生成され、指定した232変数の全核を重さ168以下の整数係数行列式で与える。Aは153元・最大54、MはA上103元・最大51で最小生成される。 | [周期比較](papers/sections/periods.tex)、[全関係の有限表示](papers/sections/source_presentation.tex) |
 | 判別式 | `Θ_(E8⊕E6)/Δ` のBorcherds積 `Φ168` の零因子は `H2+27H6`。H6はノルム−6・divisibility3の原始ベクトルの鏡。係数判別式は非零定数倍で `Φ168²` となる。 | [Borcherds積](papers/sections/borcherds.tex) |
@@ -67,10 +69,10 @@ python scripts/restore_certificates.py --output-dir build/certified
 
 ## 次の課題と公表状況
 
-1. 内部のarrangement比較を踏まえ、Looijengaの全semitoric模型及びLO2018・ADL2023のquartic HKLとW2/hを、境界の局所環・有限群・射まで比較する。具体的な境界構成の先行性は未確定。
-2. 境界の全正規性を支える実際の閉埋込み、tame商のideal filtration、形式函数の依存を監査する。一般jの像の環はB=Cと確定し、抽象的中間環の分類は研究ノートに証明付きで保持する。
+1. 完成したLooijenga全体比較とHKL横断模型を踏まえ、明示部分族と指定された大域HKL閉包の一致、標識・正規化・最後のBB収縮を確認する。
+2. 完成した正規性・Cox局所環・canonical modificationの証明を、既知の構成との具体的な差分として整理する。必要な局所入力と先行性を重点点検する。
 3. 二稿の初出記号・数学的補論・証明の依存を整え、未確認の核心入力と必要な証明書に検証を集中する。全scheme fiber・全境界stack・疎な全最小関係表・Fourier絶対規格化は追加研究として保持する。
 
-両稿のAI statementに、人間による最終チェックが未実施である旨を明記する。B v0.42には内部arrangement比較・全境界の正規性に加え、正負のchamber、二つのcanonical modifications、実際のグラフのCox模型を統合した。局所恒等式の計算、論理点検、組版は区別して記載する。組版と表示の確認範囲は [研究ノート第5節](notes/research_notes.md#5-計算組版の確認範囲) を正本とする。既存の大規模全生成・関係checkerを今回全て再実行したとは扱わない。
+両稿のAI statementに、人間による最終チェックが未実施である旨を明記する。B v0.42に正負chamber・canonical modifications・Cox模型・semitoric比較・HKL接表現を統合した。新しい二本のcheckerは実行してPASSしたが、最後の二節追加後は実行環境の切断により全稿の再組版が未実施である。最終成功したBのPDFはcanonical/Coxまでの99頁であり、現行ソース全体のPDFではない。確認範囲は [研究ノート第5節](notes/research_notes.md#5-計算組版の確認範囲) を正本とする。
 
 本リポジトリはprivateであり、編集・保存を共著者の公表承認や投稿として扱わない。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。証明・詳細todo・計算の正本は本repoに置く。

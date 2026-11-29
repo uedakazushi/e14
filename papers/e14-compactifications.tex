@@ -29,7 +29,13 @@ Luna sliceはBaily--Borel境界での非 $\Q$-Gorenstein性、
 正の模型と $E_7$ の第一例外因子がBaily--Borel空間のcanonical modificationsであることを示す。
 正の模型から二段階模型への重み $(1,3)$ の変更と、グラフの実際のCox wallを記述する。
 特殊な $j$ 値以外では、small射のscheme fiberは全ての閉点で被約である。
-特殊値の全scheme fiberは別の問題として扱う。
+Looijengaのsemitoric模型を正の鏡因子環の相対Projと同定し、
+収縮標的の余次元条件を直接確認する。
+さらに正規化した全arrangement模型を二段階模型 $W_2$ と同定し、
+BB模型と重み付き射影模型への両射との両立を示す。
+quartic HKLの三つの壁では完全自己同型群と接表現を計算し、
+二つの明示部分族の局所VGITから同じ重み付きRees模型を回復する。
+特殊値の全scheme fiberと大域HKL閉包の同定は別の問題として扱う。
 \end{abstract}
 
 \tableofcontents
@@ -66,6 +72,8 @@ $H_6$ はノルム $-6$、divisibility $3$ の原始ベクトルの鏡の和を�
 第\ref{e8bir:section}--\ref{e8global:section}節で局所の重み付き変更を全グラフへ延長し、
 第\ref{bdry:section}--\ref{csl:section}節で境界、small収縮、cusp fiber及びLuna局所商を記述する。
 第\ref{phase:section}節では正負の反射的因子環、canonical modifications及びグラフのCox wallを扱う。
+第\ref{loocomp:section}節でLooijengaの全コンパクト化を比較し、
+第\ref{hkl:transverse-section}節でquartic HKLの接表現と明示部分族を調べる。
 BB閉包への延長、像の正規性、被約fiber及びscheme fiberの計算は、それぞれ別に証明する。
 
 \input{sections/geometry_foundations}
@@ -81,6 +89,8 @@ BB閉包への延長、像の正規性、被約fiber及びscheme fiberの計算�
 \input{sections/cusp_fibers}
 \input{sections/cusp_local_models}
 \input{sections/boundary_chambers}
+\input{sections/looijenga_comparison}
+\input{sections/hkl_transverse_models}
 
 \section{残る問題}
 \label{sec:remaining}
@@ -104,14 +114,19 @@ $\Delta_7\to\overline M_7$ と $h$ の特殊fiberの一般点では長さ4・2�
 全重さの保型形式の制限全射性を推定しない。
 
 
-\paragraph{既知のquartic HKL模型との射の比較。}
-内部のグラフは命題\ref{loo:interior-arrangement}でLooijengaのarrangement blowupと同定した。
-境界を含むsemitoric模型との同定は、内部の比較だけからは従わない。
-Laza--O'Grady及びAscher--DeVleming--Liuの模型に現れる三つの格子と壁は、本稿のものと一致する。
-横断sliceの有限群、weighted Rees algebra、閉包と正規化の順序を揃え、
-本稿の射を既知のambient模型から内在的に回復できるかを調べることが課題である。
-例外因子の重みや開集合上の同型だけから、境界を含む全射の同一性は従わない。
-この比較の未完了は、既知のquartic HKL問題そのものが未解決であることを意味しない。
+\paragraph{Arrangement模型と既知のquartic HKL模型との射の比較。}
+semitoric模型は定理\ref{loosemi:positive-proj}で $\overline M_6^+$ と同定し、
+Looijengaの収縮標的も $W_{14}$ と確定した。
+正規化した全arrangement模型も定理\ref{looglobal:arrangement-is-w2}で $W_2$ と同定した。
+従って本稿の $h$ は、Looijenga模型の二射から正規化グラフへの標準射である。
+これらは粗空間の全境界を含む同定であり、
+境界stackの追加の慣性の比較は引き続き別の問題である。
+
+quartic HKLでは、三つの壁の完全接表現と有限群、二つの明示部分族の
+weighted Rees algebra及び端点の商を第\ref{hkl:transverse-section}節で求めた。
+残るのは、指定された大域HKL層の閉包がその部分族を定めること、
+図式標識・正規化の順序、および最後のBB収縮のStein因子の比較である。
+この未完了は、既知のquartic HKL問題そのものが未解決であることを意味しない。
 
 \section*{AI statement（生成AIの利用）}
 本稿の作成では、ChatGPTを文献調査、証明案の検討、計算コードの作成・検算、

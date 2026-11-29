@@ -46,8 +46,10 @@ Bの大域的幾何は232生成元や全関係の大規模計算に依存しな�
 | 全被約境界の正規性・全cusp fiber・tameな形式函数 | [cusp_fibers](sections/cusp_fibers.tex) |
 | Luna局所商と特殊scheme fiber | [cusp_local_models](sections/cusp_local_models.tex) |
 | 正負の反射的因子環・canonical modifications・実際のCox wall | [boundary_chambers](sections/boundary_chambers.tex) |
+| 全semitoric模型・収縮標的・負の鏡因子環 | [looijenga_comparison](sections/looijenga_comparison.tex) |
+| Quartic HKLの完全接表現・有限群・明示部分族のRees模型 | [hkl_transverse_models](sections/hkl_transverse_models.tex) |
 
-`loo:interior-arrangement` は内部の通常orbifold blowup、Hodge frame上の(2,3) filtration、粗グラフの一致を証明する。`cusp:boundary-normality` は実際のstrict transformとtameな形式函数から、全被約境界と全cusp fiberの正規性を証明する。`cusp:graph-rational-singularities` は構造層の全高次像の消滅から全グラフの有理特異点・CM性を与える。未正規化像B0と実際の境界環B=Cは異なり、この区別を局所表示とともに保持する。全scheme fiber・全境界stackの未決定範囲を保持する。
+`loo:interior-arrangement` は内部の通常orbifold blowupと粗グラフを同定する。`phase:*` はcanonical modificationsと実際のCox wall、`loosemi:positive-proj` はLooijengaの全semitoric模型の同定、`looglobal:arrangement-is-w2` は全arrangement模型=W2と両射の整合を証明し、hを標準graph射として同定する。`hkl:*` は完全接表現と明示部分族の局所模型を与え、大域HKL閉包とは区別する。全被約境界の正規性と有理特異点の証明は `cusp:*` に保持する。最終二節追加後のPDF再組版は環境切断により未実施である。
 
 ## 編集・引用の規約
 

@@ -1,0 +1,675 @@
+% !TeX root = ../e14-compactifications.tex
+% 2026-11-29 / v0.42
+\section{Looijengaの全コンパクト化との比較}
+\label{loocomp:section}
+
+\subsection{Semitoric模型の正の鏡因子による表示}
+
+$X=M_6=\Gamma\backslash\mathbb D$,
+$X^{\mathrm{BB}}=\overline M_6$ とし、
+$D_6\subset X^{\mathrm{BB}}$ を $H_6$ の被約閉包とする。
+$p:X^{\mathcal H}\to X^{\mathrm{BB}}$ は
+Looijengaの $\Sigma(\mathcal H_6)$ によるsemitoric変更とする。
+その初期の定義は正規複素解析空間の範疇で行われるが、
+以下ではその代数化とprojectivityも確認する。
+
+\begin{lemma}[Semitoric境界の次元]
+\label{loosemi:boundary-dimension}
+$X^{\mathcal H}$ の零次元Baily--Borel cusp上の全stratumは次元高々二であり、
+一次元cuspに支配的な全stratumは次元高々三である。
+従って $X^{\mathcal H}\setminus X$ の次元は高々三、余次元は少なくとも九である。
+特に、$p$ はsmallである。この主張は有限levelでも成り立つ。
+\end{lemma}
+\begin{proof}
+用いる格子上の入力は補題\ref{stk:long-mirror-intersections}である。
+すなわち、$\mathbb D$ に非空の共通部分を持つlong mirrorsの法線が張る
+負定値空間の次元は高々二である。
+
+まず $I\subset Q_{\mathbb Q}$ を有理等方直線とし、
+$V_I=I^\perp/I$ の実二次形式を考える。これはsignature $(1,11)$ を持つ。
+Looijengaのcone $C_I$ は $V_I$ のpositive coneの一つであり、
+その内部の分割は $I$ を含む鏡による線形hyperplane arrangementである
+\cite[Example~6.4, p.~30]{Looijenga2003Arrangements}。
+$\sigma$ が $C_I$ に会うfaceとし、その相対内部から $t\in C_I$ を取る。
+$t$ においてfaceを定める独立な壁を選び、
+対応する\emph{元の格子内の}long vectorsを $r_1,\ldots,r_s\in Q$ とする。
+すなわち各 $r_i$ は原始的で、
+\[
+ r_i^2=-6,\qquad\operatorname{div}_Q(r_i)=3,\qquad r_i\perp I
+\]
+を満たし、その射影 $\overline r_i\in V_I$ は一次独立である。
+$\overline r_i\perp t$ で、$t$ はpositiveなので、
+$\langle\overline r_1,\ldots,\overline r_s\rangle$ は負定値である。
+一方、商二次形式の定義から
+\[
+ (r_i,r_j)_Q=(\overline r_i,\overline r_j)_{V_I}
+\]
+が成り立つ。従って元の $r_i$ が張る空間も負定値であり、
+その直交補空間はsignature $(2,12-s)$ を持つ。
+よって対応する $s$ 個のlong mirrorsは $\mathbb D$ 内で交わり、$s\le2$ である。
+この議論では格子ベクトルを変更していないため、原始性やdivisibilityを
+射影後に再仮定する必要はない。
+
+従って $C_I$ に会う全faceのcodimensionは高々二である。
+Definition~6.1とNotation~6.5によれば、そのsupport spaceは
+\[
+ V_\sigma/I=\langle\sigma\rangle_{\mathbb C}
+\]
+であり、対応するstratumは $V_I/\langle\sigma\rangle$ を指数有限のlatticeで割った
+torusの有限商である。その次元は
+$12-\dim\langle\sigma\rangle=s\le2$ となる。
+
+次に有理等方平面 $J\subset Q_{\mathbb Q}$ を考える。
+$J^\perp/J$ は負定値である。
+$J$ を含むlong mirrorsの法線をこの商へ射影し、そのspanの基底を
+元のlong vectors $r_1,\ldots,r_s$ の射影から選ぶ。
+同じGram行列の議論により $\langle r_1,\ldots,r_s\rangle$ は負定値なので、
+再び $s\le2$ である。
+Looijengaのsupport spaceは
+\[
+ J_{\mathcal H}=J^\perp\cap\bigcap_{H\supset J}H
+\]
+であり、境界stratumは相対次元
+$\dim(J^\perp/J_{\mathcal H})=s$ のabelian torsorをmodular curve上に持つ。
+従ってそのtotal dimensionは $s+1\le3$ である。
+以上は算術群の有限指数部分群への変更で変わらない。
+\end{proof}
+
+\begin{proposition}[正の鏡の相対ampleness]
+\label{loosemi:positive-mirror}
+$X^{\mathcal H}$ は正規射影代数多様体であり、$p$ はprojectiveである。
+$D_6^{\mathcal H}$ を $D_6$ のstrict transformとすると、これは
+$\mathbb Q$-Cartierかつ $p$-ampleである。
+\end{proposition}
+\begin{proof}
+初めに正規neat有限指数部分群 $\Gamma'\triangleleft\Gamma$ へ移り、さらに
+\cite[Lemma~7.1]{Looijenga2003Arrangements}の通り各鏡の自己交差を除く。
+添字 $0$ でこのlevelを表し、$Y_0=X^{\mathcal H}_{\Gamma'}$ とする。
+$Y_0$ は正規なcompact複素解析空間であり、
+$p_0:Y_0\to X^{\mathrm{BB}}_{\Gamma'}$ はproperである。
+これは同論文Theorem~6.7、Lemma~6.6と局所のCorollary~4.8による。
+このlevelで被約total mirrorを $D_0=H_1+\cdots+H_r$ と書く。
+各 $H_i$ はCartier divisorである。Hodge orbilineを $\mathcal L$ と書き、
+正整数 $N$ を $\mathcal L^N$ がBaily--Borel上のline bundleのpullbackとなるように取る。
+Proposition~7.3によって、十分大きい $N$ の倍数 $k>0$ に対し
+\[
+ L_i=\mathcal L^k\otimes\mathcal O_{Y_0}(kH_i)
+\]
+はglobal sectionsで生成される。
+有限個の $i$ に対して共通の $k$ を選ぶ。
+有限個のsectionsを選び、これらと $p_0$ の積によりproperなholomorphic map
+\[
+ \Phi:Y_0\longrightarrow
+ X^{\mathrm{BB}}_{\Gamma'}\times\prod_{i=1}^r\mathbb P^{N_i}
+\]
+を得る。
+
+この射は有限であることを示す。
+正次元のfiberがあると仮定し、その正次元既約成分の被約構造を $F$ とする。
+$\mathcal L^k|_F$ はtrivialであり、$L_i|_F$ も定数写像のpullbackなのでtrivialである。
+よって $\mathcal O_{Y_0}(kH_i)|_F$ はtrivialである。
+有効Cartier divisor $kH_i$ のcanonical sectionを $F$ に制限すると、
+trivializationのもとでcompactな連結被約複素解析空間 $F$ 上のholomorphic functionとなる。
+これは定数だから、各 $i$ に対し
+\[
+ F\subset H_i\quad\hbox{または}\quad F\cap H_i=\varnothing
+\]
+のいずれかが成り立つ。
+
+従って $F$ の既約性により、$F$ はそれを含む鏡の共通部分の一つの既約成分に入り、
+その上の誘導arrangementの補集合に含まれる。
+ここでこのclosureの正規化は、対応するperiod domainの
+\emph{誘導arrangementによる}semitoric extensionである。
+これは同論文Section~5冒頭pp.~22--23とSection~7 p.~32のclosure・restrictionの記述による。
+自己交差を除いたlevelでは、この正規化からclosureへの射は有限である。
+零個の鏡に含まれる場合は元のsemitoric模型そのものを用いる。
+二つ以上の独立な鏡に含まれる場合、最大交叉は $E_8$ 型であり、
+誘導arrangementは空で、そのclosureはBaily--Borel extensionである。
+
+一方、Lemma~3.1およびProposition~5.3によると、
+各誘導arrangementの補集合は、Baily--Borel境界点の十分小さい局所模型上でSteinである。
+内部の点では同じ主張は通常の局所arrangement complementである。
+このclosureの正規化へ $F$ を有限に引き戻し、$F$ を支配する既約成分 $F'$ を取る。
+これは正次元のcompact解析空間である。
+対応するBaily--Borel subvarietyから元のBaily--Borel多様体への射は有限なので、
+$F'$ のBaily--Borel subvariety内の像は有限集合に含まれる。
+$F'$ は既約であるからその像は一点である。
+従って $F'$ はその一点の上の一つのStein局所模型に含まれるcompact解析部分空間となり、
+零次元でなければならない。これは矛盾である。
+proper射 $\Phi$ は有限fiberしか持たず、従って有限である。
+
+$\Phi(Y_0)$ はprojective variety内のclosed analytic subspaceなので代数的であり、
+有限射のcoherent algebraをGAGAで代数化することにより $Y_0$ もprojective algebraicである。
+積のprojective spaceの $\mathcal O(1,\ldots,1)$ を引き戻したline bundleは
+\[
+ \mathcal L^{kr}\otimes\mathcal O_{Y_0}(kD_0)
+\]
+であり、$\Phi$ が有限なので $p_0$-ampleである。
+$\mathcal L^{kr}$ はBaily--Borelからのpullbackだから、
+$\mathcal O_{Y_0}(kD_0)$ 自身が $p_0$-ampleである。
+
+最後に有限群 $G=\Gamma/\Gamma'$ で割る。
+$D_0$ は $G$-不変であり、$\mathcal O(D_0)$ のcanonical $G$-linearizationの
+十分可除なpowerはcoarse quotientへ降下する。
+元の群における一般の $H_6$ 点のprojective stabilizerは位数二であるから、
+有限射 $\tau:Y_0\to Y_0/G=X^{\mathcal H}$ に対して、divisorial pullbackは
+\[
+ \tau^*D_6^{\mathcal H}=2D_0
+\]
+となる。従って $D_6^{\mathcal H}$ は $\mathbb Q$-Cartierであり、
+有限全射によるamplenessの下降から $p$-ampleである。
+有限群のprojective quotientもprojectiveであり、主張を得る。
+\end{proof}
+
+\begin{theorem}[Semitoric模型と正の鏡因子環]
+\label{loosemi:positive-proj}
+反射的divisorial sheafの乗法を用いた代数
+\[
+ \mathscr R_{6,+}
+ =\bigoplus_{m\ge0}\mathcal O_{\overline M_6}(mD_6)
+\]
+は有限型であり、$\overline M_6$ 上の自然な同型
+\[
+ X^{\Sigma(\mathcal H_6)}
+ \cong\operatorname{Proj}_{\overline M_6}\mathscr R_{6,+}
+\]
+が存在する。
+従って、系\ref{phase:global-qcartierizations}の正の模型と
+$X^{\Sigma(\mathcal H_6)}\cong\overline M_6^+$ と同定される。
+定理\ref{phase:canonical-modifications}により、これは $\overline M_6$ の
+canonical modificationでもある。
+\end{theorem}
+\begin{proof}
+補題\ref{loosemi:boundary-dimension}から $p$ はsmallであり、
+命題\ref{loosemi:positive-mirror}から $D_6^{\mathcal H}$ は
+$\mathbb Q$-Cartierかつ $p$-ampleである。
+従って命題\ref{canonmodel:small-divisorial-proj}を $D=D_6$ に適用する。
+全ての $m\ge0$ で
+\[
+ p_*\mathcal O_{X^{\mathcal H}}(mD_6^{\mathcal H})
+ =\mathcal O_{\overline M_6}(mD_6)
+\]
+となり、これらは乗法と両立する。
+有限生成、相対Proj表示と一意性が従う。
+\end{proof}
+
+この証明では、\cite[Proposition~7.3]{Looijenga2003Arrangements}の切断と
+局所Stein性を用い、鏡の反射的因子環の相対Projを得た。
+semitoric境界の余次元は補題\ref{loosemi:boundary-dimension}で直接評価している。
+\cite[Corollaries~3.2, 5.5]{Looijenga2003Arrangements}のfractional idealの
+blowupと、反射的divisorial powersによる相対Projは、定義の段階では区別する。
+
+\subsection{一次元交叉の条件に依存しない収縮標的の同定}
+
+\begin{lemma}[二次元のnonnegative intersectionは存在しない]
+\label{loosemi:no-nonnegative-plane}
+$\mathcal H_6$ の有限個のhyperplanesの共通部分が二次元であるとき、
+その二次形式はpositive semidefiniteではない。
+\end{lemma}
+\begin{proof}
+そのような二次元部分空間を $K$ とし、positive semidefiniteであると仮定する。
+$K^\perp$ は対応するlong vectorsによって生成される。
+$Q$ のsignatureは $(2,12)$ なので、$K$ のrankが二、一、零の場合に応じて、
+$K^\perp$ はnegative semidefiniteでnegative rankがそれぞれ十二、十一、十となる。
+radicalで割ったnegative-definite quotientの基底を生成long vectorsの射影から選べば、
+少なくとも十個のlong vectorsが負定値Gram行列を持つ。
+それらの鏡は $\mathbb D$ 内で交わるため、
+補題\ref{stk:long-mirror-intersections}に矛盾する。
+\end{proof}
+
+Looijenga--Swierstraの別の一次資料
+\cite[Appendix, Theorem~4.4]{LooijengaSwierstra2008}
+は、type IVの場合に\emph{二次元}交叉についての条件を用いている。
+同論文はsignature $(n,2)$ を使うので、本稿の符号へ直せば、
+上の補題がちょうどその仮定を検証する。
+これによって $\widehat X^{\mathcal H}\setminus X^\circ$ の余次元が
+少なくとも二であることが得られる。
+
+本格子では、収縮後のstrataを使うとさらに直接的な証明がある。
+\cite[Section~7, pp.~33--34]{Looijenga2003Arrangements}により、
+$\widehat X^{\mathcal H}\setminus X^\circ$ のstrataは
+semitoric境界のarrangement complementから来るものと、
+$L\in\operatorname{PO}(\mathcal H_6|\mathbb D)$ に対する
+projective arrangement complement $\pi_L\mathbb D^\circ$ から来るものである。
+前者は補題\ref{loosemi:boundary-dimension}により次元高々三であり、
+後者は $\operatorname{codim}L\le2$ なので次元高々一である。
+従って収縮後も境界は次元高々三である。
+
+\begin{corollary}[収縮標的の有理型Proj表示]
+\label{loosemi:hat-proj}
+Looijengaの正規な収縮標的は、粗空間として自然に
+\[
+ \widehat X^{\mathcal H_6}\cong\operatorname{Proj}T=W_{14}
+\]
+となる。この同定にCorollary~7.5の一次元交叉に関する仮定を用いる必要はない。
+\end{corollary}
+\begin{proof}
+Theorem~7.4が与えるample orbilineの十分可除なpowerを $\widehat\Lambda$ とする。
+その $X^\circ$ 上の制限は同じHodge lineのpowerである。
+正規な標的上で境界の余次元が少なくとも二なので、全ての整数 $m$ に対して
+$\widehat\Lambda^m$ のsectionsは境界を越えて一意に延長する。
+従ってそのsection ringは本稿の $R^{\mathrm{mer}}$ の対応するVeronese部分環に等しい。
+十分可除なVeroneseはProjを変えず、定理\ref{loo:polynomial-ring}により
+$R^{\mathrm{mer}}=T$ であるから主張を得る。
+ここで主張しているのは粗空間の同型であり、全境界のorbifold inertiaを回復する
+stack同型ではない。
+\end{proof}
+
+\subsection{配置模型から正規化グラフへの射}
+
+ここでは $X=M_6$, $X^{\mathrm{BB}}=\overline M_6$,
+$X^\circ=X\setminus H_6$ とし、
+\[
+ X^{\mathcal H}=X^{\Sigma(\mathcal H_6)},\qquad
+ \mathcal Z=\operatorname{Nor}(\widetilde X^{\mathcal H})
+\]
+と置く。$\widetilde X^{\mathcal H}$ は
+Looijengaの領域側のarrangement blowupを有限levelの後で算術群により割った
+粗空間を意味する。正規性が既に指定された規約では $\operatorname{Nor}$ は不要である。
+一般のblowupが正規性を保存するという主張を用いないため、ここではこの記号を残す。
+命題\ref{loosemi:positive-mirror}によりsemitoric模型は射影的である。
+有限levelでその代数的arrangement centersを逐次blowupし、有限群の商と正規化を
+取るので、$\mathcal Z$ も正規射影代数多様体となる。
+Looijengaの構成からの二つの射を
+\[
+ a:\mathcal Z\longrightarrow X^{\mathrm{BB}},\qquad
+ b:\mathcal Z\longrightarrow\widehat X^{\mathcal H}
+\]
+と書く。系\ref{loosemi:hat-proj}により $\widehat X^{\mathcal H}=W_{14}$ である。
+二射は射影多様体間のholomorphic mapなので代数的でもある。
+この同定にはCorollary~7.5の一次元交叉に関する追加仮定を用いない。
+
+\begin{proposition}[正規化グラフへの標準射]
+\label{looglobal:graph-map}
+一意なprojective birational射
+\[
+ \ell:\mathcal Z\longrightarrow\overline B
+\]
+があり、$a=\overline\pi \ell$, $b=\overline\rho \ell$ を満たす。
+\end{proposition}
+\begin{proof}
+$(a,b)$ は $X^\circ$ 上で比較有理写像のグラフに一致する。
+$a$ がproperで $W_{14}$ がseparatedであるから、$(a,b)$ もproperであり、
+その像はこの稠密開集合のグラフの被約閉包 $B_0$ に一致する。
+したがって $\mathcal Z\to B_0$ はproper birationalである。
+$\mathcal Z$ の正規性と正規化の普遍性から
+$\mathcal Z\to\operatorname{Nor}(B_0)=\overline B$ が一意に存在する。
+代数的範疇では \cite[Tag~\texttt{035Q}, part~(4)]{StacksProject} を適用できる。
+解析的範疇でも、正規化の有限局所環の元をmeromorphicに引き戻すと、
+その元は $\mathcal O_{\mathcal Z}$ 上整であり、$\mathcal Z$ の正規性によって正則となる。
+これが同じ因子化を与える。$\ell$ のproper性は $\overline B\to B_0$ の
+separatednessと $\mathcal Z\to B_0$ のproper性から従う。
+$\mathcal Z$ が射影的であるため $\ell$ はprojectiveでもある。
+\end{proof}
+
+\begin{remark}[この普遍性が保証しないこと]
+$\ell$ の存在はその有限性を含まない。
+特に、$\mathcal Z$ の上に二射 $a,b$ が存在することだけでは
+$\mathcal Z=\overline B$ とはいえない。次の曲面計算は、実際に有限性を否定する。
+また $X^{\mathcal H}$ は $X$ 上で恒等である一方、
+$\overline B|_X\to X$ は $M_8$ 上で非自明であるから、
+$X^{\mathcal H}$ 自身も $X^{\mathrm{BB}}$ 上の模型として $\overline B$ と同型ではない。
+\end{remark}
+
+\begin{proposition}[一般cuspで同時に収縮される曲線]
+\label{looglobal:generic-fiber}
+命題\ref{bdry:cusp-surfaces}の一般一次元cusp上の比較を用いる。
+一般の $j$ で、$\ell$ は $\mathbb P^1$ を一点 $(j,p)$ へ収縮する。
+従って $\ell$ は有限でなく、$\mathcal Z$ は $\overline B$ と同型ではない。
+被約fiberの範囲では
+\[
+  \ell^{-1}(j,p)_{\mathrm{red}}\cong\mathbb P^1.
+\]
+\end{proposition}
+\begin{proof}
+当該cuspのsemitoric被約fiberは $S=\mathbb P(1,1,2)$ であり、
+arrangement blowupの被約fiberは
+\[
+ S'=\operatorname{Bl}^{(1,3)}_{[1:0:0]}S
+\]
+である。$S'$ のfanは循環順に
+\[
+ v_U=(-1,-2),\quad v_V=(1,0),\quad
+ v_E=(1,3),\quad v_W=(0,1)
+\]
+を持つ。$b|_{S'}$ は $v_W$ を除くtoric contractionであり、その標的は
+$\mathbb P(1,2,3)$ である。
+さらに
+\[
+ \det(v_E,v_U)=1,\qquad v_W=v_E+v_U
+\]
+なので、この射は標的の滑らかなtorus固定点 $p$ の通常blowupそのものである。
+従って $p$ の被約逆像は $H_6$ のstrict transformに当たる一本の
+$(-1)$-曲線 $\mathbb P^1$ である。
+$a$ は $S'$ 全体を同じBaily--Borel点 $j$ に送るから、
+$(a,b)$ はこの曲線を一点へ送る。
+正規化グラフ上の被約cusp fiberは、本稿で既に同定した
+$\mathbb P(1,2,3)$ である。従って $\ell$ の該当する被約fiberも上の曲線である。
+これはambientなscheme fiberが被約であるという主張ではない。
+\end{proof}
+
+\subsection{配置blowupと二段階模型の全体同定}
+
+本節では $Y=X^{\Sigma(\mathcal H_6)}\cong\overline M_6^+$ と置く。
+配置blowupの正規化からの射を
+$a_+:\mathcal Z\to Y$ と書き、定理\ref{phase:w2-positive-factorization}の
+$q_+:W_2\to\overline M_6^+$ と比較する。
+比較の入力は、配置を定める実際の局所idealと、
+例外因子の相対amplenessである。
+
+\begin{lemma}[境界における三鏡の局所式]
+\label{looglobal:boundary-three-mirrors}
+正規neat有限指数部分群 $\Gamma'\triangleleft\Gamma_6$ を十分小さく取り、
+各鏡の自己交差を除く。
+$X_0=\Gamma'\backslash\mathbb D$、$Y_0=X_0^{\Sigma(\mathcal H_6)}$ とする。
+$Y_0$ の任意の点を通る配置の局所的な枝は、
+零本、一本、または三本である。
+三本の場合、そのCartier方程式は共通の局所自明化の下で
+\begin{equation}
+ x,\qquad y,\qquad x+y
+ \label{looglobal:three-linear-functions}
+\end{equation}
+と取れる。境界では、これらは局所retractionの先の線形配置の函数の引戻しである。
+\end{lemma}
+\begin{proof}
+内部では補題\ref{stk:long-mirror-intersections}を用いる。
+境界では、まず領域側のsemitoric模型に持ち上げる。
+Looijengaの閉包・restrictionの記述によれば、
+閉包配置の任意の非空な共通交叉は元の領域と交わる。
+しかも各stratumの近傍の配置は、retraction先の配置の逆像である
+\cite[Section~3A, pp.~14--15; Section~5A, p.~23]{Looijenga2003Arrangements}。
+従って境界だけに新しい高rankの交叉は生じない。
+同時に会う全ての枝に対応する元の鏡は内部で共通点を持ち、
+同補題により、三本を越えることはない。
+二つの異なる鏡が会えば、その点には第三の鏡もある。
+
+三本の法線を向き付けると $r_1+r_2+r_3=0$ である。
+これらの線形式は同じautomorphic lineのsectionとして定義され、
+support spaceを消すのでstratumへの射に沿って因子化する。
+共通の局所自明化によりこの線形関係は保たれる。
+第三の方程式の符号を変えると式\eqref{looglobal:three-linear-functions}を得る。
+一次元cuspのabelian torsor、零次元cuspのtoric stratumでも、
+小さい解析的座標近傍で同じ線形配置を用いる。
+
+有限levelで鏡の自己交差を除けることは
+\cite[Lemmas~5.2 and~7.1]{Looijenga2003Arrangements}による。
+異なる最大交叉が境界で新たに会うなら、その全ての鏡は内部でも会うため、
+同じ一つの $E_8$ 型交叉でなければならない。
+\end{proof}
+
+\begin{lemma}[配置idealと二生成ideal]
+\label{looglobal:two-generated-arrangement}
+$Y_0$ 上の既約な被約鏡を $H_1,\ldots,H_r$ とし、
+\[
+ D_0=\sum_iH_i,\qquad
+ \mathscr Q=\sum_i\mathcal O_{Y_0}(H_i)
+ \subset\mathcal K_{Y_0},\qquad
+ \mathscr J=\mathscr Q\otimes\mathcal O_{Y_0}(-D_0)
+ \subset\mathcal O_{Y_0}
+\]
+と置く。$\mathscr Q$ はfractional idealとしての和である。
+三鏡点の局所式を前補題の $x,y,x+y$ とすると、
+可逆な局所因子を除いて
+\begin{equation}
+ \mathscr J=(x,y)^2.
+ \label{looglobal:arrangement-square}
+\end{equation}
+鏡が零本または一本の点では $\mathscr J=\mathcal O_{Y_0}$ である。
+配置blowupの正規化 $a_0:\mathcal A_0\to Y_0$ は
+\[
+ \mathcal A_0\cong
+ \operatorname{Nor}\bigl(\operatorname{Bl}_{\mathscr J}Y_0\bigr)
+\]
+であり、全てのfiberは次元高々一である。
+\end{lemma}
+\begin{proof}
+三鏡点を通らない鏡の方程式はunitなので省略できる。
+そこで
+\[
+ \mathscr Q=x^{-1}\mathcal O+y^{-1}\mathcal O+(x+y)^{-1}\mathcal O
+\]
+であり、
+\begin{align*}
+ xy(x+y)\mathscr Q
+ &=\bigl(y(x+y),x(x+y),xy\bigr)\\
+ &=\bigl(x^2,xy,y^2\bigr)=(x,y)^2.
+\end{align*}
+これは任意の整域内の恒等式であり、
+ambient局所環の滑らかさや $(x,y)$ のregular sequence性を用いない。
+一本の場合は $\mathscr Q=x^{-1}\mathcal O$ で、$\mathscr J=\mathcal O$ となる。
+
+通常の線形配置のblowupはreciprocal fractional idealのblowupである
+\cite[Lemma~2.4]{Looijenga2003ArrangementsI}。
+本件の境界では、配置blowup自体が通常の解析的配置blowupの局所逆像として
+構成される\cite[Section~3A, p.~15; Section~5A, p.~25]{Looijenga2003Arrangements}。
+この記述のbirationalな主成分をgraphとして確定する。
+通常の三線配置のblowupは $\operatorname{Bl}_{(x,y)}$ である。
+整な局所解析空間 $U$ への逆像のうち $U$ を支配する成分は、
+有理写像 $[x:y]:U\dashrightarrow\mathbb P^1$ のgraphの閉包、
+すなわち $\operatorname{Bl}_{(x,y)}U$ である。
+配置blowupは内部で恒等なbirational変更として構成されるので、
+この主成分を取る。従って正規化後にも同じ正規化graphを得る。
+ここでは非平坦なbase changeとRees代数の交換を仮定していない。
+
+他方、可逆sheafによるtwistとVeroneseを用いて
+\[
+ \operatorname{Bl}_{\mathscr Q}U
+ \cong\operatorname{Bl}_{\mathscr J}U
+ \cong\operatorname{Bl}_{(x,y)^2}U
+ \cong\operatorname{Bl}_{(x,y)}U
+\]
+となる。同型は配置補集合上の恒等写像を延長するので貼り合う。
+$Y_0$ は既に代数化され、$\mathscr J$ はcoherent idealであるから、
+このblowupと正規化は代数的にも構成できる。
+
+最後に、二生成ideal $I=(x,y)$ のRees代数は
+$\mathcal O_U[T_0,T_1]$ の次数付き商である。
+従って $\operatorname{Bl}_I U$ は $U\times\mathbb P^1$ の閉部分空間で、
+そのfiberは次元高々一である。有限な正規化はこの上界を変えない。
+\end{proof}
+
+\begin{remark}[局所idealの意味]
+計算したのは配置blowupのfractional idealを可逆sheafで捻った
+実際のideal $\mathscr J$ であり、
+被約な $E_8$ 閉包のidealが境界で $(x,y)$ に等しいことを
+前提としていない。以下で境界の例外因子を排除する際にも、
+中心のscheme構造の全同定は必要なく、
+$\dim(Y_0\setminus X_0)\le3$ を用いる。
+\end{remark}
+
+\begin{proposition}[唯一の例外因子とその相対ampleness]
+\label{looglobal:unique-exceptional-ample}
+$a_+:\mathcal Z\to Y$ の例外素因子は、
+内部の $E_8$ 交叉上の例外因子の閉包 $E$ ただ一つである。
+$E$ は $\mathbb Q$-Cartierであり、$-E$ は $a_+$-ampleである。
+\end{proposition}
+\begin{proof}
+有限levelで、二つの補題\ref{loosemi:boundary-dimension}、
+\ref{looglobal:two-generated-arrangement}から
+\[
+ \dim a_0^{-1}(Y_0\setminus X_0)
+ \le\dim(Y_0\setminus X_0)+1\le4
+\]
+を得る。十二次元の $\mathcal A_0$ の素因子は十一次元なので、
+境界だけに支持される例外素因子は存在しない。
+内部の相異なる最大交叉は互いに交わらず、
+それぞれ余次元二の滑らかな $E_8$ 型交叉である。
+その通常blowupの例外因子の閉包を $E'_1,\ldots,E'_t$ とすると、
+これらが $a_0$ の例外素因子の全てである。
+
+tautological lineを正規化へ引き戻した
+$\mathscr J\mathcal O_{\mathcal A_0}$ は $a_0$-ampleである。
+中心の外ではunitであり、各 $E'_\alpha$ の一般点では
+$\mathscr J=(x,y)^2$ の位数は二である。
+追加の素因子はないから、正規性により
+\[
+ \mathscr J\mathcal O_{\mathcal A_0}
+ =\mathcal O_{\mathcal A_0}
+       \left(-2\sum_{\alpha=1}^tE'_\alpha\right).
+\]
+従って $2\sum E'_\alpha$ はCartierで、その負は相対ampleである。
+
+有限群 $G=\Gamma_6/\Gamma'$ は配置と $\mathscr J$ を保ち、
+$\mathcal Z=\mathcal A_0/G$ となる。
+有限商の正規化は、正規化の有限双有理性と不変環の正規性から
+この商に一致する。
+$E_8$ 型最大交叉は元の算術群の一軌道なので、
+$G$ は $E'_1,\ldots,E'_t$ に推移的に作用し、
+それらの像は一つの素因子 $E$ である。
+有限商 $\tau:\mathcal A_0\to\mathcal Z$ に対して
+\[
+ \tau^*E=e\sum_{\alpha=1}^tE'_\alpha
+\]
+と書け、推移性により分岐指数 $e>0$ は全成分で共通である。
+$G$-不変なCartier divisorのcanonical linearizationについて
+十分可除な冪を取って粗商へ降下させると、
+$E$ は $\mathbb Q$-Cartierとなる。
+その負の有限pullbackは相対ampleな
+$-2\sum E'_\alpha$ の正の有理数倍である。
+$Y_0\to Y$ も有限であることと有限全射に関するamplenessの下降から、
+$-E$ は $a_+$-ampleである。
+\end{proof}
+
+\begin{lemma}[一つの付値のampleな抽出の一意性]
+\label{looglobal:valuation-proj-uniqueness}
+正規多様体 $Y$ へのprojective birational射
+$f_i:Z_i\to Y$ ($i=1,2$) があり、$Z_i$ は正規とする。
+各射の例外素因子は $E_i$ 一つだけで、
+$-E_i$ は $\mathbb Q$-Cartierかつ相対ampleと仮定する。
+$E_1,E_2$ が $K(Y)$ 上の同じ正規化されたdivisorial valuation $\nu$ を定めるなら、
+$Y$ 上の共通函数体を恒等にする一意な同型 $Z_1\cong Z_2$ が存在する。
+\end{lemma}
+\begin{proof}
+中心に会うaffine開集合 $U\subset Y$ 上で
+$\mathscr I_m(U)=\{g\in\mathcal O_Y(U):\nu(g)\ge m\}$ とし、
+中心を避ける開集合では $\mathscr I_m=\mathcal O_Y$ とする。
+正規性と例外素因子が一つだけであることから
+\[
+ (f_i)_*\mathcal O_{Z_i}(-mE_i)=\mathscr I_m\qquad(m\ge0)
+\]
+である。非例外素因子に沿う正則性は $Y$ 上の正則性に等しく、
+残る条件が $\nu(g)\ge m$ である。この同一視は乗法と両立する。
+十分可除な共通の $N$ について $-NE_i$ は相対ampleなCartier divisorなので、
+\[
+ Z_i\cong\operatorname{Proj}_Y
+       \bigoplus_{m\ge0}(f_i)_*\mathcal O_{Z_i}(-mNE_i)
+   =\operatorname{Proj}_Y\bigoplus_{m\ge0}\mathscr I_{mN}.
+\]
+右辺は $i$ に依存せず、共通稠密開集合上で恒等な同型を与える。
+\end{proof}
+
+\begin{theorem}[Looijenga配置模型と二段階模型]
+\label{looglobal:arrangement-is-w2}
+$\overline M_6^+=X^{\Sigma(\mathcal H_6)}$ 上の一意な同型
+\[
+ \mathcal Z\cong W_2
+\]
+が存在する。その下で、正規化グラフへの標準射 $\ell$ は $h$ に一致し、
+$W_{14}$ へのLooijengaの収縮は $\rho_2:W_2\to W_{14}$ に一致する。
+従ってsemitoric模型、正規化配置blowup、配置補集合の収縮模型は、それぞれ
+\[
+ \overline M_6^+,\qquad W_2,\qquad W_{14}
+\]
+である。
+\end{theorem}
+\begin{proof}
+命題\ref{looglobal:unique-exceptional-ample}は
+$a_+:\mathcal Z\to\overline M_6^+$ が一つの例外素因子 $E$ を持ち、
+$-E$ が相対ampleであることを与える。
+
+他方、$q_+:W_2\to\overline M_6^+$ は、内部では
+命題\ref{loo:interior-arrangement}の同変weighted Rees模型であり、
+境界では定理\ref{phase:w2-positive-factorization}の全chartで記述される。
+境界の同変smooth chartでは $\operatorname{Bl}_{(A^3,C)}$ であり、
+特殊点ではその有限商を取る。
+各chartでtautological lineを使い、有限商へ下降すると
+$-\Delta_8$ は相対ampleな $\mathbb Q$-Cartier divisorである。
+中心の外では恒等であり、$\Delta_7$ は鏡へ同型に写るから、
+唯一の例外素因子は $\Delta_8$ である。
+
+両付値を内部の一般の $E_8$ 点で比較する。
+命題\ref{stk:e-normalizers}と
+命題\ref{loo:interior-arrangement}により、
+二次元法方向の有効群は $W(A_2)\times\mu_2$ であり、
+後者は法方向に $-1$ として作用する。
+$W(A_2)$ の基本不変式は次数二と三なので、
+全群の不変式は次数二と六で取れる。
+本稿の粗座標 $A,C$ はこれらに対応し、
+通常blowupの例外付値は $\nu_{\mathrm{up}}(A)=2$、
+$\nu_{\mathrm{up}}(C)=6$ となる。
+不変函数体での値群は $2\mathbb Z$ だから、
+正規化された粗付値は $\nu(A)=1,\ \nu(C)=3$ である。
+従って $E$ と $\Delta_8$ は同じdivisorial valuationを定める。
+
+補題\ref{looglobal:valuation-proj-uniqueness}から
+$\mathcal Z\cong W_2$ を得る。
+この同型は $\overline M_6^+$ 上で、配置補集合上の恒等写像を延長する。
+$W_{14}$ はseparatedなので、同じ稠密開集合上で一致する二つの射は全域で一致する。
+BBへの射も一致し、正規化グラフへの因子化の一意性から $\ell=h$ となる。
+\end{proof}
+
+この同定は特殊値 $j=0,1728$ と零次元cusp $j=\infty$ を含む。
+有限慣性は有限levelから降下して扱ったが、
+ここでの結論は粗空間の模型と射の同型であり、
+全境界のmodular stackの慣性を同定したという主張ではない。
+
+
+\subsection{負の鏡因子からの二段階模型の再構成}
+
+以下の主張にはLooijenga模型との未完成の全体同定を用いない。
+本稿の $h:W_2\to\overline B$ と、既に証明した全被約fiberの分類だけを用いる。
+$\overline D_7\subset\overline B$ は $\overline M_7\times\{p\}$ に対応する
+Weil素因子、$\Delta_7\subset W_2$ はそのstrict transformとする。
+
+\begin{proposition}[負の鏡の反射的因子環]
+\label{looglobal:negative-mirror-proj}
+$-\Delta_7$ は $h$-ampleな $\mathbb Q$-Cartier因子である。
+反射的divisorial sheafの自然な乗法を用いた代数
+\[
+ \mathscr R_{-7}
+  =\bigoplus_{m\ge0}\mathcal O_{\overline B}(-m\overline D_7)
+\]
+は有限型であり、$\overline B$ 上の自然な同型
+\[
+ W_2\cong\operatorname{Proj}_{\overline B}\mathscr R_{-7}
+\]
+を持つ。十分可除な $N>0$ に対して、その $N$-Veroneseでも同じ相対Projを得る。
+$\overline D_7$ の非 $\mathbb Q$-Cartier locusは正確に
+$\mathcal C_{\mathrm{BB}}\times\{p\}$ である。
+\end{proposition}
+\begin{proof}
+$W_2$ は $\mathbb Q$-factorialなので、$\Delta_7$ は $\mathbb Q$-Cartierである。
+$h$ の正次元の被約fiberは、命題\ref{e7bd:fibers}と
+系\ref{e8global:global-reduced-fibers}により $F_j\cong\mathbb P^1$ のみである。
+系\ref{e7bd:canonical}の証明で得た
+$\Delta_7\cdot F_j$ と、$S_7\to \mathcal C_{\mathrm{BB}}$ のfiber cyclesを用いると
+\[
+ (-\Delta_7)\cdot F_j=
+ \begin{cases}
+ 1/3,&j=0,\\
+ 1/2,&j=1728,\\
+ 1,&j\notin\{0,1728\}
+ \end{cases}
+\]
+となる。第三の場合には $j=\infty$ も含む。
+従って十分可除な $N$ に対して
+$\mathcal O_{W_2}(-N\Delta_7)$ は全ての被約fiber上でampleであり、
+冪零厚化に対するamplenessの不変性から全scheme fiber上でampleである。
+proper射に対するfiberwise amplenessの判定
+\cite[Tags~\texttt{0B5V}, \texttt{0D2S}]{StacksProject}により、これは $h$-ampleである。
+
+$h$ はsmallであるから、命題\ref{canonmodel:small-divisorial-proj}を
+$D=-\overline D_7$ に適用して有限生成と相対Proj表示を得る。
+もし $\overline D_7$ が $y=(j,p)$ の近傍で $\mathbb Q$-Cartierなら、
+smallnessにより $h^*\overline D_7=\Delta_7$ がそこで成り立つが、
+左辺の $F_j$ 上の次数は零であり、表示した負の次数と矛盾する。
+$\mathcal C_{\mathrm{BB}}\times\{p\}$ の外では $h$ は同型であり、$W_2$ は $\mathbb Q$-factorialなので、
+この外で $\overline D_7$ は $\mathbb Q$-Cartierである。
+\end{proof}
+
+\paragraph{先行研究との関係.}
+配置blowupと半豊富な収縮はLooijengaの既知の構成である。
+本節では、その全境界を含む粗模型と本稿の具体的な二段階変更を、
+局所ideal・例外付値・相対ample性によって同定した。
+正規化の普遍性や相対Projによる再構成を、新しい一般原理として主張しない。
+quartic HKLから同じ射を回復する問題は、次節の別の比較である。

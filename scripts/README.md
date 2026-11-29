@@ -23,7 +23,7 @@ C++17 コンパイラは `--native` による任意の高速化だけに必要�
 
 ## modular stack・粗空間・双有理模型の局所計算
 
-次の八本は既存の大きな証明書の展開を必要としない。`verify_variety_local_models.py` はPython標準ライブラリのみ、他はSymPyを使う。
+以下は既存の大きな証明書の展開を必要としない。`verify_variety_local_models.py` と `verify_boundary_canonical_models.py` はPython標準ライブラリのみ、他はSymPyを使う。
 
 ```bash
 python scripts/verify_modular_strata.py
@@ -35,6 +35,7 @@ python scripts/verify_boundary_cartier.py
 python scripts/verify_e7_boundary_contraction.py
 python scripts/verify_cusp_local_models.py
 python scripts/verify_boundary_canonical_models.py
+python scripts/verify_hkl_transverse_models.py
 ```
 
 | checker | 厳密検算する内容 |
@@ -45,12 +46,12 @@ python scripts/verify_boundary_canonical_models.py
 | `verify_e8_birational.py` | q1上のDp=1、slice行列式7、13標的座標の多項式性と二torus character、U1/U6、例外曲線、C側の11個の法線恒等式 |
 | `verify_curve_endpoints.py` | 第一blowupの多項式、étale centering、十一個のV_d=ε^(d/2)e_d、pの可除性、qのcharacters・61生成元・fiber ideal |
 | `verify_boundary_cartier.py` | E8/A2の根の二乗和・primitive forms、比27/57とE7のparity類、境界係数・monic三次式・微分・graph ideal、一般cuspのtoric link |
-
 | `verify_e7_boundary_contraction.py` | E7非最小曲面の係数環、filtered normal座標と二つのRees chart、toric fiberの重複度3・2、標準因子の重み和と次数29・28 |
 | `verify_boundary_canonical_models.py` | 三つの係数gauge、全32 Cox support、鏡・Hodge・標準類、特殊jの有限characters、正のE6/E7模型の全非自明元のage>1 |
+| `verify_hkl_transverse_models.py` | 三つのHKL壁の埋込変形とJacobian基底から20次元接表現を独立に計算。全自己同型群のSmith minor、明示部分族、q端点のμ3 characterも照合 |
 | `verify_cusp_local_models.py` | F8/F12の不変性、Lunaの二つの重み表、primitive facets、標準類26・28、特殊fiberの不変単項式とArtin長さ4・2 |
 
-最初の四本はv0.36、続く二本はv0.37について2026-11-28に実行してPASSした。最後の二本はv0.38について2026-11-29に独立実行してPASSした。整数格子・有限群・多項式恒等式の検算であり、Torelli・代数化・GIT・実在周期点のexact stabilizer・グラフの正規化をコードで証明するものではない。有限次数の単項式列挙を、無限次数のideal生成性の代用にはしない。数学的証明は主原稿の `stk:*`、`loo:*`、`var:*`、`coarse:*`、`e8bir:*`、`curve:*`、`e8global:*`、`bdry:*`、`e7bd:*`、`cusp:*`、`csl:*` を参照する。
+既存の八本の実行範囲は研究ノート第5節に保持する。追加した `verify_boundary_canonical_models.py` と `verify_hkl_transverse_models.py` は2026-11-29に実行して全項目PASSした。後者はSymPy 1.14.0の有理数上の行列計算であり、浮動小数・ランダム特殊化を使わない。数学的なLuna/AHR適用、semitoricの相対ampleness、正規化の普遍性をコードで証明するものではない。証明の正本はBの `phase:*`、`loosemi:*`、`looglobal:*`、`hkl:*` である。
 
 境界正規性の有限代数は `verify_cusp_local_models.py` の `verify_boundary_rees_charts` と `verify_boundary_formal_normality_local_algebra` に統合した。前者は非最小根の係数、二つのambient Rees chart、cotangentの係数84・−10/3と未正規化像の導手を確認する。後者は二段階の全係数の重み下界、平行移動、Θの係数5/196、特殊jの余接写像、両端のstabilizer gcd 3・2、零切断の二つの厳密式、effective Hodge gaugeの重みをQQ上で検算する。2026-11-29の統合版は10項目全てPASS。正規性・tame降下・形式函数・有理特異点は本文の数学的証明であり、計算による機械証明とは区別する。
 

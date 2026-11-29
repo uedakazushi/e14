@@ -18,7 +18,10 @@ Looijenga \cite[Section~10, Corollary~10.1]{Looijenga2003Arrangements}
 となる。その粗Projを $W_{14}$ とする。
 この多項式性と、Baily--Borel模型からsemitoric変更及びarrangement blowupを経る
 抽象的な比較は既知である
-\cite[Theorem~7.4 and Corollary~7.5]{Looijenga2003Arrangements}。
+\cite[Theorem~7.4]{Looijenga2003Arrangements}。
+本稿では境界stratumの次元を直接評価し、同構成の収縮標的を
+$\operatorname{Proj}T$ と同定するための余次元条件を確認する
+（系\ref{loosemi:hat-proj}）。
 本稿では、これらを係数座標、正規化グラフ、及び慣性の作用と結び付ける。
 特に命題\ref{loo:interior-arrangement}では、内部のグラフを
 Looijengaのarrangement blowupの粗空間として明示的に同定する。
@@ -49,9 +52,10 @@ quartic K3曲面のHKL予測はAscher--DeVleming--Liu
 $Z^7,Z^8,Z^9$ で、対応する壁は $a=1/6,1/7,1/9$ である。
 $W_{14}$ は十二次元の負重み変形の射影化であり、
 quartic GITの六次元の $E_{14}$ locus $W_6$ とは区別する。
-本稿の二段階変更をambient HKLから同定するには、横断slice、有限群、
-weighted Rees algebra及びBB境界への延長を比較する必要がある。
-既知の例外因子の重みの一致だけから、全域の射の同一性は推論しない。
+本稿では、三つの壁の完全自己同型群と二十次元の接表現を計算し、
+二段階変更と同じRees代数を持つ明示部分族を構成する。
+残る比較は、その部分族と指定されたHKL閉包との同定、および最後のBB収縮である。
+粗空間の正の置換模型は一致する一方、quartic側には一般点で二次の慣性が残る。
 
 \subsection{双有理グラフと二種類の例外因子}
 \begin{theorem}[グラフ・例外因子・射影的な解消射]
@@ -152,7 +156,8 @@ $E_7$ 因子の一般点を含む $\mathscr P(R)$ の開集合と同型である
 全ての最小 $E_8$ 点を覆い、粗空間への射を内部全体で貼り合わせる。
 stackを標的とする射の全慣性と境界上の追加の変更は区別する。
 内部のarrangement比較は命題\ref{loo:interior-arrangement}で行い、
-境界を含むsemitoric模型やquartic HKLの射との同定は別の問題として残る。
+境界を含むsemitoric模型との比較は第\ref{loocomp:section}節、
+quartic HKLの壁での表現と局所Rees模型の比較は第\ref{hkl:transverse-section}節で行う。
 
 \subsection{鏡の二つの符号とcanonical modifications}
 反射的因子環による比較では、鏡を正にするか負にするかが模型を変える。
@@ -204,6 +209,58 @@ Hodge類と有理型模型の偏極からCox wallを決定する。
 有限群の全非自明な元のageを計算して境界のterminal性を証明し、
 内部のcanonical性には\cite[Corollary~2.16]{GHS2007Kodaira}を用いる。
 $W_2\to\overline B$ の源のcanonical性については、別の主張として未確認のまま残す。
+
+\subsection{Semitoric模型の内在的同定とquartic HKLとの比較}
+共通のBaily--Borel境界を $\mathcal C_{\mathrm{BB}}\cong\mathbb P^1_j$ と書く。
+\begin{corollary}[Semitoric模型とグラフへの射]
+\label{intro:semitoric-identification}
+Looijengaのsemitoric模型は正のchamberに一致する：
+\[
+ X^{\Sigma(\mathcal H_6)}
+ \cong\overline M_6^+
+ \cong\operatorname{Proj}_{\overline M_6}
+       \bigoplus_{m\ge0}\mathcal O_{\overline M_6}(mD_6).
+\]
+その境界stratumの次元は高々三であり、これは $\overline M_6$ の
+canonical modificationである。
+Looijengaの収縮標的は $\widehat X^{\mathcal H_6}\cong W_{14}$ となる。
+正規化したarrangement模型は $\mathcal Z\cong W_2$ と同定され、
+BB模型及び $W_{14}$ への二つの射とも両立する。
+正規化グラフへの標準射 $\ell$ は $h:W_2\to\overline B$ そのものであり、
+一般cuspで $\mathbb P^1$ を一点へ送るため有限ではない。
+また
+\[
+ W_2\cong\operatorname{Proj}_{\overline B}
+       \bigoplus_{m\ge0}\mathcal O_{\overline B}(-m\overline D_7),
+ \qquad
+ \operatorname{NonQCart}(\overline D_7)
+   =\mathcal C_{\mathrm{BB}}\times\{p\}.
+\]
+\end{corollary}
+証明は第\ref{loocomp:section}節にある。
+semitoric境界の次元をsupport spaceから直接計算し、
+Looijengaの切断と局所Stein性により正の鏡の相対amplenessを確認する。
+収縮標的の同定に必要な余次元条件は、
+\cite[Theorem~4.4]{LooijengaSwierstra2008}の二次元交叉の仮定も直接検証して得る。
+この比較はsemitoric模型、arrangement模型、正規化グラフをそれぞれ区別する。
+全arrangement模型の同定は定理\ref{looglobal:arrangement-is-w2}で証明する。
+有限levelの三鏡の局所式から配置idealを $(x,y)^2$ と求め、
+境界上の新たな例外素因子を次元で排除する。
+最後に、共通の $E_8$ 例外付値とその負の相対amplenessを用いて、
+二つの模型を同じ付値ideal環の相対Projとして回復する。
+
+quartic HKLとの比較では、壁の対の完全自己同型群を
+$\mathbb G_m\times\mu_2,\mathbb G_m,\mathbb G_m$ と求める。
+固定された対の十八次元Jacobian商と、三次元多様体自身の二変形方向から、
+三つの二十次元接表現を決定する（定理\ref{hkl:tangent-representation}）。
+ADLの局所VGITとAlper--Hall--Rydhのslice定理を適用すると、
+正の粗置換模型は $W_{14}$、$\mathbb P(w)$、$\mathbb P(n)$ であり、
+$w,n$ は二段階変更の十二個及び十一個の重みである。
+さらに $E_{13},E_{12}$ の明示部分族上では、
+有効な重み $(-1;w)$ と $(-1,-3;n)$ のVGITから
+同じ局所Rees模型が得られる。
+一般慣性、端点の $\mu_3$ 作用、閉包と正規化を区別し、
+この局所比較だけから大域HKL層の同定を推定しない。
 
 \subsection{境界fiberと局所商}
 共通のBB境界を $\mathcal C_{\mathrm{BB}}\cong\mathbb P^1_j$ と書き、

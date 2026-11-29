@@ -6,7 +6,7 @@
 
 最初に `00_research_plan.md`、`README.md`、必要な `notes/research_notes.md` を読む。
 対象は `P=U⊕E6(-1)` 偏極K3曲面、直交補格子は `Q=2U⊕E8(-1)⊕A2(-1)`。
-主目標は保型形式環の構造・Borcherds判別式と、周期orbifold・stacky Proj・Looijenga模型の比較を、公表価値の高い正確な定理として完成することである。現在は新規性と核心証明の監査を最優先とし、欠損のHodge cohomology・W2の反射的標準環による内在的特徴付けを統合済み。周期・全境界の主要依存を重点点検し、被約境界と全被約cusp fiberは全域で正規と証明済み。内部arrangement比較も完成し、新規性の比較とtameな形式函数の核心入力を優先監査する。全最小E8点の内部比較、二段階変更W2とhの全例外集合S7、全cusp fiberの被約台の正規化は現行稿で証明している。
+主目標は保型形式環の構造・Borcherds判別式と、周期orbifold・stacky Proj・Looijenga模型の比較を、公表価値の高い正確な定理として完成することである。Aの環・欠損の証明と、Bの全境界の局所環・canonical modificationsを維持する。Looijengaの全semitoric模型は正の鏡因子環の相対Projと同定済み。quartic HKLでは三壁の完全接表現と明示部分族のRees模型まで比較済み。正規化した全arrangement模型もW2と同定済み。指定HKL閉包と最後のBB収縮の比較を優先し、局所表現の一致を大域同定と取り違えない。
 主原稿Aは本文を持つ `papers/e14.tex`、独立稿Bは `papers/e14-compactifications.tex`。節は `papers/sections/`、文献は `papers/references.bib`。
 原稿の構成は `papers/README.md`、計算・証明書の復元と検算は `scripts/README.md` を参照する。
 
@@ -19,6 +19,10 @@
 - 相対Projによる特徴付け、Hodge cohomologyとSerre双対性、鏡比と標準類の関係はv0.39に証明付きで統合した。一般原理の既知性、具体的適用、新規性の未確認を区別する。未着手のE7全環・欠損比較を確定結果にしない。分割・数学的再検証・計算再実行・公表承認は別々に報告する。
 
 ## 正確性と共同原稿
+
+- `looglobal:arrangement-is-w2` は全arrangement模型=W2を証明する。境界での実際の三鏡ideal、fiber次元≤1、境界次元≤3、有限商の分岐指数を保持した−Eのamplenessを入力とし、flat base changeや被約中心idealの二生成性を仮定しない。
+- `loosemi:*` のsemitoric同定には境界support次元と正の鏡のamplenessを用いる。2003年著者版Cor7.5の一次元交叉条件を無確認で援用しない。`hkl:*` の形式的な部分族比較と大域HKL閉包の同定を区別し、quartic側の一般μ2を保持する。
+- Bのcanonical/Cox部分まで99頁の組版は成功したが、最後のLoo/HKL節追加後に実行環境が unavailable となった。再開時は現行mainのA/Bを再組版し、組版完了とソース保存を区別する。
 
 - B v0.42の `phase:*` は正負の鏡の相対Proj、BB6/BB7のcanonical modifications、W2の正の模型への(1,3)変更、グラフのCox wallを扱う。正の模型とΔ7のterminal/canonical性と、未確認のW2全域のcanonical性を区別する。一般j（∞を含む）のh scheme fiberは全閉点で被約と証明したが、特殊j0/1728へ無条件に拡張しない。
 

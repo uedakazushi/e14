@@ -1,0 +1,450 @@
+% !TeX root = ../e14-compactifications.tex
+% 2026-11-29 / v0.42
+\section{Quartic HKLの三つの壁における接表現と局所模型}
+\label{hkl:transverse-section}
+
+本節の比較対象は、Laza--O'Gradyのquartic HKL予測と、その
+Ascher--DeVleming--Liuによる解決である。
+後者の三つの壁での接表現を完全に計算し、前節までの二段階の変更と
+同じ重み付きRees模型を与える明示部分族を特定する。
+ここで証明するのは壁での表現と明示部分族の比較である。
+大域的なHKL層のstrict transformがその部分族の閉包と一致すること、
+及びHKLの最後の収縮と本稿の $h$ が一致することは、本節の結論に含めない。
+
+\subsection{壁の対と変形の規約}
+
+Ascher--DeVleming--Liu
+\cite[Theorem~5.12, Table~1]{AscherDeVlemingLiu2023Quartic}
+の $E_{14},E_{13},E_{12}$ の壁は、それぞれ
+$c=3/4,7/9,9/11$ にある。
+そのpolystableな対を、非零定数と符号を座標変換で除いて
+\[
+ X_0=\mathbb P(1,1,2,4)_{a,b,c,d},\qquad D_i=(F_i=0)
+\]
+と書くと、
+\begin{align}
+ F_{14}&=d^2+a^2c^3+b^8,\notag\\
+ F_{13}&=d^2+a^2c^3+ab^5c,\notag\\
+ F_{12}&=d^2+a^2c^3+ab^7.
+ \label{hkl:wall-equations}
+\end{align}
+ここで各 $F_i$ のweighted projective degreeは8である。
+実際、$X_0$ を
+\[
+ q=x_0x_2-x_1^2=0\ \subset\
+ \mathbb P(1,1,1,1,2)_{x_0,x_1,x_2,x_3,z}
+\]
+と書き、
+$(x_0,x_1,x_2,x_3,z)=(a^2,ab,b^2,c,d)$ とすれば、
+同表の三つの極限方程式を得る。
+同表の1-PSの重みは順に
+\[
+ (17,5,-7,-15,-14),\quad (11,3,-5,-9,-8),\quad
+ (8,2,-4,-6,-5).
+\]
+weighted projective scalarを除き、向きを選び直したprimitiveな
+トーラス作用は、$(a,b,c,d)$ 上で
+\[
+ (0,3,8,12),\qquad(0,4,10,15),\qquad(0,6,14,21)
+\]
+である。
+
+以下では $(r,s,t)$ を $(b,c,d)$ の重みとし、$D=2t$ と置く。
+変形 $F_i+u m$ の\emph{係数} $u$ の重みを
+\[
+ \operatorname{wt}(u)=D-\operatorname{wt}(m)
+ \tag{*}
+\]
+とする。この規約では、Pinkhamの負次数変形に由来するtailの
+係数は正の重みを持つ。変数、単項式、変形係数の三つの重みを
+区別する。
+変形の範疇は、ADLの $\mathbb Q$-Gorenstein smoothable locus、
+すなわち $L=\mathcal O_{X_0}(2)$ のindex-one coverを保持する範疇である。
+
+\begin{proposition}[壁での完全自己同型群]
+\label{hkl:wall-stabilizers}
+式\eqref{hkl:wall-equations}の対の自己同型群は
+\[
+ G_{14}\cong\mathbb G_m\times\mu_2,\qquad
+ G_{13}\cong\mathbb G_m,\qquad G_{12}\cong\mathbb G_m.
+\]
+各群の恒等成分は上記のprimitive作用である。
+$G_{14}$ の余分な $\mu_2$ の生成元は
+$\sigma:d\mapsto-d$ と取れる。
+\end{proposition}
+\begin{proof}
+$X_0$ の類群は正の生成元 $\mathcal O_{X_0}(1)$ を持つ $\mathbb Z$ であり、
+自己同型はこの生成元を保つ。そのsection ringを用いると、
+自己同型はweighted projective scalarを除いて
+$\mathbb C[a,b,c,d]$ の次数を保つ自己同型にliftする。
+従って、$(a',b')$ は $(a,b)$ の可逆な線形変換、
+$c'=u c+Q_2(a,b)$、
+$d'=v d+P_4(a,b,c)$ と書ける。
+$F_i(a',b',c',d')=\ell F_i$ における $d$ の一次項から
+$P_4=0$ を得る。次に $c^3$ の係数から
+$u^3(a')^2=\ell a^2$、従って $a'$ は $a$ の定数倍である。
+$c^2$ の係数から $Q_2=0$ を得る。
+残る $b^8$, $ab^5c$, $ab^7$ の係数を各場合に比較すれば、
+$b'$ も $b$ の定数倍である。
+よって自己同型は全て対角的である。
+
+projective scalarによって $a'=a$ とすると、$(b,c,d)$ のスケール
+$(B,C,E)$ は、それぞれ
+\[
+ E^2=C^3=B^8,\qquad E^2=C^3=B^5C,\qquad E^2=C^3=B^7
+\]
+を満たす。これらの関係行列は
+\[
+ \begin{pmatrix}0&-3&2\\-8&0&2\end{pmatrix},\quad
+ \begin{pmatrix}0&-3&2\\-5&-1&2\end{pmatrix},\quad
+ \begin{pmatrix}0&-3&2\\-7&0&2\end{pmatrix}.
+\]
+最大minorの最大公約数は順に $2,1,1$ であり、
+kernelのprimitive生成元は
+$(3,8,12),(4,10,15),(6,14,21)$ である。
+第一の場合の $\sigma$ は恒等成分に属さず、群を直積に分解する。
+\end{proof}
+
+\subsection{二十次元の接表現}
+
+壁の対 $(X_0,D_i)$ の変形空間の接空間を $V_i$ とする。
+これは自己同型のLie代数を除いたstackの次元ではなく、
+滑らかなminiversal baseの二十次元接空間である。
+
+\begin{theorem}[三つの壁の接表現]
+\label{hkl:tangent-representation}
+$V_i$ に重み零の成分はない。
+正の重みと負の重みは、重複度を含めて次の通りである：
+\[
+\begin{array}{c|l|l}
+ &V_i^+&V_i^-\\ \hline
+ E_{14}&1,4,6,7,9,10,12,13,15,16,18,21,24
+       &-10,-8,-6,-6,-4,-2,-1\\
+ E_{13}&2,6,8,10,12,14,16,18,20,22,26,30
+       &-12,-10,-8,-7,-6,-4,-2,-2\\
+ E_{12}&4,10,12,16,18,22,24,28,30,36,42
+       &-16,-14,-12,-10,-9,-8,-6,-4,-2
+\end{array}
+\]
+$E_{14}$ の $\sigma$ は $V_{14}^+$ と、$X_0$ を固定する全ての
+変形方向を固定する。二つの重み $-6$ の方向のうち、
+$X_0$ 自身を変形する一方向にだけ $-1$ で作用する。
+\end{theorem}
+\begin{proof}
+まず $X_0$ を固定する。
+$D_i\in|\mathcal O_{X_0}(8)|$ の係数変化を座標変換と方程式の
+スカラー倍で割った空間は
+\[
+ J_i=\left(\mathbb C[a,b,c,d]/(\partial F_i)\right)_8.
+\]
+Euler関係から $F_i\in(\partial F_i)$ であり、表示は方程式の
+スカラー倍も除いている。
+$d$ を消去すると、各Jacobian idealの残る生成元は
+\[
+\begin{array}{c|l}
+E_{14}&ac^3,\ a^2c^2,\ b^7\\
+E_{13}&2ac^3+b^5c,\ ab^4c,\ 3a^2c^2+ab^5\\
+E_{12}&2ac^3+b^7,\ ab^6,\ a^2c^2 .
+\end{array}
+\]
+次数8の単項式基底は、次の三組で与えられる：
+\begin{align*}
+\mathcal B_{14}={}&
+\{a^{8-j}b^j:0\le j\le6\}
+\ \cup\ \{a^{6-j}b^jc:0\le j\le6\}\\
+&{}\cup\{ab^3c^2,b^4c^2,b^2c^3,c^4\},\\
+\mathcal B_{13}={}&
+\{a^{8-j}b^j:0\le j\le8\}
+\ \cup\ \{a^{6-j}b^jc:0\le j\le3\}
+\ \cup\{b^6c\}\\
+&{}\cup\{ab^3c^2,b^4c^2,b^2c^3,c^4\},\\
+\mathcal B_{12}={}&
+\{a^{8-j}b^j:0\le j\le5\}
+\ \cup\{b^8\}
+\ \cup\ \{a^{6-j}b^jc:0\le j\le6\}\\
+&{}\cup\{ab^3c^2,b^4c^2,b^2c^3,c^4\}.
+\end{align*}
+各組は十八個である。例えば $E_{13}$ では、$a,b,c$ の次数8の
+二十五単項式に対して上記idealが与える独立な関係は七個であり、
+$a^2b^4c,ab^5c,a^2c^3,abc^3,a^4c^2,a^3bc^2,a^2b^2c^2$
+をこの順に消去できる。他の二つも表示したidealから直接得られる。
+従ってこれは次数8のJacobian商の完全な基底である。
+
+次に $X_0$ を変形する。
+\cite[Lemma~5.4の証明]{AscherDeVlemingLiu2023Quartic}は
+$\mathcal T^1_{QG,X_0}=\mathcal O_{\mathbb P^1}(1)$ と
+unobstructednessを示す。weighted Euler sequenceと
+weighted projective spaceの中間コホモロジー消滅から、
+$H^1(T_{X_0})=H^2(T_{X_0})=0$ でもある。
+従ってlocal-to-global sequenceによって
+$T^1_{QG,X_0}$ は二次元である。
+上のquadric表示では、その二つの方向を
+\[
+ q+\alpha z+\beta x_3^2
+\]
+と取れる。係数の重みは
+\[
+ \operatorname{wt}(\alpha)=2r-t,\qquad
+ \operatorname{wt}(\beta)=2r-2s.
+\]
+順に $(-6,-10),(-7,-12),(-9,-16)$ となる。
+$D_i$ はCartierであり
+$H^1(X_0,\mathcal O_{X_0}(8))=0$ 及び
+$H^1(X_0,\mathcal O_{X_0})=H^2(X_0,\mathcal O_{X_0})=0$ だから、
+対から $X_0$ へのforgetful deformation mapは滑らかである。
+従って接表現には完全列
+\[
+ 0\longrightarrow J_i\longrightarrow V_i
+ \longrightarrow T^1_{QG,X_0}\longrightarrow0
+\]
+がある。$G_i$ は線形簡約的なので、これは表現として分裂する。
+各 $\mathcal B_i$ に規約 $(*)$ を適用し、
+$\alpha,\beta$ の二つの重みを加えると表を得る。
+最後に $\sigma$ は $z=d$ を反転するので $\alpha$ を反転し、
+$\beta$ と $J_{14}$ を固定する。
+\end{proof}
+
+\begin{remark}[孤立特異点のminiversal deformationとの区別]
+$a=1$ における局所Jacobian商の基底は
+\[
+\begin{array}{c|l}
+E_{14}&b^j\ (0\le j\le6),\ cb^j\ (0\le j\le6)\\
+E_{13}&b^j\ (0\le j\le8),\ cb^j\ (0\le j\le3)\\
+E_{12}&b^j\ (0\le j\le5),\ cb^j\ (0\le j\le5).
+\end{array}
+\]
+その正の係数重みはちょうど上の $V_i^+$ であり、各場合に残る
+一つの係数方向は重み $-2$ を持つ。
+従って $V_i^-$ の全てを孤立特異点の局所miniversal基底と同一視してはいけない。
+本稿の $E_{12}$ 比較で使う $b^8$ 方向は、局所Jacobian商では零でも、
+固定された射影的な対の変形では非零である。
+\end{remark}
+
+\begin{corollary}[局所VGITと置換空間]
+\label{hkl:local-vgit}
+ADLの各壁の滑らかなK-moduli stackは、壁の閉点の近傍で
+$[V_i/G_i]$ と共通の\'etale近傍を持つ。
+この局所VGITで正の側に現れる射影化の粗空間は、順に
+\[
+ \mathbb P(1,4,6,7,9,10,12,13,15,16,18,21,24),\quad
+ \mathbb P(1,3,4,5,6,7,8,9,10,11,13,15),\quad
+ \mathbb P(2,5,6,8,9,11,12,14,15,18,21)
+\]
+であり、次元は $12,11,10$ である。
+負の側の射影化の次元は $6,7,8$ である。
+\end{corollary}
+\begin{proof}
+K-moduli stackの滑らかさは
+\cite[Theorem~5.16]{AscherDeVlemingLiu2023Quartic}による。
+命題\ref{hkl:wall-stabilizers}と
+Alper--Hall--Rydhの滑らかな閉点でのslice定理
+\cite[Theorem~1.2]{AlperHallRydh2020Slice}を適用する。
+壁越えの局所VGIT表示は
+\cite[Theorem~3.8]{AscherDeVlemingLiu2023Quartic}による。
+表に重み零がないため、例外集合の局所模型は
+$[V_i^\pm\setminus\{0\}/G_i]$ であり、表の次元と重みを得る。
+\end{proof}
+
+\begin{remark}[一般点の二次の慣性]
+\label{hkl:generic-inertia-obstruction}
+$E_{14}$ の正の置換stackは
+$\mathfrak P(V_{14}^+)\times B\mu_2$ である。
+$E_{13},E_{12}$ の正の重みは全て偶数なので、
+これらの置換stackにも一般点で $\mu_2$ が残る。
+この共通因子を除く操作は粗空間には影響しないがstackには影響する。
+
+特に本稿の有効な $E_6$ 図式標識付き係数stack
+$\mathfrak P_{14}$ の一般慣性は自明である。
+従ってこれをquartic側の正の置換stackとそのまま同型にすることはできない。
+$E_{14}$ のPinkham tailを $\mathbb P(1,3,8,12)$ で書くと、
+$a_\infty=0,c=0$ 上の二つの次数3のorbifold点を
+$d\mapsto-d$ が交換する。これは $T_{3,3,4}$ の二つの同じ腕の
+交換であり、図式標識を保持する条件との関係を具体的に表す。
+Hodge residueに対するトーラスの重みは
+$r+s-t=-1$、$\sigma$ の作用は $-1$ である。
+従って偏極線束の比較でもこの有限群を落としてはいけない。
+\end{remark}
+
+\subsection{二つの明示部分族と重み付きRees模型}
+
+次の部分族は $X_0$ を固定する実際の次数8方程式で定義する。
+$E_{13}$ では
+\[
+ F_{13}+\lambda b^8+
+ \sum_{j=0}^7 u_j a^{8-j}b^j+
+ \sum_{j=0}^3 v_j a^{6-j}b^jc,
+ \tag{13}
+\]
+$E_{12}$ では
+\[
+ F_{12}+\xi ab^5c+\eta b^8+
+ \sum_{j=0}^5 u_j a^{8-j}b^j+
+ \sum_{j=0}^4 v_j a^{6-j}b^jc
+ \tag{12}
+\]
+と置く。
+それぞれのKodaira--Spencer写像は単射である。
+これは定理\ref{hkl:tangent-representation}のJacobian基底により、
+全ての係数方向が独立であることから従う。
+従って、これらは同じ接表現を偶然持つだけの抽象的な重みのリストではない。
+実際の対の変形を与える、自己同型群に不変な滑らかな部分族である。
+
+\begin{proposition}[制限された表現の二つのRees模型]
+\label{hkl:restricted-models}
+二つの部分族のトーラスの共通な $\mu_2$ kernelを除くと、
+係数重みは、それぞれ
+\[
+ (-1;w_1,\ldots,w_{12}),\qquad
+ (-1,-3;n_1,\ldots,n_{11}),
+\]
+ここで
+\[
+\begin{split}
+ w&=(1,3,4,5,6,7,8,9,10,11,13,15),\\
+ n&=(2,5,6,8,9,11,12,14,15,18,21).
+\end{split}
+\]
+第一のVGITの粗空間の間の射は、負の側の $\mathbb A^{12}$ を
+原点で重み $w$ によりblowupする射である。
+第二のVGITの負の側のstack $\mathcal U_-$ は、
+重み付き射影stack $\mathfrak P(1,3)$ 上の
+$\bigoplus_{i=1}^{11}\mathcal O(-n_i)$ の全空間である。
+正の側のstack $\mathcal U_+$ は
+$\mathfrak P(n_1,\ldots,n_{11})$ 上の
+$\mathcal O(-1)\oplus\mathcal O(-3)$ の全空間である。
+それぞれの粗空間を $U_-,U_+$ とする。
+$\mathcal U_-$ の零切断に沿う法線重み $n$ の
+stacky weighted blowupの粗空間は、
+$U_-\dashrightarrow U_+$ のグラフ閉包の正規化である。
+ここでvector bundleという記述はstack上の記述であり、
+粗空間上のvector bundleを主張しない。
+\end{proposition}
+\begin{proof}
+部分族(13)のraw weightsは $(-2;2w)$ である。
+有効トーラスに対して $\lambda$ の重みは $-1$ なので、
+$\lambda\ne0$ の商は $U_i=\lambda^{w_i}v_i$ を座標とする
+$\mathbb A^{12}$ である。
+正の側は
+\[
+ [(\mathbb A^1_\lambda\times(\mathbb A^{12}_v\setminus0))/\mathbb G_m]
+\]
+であり、その粗射はまさに重み $w$ のmonomial ideal filtrationの
+Rees Projである。
+
+部分族(12)ではraw weightsは $(-2,-6;2n)$ である。
+負の側は $(\xi,\eta)\ne(0,0)$ の商なので表示したvector bundleとなる。
+正の側は正の係数ベクトルが非零の商であり、
+同じ理由で表示した二つのline bundleの和の全空間となる。
+共通のstack模型は
+\[
+ \mathcal G=
+ \left[
+ \frac{
+ (\mathbb A^2_{\xi,\eta}\setminus0)
+ \times(\mathbb A^{11}_e\setminus0)\times\mathbb A^1_\epsilon}
+ {(\mathbb G_m)^2}
+ \right]
+\]
+であり、$(t,r)$ の作用を
+\[
+ (\xi,\eta,\epsilon,e_i)\longmapsto
+ (t^{-1}\xi,t^{-3}\eta,tr^{-1}\epsilon,r^{n_i}e_i)
+\]
+とする。二つの側への射は
+\[
+ (\xi,\eta,\epsilon,e_i)\longmapsto
+ (\xi,\eta,\epsilon^{n_i}e_i),\qquad
+ (\xi,\eta,\epsilon,e_i)\longmapsto
+ (\epsilon\xi,\epsilon^3\eta,e_i)
+\]
+で定める。第一の射の表示は零切断に沿うweighted Rees模型そのものである。
+粗空間を $G$ とすると、$G\to U_-$ は対応するRees Projによりprojectiveである。
+有限商chartでは、必要なVeroneseを取った有限群不変Rees代数を使えばよい。
+$\mathcal G$ は滑らかなDeligne--Mumford stackであり、
+その有限商chartから $G$ は正規である。
+
+誘導される射 $g:G\to U_-\times U_+$ を考える。
+$U_+$ はseparatedなので、$G\to U_-$ のproper性から $g$ もproperである。
+$\epsilon\ne0$ では $g$ は両側の共通開集合のグラフに同型である。
+また、$\epsilon=0$ の被約部分stackは
+\[
+ \mathfrak P(1,3)\times\mathfrak P(n_1,\ldots,n_{11})
+\]
+であり、$g$ はその粗空間を両側の零切断の粗空間の積へ同型に写す。
+共通開集合の点とこの例外集合の点は同じ像を持たない。
+従って $g$ の幾何的fiberは高々一点であり、$g$ はquasi-finiteである。
+properかつquasi-finiteなので $g$ は有限である。
+$\epsilon\ne0$ が稠密であることから、$g$ の像はグラフ閉包であり、
+そこへの射は双有理である。
+正規な $G$ からの有限双有理射なので、この射はグラフ閉包の正規化である。
+\end{proof}
+
+\begin{proposition}[本稿の二段階模型との局所比較]
+\label{hkl:our-rees-comparison}
+命題\ref{hkl:restricted-models}の第一の粗Rees模型は、
+本稿の $p$ での第一段階のweighted blowupと一致する。
+第二の模型は、$C_1$ に沿う第二段階の局所的な法線Rees模型と一致する。
+この比較には $q$ での $\mu_3$ 作用も含まれる。
+\end{proposition}
+\begin{proof}
+第一段階は同じ十二個の係数に重み $w$ を付けたmonomial Rees代数である。
+部分族(13)の $b^8$ 係数が非零のchartでは、
+$b$ の平行移動によって $b^7$ を除くことができる。
+その代わりに $b^4c$ 係数を残す表示が、本稿の $t_1=1$ chartである。
+これは式\eqref{base:transition}の同じ座標交換である。
+
+第二の模型の $\xi\ne0$ chartでは
+$\eta/\xi^3$ が曲線の座標であり、十一個の正の方向が法線座標である。
+本稿の第一段階のweight-one chartからは、
+定理\ref{curve:two-step}の $b$ の平行移動と非零係数の正規化によって
+まさにこの十一個の係数へ移る。
+その式は $V_d=\epsilon^{d/2}e_d$ なので法線Rees代数が一致する。
+この座標交換は\'etale局所的であり、全近傍のvector bundle構造を
+主張しているわけではない。
+
+$\eta\ne0$ chartでは $\eta=1$ とした残りの群は $\mu_3$ である。
+生成元を適切に取れば、その作用は
+\[
+ (\xi,v_i)\longmapsto(\zeta\xi,\zeta^{-n_i}v_i).
+\]
+五つの $F$ 係数では $n_i=14-3j\equiv2\pmod3$、
+六つの $G$ 係数では $n_i=21-3j\equiv0\pmod3$ だから、
+これは命題\ref{curve:q-quotient}の作用と一致する。
+$v_i=\epsilon^{n_i}e_i$ と書いた後は
+$(\xi,\epsilon,e_i)\mapsto(\zeta\xi,\zeta^{-1}\epsilon,e_i)$ である。
+従って端点に残る有限商も同じである。
+\end{proof}
+
+\begin{remark}[第一段階でのstackの相違]
+部分族(13)のraw quotientには、全域で共通の $\mu_2$ が作用自明に残る。
+本稿の図式標識付き模型では、これに対応する係数は
+$\lambda=z^2$ であり、$z$ の重みは $-1$、十二個の正の係数の重みは
+$2w_i$ である。
+この模型では $z\ne0$ の一般慣性は自明で、$z=0$ の一般点に $\mu_2$ が残る。
+従って粗Rees模型が一致しても、この二つのstackは同型ではない。
+平方根、図式標識、rigidificationの順序を指定してから比較する必要がある。
+\end{remark}
+
+\subsection{大域的同定に残る条件}
+
+ADLの局所VGITと滑らかなslice定理は、
+壁での全接表現の意味と、その正負の置換空間を確定する。
+上の部分族は滑らかでKodaira--Spencer写像が単射であるため、
+compatibleな形式的versal chartを選べば滑らかな形式的部分空間を与える。
+線形簡約群の不変なparameterを選ぶことにより、形式的にはその部分空間を
+上記の線形部分表現へstraightenできる。
+従って、\emph{選んだversal chart内で、この部分族への完備化された局所VGITの制限}には、
+命題\ref{hkl:restricted-models}の模型が現れる。
+
+しかし、これをHKLで現れる指定された大域層のstrict transformと
+同一視するには、さらに次の二点が必要である。
+第一に、$E_{14}$ の置換空間の閉包が、次の二つの壁で
+上の部分族と同じ形式的閉部分stackを定めることを示す必要がある。
+同じ次元、同じ接表現、稠密開集合での同じ周期だけでは、
+閉包の枝、非正規性、非被約構造を排除できない。
+第二に、markingを合わせた上で、正規化とstrict transform、
+及び最後のBaily--Borelへの収縮の比較が必要である。
+特にその収縮のStein因子が本稿の $\overline B$ であり、
+射が $h$ であることは別の命題である。
+本節の具体的な接表現と二つの部分族は、これらの比較のための
+入力と検証条件を与える。
