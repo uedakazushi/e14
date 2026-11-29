@@ -1,6 +1,6 @@
 # 計算・証明書の再現案内
 
-2026-11-29 / v1.7
+2026-11-29 / v1.8
 
 本稿の計算は、保存入力の整合性、有限範囲の整数・有理数計算、数学的な停止上界の三層からなる。以下のコマンドはすべて **リポジトリ直下** で実行する。`scripts/` へ移動する必要はない。
 
@@ -34,6 +34,7 @@ python scripts/verify_curve_endpoints.py
 python scripts/verify_boundary_cartier.py
 python scripts/verify_e7_boundary_contraction.py
 python scripts/verify_cusp_local_models.py
+python scripts/verify_boundary_canonical_models.py
 ```
 
 | checker | 厳密検算する内容 |
@@ -46,6 +47,7 @@ python scripts/verify_cusp_local_models.py
 | `verify_boundary_cartier.py` | E8/A2の根の二乗和・primitive forms、比27/57とE7のparity類、境界係数・monic三次式・微分・graph ideal、一般cuspのtoric link |
 
 | `verify_e7_boundary_contraction.py` | E7非最小曲面の係数環、filtered normal座標と二つのRees chart、toric fiberの重複度3・2、標準因子の重み和と次数29・28 |
+| `verify_boundary_canonical_models.py` | 三つの係数gauge、全32 Cox support、鏡・Hodge・標準類、特殊jの有限characters、正のE6/E7模型の全非自明元のage>1 |
 | `verify_cusp_local_models.py` | F8/F12の不変性、Lunaの二つの重み表、primitive facets、標準類26・28、特殊fiberの不変単項式とArtin長さ4・2 |
 
 最初の四本はv0.36、続く二本はv0.37について2026-11-28に実行してPASSした。最後の二本はv0.38について2026-11-29に独立実行してPASSした。整数格子・有限群・多項式恒等式の検算であり、Torelli・代数化・GIT・実在周期点のexact stabilizer・グラフの正規化をコードで証明するものではない。有限次数の単項式列挙を、無限次数のideal生成性の代用にはしない。数学的証明は主原稿の `stk:*`、`loo:*`、`var:*`、`coarse:*`、`e8bir:*`、`curve:*`、`e8global:*`、`bdry:*`、`e7bd:*`、`cusp:*`、`csl:*` を参照する。

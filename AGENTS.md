@@ -1,6 +1,6 @@
 # e14 の研究・編集指示
 
-2026-11-29 / v1.10
+2026-11-29 / v1.11
 
 ## 入口と目標
 
@@ -12,13 +12,16 @@
 
 ## 公表計画の運用
 
-- A＝保型形式環・局所コホモロジー・判別形式、B＝modular stacks・コンパクト化の二本を基本とする。A v0.40・B v0.41の二稿に分割済み。Aは `papers/e14.tex`、Bは `papers/e14-compactifications.tex`。Bのgeometry_foundationsでAの定性的入力を再述し、証明は複製しない。両稿は相手のauxなしで独立組版できる。Aの定理番号を変更したときはBの固定版引用を照合する。
+- A＝保型形式環・局所コホモロジー・判別形式、B＝modular stacks・コンパクト化の二本を基本とする。A v0.40・B v0.42の二稿に分割済み。Aは `papers/e14.tex`、Bは `papers/e14-compactifications.tex`。Bのgeometry_foundationsでAの定性的入力を再述し、証明は複製しない。両稿は相手のauxなしで独立組版できる。Aの定理番号を変更したときはBの固定版引用を照合する。
 - 既存の有効な証明と数学的に価値ある補論は保持し、本文・査読対象の補論・再現資産の役割を分ける。頁数のために証明を削らず、同じ本文を複製しない。
 - 非多項式性、反射形式のquasi-pullback、stackの代数化、有理型環の多項式性は既知の入力と具体的成果を区別する。Looijenga、Laza–O'Grady、Ascher–DeVleming–Liuとの対象・群・次数・射の比較を行い、quartic K3のHKL予測が既に解決されていることを踏まえる。
 - `odd:small-deficiency-support` はBWB次数を保持してi≤2へ強化し、核心定理からHilbert相反・23零錐式への依存を除いた。原典・独立点検・小さい整数検算の範囲を保持し、残る周期比較・全境界の射の延長を優先監査する。新しい全scheme fiber、全最小関係表、Fourier絶対規格化の完了を、既存主定理の公表の一律の条件にしない。
 - 相対Projによる特徴付け、Hodge cohomologyとSerre双対性、鏡比と標準類の関係はv0.39に証明付きで統合した。一般原理の既知性、具体的適用、新規性の未確認を区別する。未着手のE7全環・欠損比較を確定結果にしない。分割・数学的再検証・計算再実行・公表承認は別々に報告する。
 
 ## 正確性と共同原稿
+
+- B v0.42の `phase:*` は正負の鏡の相対Proj、BB6/BB7のcanonical modifications、W2の正の模型への(1,3)変更、グラフのCox wallを扱う。正の模型とΔ7のterminal/canonical性と、未確認のW2全域のcanonical性を区別する。一般j（∞を含む）のh scheme fiberは全閉点で被約と証明したが、特殊j0/1728へ無条件に拡張しない。
+
 
 - AI statementに生成AIの利用範囲と人間による最終チェックの未実施を明記する。人間による確認が実際に完了したと明示されるまで、この記載を維持する。
 - 原稿に記載された Kenji Hashimoto、Kazushi Ueda の著者表示を保持する。編集・保存から共著者の公表承認を推定しない。

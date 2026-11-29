@@ -1,10 +1,10 @@
-% 日本語LuaLaTeX現行稿。2026-11-29 / v0.41
+% 日本語LuaLaTeX現行稿。2026-11-29 / v0.42
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \input{styles/common}
 \title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の\texorpdfstring{\\}{ }modular stacksとコンパクト化}
 \author{Kenji Hashimoto \and Kazushi Ueda}
-\date{2026年11月29日\quad v0.41（公表準備稿）}
+\date{2026年11月29日\quad v0.42（公表準備稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -25,7 +25,11 @@ Luna sliceはBaily--Borel境界での非 $\Q$-Gorenstein性、
 従って全ての被約cusp fiberは正規な重み付き射影曲面であり、特殊な $j$ 値も含めて決定できる。
 同じ余法束の消滅からsmall射の構造層の高次像も零となり、
 正規化グラフ全域の有理特異点とCohen--Macaulay性が従う。
-正規化・被約化を行わない全scheme fiberは別の問題として扱う。
+さらに鏡の反射的因子環の正・負二つのchamberを構成し、
+正の模型と $E_7$ の第一例外因子がBaily--Borel空間のcanonical modificationsであることを示す。
+正の模型から二段階模型への重み $(1,3)$ の変更と、グラフの実際のCox wallを記述する。
+特殊な $j$ 値以外では、small射のscheme fiberは全ての閉点で被約である。
+特殊値の全scheme fiberは別の問題として扱う。
 \end{abstract}
 
 \tableofcontents
@@ -61,6 +65,7 @@ $H_6$ はノルム $-6$、divisibility $3$ の原始ベクトルの鏡の和を�
 第\ref{var:coarse-strata}節では粗空間とBB閉包の包含を調べる。
 第\ref{e8bir:section}--\ref{e8global:section}節で局所の重み付き変更を全グラフへ延長し、
 第\ref{bdry:section}--\ref{csl:section}節で境界、small収縮、cusp fiber及びLuna局所商を記述する。
+第\ref{phase:section}節では正負の反射的因子環、canonical modifications及びグラフのCox wallを扱う。
 BB閉包への延長、像の正規性、被約fiber及びscheme fiberの計算は、それぞれ別に証明する。
 
 \input{sections/geometry_foundations}
@@ -75,6 +80,7 @@ BB閉包への延長、像の正規性、被約fiber及びscheme fiberの計算�
 \input{sections/e7_boundary_contraction}
 \input{sections/cusp_fibers}
 \input{sections/cusp_local_models}
+\input{sections/boundary_chambers}
 
 \section{残る問題}
 \label{sec:remaining}
@@ -87,7 +93,9 @@ $\overline M_6$ 側の被約境界と全ての被約cusp fiberの正規性を証
 残るのはambientなscheme構造と、
 必要なrootと慣性を保持するstackの共通模型である。
 $\Delta_7\to\overline M_7$ と $h$ の特殊fiberの一般点では長さ4・2を得たが、
-重さ1の座標が消える閉点での追加構造と、$\pi$ のscheme fiberは未決定である。
+特殊二値のfiberの全閉点における追加構造と、$\pi$ のscheme fiberは未決定である。
+一方、$j\ne0,1728$ の $h$ のscheme fiberは系\ref{phase:graph-local-consequences}で
+全ての閉点を含めて被約と決定した。
 基底曲線に沿う一様なweighted blowup一回ではfiber次元の跳躍を表せず、
 二段階模型から全グラフへの射にも、非 $\Q$-factorialな $E_7$ 因子の
 境界に沿う非自明な収縮がある。その標準因子の相対次数は正であり、

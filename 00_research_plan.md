@@ -1,12 +1,12 @@
 # U⊕E6 偏極K3曲面の保型形式環：研究方針
 
-2026-11-29 / v1.40
+2026-11-29 / v1.41
 
 ## 1. 研究固有の目標と公表方針
 
 `P=U⊕E6(-1)`、`Q=P^⊥=2U⊕E8(-1)⊕A2(-1)`、`Γ=Õ⁺(Q)` とする。自明指標環 `R=A(Γ)`、偶数部分 `A`、奇数部分 `M`、determinant指標を含む全環 `𝒜` を区別する。目標は、この具体例を通して、保型形式環の構造と周期空間のコンパクト化の関係を、再利用できる定理と検証可能な構成で明らかにすることである。
 
-**二本の独立した公表稿へ分割した。** A「保型形式環とCohen–Macaulay欠損」の主原稿は [papers/e14.tex](papers/e14.tex)、B「modular stacksとコンパクト化」は [papers/e14-compactifications.tex](papers/e14-compactifications.tex) で、Aはv0.40、Bはv0.41である。各稿に本文、abstract、序論、残る問題、AI statement、文献を備える。長い証明を重複させず、Aの共通基礎をBの短い準備節で仮定・記法・定理番号付きで引用する。各稿を単独で組版でき、相手のauxファイルを必要としない。
+**二本の独立した公表稿へ分割した。** A「保型形式環とCohen–Macaulay欠損」の主原稿は [papers/e14.tex](papers/e14.tex)、B「modular stacksとコンパクト化」は [papers/e14-compactifications.tex](papers/e14-compactifications.tex) で、Aはv0.40、Bはv0.42である。各稿に本文、abstract、序論、残る問題、AI statement、文献を備える。長い証明を重複させず、Aの共通基礎をBの短い準備節で仮定・記法・定理番号付きで引用する。各稿を単独で組版でき、相手のauxファイルを必要としない。
 
 分割の理由は、環の次数付き欠損と最小生成、全境界でのsmall収縮と慣性が異なる中心問題を持つことである。Aの本文は周期比較、係数環、欠損、生成の認証、判別形式、有限表示を中心にし、Plücker模型・境界の導手・純八次・固定係数次数の有効な証明は査読対象の数学的補論として保持する。Bは定性的な係数表示から進み、232生成元や大規模な全関係計算に依存しない。AからBへの証明上の参照はなく、Aの序論でBを紹介する文献参照は証明の依存ではない。
 
@@ -75,6 +75,9 @@ Aの有限表示は零式・重複を含む41,885,662,469個の行列式添字�
 
 ### 達成した追加命題と公表上の役割
 
+**境界の正負chamberとcanonical modifications。** `phase:global-qcartierizations` で鏡の両符号の反射的因子環を大域的に有限生成と証明した。正の模型とΔ7→BB7は全域でcanonical、全境界でterminalかつ相対K-ampleである。`phase:canonical-modifications` に相対canonical Projの同定を置く。`phase:w2-positive-factorization` は三つの係数gaugeによりW2を正の模型のE8中心の(1,3)変更へ同定する。`phase:graph-cox-local` はHodge類と全切断環により実際の正規化グラフをCox wallとして求める。一般j（∞を含む）のh scheme fiberは全閉点で被約P¹であり、残る全閉点の冪零構造は特殊二値である。これらは抽象的なLooijenga全体同定に依存しない。
+
+
 **W2の内在的特徴付け。** `canonmodel:graph-canonical-proj` は全m≥0で h_*ω_W2^[m]=ω_Bbar^[m] を乗法と両立させ、全反射的標準環の有限生成とW2≅relative Projを証明する。Veronese部分から各剰余次数の有限加群性も確認した。small・projective・正規Q-Gorenstein・K相対ampleという性質の中で一意であり、比較模型にQ-factorial性は不要。一般原理自体は標準的で、価値は具体的な全域模型がその仮定を満たす点にある。canonical singularityは未確認なのでcanonical modificationとは呼ばない。
 
 **欠損のHodge cohomology。** `can:hodge-deficiency` と `can:hodge-serre-duality` は、P(R)のH¹(O(3))、det被覆のH¹(O(3))とH¹¹(O(9))、標準次数12による完全pairingを与える。既存のČech代表c/(uv)は主束上で読む。次数付き局所コホモロジーとProjの比較、Serre双対性自体は既知の一般論である。粗空間上のO(3)の可逆性を仮定せず、Veroneseにより粗Projが同型でもHodge stackが変わり得ることを保つ。
@@ -89,7 +92,7 @@ Aの有限表示は零式・重複を含む41,885,662,469個の行列式添字�
 
 一般jの未正規化像はB0⊂Cで導手ε⁴Cを持つが、実際の環はB=Cと確定した。有限余長中間環の完全分類、半正規性、Buchsbaum性、任意欠損の比較例は [補助研究ノート](notes/boundary_intermediate_rings.md) に証明付きで保持する。これを第三の公表稿へ自動的に分割せず、境界正規性の証明を短く理解するための障害として使う。
 
-次の幾何比較では、J14とS7、二段階変更の実際のRees代数、相対標準Projの一意性を入力としてLooijengaの全semitoric模型との射を検討する。hの全閉点の追加冪零構造、πの全scheme fiber、全境界stackは発展課題とし、公表の一律の条件にしない。被約fiberの正規性、境界射の多重度3・2、h/Δ7の一般横断長さ4・2は区別する。
+次の幾何比較では、J14とS7、二段階変更の実際のRees代数、相対標準Projの一意性を入力としてLooijengaの全semitoric模型との射を検討する。hの特殊二値の全閉点の追加冪零構造、πの全scheme fiber、全境界stackは発展課題とし、公表の一律の条件にしない。被約fiberの正規性、境界射の多重度3・2、h/Δ7の一般横断長さ4・2は区別する。
 
 ### 優先2：二本の公表稿の完成度と再現性を上げる
 

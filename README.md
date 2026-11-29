@@ -2,7 +2,7 @@
 
 Kenji Hashimoto、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 
-2026-11-29 / v1.40。原稿Aは **v0.40**、原稿Bは **v0.41** の公表準備稿。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
+2026-11-29 / v1.41。原稿Aは **v0.40**、原稿Bは **v0.42** の公表準備稿。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
 
 **研究を再開するときは [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を最初に読む。** 論文の読者は [環の論文A](papers/e14.tex)、[コンパクト化の論文B](papers/e14-compactifications.tex) の序論から入れる。
 
@@ -20,6 +20,7 @@ Kenji Hashimoto、Kazushi Uedaの共同原稿を扱う研究リポジトリ。
 | 粗modular varietiesと境界 | 内部のcoarse包含はLO2019の既知結果。現行稿ではBBまでの閉埋め込みも証明し、境界は共通P¹。内部はQ-factorialだが、BB6・BB7は全境界で非Q-Gorenstein。鏡のQ-Cartier比は1:27・1:57。全グラフの二因子はBB7とBB8×Cで、hには非自明な境界収縮がある。 | [粗空間](papers/sections/coarse_modular_varieties.tex)、[cuspと境界](papers/sections/boundary_modifications.tex) |
 | 全cusp fiberと例外集合 | hの例外曲面はS7=Nor Bl_(r³,b²)P(1,2,3)。被約境界は正規でZ∂≅J14=Nor Bl_(a³,b²)P(1,3,4,6)。BB側の全被約cusp fiberも正規で、一般およびj∞ではP(1,2,3)、j0ではP(1,1,2)、j1728ではP(1,3,4)。各fiberはH¹(O)=H²(O)=0。 | [例外曲面](papers/sections/e7_boundary_contraction.tex)、[全cusp fiber](papers/sections/cusp_fibers.tex) |
 | 境界の局所環と非被約構造 | Luna sliceの負重みは(1,2,2,3,3,4,4,5,6)、正方向はE6/E7/E8で3/2/1。BB6・BB7は境界で非Q-Gorenstein。Δ7→BB7とhのj0 fiberの一般横断長さは4、j1728では2。曲面S7上の多重度3・2と区別する。 | [cusp局所商](papers/sections/cusp_local_models.tex) |
+| 正負のchamberとcanonical modifications | BB6の鏡の正負の反射的因子環を構成。正の模型とΔ7→BB7は全境界でterminal、全域でcanonical、相対K-ample。W2は正の模型のE8中心に沿う(1,3)変更であり、グラフは明示Cox wall。j≠0,1728のh scheme fiberは全閉点で被約P¹。 | [境界のchamber](papers/sections/boundary_chambers.tex) |
 | 基底曲線の端点 | qではCのidealが61最小生成元。W側の被約fiberはpでBB7、Cの他の点でBB8。内部の一般横断scheme fiberには長さ2・3の厚みがある。 | [端点の二段階模型](papers/sections/curve_endpoint_models.tex) |
 | 係数表示と有限表示 | Weierstrass係数の半不変式環を `R=A(Γ)` と同定する。Rは232元・最大重さ51で最小生成され、指定した232変数の全核を重さ168以下の整数係数行列式で与える。Aは153元・最大54、MはA上103元・最大51で最小生成される。 | [周期比較](papers/sections/periods.tex)、[全関係の有限表示](papers/sections/source_presentation.tex) |
 | 判別式 | `Θ_(E8⊕E6)/Δ` のBorcherds積 `Φ168` の零因子は `H2+27H6`。H6はノルム−6・divisibility3の原始ベクトルの鏡。係数判別式は非零定数倍で `Φ168²` となる。 | [Borcherds積](papers/sections/borcherds.tex) |
@@ -70,6 +71,6 @@ python scripts/restore_certificates.py --output-dir build/certified
 2. 境界の全正規性を支える実際の閉埋込み、tame商のideal filtration、形式函数の依存を監査する。一般jの像の環はB=Cと確定し、抽象的中間環の分類は研究ノートに証明付きで保持する。
 3. 二稿の初出記号・数学的補論・証明の依存を整え、未確認の核心入力と必要な証明書に検証を集中する。全scheme fiber・全境界stack・疎な全最小関係表・Fourier絶対規格化は追加研究として保持する。
 
-両稿のAI statementに、人間による最終チェックが未実施である旨を明記する。B v0.41には内部arrangement比較と全境界の正規性の証明を統合した。局所恒等式の計算、論理点検、組版は区別して記載する。組版と表示の確認範囲は [研究ノート第5節](notes/research_notes.md#5-計算組版の確認範囲) を正本とする。既存の大規模全生成・関係checkerを今回全て再実行したとは扱わない。
+両稿のAI statementに、人間による最終チェックが未実施である旨を明記する。B v0.42には内部arrangement比較・全境界の正規性に加え、正負のchamber、二つのcanonical modifications、実際のグラフのCox模型を統合した。局所恒等式の計算、論理点検、組版は区別して記載する。組版と表示の確認範囲は [研究ノート第5節](notes/research_notes.md#5-計算組版の確認範囲) を正本とする。既存の大規模全生成・関係checkerを今回全て再実行したとは扱わない。
 
 本リポジトリはprivateであり、編集・保存を共著者の公表承認や投稿として扱わない。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。証明・詳細todo・計算の正本は本repoに置く。

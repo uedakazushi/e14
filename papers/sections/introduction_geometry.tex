@@ -1,5 +1,5 @@
 % !TeX root = ../e14-compactifications.tex
-% 現行稿 2026-11-29 / v0.41。B公表単位の序論。独立した公表稿。
+% 現行稿 2026-11-29 / v0.42。B公表単位の序論。独立した公表稿。
 \subsection{二つのコンパクト化と先行研究}
 同じ周期空間に付随する模型を比較する際には、粗空間の双有理写像と、
 Hodge線束に対する安定化群の作用を同時に扱う必要がある。
@@ -153,6 +153,57 @@ $E_7$ 因子の一般点を含む $\mathscr P(R)$ の開集合と同型である
 stackを標的とする射の全慣性と境界上の追加の変更は区別する。
 内部のarrangement比較は命題\ref{loo:interior-arrangement}で行い、
 境界を含むsemitoric模型やquartic HKLの射との同定は別の問題として残る。
+
+\subsection{鏡の二つの符号とcanonical modifications}
+反射的因子環による比較では、鏡を正にするか負にするかが模型を変える。
+$D_6=\overline M_7\subset\overline M_6$ と置き、
+\[
+ \overline M_6^\pm
+ =\operatorname{Proj}_{\overline M_6}
+       \bigoplus_{m\ge0}\mathcal O_{\overline M_6}(\pm mD_6)
+\]
+とする。
+\begin{theorem}[正負のchamberとグラフの局所環]
+\label{intro:canonical-modifications}
+両代数は有限生成であり、$\overline M_6^\pm\to\overline M_6$ は
+有限商特異点を持つ正規多様体からのprojective small morphismである。
+内部では恒等射だが、一般境界点上の被約fiberはそれぞれ
+\[
+ \mathbb P(1,1,2),\qquad
+ \mathbb P(1,2,2,3,3,4,4,5,6)
+\]
+である。
+正の模型と $\Delta_7\to\overline M_7$ は全域でcanonical、境界上でterminalであり、
+標準因子はそれぞれ相対ampleである。従って両者はcanonical modificationsで、
+\[
+ \overline M_6^+
+  =\operatorname{Proj}_{\overline M_6}\bigoplus_{m\ge0}\omega_{\overline M_6}^{[m]},
+ \qquad
+ \Delta_7
+  =\operatorname{Proj}_{\overline M_7}\bigoplus_{m\ge0}\omega_{\overline M_7}^{[m]}
+\]
+となる。
+
+$\mu:W_2\to\overline M_6$ は $q:W_2\to\overline M_6^+$ を通じて因子分解し、
+境界の\'etale chartでは $q$ は $E_8$ 中心 $A=C=0$ に沿う
+重み $(1,3)$ のblowupの有限商である。
+$q^*D_6^+=\Delta_7+3\Delta_8$ であり、$\Delta_7\to D_6^+$ は同型である。
+また一般の $(j,p)$ における正規化グラフの実際の局所模型は
+\[
+ \mathbb A^1\times
+ \left(\mathbb A^{10}_{-(1,1,2,2,3,3,4,4,5,6)}
+       \oplus\mathbb A^2_{(1,1)}\right)/\!/\mathbb G_m
+\]
+である。$h$ は二つの正座標が同時には零でない正のchamberからの射であり、
+そのscheme fiberは $j\ne0,1728$ では全ての閉点で被約な $\mathbb P^1$ である。
+これには $j=\infty$ も含まれる。特殊な二値では有限群作用を残す必要がある。
+\end{theorem}
+証明は第\ref{phase:section}節にある。
+三つの係数gaugeで $W_2$ のweighted Rees chartを比較し、
+Hodge類と有理型模型の偏極からCox wallを決定する。
+有限群の全非自明な元のageを計算して境界のterminal性を証明し、
+内部のcanonical性には\cite[Corollary~2.16]{GHS2007Kodaira}を用いる。
+$W_2\to\overline B$ の源のcanonical性については、別の主張として未確認のまま残す。
 
 \subsection{境界fiberと局所商}
 共通のBB境界を $\mathcal C_{\mathrm{BB}}\cong\mathbb P^1_j$ と書き、

@@ -1,0 +1,595 @@
+% !TeX root = ../e14-compactifications.tex
+% 現行稿 2026-11-29 / v0.42
+\section{境界の二つのchamberと正規化グラフの局所商}
+\label{phase:section}
+
+\subsection{鏡因子の反射的代数と二つの符号}
+
+$\boldsymbol d=(1,2,2,3,3,4,4,5,6)$ と置く。
+一般の境界値、すなわち $j\ne0,1728$ では、定理\ref{csl:slice}の
+強\'etaleな比較により
+\[
+ X_0=\Spec S_0,\qquad
+ S=\mathbb C[z,y_1,\ldots,y_9,A,B,C],\quad
+ \operatorname{wt}(z,\boldsymbol y,A,B,C)
+ =(0,-\boldsymbol d,1,1,2)
+\]
+を用いることができる。$S_k$ はこの $\mathbb Z$-次数 $k$ の部分である。
+$D_6$ は $C=0$ の被約像、$D_8\subset D_6$ は $A=C=0$ の被約像である。
+ここで $C=c^2$ であって、周期横断座標 $c$ そのものとは区別する。
+
+特殊値でもこの表示に有限群を加えればよい。
+$j=0$ では $b_6\ne0$ のslice、$j=1728$ では $a_4\ne0$ のsliceを使う。
+$c$ の符号を変える共通の $\mu_2$ を先に割った後の群を $G_j$ と書くと
+\[
+ G_0=\mu_3,\qquad G_{1728}=\mu_2.
+\]
+有限群のcharacterを次のように選ぶ。負座標の添字は
+定理\ref{csl:slice}のものを保つ。
+\[
+\begin{array}{c|c|c}
+ &j=0\pmod3&j=1728\pmod2\\ \hline
+ z&1&1\\
+ A&1&0\\
+ B&0&1\\
+ C&0&1\\
+ a_i\text{ 型の負座標}&1&0\\
+ b_j\text{ 型の負座標}&0&1
+\end{array}
+\]
+$j=0$ では負の $a_i$ は $i=0,\ldots,3$、
+負の $b_j$ は $j=0,\ldots,4$、
+$j=1728$ ではそれぞれ $i=0,\ldots,2$、$j=0,\ldots,5$ である。
+境界の粗座標は $z^3$ または $z^2$ の単元倍である。
+この場合の粗局所環は $S_0^{G_j}$ である。
+
+\begin{proposition}[鏡因子の二つのdivisorial Proj]
+\label{phase:divisorial-chambers}
+一般 $j$ の模型で $[D_6]=2$ と正規化すると
+\[
+ \mathcal O_{X_0}(mD_6)=S_{2m},\qquad
+ \mathcal O_{X_0}(-mD_6)=S_{-2m}
+\]
+という、乗法と両立する $S_0$-moduleの同定がある。
+特殊値では、$C$ の有限characterを $\chi_C$ として
+\[
+ \mathcal O_{X_0}(mD_6)
+ \simeq (S_{2m}\otimes\chi_C^{-m})^{G_j},
+ \qquad
+ \mathcal O_{X_0}(-mD_6)
+ \simeq (S_{-2m}\otimes\chi_C^{m})^{G_j}.
+\]
+これらの反射的代数は両符号とも有限生成である。
+そのrelative Projはそれぞれ
+\begin{align*}
+ X_+&=\left(
+ \{(\boldsymbol y,A,B,C):(A,B,C)\ne0\}/\mathbb G_m
+ \right)/G_j,\\
+ X_-&=\left(
+ \{(\boldsymbol y,A,B,C):\boldsymbol y\ne0\}/\mathbb G_m
+ \right)/G_j
+\end{align*}
+である。零重さの $z$ とその有限群作用も保持する。
+一般 $j$ では、両者はそれぞれ
+\[
+ \operatorname{Tot}_{\mathbb P(1,1,2)}
+      \left(\bigoplus_i\mathcal O(-d_i)\right),
+ \qquad
+ \operatorname{Tot}_{\mathbb P(\boldsymbol d)}
+      \left(\mathcal O(-1)^{\oplus2}\oplus\mathcal O(-2)\right)
+\]
+というsmooth weighted-projective stackのvector bundleの粗空間である。
+粗weighted projective variety上の通常の線束の全空間を意味しない。
+
+両射 $X_\pm\to X_0$ はprojective small birationalであり、
+一般境界値での被約例外fiberはそれぞれ
+$\mathbb P(1,1,2)$ と $\mathbb P(\boldsymbol d)$ である。
+特殊値では同じ零切断を表示した有限群で割った被約fiberを得る。
+$D_6^+$ は $X_0$ 上ample、$D_6^-$ は $X_0$ 上antiampleである。
+\end{proposition}
+\begin{proof}
+正・負の変数の個数はともに二以上である。
+各座標hyperplaneは $X_0$ の異なる素因子に降下し、
+各座標を一つ除いた残りの重さの最大公約数は1である。
+従って対応するtoric rayはprimitiveで、局所因子類群は
+この一つの次数群 $\mathbb Z$ で記述される。
+$C$ の重さは2なので $[D_6]=2$ である。
+
+より直接には、$f\in K(X_0)$ に対して $f\mapsto C^m f$ とする。
+$\operatorname{div}(f)+mD_6\ge0$ であることは、
+$C^mf$ が対応する大開集合で正則であることと同値である。
+座標hyperplaneに沿う比較では、そのrayのprimitive性を用いる。
+他の素因子における正則性も、トーラスが自由に作用する大開集合での
+幾何学的商を通じて比較できる。この大開集合の源の補集合は余次元二以上である。
+従って正規性による延長を用いると、これは $C^mf\in S_{2m}$ と同値である。
+逆写像は $g\mapsto g/C^m$ であり、同定は乗法を保つ。
+有限群商では $g/C^m$ が不変である条件が
+$g$ のcharacter $\chi_C^m$ を与える。
+有限群は源のdivisorの一般点で自由なので、この比較に分岐係数は加わらない。
+実際、$z\ne0$ なら残る有限群は自明となり、
+$z=0$ の一般点でも $A,B$ の両方を非零とすれば自明である。
+
+正符号の代数は、補助変数 $t$ にトーラス重さ $-2$ と有限character
+$\chi_C^{-1}$ を付けた $S[t]^{\mathbb G_m\times G_j}$ であり、
+$t$ の次数を保って読む。負符号も重さとcharacterを反転すれば同様である。
+monomial semigroupに対するGordanの補題と有限群の不変式の有限生成から
+両代数の有限生成を得る。
+次数について $|G_j|$ の倍数のVeroneseを取れば有限characterは消える。
+relative ProjはVeroneseで変わらないので、表示した正・負のGIT商になる。
+正のsemistable locusは正座標の少なくとも一つが非零である部分、
+負のsemistable locusは負座標の少なくとも一つが非零である部分である。
+そのトーラス安定化群は有限であり、各smooth quotient stackの粗空間は
+有限商特異点だけを持つ。
+
+正・負座標がともに非零となる開部分では両商は同じ幾何学的商であり、
+affine商への射は同型である。
+残るfiberは零切断で、正chamberでは次元2、負chamberでは次元8である。
+境界一変数を加えた全次元は12なので、両例外集合の余次元はそれぞれ9と3である。
+従って両射ともsmallである。amplenessの符号はGITのcharacterから従う。
+\end{proof}
+
+\begin{corollary}[大域的な二つのQ-Cartierization]
+\label{phase:global-qcartierizations}
+$\overline D_6=\overline M_7\subset\overline M_6$ と置く。
+両符号のsheaf代数
+\[
+ \mathscr R_\pm=
+ \bigoplus_{m\ge0}\mathcal O_{\overline M_6}(\pm m\overline D_6)
+\]
+は有限型である。従って
+\[
+ f_\pm:\overline M_6^\pm:=
+ \operatorname{Proj}_{\overline M_6}\mathscr R_\pm
+ \longrightarrow\overline M_6
+\]
+が定まり、いずれも正規な有限商特異点を持つ多様体からの
+projective small birational morphismである。
+内部 $M_6$ 上では恒等射である。
+$\overline D_6^\pm$ のstrict transformは $\mathbb Q$-Cartierであり、
+正符号では相対ample、負符号では相対antiampleである。
+\end{corollary}
+\begin{proof}
+内部では $\overline D_6$ は $\mathbb Q$-Cartierであるから、
+十分可除なVeroneseの各代数はinvertible sheafの対称代数となる。
+境界では、$j=\infty$ を含む全ての点に前命題の有限生成を適用する。
+反射的divisorial sheafの\'etale引き戻しと各次数の乗法は可換であり、
+有限型であることは基底上\'etale局所的に判定できる。
+従って両sheaf代数は大域的に有限型である。
+残る性質も上の局所模型と内部での恒等射から従う。
+\end{proof}
+
+\begin{remark}[E7とE8の違い]
+$C=0$ に制限すると、正重みは $(1,1)$ となる。
+そこで $D_8=(A=0)$ の類は1で、
+$\operatorname{Proj}\bigoplus_m\mathcal O(\pm mD_8)$ は同じ両chamberを与える。
+正chamberは命題\ref{csl:positive-phase}の $\Delta_7\to\overline M_7$ である。
+大域的な相対Projとcanonical modificationとしての特徴付けは
+定理\ref{phase:canonical-modifications}で述べる。
+
+$A=C=0$ では正重みは $B$ の重さ1だけであり、正chamberは
+$x_i=y_iB^{d_i}$ によるaffine空間、従って既存の $E_8$ 模型そのものである。
+負chamberは、このaffine空間の原点における重み $\boldsymbol d$ のweighted blowupである。
+この場合は $B=0$ がaffine商のWeil divisorに降りない。
+実際 $S_{-m}$ は weighted-order idealに対応し、その反射的包は自由加群である。
+従ってこの負chamberを、E6・E7と同じ意味の反射的因子環のProjとは呼ばない。
+\end{remark}
+
+\subsection{正の模型の特異点とcanonical modification}
+
+以下で $D_6=\overline M_7\subset\overline M_6$ とし、
+$\overline M_6^+=\operatorname{Proj}_{\overline M_6}
+\bigoplus_{m\ge0}\mathcal O_{\overline M_6}(mD_6)$ を用いる。
+有限生成と全境界での正のGIT chamberによる記述は
+系\ref{phase:global-qcartierizations}による。
+
+\begin{proposition}[全境界上のterminal性]
+\label{phase:terminal-boundary}
+$\overline M_6^+$ は、Baily--Borel境界の逆像の近傍でterminal singularitiesを持つ。
+同じことは $f_7:\Delta_7\to\overline M_7$ の境界の逆像にも成り立つ。
+従って両多様体は全域でcanonical singularitiesを持つ。
+\end{proposition}
+\begin{proof}
+定理\ref{csl:slice}の共通の反射 $c\mapsto-c$ で先に割り、$C=c^2$ と置く。
+ここでは粗空間の特異点を調べており、stackの同一性は主張していない。
+残る群は、$ab\ne0$ では自明、$a=0$ では $\mu_3$、$b=0$ では $\mu_2$ である。
+$A=a_5,B=b_7,C$ の有効トーラス重さは $(1,1,2)$ である。
+
+正の商を $A=1,B=1,C=1$ の三つの有限被覆chartで覆う。
+$a=0$ では、残る $\mu_3$ は $z=a_4,A,a_0,\ldots,a_3$ に指標1で作用し、
+$B,C,b_0,\ldots,b_4$ には自明に作用する。
+$b=0$ では、残る $\mu_2$ は $z=b_6,B,C,b_0,\ldots,b_5$ に指標1で作用し、
+$A,a_0,a_1,a_2$ には自明に作用する。
+各chartの座標を1に保つ有限群を取ると、次の12次元表現を得る。
+$e^{[s]}$ は指数 $e$ の重複度 $s$ を意味し、指数は群の位数で割った指標を表す。
+\[
+\begin{array}{c|c|c|c|c}
+ j&\text{chart}&\text{群}&\text{指数の多重集合}&\min\operatorname{age}\\\hline
+ j\notin\{0,1728\}&A,B&1&0^{[12]}&\text{smooth}\\
+ j\notin\{0,1728\}&C&\mu_2&0^{[6]},1^{[6]}&3\\
+ 0&A&\mu_3&0^{[3]},1^{[4]},2^{[5]}&13/3\\
+ 0&B&\mu_3&0^{[6]},1^{[6]}&2\\
+ 0&C&\mu_6&0^{[3]},2^{[3]},3^{[3]},5^{[3]}&2\\
+ 1728&A&\mu_2&0^{[3]},1^{[9]}&9/2\\
+ 1728&B&\mu_2&0^{[5]},1^{[7]}&7/2\\
+ 1728&C&\mu_4&0^{[3]},1^{[4]},2^{[3]},3^{[2]}&3
+\end{array}
+\]
+例えば $j=0,C=1$ の群の生成元は、有効トーラスと残る有限群の対
+$(\tau,k)=(-1,\zeta_3)$ と取れる。
+したがってトーラス重さ $w$、有限指標 $v$ の座標の指数は
+$3w+2v\pmod6$ である。
+$j=1728,C=1$ では生成元を $(i,-1)$ と取れば指数は $w+2v\pmod4$ となる。
+他のchartでは、$A$ 又は $B$ を1に保つようにトーラス作用を補正するだけである。
+
+位数 $r$ の各非自明な冪 $1\le k<r$ に対し、ageは
+$\sum_i\{ke_i/r\}$ である。
+全ての非自明な冪で非零指数は二つ以上あり、quasi-reflectionは残らない。
+表の最小値はいずれも1より大きい。
+従ってReid--Shepherd-Barron--Taiのterminal判定
+\cite[Theorem~2.3(iii)]{MorrisonStevens1984}により各chartはterminalである。
+固定点での接表現は同じ線形表現の安定化部分群への制限なので、
+この判定はchartの原点だけでなく全ての点に適用できる。
+定理\ref{csl:slice}は $j=\infty$ にも適用できるため、その点も含まれる。
+
+$\Delta_7$ は命題\ref{csl:positive-phase}の $C=0$ の正の商であり、
+$A,B$ chartの表現から $C$ の一方向を除く。
+$j=0$ の二chartの最小ageは $11/3,2$、
+$j=1728$ では $4,3$ となり、一般 $j$ の二chartは滑らかである。
+よって同じ判定でterminal性を得る。
+
+境界の外では、それぞれ $M_6,M_7$ と同型である。
+格子のsignatureは $(2,12),(2,11)$ なので、
+Gritsenko--Hulek--Sankaranの定理
+\cite[Corollary~2.16]{GHS2007Kodaira}により両内部はcanonicalである。
+canonical性は局所的な性質であるから、全域の主張が従う。
+\end{proof}
+
+\begin{theorem}[二つのBaily--Borel空間のcanonical modification]
+\label{phase:canonical-modifications}
+$\overline M_6^+\to\overline M_6$ と $f_7:\Delta_7\to\overline M_7$ は
+projective small canonical modificationsである。
+ここでcanonical modificationとは、源がcanonical singularitiesを持ち、
+その標準因子が相対ampleであるprojective birational morphismを意味する。
+反射的因子環は有限生成であり、自然な同型
+\[
+\begin{split}
+ \overline M_6^+
+ &\cong\operatorname{Proj}_{\overline M_6}
+       \bigoplus_{m\ge0}\omega_{\overline M_6}^{[m]},\\
+ \Delta_7
+ &\cong\operatorname{Proj}_{\overline M_7}
+       \bigoplus_{m\ge0}\mathcal O_{\overline M_7}(m\overline M_8)
+  \cong\operatorname{Proj}_{\overline M_7}
+       \bigoplus_{m\ge0}\omega_{\overline M_7}^{[m]}
+\end{split}
+\]
+を得る。いずれも対応する標準因子が相対ampleなsmall $\mathbb Q$-Gorenstein模型の中で一意である。
+\end{theorem}
+\begin{proof}
+両射のprojectivityとsmallnessは
+系\ref{phase:global-qcartierizations}及び命題\ref{e7bd:exceptional-locus}による。
+源は内部と境界で有限商特異点を持つので $\mathbb Q$-factorialであり、
+特に $\mathbb Q$-Gorensteinである。
+$\overline M_6^+$ の境界chartで、正のトーラス指標1に対応する
+$\mathbb Q$-line bundleを $L$ と書くと、標準類は
+\[
+ \left(\sum_i d_i-1-1-2\right)L=26L
+\]
+である。有限群の指標は有限位数であるため、$\mathbb Q$-line bundleの
+相対ample性を変えない。内部では射は同型である。
+従って $K_{\overline M_6^+}$ は相対ampleである。
+これは $D_6^+$ の相対類が $2L$ であり、
+$K$ の相対類が $13D_6^+$ となることでも説明できる。
+大域的にはHodge類 $\lambda$ を保持して
+$K_{\overline M_6}\sim_{\mathbb Q}13D_6-156\lambda$ となる。
+実際、Borcherds形式の二乗は
+$D_2+27D_6\sim_{\mathbb Q}336\lambda$ を与え、
+注\ref{canonmodel:mirror-canonical-ratios}の標準類公式を代入すればよい。
+ここで境界の余次元は二以上なので、内部の等式はWeil類の等式として延長する。
+
+$\Delta_7$ では $E=\Delta_8|_{\Delta_7}$ は
+$\overline M_8$ のstrict transformである。
+全ての被約収縮fiber $F_j$ 上で
+$E\cdot F_j=1,1/3,1/2$ であるから、系\ref{e7bd:canonical}と同じ
+fiberwise amplenessの判定により $E$ は $f_7$-ampleである。
+また系\ref{e7bd:canonical}により
+$K_{\Delta_7}\cdot F_j=28,28/3,14$ であり、標準因子も相対ampleである。
+有限生成、相対Projによる回復及びsmall模型の一意性は、
+命題\ref{canonmodel:small-divisorial-proj}をそれぞれの因子に適用して従う。
+前命題により両源はcanonicalなので、定義した意味でのcanonical modificationである。
+\end{proof}
+
+\begin{remark}[三つの標的の区別]
+本定理の二つの標的は $\overline M_6,\overline M_7$ である。
+系\ref{canonmodel:graph-canonical-proj}の標的 $\overline B$ とは異なる。
+同系の $W_2$ についてcanonical singularitiesを示したことにはならず、
+$W_2\to\overline B$ にcanonical modificationという呼称を追加するものではない。
+またterminal性の表は粗空間の反射商を先に取った計算であり、
+元の周期orbifoldやHodge stackの慣性の消去を正当化する主張ではない。
+\end{remark}
+
+
+\subsection{正chamberから二段階模型への実際のweighted blowup}
+
+\begin{theorem}[W2の正chamberへのfactorization]
+\label{phase:w2-positive-factorization}
+射 $\mu:W_2\to\overline M_6$ は、一意に
+\[
+ W_2\xrightarrow{q}\overline M_6^+
+ \xrightarrow{f_+}\overline M_6
+\]
+と因子分解する。
+境界の各点の\'etale近傍では、$q$ は正chamberの
+$A=C=0$ に沿う重み $(1,3)$ のweighted blowupの有限群商である。
+一般 $j$ では中心は通常の滑らかなschemeであり、この変更は
+ideal $(A^3,C)$ の通常のblowupと一致する。
+特殊値では、まず表示した同変smooth chart上でこのblowupを取り、
+その後有限群を割ることを意味する。
+粗空間のidealの冪と同変idealの冪を無条件に取り替えてはいない。
+
+さらに、$\overline D_6^+\subset \overline M_6^+$ に対して
+\[
+ q^*\overline D_6^+=\Delta_7+3\Delta_8
+\]
+という $\mathbb Q$-Cartier因子の等式があり、
+$q|_{\Delta_7}:\Delta_7\to\overline D_6^+$ は同型である。
+\end{theorem}
+\begin{proof}
+ここではzero sectionの曲面だけでなく、ambientな係数商全体を比較する。
+正次数不変式の非零chartに制限し、$p=(1,0)$ の係数表示を使う。
+共通の $\mu_2$ による商を先に取れば、$C=c^2=b_8$ が独立座標となり、
+有効な二つのトーラス $(\tau,q)$ の重さは
+\[
+ \operatorname{wt}(a_i)=(i-4,2),\quad
+ \operatorname{wt}(b_j)=(j-6,3),\quad
+ \operatorname{wt}(C)=(2,3).
+\]
+ここで $q=k^2$ である。
+正chamberのmarked-minimal条件は
+$(a_5,b_7,C)\ne(0,0,0)$ であり、平行移動で保たれる。
+定理\ref{csl:slice}の強\'etaleな比較の逆像は正確に
+$(A,B,C)\ne0$ なので、この係数商で正chamberの境界近傍を計算できる。
+三つの開集合で以下のように比較する。
+
+\emph{(i) $a_5\ne0$。}
+$a_5=1,a_4=0$ と規格化すると、残るトーラスは $\tau=q^{-2}$ であり、
+他の係数の重さは
+\[
+ F_i:10-2i\ (0\le i\le3),\qquad
+ G_j:15-2j\ (0\le j\le7),\qquad C:-1.
+\]
+正次数不変式が非零なので、十二個の $F_i,G_j$ は同時には零にならない。
+$C=\rho$ をradial座標とすると、
+有理型模型の中心化した座標への射は厳密に
+$v_d=\rho^{d/2}s_d$ である。
+従ってこの商は $p$ の第一weighted blowupそのものである。
+第二中心は、このchartの正次数不変式が全て零になる部分にしかないので、
+選んだ開部分では第二変更は生じない。
+正chamber上の $A=C=0$ もこのchartを避ける。
+
+\emph{(ii) $C\ne0$。}
+$C=1,b_7=0$ と規格化する。
+$\tau^2q^3=1$ を $\tau=t^{-3},q=t^2$ と書くと、残る重さは
+$16-3i$ と $24-3j$ であり、$W_{14}$ の十三の重さに一致する。
+平行移動による $b_7$ の微分は $8C$ なので、この規格化も有効である。
+従ってこのchartは既存の $c$-chart、すなわち $W_{14}$ の基底曲線外の部分である。
+正次数不変式が非零である条件はその基底曲線を除くので、
+ここでは $W_2\to W_{14}$ も恒等射である。
+blowup中心 $A=C=0$ も含まない。
+
+\emph{(iii) $b_7\ne0$。}
+$b_7=1,b_6=0$ と規格化すると、残るトーラスは $\tau=q^{-3}$ であり、
+\[
+ \operatorname{wt}(e_d,\alpha,\beta)=(d/2,-1,-3),
+ \qquad \alpha=a_5,\quad\beta=C.
+\]
+ここで十一個の $e_d$ は同時には零にならない。
+$b_6,b_7$ による横断sliceの行列式は7なので、
+$C\ne0$ の点を含めて\'etaleな比較になる。
+この規格化は\'etale局所のsliceであり、大域的に一意なgaugeという意味ではない。
+このchartで $(\alpha^3,\beta)$ をblowupし、
+\[
+ \alpha=\epsilon a,\qquad \beta=\epsilon^3b,\qquad(a,b)\ne(0,0)
+\]
+と書く。
+この通常blowupの二つのchartは
+$\mathbb C[\alpha,t]$ と
+$\mathbb C[\alpha,\beta,s]/(\alpha^3-\beta s)$ なので正規であり、
+重み $(1,3)$ のnormalized weighted blowupと一致する。
+有限群がある場合もこの同変表示を用いる。
+
+これは式\eqref{e8bir:polynomial-target}で
+$\epsilon=r^2,b=g^2$ としたcoarse模型そのものである。
+$a\ne0$ のchartでは、定理\ref{curve:two-step}の厳密な係数恒等式
+\[
+ V_d=\epsilon^{d/2}e_d,\qquad
+ \lambda=b/8-b^2(\epsilon^2e_4/5)
+\]
+により、第二段階の実際のweighted Rees chartへ同定される。
+$b=0$ での $\partial\lambda/\partial b=1/8$ は非零である。
+$b\ne0$ では命題\ref{e8bir:curve-weighted-blowup}の同じ恒等式を用い、
+$a=0$ まで含む残るchartは命題\ref{curve:q-quotient}の $\mu_3$ 商である。
+これらの恒等式は全ての非零 $e_d$ に対して成立する。
+最小 $E_8$ という開条件をここで付加せず、
+$e_d$ がBaily--Borel境界を表す場合も含める。
+適用対象はグラフへの延長をまだ仮定した模型ではなく、
+定理\ref{curve:global-candidate}で定義した $W_2$ のRees chartである。
+
+三つの比較の共通部分では同じWeierstrass係数の平行移動と規格化を使っているので、
+稠密開集合上で恒等射となり、separatednessにより貼り合わさる。
+各境界点上のfiber全体を三つのchartが覆う。
+必要ならproper射の閉補集合の像を標的から除くことで、
+fiber全体を保った近傍の比較として扱える。
+これで境界近傍に求める $q$ を得る。
+内部では $\overline M_6^+=M_6$ であり、
+既存のCartier flagのweighted modificationが同じ射を与える。
+これらも共通の稠密開集合で一致するため大域的に貼り合う。
+
+$C=\epsilon^3b$ だから、鏡因子のpullbackは
+strict transformと例外因子の3倍である。
+この等式はdivisorの一般点で確認すれば全域の $\mathbb Q$-因子の等式となる。
+$C=0$ のstrict transformは $b=0$ で、
+$a\ne0$ のchartでは $C=A^3t$ の $t=0$ に対応する。
+これは元の $C=0$ へ同型に写る。
+有限群商後にも同じなので、$q|_{\Delta_7}$ は同型である。
+\end{proof}
+
+\subsection{Cox wallから得られるグラフの実際の局所環}
+
+以下のCox表示では、元の $A,C$ を
+$A=\epsilon a$、$C=\epsilon^3b$ と置き換える。
+$\epsilon$ は第二例外因子の座標であり、境界正規化の従来の
+$\varepsilon$ とは別の座標である。
+
+\begin{proposition}[グラフとsmall射のCox局所模型]
+\label{phase:graph-cox-local}
+境界点の\'etale近傍で、$W_2$ は二つのトーラスによる次のGIT商の有限群商である：
+\[
+ \begin{array}{c|cc}
+ \text{座標}&T_1&T_2\\ \hline
+ z&0&0\\
+ y_i&-d_i&0\\
+ B&1&0\\
+ a&1&1\\
+ b&2&3\\
+ \epsilon&0&-1
+ \end{array}
+ \qquad
+ U=\{(a,b)\ne0,\ (B,\epsilon)\ne0\}.
+\]
+これはcharacter $(r,s)$、$0<s<r$ のchamberである。
+正規化グラフ $\overline B$ はcharacter $(1,1)$ のwall quotientであり、
+$h:W_2\to\overline B$ はそのchamberからwallへの射である。
+
+特に $(j,p)\in\Sigma$ の近傍では $a\ne0$ であり、
+$a=1$ として $n=b$ と書けば、グラフの実際の粗局所模型は
+\begin{equation}
+ \left(
+ \mathbb A^1_z\times
+ \Spec\mathbb C[y_1,\ldots,y_9,n,P,Q]^{\mathbb G_m}
+ \right)/G_j,
+ \qquad
+ \operatorname{wt}(\boldsymbol y,n,P,Q)=(-\boldsymbol d,-1,1,1),
+ \label{phase:graph-affine}
+\end{equation}
+である。ここで $P=B,Q=\epsilon$ である。
+$h$ の源は $(P,Q)\ne0$ の正chamberである。
+一般 $j$ では、その源は実際に
+\[
+ \mathbb A^1_z\times
+ \operatorname{Tot}_{\mathbb P^1}
+ \left(\mathcal O(-1)\oplus\bigoplus_i\mathcal O(-d_i)\right)
+\]
+であり、normal bundleから形式近傍を推測した表示ではない。
+
+特殊値における $G_j$ の作用は、上の負座標と $z$ の作用を保ち、
+\[
+\begin{array}{c|ccc}
+ &n&P&Q\\ \hline
+ j=0\pmod3&0&0&1\\
+ j=1728\pmod2&1&1&0
+\end{array}
+\]
+である。
+\end{proposition}
+\begin{proof}
+前定理のweighted blowupを二つのトーラスで表示すれば、
+表の重さと $A=\epsilon a,C=\epsilon^3b$ を得る。
+blowupの条件は $(a,b)\ne0$、その正chamberへの像の条件は
+$B\ne0$ または $\epsilon\ne0$ なので、表示した $U$ である。
+characterが $(1,0)$ と $(1,1)$ の間にあるときのsemistability条件も正確にこれである。
+負座標だけを足してもこのcharacterを正錐に入れることはできない。
+
+wall quotientを実際のグラフと比較する。
+$H=\rho_2^*\mathcal O_{W_{14}}(1)$ を $\mathbb Q$-line bundleとし、
+$\lambda$ をBaily--Borel側のHodge $\mathbb Q$-line bundleとする。
+定理\ref{e8global:projective-resolution}の $\mathcal L_N$ とその完全線形系から
+\[
+ \mu^*\lambda=H-\frac12\Delta_7-\frac12\Delta_8
+\]
+が成り立つ。
+十分可除な倍数を取り、基底のaffine近傍でそのHodge lineを自明化する。
+Cox表示では $\Delta_7=(b=0)$ のclassは $(2,3)$、
+$\Delta_8=(\epsilon=0)$ のclassは $(0,-1)$ なので、
+$H$ のclassは
+\[
+ \tfrac12\bigl((2,3)+(0,-1)\bigr)=(1,1)
+\]
+である。有限群のcharacterが残る場合も、その位数の倍数を取ればよい。
+
+正規化グラフは $X_0\times W_{14}$ 内のグラフ閉包へのfiniteな正規化である。
+従って $W_{14}$ のample line bundleのpullbackは
+$\overline B\to X_0$ に対してampleであり、
+$h_*\mathcal O_{W_2}=\mathcal O_{\overline B}$ から
+\[
+ \overline B
+ =\operatorname{Proj}_{X_0}
+   \bigoplus_{m\ge0}\mu_*\mathcal O_{W_2}(mNH)
+\]
+となる。
+一方、$U$ のaffine Cox空間内の補集合は
+$V(a,b)\cup V(B,\epsilon)$ で、ともに余次元二である。
+源は正規な多項式環なのでHartogs延長により、
+character $mN(1,1)$ の全切断は多項式Cox環のそのcharacter部分に正確に等しい。
+有限群の不変部分を取る関手も完全である。
+従って表示したrelative Projはcharacter $(1,1)$ のwall quotientそのものである。
+ここでは、fiberの点集合が一致するだけの比較を使っていない。
+
+$a\ne0$ で $a=1$ とすると、残るトーラスは $T_2=T_1^{-1}$ であり、
+$y_i,n=b,P=B,Q=\epsilon$ の重さは表示した
+$(-d_i,-1,1,1)$ となる。
+wall characterは自明になり、affine商\eqref{phase:graph-affine}を得る。
+正chamberは $(P,Q)\ne0$ の商であり、二つの正重みが1なので、
+一般 $j$ の源は表示したvector bundleの全空間である。
+有限群の作用を求めるには、$a$ の元のcharacterを $\chi_A$ とし、
+$a=1$ を保つよう $T_2$ に $\chi_A^{-1}$ を掛ける。
+従って $Q$ のcharacterは $\chi_A$、
+$n$ のcharacterは $\chi_C-3\chi_A$、
+$P$ のcharacterは $\chi_B$ となり、表を得る。
+\end{proof}
+
+\begin{corollary}[グラフの二つのdivisorと一般scheme fiber]
+\label{phase:graph-local-consequences}
+式\eqref{phase:graph-affine}で、$\overline D_7$ は $n=0$ の像であり、
+その局所 $\mathbb Q$ 因子類は $-1$ である。
+第二例外因子は $Q=0$ の像で、その局所類は1である。
+グラフの標準類は
+\[
+ [K_{\overline B}]=\sum_i d_i+1-2=29=-29[\overline D_7].
+\]
+従って $h$ はこの局所模型で
+$\operatorname{Proj}\bigoplus_m\mathcal O(-m\overline D_7)$、
+同時に相対canonical Projである。
+一般 $j$ における $h$ のscheme fiberは、全ての閉点を含めて被約な
+$\mathbb P^1$ である。
+\end{corollary}
+\begin{proof}
+divisorの類と標準類は表示したトーラス重みから従う。
+一般 $j$ の正chamberの $P\ne0$ または $Q\ne0$ chartでは、
+$nP$ または $nQ$、および
+$y_iP^{d_i}$ または $y_iQ^{d_i}$ がaffine商の極大idealから来る。
+従ってそのfiber idealは正確に $(n,y_1,\ldots,y_9,z-z_j)$ であり、
+全零切断が被約である。特殊 $j$ で有限群の不変式を取った後にも
+同じ結論になるとは主張しない。
+\end{proof}
+
+\begin{remark}[被約境界との独立な整合性]
+この模型の境界strict transformは $y_1=\cdots=y_9=0$ である。
+一般 $j$ の粗像の環は
+$\mathbb C[z,nP,nQ]$ となる。
+$j=0$ では残る $\mu_3$ の重さは
+$(z,nP,nQ)=(1,0,1)$、
+$j=1728$ では残る $\mu_2$ の重さは $(1,0,1)$ である。
+従って $\mu_3$ の生成元を必要に応じて逆に取ると、既に証明した $J_{14}$ の
+$(s,\varepsilon,u)/\mu_3(0,-1,2)$ および
+$(s,\varepsilon,v)/\mu_2(0,1,1)$ と一致する。
+これは全境界正規性の別の説明になるが、
+本節ではその既存証明を撤去するために用いてはいない。
+\end{remark}
+
+\paragraph{配置模型との比較への用途。}
+正の模型の一般境界fiberは $\mathbb P(1,1,2)$ であり、
+その重み $(1,3)$ の変更を経てグラフの $\mathbb P(1,2,3)$ を得る。
+上のCox計算は、曲面の比較をambientな局所商の比較へ強化している。
+Looijengaのsemitoric模型との比較では、正の反射的因子環のProjによる
+特徴付けと、負のchamberとの符号の違いを用いる。

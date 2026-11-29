@@ -1,6 +1,6 @@
 # E14：現在有効な研究ノート
 
-2026-11-29 / ノートv0.42（公表稿A v0.40・B v0.41）。入口は [研究方針](../00_research_plan.md)。
+2026-11-29 / ノートv0.43（公表稿A v0.40・B v0.42）。入口は [研究方針](../00_research_plan.md)。
 証明の正本は [環の主原稿A](../papers/e14.tex)、[幾何の独立稿B](../papers/e14-compactifications.tex) と各分割節。ここには論文に重複しない着手情報、障害、検証範囲を置く。
 
 ## 1. 主張の依存と次の作業
@@ -18,6 +18,8 @@
 | 端点とscheme fiber | qの粗局所模型はA⁶×(A⁶/μ3)、Cのidealは61最小生成元。内部graphの被約fiberはpでM7、他でM8。一般E8上の横断scheme fiberの長さはC一般点で2、qで3。p近傍は二段階の厳密多項式座標で記述。 | `curve:q-ideal`, `curve:two-step`, `curve:fiber-thickness` |
 | 境界の正規化と全cusp fiber | 鏡のQ-Cartier比はE6で1:27、E7で1:57。全被約境界は正規でZ∂≅J14=Nor Bl_(a³,b²)P(1,3,4,6)。全被約cusp fiberも正規で、一般およびj∞ではP(1,2,3)、j0ではP(1,1,2)、j1728ではP(1,3,4)。H¹(O)=H²(O)=0。境界射の多重度は3・2。 | `bdry:qcartier-ratio`, `bdry:e7-nonqfactorial`, `cusp:boundary-normalization`, `cusp:fibers`, `cusp:multiplicities`, `cusp:normal-away-p`, `cusp:boundary-normality` |
 | 境界の局所商とscheme fiber | 閉軌道とLuna sliceから負重み(1,2,2,3,3,4,4,5,6)、E6/E7/E8の正方向3/2/1を求める。BB6・BB7は境界で非Q-Gorenstein。Δ7→BB7とhのj0 fiberは一般横断長さ4、j1728では2であり、S7上の多重度3とは区別する。 | `csl:section` |
+| 鏡の両符号とcanonical modifications | 正負の反射的因子環は有限生成、BB6のsmall Q-Cartierizationsを与える。正の模型とΔ7は内部でGHSのcanonical、全境界で有限商のage>1によりterminal。両者をBB6/BB7の相対canonical Projと同定。W2→正の模型はE8中心の粗重み(1,3)の変更。 | `phase:divisorial-chambers`, `phase:canonical-modifications`, `phase:w2-positive-factorization` |
+| 正規化グラフの実際のCox模型 | Σ=BB境界×pの近傍は負重み(d,1)、正重み(1,1)のaffine商で、特殊jのμ3/μ2を保持。三gauge・Hodge類・全切断環で同定し、normal bundleだけから推定していない。j≠0,1728のh scheme fiberは全閉点で被約P¹。 | `phase:graph-cox-local`, `phase:graph-local-consequences` |
 | 粗空間の交差とrestriction | 一般E8でD2:(4u³+27w=0),D6:(w=0)。i7*D2=D7,1+3M8はQ-Weil因子の等式。全重さの形式制限は全射でないが、十分高い共通Veroneseでは全射 | `var:triple-contact`, `var:divisor-restriction`, `coarse:restriction-eventual` |
 | stable/fullの射影商一致と偶数部分 | 格子による証明。群・重さの規約を独立点検済み | `bor:projective-groups`, `grp:even-part` |
 | 指標は自明とdetの二つ | GHS2009の条件をrank₂=14、rank₃=13で確認。Γ₀は完全群 | `bor:characters` |
@@ -81,6 +83,16 @@ modular interiorのstack比較、全内部graph、二段階W2とsmall Q-factoria
 重さ27750の共変式族は冗長な明示構成として保持する。実用的な関係構成には、全生成を認証した232元、関係上界168、全Hilbert級数と偶奇の加群構造を用いる。
 `H2` の `u²` と `H6` の `c=単元·u`、それぞれのHodge符号の違いは本文で処理した。
 全Noether–Lefschetz層の可算和をHartogsの除外集合とせず、閉代数的な係数側のincidence集合と、周期側の局所有限な鏡の交差を用いる。
+
+### 境界の両chamberと実際のCox商
+
+証明の正本はBの [boundary_chambers](../papers/sections/boundary_chambers.tex)。BB6の鏡D6に対する正負の反射的因子環を有限生成と証明し、正の一般fiber P(1,1,2) と負の一般fiber P(1,2,2,3,3,4,4,5,6) を区別した。正の模型は全境界でterminal、内部はGHS2007 Cor2.16からcanonicalで、相対Kは正である。Δ7→BB7も同じ意味でcanonical modificationである。W2→Bbarのcanonical singularityを証明したという意味ではない。
+
+W2→正の模型は、境界の三つの係数gaugeを用いてE8中心(A,C)の重み(1,3)の変更へ同定した。B-gaugeはétale局所のsliceであり、大域的に一意な規格化ではない。鏡のpullbackはΔ7+3Δ8。Cox重みはy=(-d,0),B=(1,0),a=(1,1),b=(2,3),ε=(0,−1)で、W2 chamberは0<s<r、グラフはwall(1,1)。Hodge式 μ*λ=H−(Δ7+Δ8)/2 と、Cox開集合の補集合の余次元2を使う全切断環の同定が根拠である。
+
+wallのa=1 chartは、負重み(d,1)、正重み(1,1)のaffine商となる。j0の有限μ3は生成元を反転して、z・負a型・Qに指標1、n・P・負b型に指標0で作用する。j1728はμ2でz・負b型・n・Pに指標1、負a型・Qに指標0。有限群を先に消して特殊fiberの被約性を推定しない。一般j（∞を含む）の全scheme fiberの被約性は、二つの正座標chartでfiber ideal=(z−zj,n,y)と求めて証明した。
+
+`verify_boundary_canonical_models.py` は三gauge、全32のCox support、因子類、有限characters及びE6/E7の全非自明な巡回群のageを厳密検算する。原典GHS Cor2.16とMorrison–Stevens1984 Thm2.3(iii)を確認し、別のAIによる有限群の手計算と論理点検も通過した。形式証明器は用いていない。
 
 ### 境界全体の正規性と実際の像の環
 
@@ -861,7 +873,7 @@ E7非最小曲面の正規化、二つのRees chartによるstrict transformの�
 
 ### 現行稿の組版状態
 
-公表稿A v0.40・B v0.41を2026-11-29にLuaLaTeX・latexmkで独立して組版し、A208頁、B90頁のPDFとSyncTeXを生成した。Aは446 label・37引用、Bは176 label・20引用を解決し、各稿に未定義・重複labelはない。両稿の最終ログにはoverfull/underfull、欠字、未定義参照・引用、bookmarkの警告はない。既存のnamerefのlabel置換通知とmathrsfsの4.5ptから5ptへの代替通知は残る。Bから引用するAの12個の定理・命題番号は最終auxと照合した。相手のauxファイルに依存しない固定版の文献引用を用いる。現行PDFのA207–208頁とB1・4–6・48–50・72–85・89–90頁の計25頁を画像で確認した。確認対象は更新された序論・主定理、内部arrangement比較、tameな形式函数・全境界正規性・有理特異点の証明と文献である。全頁の視認・全数学証明の再監査・人間の最終確認とは区別する。README・方針・ノート・原稿案内・計算案内・AGENTSの相対Markdownリンクは、ローカルと保存先のtreeに照合して欠落がない。PDF・SyncTeX・中間生成物はbuild/で生成し、Gitでは追跡しない。
+公表稿A v0.40・B v0.42を2026-11-29にLuaLaTeX・latexmkで独立して組版し、A208頁、B90頁のPDFとSyncTeXを生成した。Aは446 label・37引用、Bは176 label・20引用を解決し、各稿に未定義・重複labelはない。両稿の最終ログにはoverfull/underfull、欠字、未定義参照・引用、bookmarkの警告はない。既存のnamerefのlabel置換通知とmathrsfsの4.5ptから5ptへの代替通知は残る。Bから引用するAの12個の定理・命題番号は最終auxと照合した。相手のauxファイルに依存しない固定版の文献引用を用いる。現行PDFのA207–208頁とB1・4–6・48–50・72–85・89–90頁の計25頁を画像で確認した。確認対象は更新された序論・主定理、内部arrangement比較、tameな形式函数・全境界正規性・有理特異点の証明と文献である。全頁の視認・全数学証明の再監査・人間の最終確認とは区別する。README・方針・ノート・原稿案内・計算案内・AGENTSの相対Markdownリンクは、ローカルと保存先のtreeに照合して欠落がない。PDF・SyncTeX・中間生成物はbuild/で生成し、Gitでは追跡しない。
 
 この実行環境ではhostのTeX検索データベースが不完全なため、既存のTeX Live・LuaTeX-jaのローカルoverlayとlualatex formatを環境変数で指定する。通常の完全なTeX Live / MacTeXではrepoのlatexmk設定をそのまま使う。環境依存のoverlayやキャッシュを研究資産へ追加しない。
 
