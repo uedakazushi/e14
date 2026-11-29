@@ -1,5 +1,5 @@
 % !TeX root = ../e14-compactifications.tex
-% 2026-11-29 / v0.42
+% 2026-11-30 / v0.51
 \section{Quartic HKLの三つの壁における接表現と局所模型}
 \label{hkl:transverse-section}
 
@@ -9,7 +9,9 @@ Ascher--DeVleming--Liuによる解決である。
 同じ重み付きRees模型を与える明示部分族を特定する。
 ここで証明するのは壁での表現と明示部分族の比較である。
 大域的なHKL層のstrict transformがその部分族の閉包と一致すること、
-及びHKLの最後の収縮と本稿の $h$ が一致することは、本節の結論に含めない。
+及び途中のHKL共通模型と $W_2,\overline B$ との同定は、本節の結論に含めない。
+最後のchamberの閉包正規化とHodge収縮は第\ref{hkl:last-chamber-section}節で扱い、
+注意\ref{hkl:distinct-contractions}のとおり、その収縮と $h$ は異なる射である。
 
 \subsection{壁の対と変形の規約}
 
@@ -447,10 +449,12 @@ compatibleな形式的versal chartを選べば滑らかな形式的部分空間�
 上の部分族と同じ形式的閉部分stackを定めることを示す必要がある。
 同じ次元、同じ接表現、稠密開集合での同じ周期だけでは、
 閉包の枝、非正規性、非被約構造を排除できない。
-第二に、markingを合わせた上で、正規化とstrict transform、
-及び最後のBaily--Borelへの収縮の比較が必要である。
-特にその収縮のStein因子が本稿の $\overline B$ であり、
-射が $h$ であることは別の命題である。
+第二に、markingを合わせた上で、正規化とstrict transform、有限群商の順序を揃え、
+途中の壁の共通模型・正規化グラフを $W_2,\overline B$ と比較する必要がある。
+系\ref{hkl:last-chamber-stein}で決定した、$Z^7$ の被約閉包を正規化して
+最後のHodge収縮を制限した射のStein因子は $\overline M_6$ である。
+$\overline B\to\overline M_6$ は有限でないため、
+$h$ をそのStein分解の第一射とみなすことはできない。
 本節の具体的な接表現と二つの部分族は、これらの比較のための
 入力と検証条件を与える。
 

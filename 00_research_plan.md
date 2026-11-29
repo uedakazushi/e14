@@ -11,7 +11,7 @@
 | 稿 | 中心に置く結果 | 正本 |
 | --- | --- | --- |
 | A v0.41 | E6環の全中間局所コホモロジー・Buchsbaum性・全Veronese分類、232最小生成・全有限表示、係数判別式とBorcherds積 | [papers/e14.tex](papers/e14.tex) |
-| B v0.50 | 全semitoric模型・正規化arrangement模型の具体的同定、small収縮と境界局所環、modular stacksとHodge粗商 | [papers/e14-compactifications.tex](papers/e14-compactifications.tex) |
+| B v0.51 | 全semitoric模型・正規化arrangement模型の具体的同定、small収縮と境界局所環、modular stacksとHodge粗商 | [papers/e14-compactifications.tex](papers/e14-compactifications.tex) |
 | C v0.3 | E7環とE8制限、全半不変加群・MCM範囲、欠損の完全CM分類とCM濾過、滑らかな相対標準解消 | [papers/e14-e7.tex](papers/e14-e7.tex) |
 
 Bの大域的なコンパクト化と、E7の環・加群・アフィン錐の解消は中心問題と読者が異なる。E7の証明をCへまとめ、BにはHodge粗商としての境界への応用を置く。AのPlücker模型・導手・純八次・固定係数次数の有効な証明は査読対象の数学的補論として保持する。証明は一か所を正本とし、各稿に摘要・序論・必要な準備・証明・残る問題・AI statement・文献を備える。主原稿の規約は本文を持つ `papers/e14.tex` で満たす。
@@ -43,11 +43,11 @@ B前半のBB閉埋め込みと十分高いVeronese制限は、Aの定性的入�
 | E6の有限表示 | 232最小生成、関係重さ168以下、全核の有限行列式指定。偶数153元・奇数103加群元、全5356奇数積。 | 巨大な全核指定と疎な全最小関係表は別。全重さ168の単項式列挙は目的にしない。 |
 | E6の欠損・判別式 | H²=C(−3)、Buchsbaum性、det被覆と全Veroneseの分類、Φ168との定数倍までの一致。 | Fourier絶対規格化・det部分の全最小族は追加課題。 |
 | Looijengaの全比較 | semitoric=BB6⁺、正規化arrangement=W2、収縮標的W14、標準graph射h。E7の誘導配置semitoric=Δ7、BB8→BB6⁺は閉埋め込み。BB6⁺とΔ7はcanonical modifications。 | W2の全域canonical性は未確認。一般理論の新規性を主張しない。 |
-| 境界・HKL | 全被約cusp fiberの正規性、一般j（∞を含む）のh scheme fiber、三壁の接表現・明示部分族のRees模型。 | 特殊j=0,1728の全scheme構造、πの全scheme fiber、全境界stack、指定HKL閉包と最後のBB収縮。 |
+| 境界・HKL | 全被約cusp fiberの正規性、一般j（∞を含む）のh scheme fiber、三壁の接表現・明示部分族のRees模型。最後のchamberのZ7,Z8,Z9閉包の正規化はBB6⁺,Δ7,BB8で、正規化後のHodge収縮のStein因子はBB6,BB7,BB8。 | 正規化前の閉包のscheme構造、途中の壁のstrict transformと明示部分族・共通模型の比較、特殊j=0,1728の全scheme構造、πの全scheme fiber、全境界stack。 |
 | E7環と制限 | R6→R7全射、69最小生成、関係上界166、重さ54以下735最小関係。E8像22元121最小関係、余核C(−4)。 | 自明指標の高重さの最小表は未計算。有限重さから全次数を推定しない。 |
 | E7加群と指標環 | C_hの2h+1元・116h関係、det57元・3248関係、全指標環126元・Gorenstein・最高関係重さ510。 | 1653積の69変数全展開は未実施で、既存の三族公式と全核性とは別。 |
 | E7のCM範囲 | Cl(R7)=Z・標準類28、MCMは0≤h≤28のみ。h≥29はdepth11、h=−4,−3,−2はdepth4、他の負hはdepth2。C_+の標準類29・type59、階数1 MCMは30種類。 | 0≤h≤28の十分性はVdB1991のstrongly critical判定でも得られる。本稿の具体的説明は全整数のdepth・欠損・表示との関係に置く。 |
-| 標準解消と欠損 | 二つのA¹²による滑らかなsmall解消、頂点の二重直線、被約例外集合の正規化P¹×A²。全E_hを有限行列で表示し、h≥30のCM範囲を30≤h≤32と決定。全H⁰は有限導分余核、H¹は零、H⁰を除いた商はCM。CM商のannihilatorはR7∩(a5,b7)^(h−29)B7、境界idealの消滅指数h−29は鋭い。h≥33の完全列は局所でも非分裂で、CM商の最小生成系と有限長部分の最初の重さも決定。 | 有限長部分を含む全E_hのannihilator、非零拡大類の同型型、特殊点での局所構造が残る。Hodge粗商Δ7とアフィン錐の頂点fiberを混同しない。 |
+| 標準解消と欠損 | 二つのA¹²による滑らかなsmall解消、頂点の二重直線、被約例外集合の正規化P¹×A²。全E_hを有限行列で表示し、h≥30のCM範囲を30≤h≤32と決定。全H⁰は有限導分余核、H¹は零、H⁰を除いた商はCM。h≥30のCM商のannihilatorはR7∩(a5,b7)^(h−29)B7、境界idealの消滅指数h−29は鋭い。h≥33の完全列は局所でも非分裂で、CM商の最小生成系と有限長部分の最初の重さも決定。 | 有限長部分を含む全E_hのannihilator、非零拡大類の同型型、特殊点での局所構造が残る。Hodge粗商Δ7とアフィン錐の頂点fiberを混同しない。 |
 
 混合一次部分A_1はT7上自由階数210である。1260は、その210基底の関係数ではなく、42個のA_g加群生成元による表示をT7上の階数1470の自由表示へ展開したときの関係核の自由階数である。基礎環と表示を明記する。
 
@@ -68,7 +68,7 @@ BではLooijenga2003 §5A pp.22–23と§7 p.32の閉包・restriction、Proposi
 ### 優先2：価値のある追加研究
 
 - C：CM判定は二chartのČech複体と分母の有限濾過で全hについて解決した。h≥30ではh=30,31,32がCM、h≥33がdepth0であり、有限長部分を除いた商は常に二次元CMである。CM商のannihilator、鋭い消滅指数、h≥33の局所非分裂、最小生成系は決定した。次は `e7def:all-presentations` の小さいnをČech表示と結び、CM商を消す元から有限長部分への作用を求める。これにより全E_hのannihilatorと非零拡大類を調べる。一般点の長さを既知の入力とし、全局所同型型を決定済みとはしない。負制限の余核と全H⁰は異なるため、その一部の計算だけで全有限長部分を同定しない。
-- B：E7の誘導配置semitoric=Δ7まで同定した。quartic HKLの最後のchamberについて、まずambientなhyperelliptic・unigonal配置のZ7=M6へのproper restrictionがH6となることを格子・安定化群込みで確認する。ADL Theorem1.1(3)のQ-Cartier化とYu–Zheng Theorem A.10の有限延長を比較し、指定閉包の正規化とBB6⁺の一致を調べる。Z7を含む鏡を除く操作とarrangement complementの包含を混同しない。E13/E12の明示部分族と大域層のstrict transformも比較し、最後のBB収縮のStein因子を揃える。接表現の一致だけでは大域同定としない。
+- B：最後のchamberの被約閉包の正規化と、正規化後のHodge収縮のStein因子まで同定した。quartic配置のproper restriction=H6、full normalizer=W(B6)×O⁺(Q6)、両種cuspのsupport spaceの一致を証明入力として保持する。次はE13/E12の明示部分族と途中の壁における大域層のstrict transformを、図式標識・有限群・正規化の順序を揃えて比較する。最後のHodge収縮とh:W2→Bbarを同一の射と扱わず、W2・graphに対応する共通模型を特定する。正規化前の閉包の正規性・scheme構造も未決定である。接表現の一致だけでは大域同定としない。
 - A/C：幾何・算術応用が必要とする疎な関係、E6のdet最小族、Fourier規格化を選ぶ。全高次syzygyや巨大な全係数展開を公表の一律の条件にしない。
 
 追加課題が未解決でも、主張範囲を正しく定めた他の稿の推敲を進める。数学的誤りが見つかった場合は、依存する本文・摘要・方針・hubを同時に見直す。

@@ -1,0 +1,373 @@
+% !TeX root = ../e14-compactifications.tex
+% 2026-11-30 / v0.51
+\section{Quartic HKLの最後のchamberにおける閉包の正規化}
+\label{hkl:last-chamber-section}
+
+本節では粗空間を比較する。
+$\mathscr F$ をquartic K3の周期空間、
+$\widehat{\mathscr F}\to\mathscr F^{\mathrm{BB}}$ を
+hyperelliptic・unigonal配置に付随するsemitoric変更とする。
+\cite[Theorem~1.1(3), Theorem~1.2(1)]{AscherDeVlemingLiu2023Quartic}により、
+これはquartic HKLの最後のchamber
+$0<a<1/9$, $0<b<1$ の模型であり、
+$\overline{\mathfrak M}^{\mathrm K}_{1-\epsilon}$ と同型である。
+以下の結果は局所VGITの部分族の同定を用いない。
+
+\subsection{埋込みと配置の真の制限}
+
+$N=2U\oplus E_8(-1)$ と置き、
+\[
+ D_r(-1)=\{(x_1,\ldots,x_r)\in\mathbb Z^r:\textstyle\sum_i x_i\equiv0\pmod2\},
+ \qquad x^2=-\sum_i x_i^2
+\]
+という座標表示を使う。
+quartic格子は、$D$-towerの周期性
+\cite[Remark~1.1.5]{LazaOGrady2019Birational}により
+\[
+ \Lambda_{19}=N\oplus D_9(-1)
+\]
+と書ける。$e_i$ は $D_9(-1)$ の周囲の $\mathbb Z^9$ の標準座標とする。
+次を取る：
+\begin{gather*}
+ h_i=2e_i\quad(1\le i\le6),\qquad
+ \Lambda_{13}=\langle h_1,\ldots,h_6\rangle^\perp
+                  =N\oplus D_3(-1),\\
+ v=2(e_7+e_8+e_9),\qquad
+ Q=\Lambda_{13}\cap v^\perp
+   =N\oplus\{(x_7,x_8,x_9)\in\mathbb Z^3:x_7+x_8+x_9=0\}.
+\end{gather*}
+従って $Q\cong Q_6$ である。
+$h_i$ はquartic hyperelliptic vector、
+$v$ は $\Lambda_{13}$ において平方 $-12$、divisibility $4$ のunigonal vectorである。
+この埋込みが誘導する粗周期写像は
+\[
+ M_6\xrightarrow{q_{13}}H_u(13)\hookrightarrow\mathscr F(13)
+       \xrightarrow{f_{13,19}}\mathscr F
+\]
+である。像は $Z^7$ と呼ばれる
+\cite[Propositions~1.4.5, 1.6.1; Section~1.7]{LazaOGrady2019Birational}。
+$U\oplus E_6(-1)$-偏極という解釈は
+\cite[Proposition~6.7]{LazaOGrady2018GIT}による。
+
+$\widehat{\mathcal H}$ を $\Lambda_{19}$ のhyperelliptic・unigonal鏡の配置とし、
+$\mathbb D_6$ への\emph{proper restriction}を
+\[
+ \widehat{\mathcal H}|_{\mathbb D_6}^{\mathrm{prop}}
+  =\{H\cap\mathbb D_6:\ H\in\widehat{\mathcal H},\
+          \mathbb D_6\not\subset H,\ H\cap\mathbb D_6\ne\varnothing\}
+\]
+と定める。ここでは重複するhyperplaneを一つと数える。
+
+\begin{proposition}[Quartic配置の制限]
+\label{hkl:quartic-arrangement-restriction}
+$\mathbb D_6$ を含むquartic hyperelliptic鏡は
+$h_1^\perp,\ldots,h_6^\perp$ の六つである。
+quartic unigonal鏡は $\mathbb D_6$ と交わらない。
+さらに
+\[
+ \widehat{\mathcal H}|_{\mathbb D_6}^{\mathrm{prop}}=\mathcal H_6.
+\]
+特に、平方 $-2$ のnodal鏡 $\mathcal H_2$ はこの制限には加わらない。
+\end{proposition}
+\begin{proof}
+quartic hyperelliptic vectorsは、平方 $-4$、divisibility $2$ であり、
+$[w/2]\in A_{\Lambda_{19}}\cong\mathbb Z/4$ は同じorder-two classである。
+従って二つの異なるhyperelliptic vectors $w,h$ が負定値空間を張るなら、
+$(w,h)\in4\mathbb Z$ とGram行列の負定値性から $(w,h)=0$ となる。
+これは\cite[Lemma~1.4.7]{LazaOGrady2019Birational}の議論でもある。
+
+$w^\perp\cap\mathbb D_6\ne\varnothing$ かつ
+$w\notin\{\pm h_1,\ldots,\pm h_6\}$ とする。
+交点において $w,h_1,\ldots,h_6$ は同じ負定値空間に入るため、
+上の議論により $w\perp h_i$、従って $w\in\Lambda_{13}$ である。
+さらに $w^\perp$ が $\mathbb D_6$ を含むなら $w\in\mathbb Qv$ となるが、
+$v^2=-12$ に対して $w^2=-4$ となる有理倍は存在しない。
+よって含有鏡は上記六つに限る。
+
+今度は $w^\perp$ が $\mathbb D_6$ と真に交わるとする。
+$N$ のunimodularityと $\operatorname{div}_{\Lambda_{19}}(w)=2$ より、
+\[
+ w=2(n;a,b,c),\qquad n\in N,\quad a,b,c\in\mathbb Z
+\]
+と書ける。ここでは前六座標の零を省略した。
+最後の三座標が偶数であることは、前六座標の一つと最後の一つを使う
+$D_9$ の根とのpairingからも分かる。
+$w$ の原始性により $s=a+b+c$ は奇数である。
+$Q_{\mathbb Q}$ への直交射影は
+\[
+ w_Q=2(n;a-s/3,b-s/3,c-s/3),\qquad
+ w_Q^2=-4+\frac{4s^2}{3}.
+\]
+真の交叉が周期領域に会う条件は $w_Q^2<0$ なので、$s=\pm1$ である。
+従って
+\[
+ r=\frac32w_Q=(3n;3a-s,3b-s,3c-s)\in Q,
+ \qquad r^2=-6,\quad\operatorname{div}_Q(r)=3.
+\]
+divisibilityが少なくとも三であることは座標から分かり、
+原始性は $r^2=-6$ と $Q$ の偶性から、正確なdivisibilityは
+$A_Q\cong\mathbb Z/3$ から従う。
+よって各proper restrictionは $\mathcal H_6$ の鏡である。
+逆に $w=2e_7$ の射影は
+$r_0=(0;2,-1,-1)$ の鏡を与える。
+$Q$ は $2U$ を含むので、Eichlerの判定により、符号を除く全long vectorsは
+$\Gamma_6$ の一つのorbitをなす。
+$\Gamma_6$ の作用は上の埋込みに沿って延長されるため、
+全ての $\mathcal H_6$ の鏡が現れる。
+
+最後にquartic unigonal vector $u$ は平方 $-4$、divisibility $4$ を持つ。
+$u^\perp$ が $\mathbb D_6$ に会うなら、Gram行列と
+$(u,h_i)\in4\mathbb Z$ より $u\perp h_i$ である。
+一方、$\Lambda_{19}=\mathbb Zu\oplus u^\perp$ であり、$u^\perp$ はunimodularである。
+従って原始的な $h_i\in u^\perp$ のdivisibilityは一でなければならず、
+$\operatorname{div}_{\Lambda_{19}}(h_i)=2$ に矛盾する。
+これは\cite[Lemma~1.7.3]{LazaOGrady2019Birational}の非交叉とも一致する。
+\end{proof}
+
+この命題の集合論的結論は
+\cite[Equation~(5.2.23)]{LazaOGrady2019Birational}の
+$q_{13}^{-1}H_h(13)=H_u(Q)$ と整合する。
+同式で $H_2$ が現れるのは $q_{13}^{-1}H_n(13)$ の方である。
+上の計算は $Q$ 内のunigonal vectorの平方が $-6$ であることも独立に確認する。
+
+\subsection{算術群と有限核}
+
+quartic側ではLaza--O'Gradyのdecorated groupを用いる。
+$A_{\Lambda_{19}}\cong\mathbb Z/4$ のorder-two classは一つなので
+\[
+ \widehat\Gamma=\Gamma_{19}=O^+(\Lambda_{19})
+\]
+である。stable subgroupは指数二であり、これとの粗商の一致は
+$-1$ の射影作用による
+\cite[Definition~1.2.1, Proposition~1.2.3]{LazaOGrady2019Birational}。
+群そのものを同一視しない。
+$W(B_6)=(\mathbb Z/2)^6\rtimes\mathfrak S_6$ を前六座標の符号付き置換群とする。
+
+\begin{lemma}[Quartic側のnormalizer]
+\label{hkl:quartic-normalizer}
+上の固定した直交座標表示のもとで
+\[
+ \operatorname{Stab}_{\widehat\Gamma}(Q_{\mathbb Q})
+       \cong W(B_6)\times O^+(Q).
+\]
+restrictionの核は $W(B_6)$、像は $O^+(Q)$ である。
+従ってこのnormalizerによる $\mathbb D_6$ の粗商は $M_6$ である。
+\end{lemma}
+\begin{proof}
+まず $K=\Lambda_{19}\cap Q_{\mathbb Q}^\perp$ は
+\[
+ K=\{(y_1,\ldots,y_6,t,t,t):y_i,t\in\mathbb Z,
+                         \textstyle\sum_i y_i+t\equiv0\pmod2\}
+\]
+である。その平方 $-2$ の根は $t=0$、$\sum_i y_i^2=2$ を満たすものだけなので、
+ちょうど前六座標の $D_6(-1)$ の根である。
+従って $Q_{\mathbb Q}$ のnormalizerはこれらの根の有理span、
+及びその直交補格子 $\Lambda_{13}$ を保つ。
+前者における作用は $O(D_6)=W(B_6)$ に入り、
+後者では $Q$ と直線 $\mathbb Qv$ を保つ。
+
+包含 $Q\oplus\mathbb Zv\subset\Lambda_{13}$ は指数三であり、
+例えば
+\[
+ (0;1,1,0)=(0;1/3,1/3,-2/3)+v/3
+\]
+がgluingを生成する。
+$g\in O^+(Q)$ の $A_Q\cong\mathbb Z/3$ 上の作用を
+$\varepsilon(g)\in\{\pm1\}$ と書くと、$g$ は
+$v\mapsto\varepsilon(g)v$ によって $\Lambda_{13}$ へ一意に延長される。
+これは群準同型である。
+
+次に $D_6(-1)\oplus\Lambda_{13}\subset\Lambda_{19}$ は指数二であり、
+両因子のvector classを貼り合わせる。
+$D_6(-1)$ のvector classは全ての符号付き置換に固定され、
+$\Lambda_{13}$ のvector classは判別群 $\mathbb Z/4$ の唯一のorder-two classなので、
+上の全延長に固定される。
+従って任意の $W(B_6)$ と $O^+(Q)$ の組が $\Lambda_{19}$ へ延長し、
+両作用は可換である。これが主張する直積を与える。
+
+命題\ref{base:groups}により $O^+(Q)=\Gamma_6\times\{\pm1\}$ であり、
+$-1$ は射影領域に自明に作用する。
+従ってnormalizerの粗商は $\Gamma_6\backslash\mathbb D_6=M_6$ である。
+\end{proof}
+
+この群の計算は粗空間の比較のために用いる。
+$O^+(Q)$ と $\Gamma_6$ の差である $\mu_2$ はHodge線上で $-1$ として作用する。
+従って粗商が等しくても、その商stack及びHodge次数付き環は区別される。
+quartic K-moduliの正の置換stackに残る一般慣性については
+注意\ref{hkl:generic-inertia-obstruction}と両立し、
+以下でその慣性を除いたstack同型を主張することはない。
+
+\subsection{境界への延長と最後のchamber}
+
+$Z^8,Z^9$ は、それぞれ $Q_7,Q_8$ の周期領域から得られる層であり、
+$Z^9\subset Z^8\subset Z^7$ を満たす
+\cite[Equation~(3.2)]{AscherDeVlemingLiu2023Quartic}。
+
+\begin{theorem}[最後のchamberにおける三層の正規化]
+\label{hkl:last-chamber-normalizations}
+$C_j$ を $\widehat{\mathscr F}$ における $Z^j$ の被約閉包とする。
+自然な有限射があり、それぞれ像の正規化を与える：
+\[
+ \overline M_6^+\longrightarrow C_7,\qquad
+ \Delta_7\longrightarrow C_8,\qquad
+ \overline M_8\longrightarrow C_9.
+\]
+特に
+\[
+ (C_7)^\nu\cong\overline M_6^+
+       \cong M_6^{\Sigma(\mathcal H_6)}.
+\]
+ここで $\Delta_7\subset\overline M_6^+$ は
+系\ref{loosemi:nested-positive-models}の正規な $E_7$ 閉包である。
+これらの同型は周期領域での包含とBaily--Borelへの射と両立する。
+\end{theorem}
+\begin{proof}
+まず $W=Q_{\mathbb Q}$ とする。
+有理signature $(2,n)$ の部分空間とそのfull stabilizerに対する
+\cite[Proposition~A.5, Theorem~A.10]{YuZheng2020}の有限拡張を用いる。
+一般の有理部分空間の領域閉包が制限配置のsemitoric extensionとなることは、
+\cite[Section~7, Lemma~7.1直後, p.~32]{Looijenga2003Arrangements}にも述べられている。
+Theorem~A.10の記述では含有鏡を除く規約が明記されていないため、
+本件でその証明を使うための境界での追加確認を以下で行う。
+$W$ は一般にambient配置のflatではないため、
+鏡交叉だけを対象とする補題\ref{loosemi:intersection-normalization}を
+そのまま適用することはしない。
+また $\mathbb D_6$ は六つのambient鏡に含まれるので、
+arrangement complementに対する同論文Theorem~A.14も用いない。
+
+含有鏡をproper restrictionから除くこととcuspの構造との両立を確認する。
+有理等方直線 $I\subset W$ では、$I$ を含むambient鏡によるcone分割を
+$I_W^\perp/I$ のpositive coneへ制限する。
+鏡の法線の $W$ への射影を $w$ とすると、$w^2<0$ の場合がproper restrictionの鏡を与える。
+$W$ を含む鏡では $w=0$ なので、その方程式は制限上恒等的に零である。
+さらに $w\in I$ の場合も $I_W^\perp/I$ 上に新たな壁を定めない。
+$w^2\ge0$ かつ $w\notin I$ の場合、その直交hyperplaneはpositive coneの内部に会わない。
+その有理境界における挙動は、次の等方平面の議論で扱う。
+従って、内在的なcone分割はambient cone分割の制限に等しい。
+内在的なface $\sigma$ の相対内部に会う最小のambient faceを $\tau$ とすると、
+\[
+ \sigma=\tau\cap(I_W^\perp/I),\qquad
+ \langle\sigma\rangle=\langle\tau\rangle\cap(I_W^\perp/I)
+\]
+となる。後の等式は $\tau$ の相対内部で取ることによる。
+従って等方直線の場合にもsupport spaceはambientとの交叉である。
+
+有理等方平面 $J\subset W$ では、$J$ を含むambient鏡の法線の射影 $w$ は
+$J_W^\perp$ に属する。$J_W^\perp/J$ は負定値なので $w^2\le0$ であり、
+$w^2<0$ ならproper restrictionの鏡、$w^2=0$ なら $w\in J$ である。
+後者は $J_W^\perp$ 上に条件を課さない。
+従って内在的なsupport spaceはambient support spaceと $W$ の交叉である。
+これが\cite[Theorem~A.10の証明]{YuZheng2020}で必要な境界の一致である。
+
+正規neat有限levelでこの構成を行うと、coneとsupport spaceの一致により
+境界のtorusのcocharacter空間への写像は有理単射となる。
+算術群が定める格子は対応する有理空間内のfull latticeであり、
+その像と飽和像との差は有限指数なので、torusの射は有限核を持ち像へ有限である。
+等方平面では同じsupport spaceの一致がabelian torsor間の射の有限核を与え、
+modular curve間の射も有限である。
+正規compact解析空間間の自然な拡張はproperであり、
+有限個の算術strataの各々でfiberが有限なので全体も有限である。
+有限levelからnormalizerの商を取って降下させる。
+命題\ref{hkl:quartic-arrangement-restriction}と
+補題\ref{hkl:quartic-normalizer}により、そのsourceは
+$M_6^{\Sigma(\mathcal H_6)}$ である。
+source・targetはprojectiveなのでこの有限解析射は代数的である。
+
+この射は一般点で単射である。
+実際、$\mathbb D_6$ の非常に一般の点 $z$ を取り、
+$\gamma z\in\mathbb D_6$ を満たす $\gamma\in\widehat\Gamma$ を考える。
+$\gamma W\ne W$ なら
+$\mathbb D_6\cap\gamma^{-1}\mathbb D_6$ は真の解析部分集合なので、
+可算個のこのような部分集合を避けた $z$ に対しては不可能である。
+従って $\gamma$ はnormalizerに入る。
+この議論は\cite[Proposition~A.5]{YuZheng2020}と同じであり、
+orbifoldの一般stabilizerに関する同論文Condition~A.3を別途仮定しない。
+よって得られた有限射は $C_7$ の正規化である。
+定理\ref{loosemi:positive-proj}が
+$M_6^{\Sigma(\mathcal H_6)}\cong\overline M_6^+$ を与える。
+
+$Q_7$ と $Q_8$ についても同じ議論を適用する。
+proper restrictionはそれぞれ $\mathcal H_7$ と空配置である。
+両格子では $O^+=\widetilde O^+$ であり、その全群が
+既存の $Q_8\subset Q_7\subset Q_6\subset\Lambda_{19}$ に沿って延長するので、
+normalizerのrestriction imageはそれぞれ全直交群である。
+系\ref{loosemi:nested-positive-models}によりsourceは順に
+$\Delta_7$ と $\overline M_8$ となる。
+\end{proof}
+
+\begin{corollary}[正規化後のHodge収縮のStein因子]
+\label{hkl:last-chamber-stein}
+$j\in\{7,8,9\}$ に対し、$D_j$ を $\mathscr F^{\mathrm{BB}}$ における
+$Z^j$ の被約閉包とする。自然な同型
+\[
+ D_7^\nu\cong\overline M_6,\qquad
+ D_8^\nu\cong\overline M_7,\qquad
+ D_9^\nu\cong\overline M_8
+\]
+があり、$C_j^\nu\to\mathscr F^{\mathrm{BB}}$ のStein分解は
+\[
+ C_j^\nu\longrightarrow\overline M_{j-1}
+       \longrightarrow D_j\hookrightarrow\mathscr F^{\mathrm{BB}}
+\]
+で与えられる。第一の射は順に
+\[
+ \overline M_6^+\longrightarrow\overline M_6,\qquad
+ \Delta_7\longrightarrow\overline M_7,\qquad
+ \operatorname{id}_{\overline M_8}
+\]
+である。従って、最後のHKL chamberにおけるHodge収縮を
+$Z^7,Z^8,Z^9$ の閉包に制限しsourceを正規化すると、そのStein因子は
+内在的なBaily--Borel模型である。
+\end{corollary}
+\begin{proof}
+\cite[Proposition~A.6]{YuZheng2020}によるBaily--Borel拡張は有限である。
+定理\ref{hkl:last-chamber-normalizations}と同じnormalizer及び一般点の議論により、
+\[
+ \overline M_{j-1}\longrightarrow D_j
+\]
+は有限双有理なので $D_j$ の正規化である。
+前定理のsemitoric射はこのBaily--Borel射と可換である。
+$C_j^\nu\to\overline M_{j-1}$ は正規空間の間のproper双有理射なので
+\[
+ (C_j^\nu\to\overline M_{j-1})_*\mathcal O_{C_j^\nu}
+    =\mathcal O_{\overline M_{j-1}}.
+\]
+よって、その後の有限射と合わせた上の分解はStein分解である。
+十分可除なHodge線束の冪は、これらの周期包含とBaily--Borel射によって
+互いに引き戻されるため、これはADLの最後のHodge収縮の制限を記述する。
+\end{proof}
+
+\begin{remark}[最後のHodge収縮と正規化グラフへの射]
+\label{hkl:distinct-contractions}
+系\ref{hkl:last-chamber-stein}の
+$p_6:\overline M_6^+\to\overline M_6$ と、
+$h:W_2\to\overline B$ は異なる射である。
+第一射影 $\overline\pi:\overline B\to\overline M_6$ は有限でない。
+実際、定理\ref{e8global:interior-graph}により、各 $x\in M_8$ に対し
+\[
+ (\overline\pi^{-1}(x))_{\mathrm{red}}\cong\mathbb P^1
+\]
+である。さらに定理\ref{cusp:fibers}により、一次元cuspの一般点 $y$ では
+\[
+ (\overline\pi^{-1}(y))_{\mathrm{red}}\cong\mathbb P(1,2,3)
+\]
+という二次元fiberを持つ。
+従って $\overline B$ は最後のHodge収縮のStein因子ではない。
+
+定理\ref{phase:w2-positive-factorization}の
+$q_+:W_2\to\overline M_6^+$ と合わせると、既知の射の関係は
+\[
+ \overline\pi\circ h=p_6\circ q_+:W_2\longrightarrow\overline M_6
+\]
+である。$p_6$ は $M_6$ 上で同型である一方、
+$\overline\pi$ は $M_8$ 上ですでに正次元fiberを持つため、
+これらの模型と射を周期包含と両立する同型によって置き換えることはできない。
+$h$ と最後のHodge収縮を直接同一視するのではなく、
+比較すべき対象は途中のHKL層のstrict transform、
+その共通模型・正規化グラフと $W_2,\overline B$ との関係である。
+
+本節の定理は最後のchamberにおける\emph{被約閉包の正規化}を確定する。
+閉包そのものの正規性・scheme構造、途中のstrict transformと
+節\ref{hkl:transverse-section}の明示部分族の一致、及びstackの同定には
+それぞれ追加の議論が必要である。
+\end{remark}

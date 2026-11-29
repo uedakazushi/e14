@@ -184,7 +184,7 @@ p=kerρ0でのE_(28+n)の長さはr_n−r_(n−1)で、n=2,3,4,5の値は1,3,8,1
 
 ### 現在の核心
 
-modular interiorのstack比較、全内部graph、二段階W2とsmall Q-factorialization h、全例外集合S7、実際の被約境界と全被約cusp fiberの正規性を決定した。新たに正負の鏡因子環、BB6/BB7のcanonical modifications、実際のCox wall、一般j（∞を含む）のhの全閉点での被約scheme fiberを得た。Looijengaの全semitoric模型は正のchamberと同定し、収縮標的W14とarrangement模型からグラフへの非有限射を確定した。quartic HKLでは三壁の完全接表現と有限群、明示部分族の局所Rees模型まで比較した。正規化した全arrangement模型=W2と両射の整合も証明した。残る核心は指定HKL閉包・最後のBB収縮、特殊二値のscheme構造と境界stackである。証明はBのphase・looijenga_comparison・hkl_transverse_models各節を正本とし、一般理論の既知性と本件の先行性未確認を区別する。
+modular interiorのstack比較、全内部graph、二段階W2とsmall Q-factorialization h、全例外集合S7、実際の被約境界と全被約cusp fiberの正規性を決定した。新たに正負の鏡因子環、BB6/BB7のcanonical modifications、実際のCox wall、一般j（∞を含む）のhの全閉点での被約scheme fiberを得た。Looijengaの全semitoric模型は正のchamberと同定し、収縮標的W14とarrangement模型からグラフへの非有限射を確定した。quartic HKLでは三壁の完全接表現と有限群、明示部分族の局所Rees模型まで比較した。正規化した全arrangement模型=W2と両射の整合も証明した。最後のHKL chamberの三層の被約閉包は正規化後にBB6⁺,Δ7,BB8となり、Hodge収縮のStein因子はBB6,BB7,BB8と決まった。残る核心は途中の壁のstrict transformと共通模型、正規化前の閉包・特殊二値のscheme構造と境界stackである。証明はBのphase・looijenga_comparison・hkl_last_chamber・hkl_transverse_models各節を正本とし、一般理論の既知性と本件の先行性未確認を区別する。
 
 周期比較が完成したため、係数環の計算は保型形式環の計算として解釈できる。
 既知232元の生成環は全Rに等しく、その生成族は最小で最大重さ51である。全136/135・係数総次数29/28の有限判定は独立整数検算を通過した。Aの153元・最大54、Mの103元・最大51も全次数で最小であり、指定した生成族による全関係上界は168・166・171・184となる。全関係は `inv:source-border-determinants` の行列式で指定済みであり、追加の計算課題はそれを疎に展開・最小化することである。Aの全関係≤166、Mの全A関係≤171、平方を含む5356個の奇数積≤102から256変数表示を作り、追加24偶数元を消去して232変数へ降ろす。全Rに対する各重さの全関係・syzygyの明示計算は58以下に限る。全5356奇数積は構成済みで、純八次全環の32元342関係の最小表示も得た。混合一次ではT7自由210・最小P8 Betti数162対162、A_gの42元に対する関係上界130を得た。具体的な1260自由関係の係数の復元・最小化は、計算手順を保持しておく発展課題とする。行列式による全核の指定と、疎な最小関係表の全展開を区別する。有限QQモデルの七式基底と、四式から十一式までの別経路の基底を持ち上げ・乗法の検査に使う。低評価像1211と実N7≤58の1232次元の区別を保持する。中間環のS2化と全Rの深さ2を混同せず、構造結果と有限表示の公表準備を、関係の最小化とは別に進める。
@@ -212,7 +212,7 @@ wallのa=1 chartは、負重み(d,1)、正重み(1,1)のaffine商となる。j0�
 
 `loosemi:nested-positive-models` は、E7のproper restrictionが平方−2・divisibility2のE8鏡配置であることを用い、そのsemitoric模型をΔ7及びBB7上の正のBB8因子環の相対Projと同定する。`phase:w2-positive-factorization` によって正のE6模型の鏡閉包自身もΔ7に同型である。E8側は空配置なのでBB8から有限延長があり、BB6への合成が既知の閉埋め込みであることから、BB6⁺への射も閉埋め込みとなる。これらは粗空間についての結論であり、CのHodge粗商応用を使わない。
 
-**HKLへの次の比較。** ADL Theorem1.1(3)の最後のchamberに現れるhyperelliptic・unigonal因子のQ-Cartier化と、Yu–Zheng Theorem A.10を比較候補にする。最初の作業は、quartic側の両配置をZ7=M6へproper restrictionすると本稿のH6になるかを、格子・有効群・有限商まで揃えて確認すること。この条件と適切なamplenessが得られれば、指定閉包の正規化とBB6⁺を相対Projで比較できる。Z7自体がambientな鏡内にあるため、arrangement complementの包含に対する同論文Theorem A.14をそのまま使わない。大域HKL同定は未証明である。
+**HKLの最後のchamberへの適用。** ADL Theorem1.1(3)・1.2(1)のQ-Cartier化とYu–Zheng A5/A10を用いる具体的な比較は、下の「Quartic HKLの最後のchamber」にまとめる。含有鏡を除いたproper restrictionとfull stabilizerを確認し、境界での追加の適合性を証明した。閉包の正規化は決定したが、閉包そのものの正規性・scheme構造は別問題である。
 
 **一次元交叉の十分条件を使わない理由。** Q=U1⊕U2⊕E8(−1)⊕A2(−1)、I=Qe1とし、A2の単純根をα,β、r=2α+β、s=α+2β、E8の単純根をw_iとする。十三本
 \[
@@ -243,6 +243,25 @@ Looijenga–Swierstra2008 Appendix Theorem4.4はtype IVで**二次元交叉**を
 参照：Looijenga Part I [著者PDF](https://webspace.science.uu.nl/~looij101/ballarev.pdf)、*Duke Math. J.* 118 (2003),151–187、Definitions1.1–1.2・Lemma2.4（著者版pp.4–5,9）。Part II §§3A/5A/7は前段の出典を用いる。一般のarrangement blowupやvaluation-Projの一意性を新規原理としない。
 
 
+### Quartic HKLの最後のchamber
+
+証明の正本はBの [hkl_last_chamber](../papers/sections/hkl_last_chamber.tex)。ADLの最後のchamber `0<a<1/9, 0<b<1` はhyperelliptic・unigonal配置のsemitoric模型である。その中のZ7,Z8,Z9の被約閉包C7,C8,C9について、有限正規化射により
+
+\[
+ C_7^\nu=\overline M_6^+,\qquad C_8^\nu=\Delta_7,\qquad
+ C_9^\nu=\overline M_8
+\]
+
+を得る（`hkl:last-chamber-normalizations`）。Ambient BB内の被約閉包Djの正規化はBB_(j−1)であり、正規化したsourceからambient BBへのHodge収縮のStein分解は `Cjν→BB_(j−1)→Dj` となる（`hkl:last-chamber-stein`）。最初の二射は既存のcanonical modifications、三番目は恒等射である。
+
+**格子と群。** N=2U⊕E8(−1)、Λ19=N⊕D9(−1)とし、前六座標のhyperelliptic normalsを2e1,…,2e6とする。その直交補格子Λ13=N⊕D3(−1)でv=2(e7+e8+e9)を取り、Q6=v⊥=N⊕A2(−1)を得る。Z7はcodimension7だが、含むambient hyperelliptic鏡は六つだけであり、arrangement flatではない。Full Γ19=O⁺(Λ19)内のnormalizerは `W(B6)×O⁺(Q6)`。前六座標の根系D6を保存すること、指数3と指数2の二段gluingから、線形restrictionの核W(B6)・像O⁺(Q6)を得る。射影的に自明な核はさらに−id_Q6を含み、coarse quotientはM6となる。Stable ambientへ替えた場合の線形核はW(D6)なので混同しない。
+
+**配置の制限。** Proper restrictionはH6だけで、nodal H2を加えない。交わるhyperelliptic vectorを `w=2(n;a,b,c)`、s=a+b+c奇数とすると、射影の平方は−4+4s²/3。負となるのはs=±1で、射影の3/2倍がprimitive norm−6・divisibility3となる。Unigonal鏡は領域内では交わらない。これはLO2019の式(5.2.23)の `q13⁻¹Hh(13)=Hu(Q6)` と一致する。
+
+**境界で必要な追加確認。** Yu–Zheng A10は含有鏡を除く規約を明記しないため、証明を本件で補う。等方直線では内在的なfaceの相対内部に会う最小ambient faceを取り、spanの交叉が内在的spanに等しいことを使う。等方平面では射影normalの平方が零ならその平面に属し、新しいsupport条件を課さない。従って両種cuspのsupport spaceが制限と両立し、境界torus・abelian torsorの格子の射は有限核を持つ。Neat levelから有限商で下降し、full stabilizerによる一般点単射性を合わせて有限正規化射を得る。A3を仮定せず、arrangement complementのA14を適用しない。
+
+**先行研究と残る問題。** 一般の有理部分空間の閉包に関する記述はLooijenga2003著者版p.32のLemma7.1直後、有限延長はYu–Zheng arXiv v2 pp.19,22–23、最後のchamberの同定はADL arXiv v2 Theorems1.1(3),1.2(1)を確認した。LOの群・配置はarXiv1607.01324v1 §§1.2,1.4,1.6–1.7、式(5.2.23)による。一般構成・quartic HKLの解決を新成果とせず、具体的な格子・群・本稿の模型との同定として位置付ける。Cj自身の正規性・scheme構造、途中の壁のstrict transform・共通模型、stack比較は未決定である。
+
 ### Quartic HKLの接表現と制限Rees模型
 
 証明の正本はBの [hkl_transverse_models](../papers/sections/hkl_transverse_models.tex)。ADLの壁c=3/4,7/9,9/11の対をP(1,1,2,4)上のd²+a²c³+b⁸、d²+a²c³+ab⁵c、d²+a²c³+ab⁷と書く。完全自己同型群はGm×μ2、Gm、Gm。primitive変数重みは(0,3,8,12)、(0,4,10,15)、(0,6,14,21)であり、係数重みは方程式重み−単項式重みとする。
@@ -251,7 +270,7 @@ weighted degree8のJacobian商は各18次元。三fold自身の変形q+αz+βx3�
 
 E13では正の12係数とλb⁸、E12では正の11係数とξab⁵c+ηb⁸を使う。KSは単射で、共通μ2を除いた重みは(−1;w)、(−1,−3;n)。前者は第一段階のpoint weighted blowup、後者はstack P(1,3)上の⊕O(−n_i)を零切断で変更するRees模型である。vector bundleはstack上の記述で、粗曲線上のvector bundleとは主張しない。後者の共通模型の粗空間は、proper・quasi-finite・normalから粗グラフの正規化となる。η=1の残余μ3は(ξ,v_i)→(ζξ,ζ^(−n_i)v_i)で、本稿のq端点の商と一致する。
 
-KS単射と同変形式座標は、選んだversal chart内の**形式的**な部分空間と完備化されたVGITの制限を与える。指定された大域HKL層の閉包が同じ部分族であること、標識・正規化・有限商の順序、最後のBB収縮のStein因子=Bbarは未同定である。同じ接表現と一般点の周期だけでこれらを結論しない。
+KS単射と同変形式座標は、選んだversal chart内の**形式的**な部分空間と完備化されたVGITの制限を与える。途中の壁をまたぐ大域HKL層のstrict transformが同じ部分族であること、標識・正規化・有限商の順序は未同定である。最後のHodge収縮の正規化後のStein因子はBB6等であり、Bbarではない。同じ接表現と一般点の周期だけでこれらを結論しない。
 
 使用箇所はADL2023 [arXiv v2](https://arxiv.org/pdf/2108.06848v2) のTheorem3.8（局所VGIT、本文p.14）、Lemma5.4と証明（変形範疇とT¹、pp.34–35）、Theorem5.12/Table1、Theorem5.16。AHR2020 [刊行PDF](https://annals.math.princeton.edu/wp-content/uploads/annals-v191-n3-p01-s.pdf) Theorem1.2（p.676）は滑らかな閉点で接表現の商との共通étale近傍を与える。これらの一般定理を新規成果としない。
 
@@ -299,14 +318,14 @@ Looijenga §7の領域側arrangement blowupはこの通常blowupであり、有�
 | E. Looijenga, *Compactifications defined by arrangements II*, Duke Math. J. 119 (2003), 527–588, §§3–7・Corollary10.1（[著者PDF](https://webspace.science.uu.nl/~looij101/ivarrdmj2a.pdf)）。 | 多項式環・抽象的arrangement構成は既知。現行稿は全semitoric模型を正の鏡因子環と同定し、canonical modificationと結び付ける。正規化arrangement模型=W2と両射の一致も証明済み。 | 2003年著者版Cor7.5の一次元条件は使わずsupport次元を直接検証。収縮標的の同定には2008年の二次元条件も確認。1984年のtriangle singularity論文全体の照合は未完。 |
 | R. Laza–K. O'Grady, *Birational geometry of the moduli space of quartic K3 surfaces*, Compos. Math. 155 (2019), 1655–1710, DOI 10.1112/S0010437X19007516（[arXiv v1](https://arxiv.org/pdf/1607.01324)）。Propositions 1.6.3・1.5.3、式(1.6.7)・(1.5.10)・(1.5.5)。 | M7とM6のHeegner divisor、M8とM7のHeegner divisorの内部coarse同型は既知。群も本件と一致する。 | 当該命題はBB閉包の正規性やstackの閉埋め込みを述べない。刊行版の書誌は確認、本文・番号はpreprintで確認した。 |
 | R. Laza–K. O'Grady, *GIT Versus Baily-Borel Compactification for Quartic K3 Surfaces*, in *Geometry of Moduli*, Abel Symposia 14 (2018), 217–283（[出版者](https://doi.org/10.1007/978-3-319-94881-2_8)）。[arXiv:1612.07432v2](https://arxiv.org/abs/1612.07432v2) §6.3–6.5・Proposition 6.7。 | E13/E14の変形と一回・二回のflip、E8/E7/E6の格子層を関連付ける。本稿の構成と直接比較すべき議論である。 | この箇所は予測・部分的検証の文脈であり、後続の解決と区別する。同じ名前の層であっても、marked/unmarked・算術群・正規化・Hodge重さ・許す極を揃えてから比較する。 |
-| K. Ascher–K. DeVleming–Y. Liu, *K-stability and birational models of moduli of quartic K3 surfaces*, Invent. Math. 232 (2023), 471–552（[出版社](https://doi.org/10.1007/s00222-022-01170-5)）。 | quartic HKLを解決。Theorems3.8/5.12/5.16、Lemma5.4が本稿の接表現・局所VGIT比較の一次入力。 | 20次元接表現と明示部分族は計算・証明済み。指定HKL閉包と最後のBB収縮の同定は未完であり、局所一致を大域一致と扱わない。 |
+| K. Ascher–K. DeVleming–Y. Liu, *K-stability and birational models of moduli of quartic K3 surfaces*, Invent. Math. 232 (2023), 471–552（[出版社](https://doi.org/10.1007/s00222-022-01170-5)）。 | quartic HKLを解決。Theorems3.8/5.12/5.16、Lemma5.4が本稿の接表現・局所VGIT比較の一次入力。 | 20次元接表現と明示部分族は計算・証明済み。Theorems1.1(3),1.2(1)を使い最後のchamberの三層の閉包正規化とHodge収縮を同定した。途中のstrict transformと正規化前のscheme構造は未完であり、局所一致を大域一致と扱わない。 |
 
 
 **関連する分類定理の追加照合。** B. Broer, *Classification of Cohen–Macaulay modules of covariants for systems of binary forms*, Proc. Amer. Math. Soc. **120** (1994), 37–45、[DOI:10.1090/S0002-9939-1994-1189743-X](https://doi.org/10.1090/S0002-9939-1994-1189743-X)。[大学公式出版一覧](https://dms.umontreal.ca/fr/repertoire-departement/professeurs/portrait/broera)で書誌を確認した。AMSの本文取得は403で失敗し、定理の正確な仮定・結論は今回未確認である。本文未確認のため証明入力や本研究との同値性判断には用いない。Van den Bergh1994の序論はSL2に対する部分的な逆判定として同論文を位置付ける。追加トーラス重みを含むR7上のC_hとの関係を、VdB1999のCondition(*)とともに次の照合対象とする。
 
 #### 格子・群・HKLの比較辞書
 
-Q6=2U⊕E8(−1)⊕A2(−1)、Q7=2U⊕E8(−1)⊕A1(−1)、Q8=2U⊕E8(−1)。LO2019はQ6ではstable群、Q7/Q8ではfull群を用い、後二者はstable群に等しい。Q6をfull群へ替えるとcoarseは同じだが一般慣性μ2とHodge重さが変わる。
+Q6=2U⊕E8(−1)⊕A2(−1)、Q7=2U⊕E8(−1)⊕A1(−1)、Q8=2U⊕E8(−1)。LO2019のQ6側はstable群、Q7/Q8側はfull群を用い、後二者はstable群に等しい。quartic ambientのdecorated Γ19はfull O⁺(Λ19)であり、Q6側と同じ群の規約とはしない。Q6をfull群へ替えるとcoarseは同じだが一般慣性μ2とHodge重さが変わる。
 
 | 格子偏極 | 三角特異点・Dolgachev格子 | LO/ADLの内部period中心（次元） | quartic GIT中心（次元） | aの壁 | K-moduli cの壁 |
 | --- | --- | --- | --- | --- | --- |
@@ -322,7 +341,7 @@ Q6=2U⊕E8(−1)⊕A2(−1)、Q7=2U⊕E8(−1)⊕A1(−1)、Q8=2U⊕E8(−1)。L
 
 LO2018 arXiv v2 Example 6.3のE12の重み(3,4,6,…)とJacobian ideal末尾のx⁶も、方程式からの独立計算と異なる。x²+y³+z⁷のJacobian idealは(x,y²,z⁶)、正の係数重みを2で割ると(2,5,6,8,9,11,12,14,15,18,21)。E13のx²+y³+yz⁵では同様に(1,3,4,5,6,7,8,9,10,11,13,15)、E14のx³+y²+z⁸では(1,4,6,7,9,10,12,13,15,16,18,21,24)を得る。各Jacobi代数にはただ一つの係数重み−2があり、それを除く。E13/E12の共通因子2を除く操作はcoarse weighted Projを保つがstackとHodge lineを変える。後二者の半整数規格化をstackに無条件に適用しない。E12の掲載版本文の訂正有無も未確認。
 
-**既知HKLとhを同定するために残る事項。** 完全な壁の表現・有限群と明示部分族の局所Rees模型は証明済みである。残るのは、E14置換空間の指定閉包がE13/E12でその形式的部分族を定めること、図式標識と正規化・有限商の順序、最後のBB収縮のStein因子=Bbarとhの比較である。新規性の未確定と、現行稿の独立証明の正否を区別する。
+**途中のHKL共通模型とW2・graphとの比較。** 完全な壁の表現・有限群と明示部分族の局所Rees模型は証明済みである。Z7の被約閉包を正規化して最後のHodge収縮を制限した射のStein因子はBB6であり、Bbar→BB6はE8上でP¹ fiberを持つため有限でない。従ってhをそのStein分解の第一射とすることはできない。残るのは、途中のHKL共通模型とW2・graphとの比較、E14置換空間の指定閉包がE13/E12でその形式的部分族を定めること、図式標識と正規化・有限商の順序である。新規性の未確定と、現行稿の独立証明の正否を区別する。
 
 #### 主定理の依存と今回点検した範囲
 
@@ -920,7 +939,7 @@ E8 idealにはu^(21−3b)w^b (b=0,…,7)という八つの独立な最小生成�
 | Baily–Borel1966 / Milne1990 | [BB出版者](https://annals.math.princeton.edu/1966/84-3/p11)、[Milne著者修正版](https://www.jmilne.org/math/xnotes/AA.pdf) Chapter II Theorem1.1・Chapter III Sections2–5。neat算術商・level作用とautomorphic bundleの代数性。一般定理の帰結として扱う。 |
 | Geraschenko–Satriano2017 | [著者PDF](https://www.math.uwaterloo.ca/~msatrian/papers/bottom-up.pdf) Theorem1、printed p.6470。targetがstackの場合も含むrelative coarse射のroot/canonical分解。smooth separated tame・trivial generic inertiaの仮定をX6で確認。 |
 | Abramovich–Hassett2011 / Stacks0EBJ | [AH著者PDF](https://www.math.brown.edu/bhassett/papers/projective/slcmodEMS2.pdf) Proposition2.3.10・Corollary2.4.4のuniformizing line。 [Tag0EBJ](https://stacks.math.columbia.edu/tag/0EBJ)でnormal BBの大開からのreflexive延長を確認。 |
-| YuZheng2020 | Proposition A.6の有限BB延長と、[arXiv:1806.04873v2](https://arxiv.org/pdf/1806.04873v2) Appendix A.4, pp.22–23のTheorem A.10・Remark A.11の有限semitoric延長を確認。鏡交叉のstabilizerを用い、追加条件A.3を無確認で援用せず、一般点単射を本件で示す。A.10刊行版の頁番号は本文再確認していない。 |
+| YuZheng2020 | [arXiv:1806.04873v2](https://arxiv.org/pdf/1806.04873v2) p.19のProposition A.5（一般有理部分空間とfull stabilizer）、A.6の有限BB延長、Appendix A.4, pp.22–23のTheorem A.10・Remark A.11の有限semitoric延長を確認。A10の含有鏡の除外を境界で補い、追加条件A.3を無確認で援用せず、一般点単射を本件で示す。A.10刊行版の頁番号は本文再確認していない。 |
 | Boutot1987 / Greb2011 | Boutotの書誌・DOIを確認したが原著本文は取得できなかった。Grebの[一次本文](https://numdam.org/item/ASNSP_2011_5_10_2_413_0.pdf) Theorem4.3とRemark2.1を確認し、smooth affine sourceのreductive good quotientがrational singularities・CMとなる適用を直接照合した。 |
 | Elkies2019RootLattices | [著者講義ノート](https://people.math.harvard.edu/~elkies/M272.19/sep30.pdf) pp.3–5のrank8/16 even unimodular分類。cuspの補格子分類に使用。HU Corollary3.2の境界単項式を照合し、共通BB境界P¹の被約scheme構造を確認。 |
 | Looijenga2003Arrangements | [著者PDF](https://webspace.science.uu.nl/~looij101/ivarrdmj2a.pdf) §§3/5のretraction・Cartier mirrors・Stein complement、Definition6.1/Example6.4/Notation6.5、Theorem6.7、Lemma7.1、Proposition7.3、Theorem7.4、Corollary10.1。semitoric=正の鏡Projを直接証明し、Cor7.5の一次元条件は援用しない。詳しいscopeと十三本例は第1節。 |
@@ -1073,15 +1092,15 @@ canonical modificationsの証明と原典GHS Cor2.16・Morrison–Stevens Theore
 
 ### 現行稿の編集・検証状態
 
-現行稿はA v0.41・B v0.50・C v0.3で、全ての著者欄とPDF著者メタデータ、本シリーズ草稿引用の著者欄を空白にしている。Aの有効な補論、Bの全境界、Cの元E7本文の証明は保持する。各稿は相手のauxなしで組版し、固定版の外部定理番号を照合する。以下では既存の確認と2026-11-30の追加確認を区別し、全稿の独立監査・形式証明・人間の最終確認・新規性認定ではない。
+現行稿はA v0.41・B v0.51・C v0.3で、全ての著者欄とPDF著者メタデータ、本シリーズ草稿引用の著者欄を空白にしている。Aの有効な補論、Bの全境界、Cの元E7本文の証明は保持する。各稿は相手のauxなしで組版し、固定版の外部定理番号を照合する。以下では既存の確認と2026-11-30の追加確認を区別し、全稿の独立監査・形式証明・人間の最終確認・新規性認定ではない。
 
-**数学的点検。** C v0.3ではCM商のannihilatorの逆包含・primary性・一般点での鋭さ、生成次数とNakayamaによる局所非分裂、最初のHodge重さの全範囲を独立に点検した。全nの証明と有限検算を区別し、非零拡大類の完全分類は主張しない。既存のCのČech完全列、有限長性、分母の有限濾過、二変数多項式部分環P上の自由性、CM商、一般点長さ、全sの最低重さ証人、bidualityによる負のC_hのdepthを三つの独立したAI担当が限定して点検した。Hodge shift −72と双対後の+72、n=s+1、m=h−28を照合し、既存のC_−1のH²=Cとも一致した。従来のquartic式による非lift系も保持し、負制限余核と全H⁰の違いを確認した。Bでは鏡交叉のstabilizer・proper restriction・有限semitoric延長・全fiberを含む局所Stein模型・有限群商によるampleness下降の仮定を一次資料と照合した。これらは限定した数学的論証の点検である。
+**数学的点検。** C v0.3ではCM商のannihilatorの逆包含・primary性・一般点での鋭さ、生成次数とNakayamaによる局所非分裂、最初のHodge重さの全範囲を独立に点検した。全nの証明と有限検算を区別し、非零拡大類の完全分類は主張しない。既存のCのČech完全列、有限長性、分母の有限濾過、二変数多項式部分環P上の自由性、CM商、一般点長さ、全sの最低重さ証人、bidualityによる負のC_hのdepthを三つの独立したAI担当が限定して点検した。Hodge shift −72と双対後の+72、n=s+1、m=h−28を照合し、既存のC_−1のH²=Cとも一致した。従来のquartic式による非lift系も保持し、負制限余核と全H⁰の違いを確認した。B v0.51ではquartic配置のproper restriction、normalizerの二段gluing、含有鏡を除く両種cuspのface・support一致を、格子担当と境界担当が独立に点検した。Yu–Zheng A5/A10とLooijengaの一般有理部分空間の記述を確認し、有限正規化射・Hodge収縮のStein因子まで論証した。Bbar→BB6の既存の正次元fiberから、hと最後のHodge収縮の直接同一視を除外した。既存の鏡交叉のstabilizer・有限延長・全fiberを含む局所Stein模型・有限群商によるampleness下降の確認も保持する。これらは限定した数学的論証の点検である。
 
-**一次資料。** 2026-11-30にNakayamaの補題（Stacks Tag00DV）を確認した。既存のČech計算はStacks Lemma30.2.6（Tag01XD）とLemma47.9.1（Section Tag0952）、depthはLemma47.11.1（Tag0AVZ）、bidualityはLemma47.15.3（Tag0A7C）、局所双対性はSection47.18（Tag0A81）を確認した。次数付き式を局所環の完備化付きの印刷式と取り違えず、Hodge成分の双対として用いる。Herzog–Sbarraの逐次CMは定義を参照する。Bedratyuk2010の§§1–2を確認し、既知の文字計算と本稿の加群同定をCの序論で分けた。Looijenga2003 §5A pp.22–23・§7のrestriction、Lemma7.1、Proposition7.2・7.3、Lemma3.1・Proposition5.3と、Yu–Zheng arXiv v2 Theorem A.10を確認した。VdB1991の既知CM十分範囲・有理証人、VdB1994及び1999の純粋SL2の場合と追加トーラスを持つ本件との相違、VdB1999のCondition(*)未確認を記載した。Broer1994は書誌のみ確認し本文未確認。LS2008とADLの既知HKL解決との区別を維持する。
+**一次資料。** 2026-11-30にNakayamaの補題（Stacks Tag00DV）を確認した。既存のČech計算はStacks Lemma30.2.6（Tag01XD）とLemma47.9.1（Section Tag0952）、depthはLemma47.11.1（Tag0AVZ）、bidualityはLemma47.15.3（Tag0A7C）、局所双対性はSection47.18（Tag0A81）を確認した。次数付き式を局所環の完備化付きの印刷式と取り違えず、Hodge成分の双対として用いる。Herzog–Sbarraの逐次CMは定義を参照する。Bedratyuk2010の§§1–2を確認し、既知の文字計算と本稿の加群同定をCの序論で分けた。Looijenga2003 §5A pp.22–23・§7のrestriction、Lemma7.1直後p.32の一般有理部分空間、Proposition7.2・7.3、Lemma3.1・Proposition5.3と、Yu–Zheng arXiv v2 Proposition A.5及びTheorem A.10の証明を確認した。Bの最後のchamberではADL Theorems1.1(3)・1.2(1)とLO2019 arXiv v1 (5.2.23)を一次資料で照合した。VdB1991の既知CM十分範囲・有理証人、VdB1994及び1999の純粋SL2の場合と追加トーラスを持つ本件との相違、VdB1999のCondition(*)未確認を記載した。Broer1994は書誌のみ確認し本文未確認。LS2008とADLの既知HKL解決との区別を維持する。
 
 **厳密計算。** 2026-11-30に `verify_e7_deficiency_annihilator.py --max-n 12` を独立実行し、四不変式の恒等式・二重次数、I進位数1、n=2,…,12のČech証人・鋭い消滅、各nの11不変式によるannihilator検出が全PASSした。`verify_e7_deficiency_torsion.py --s 5 7 11` も46負制限ブロック・41Čechブロックで全PASS。最初のHodge重さはshift後82,82,86、全Čech余核の次元は1,6,64であった。全範囲の非分裂と最初の重さは本文の証明による。既存の2026-11-29には `verify_e7_deficiency_torsion.py` を独立に実行し、s=0,…,10の全102負制限ブロックと91Čechブロック、a0,b0,G5,G7のlowering恒等式・非image・交換子を有理数上で照合した。全PASS、約21.0秒・最大25.1MiB。範囲外の消失は本文の上昇作用素の定理による。全sの分類は有限範囲の外挿ではない。既存の69生成元・62恒等式、116最小式・2312源恒等式、標準解消checkerの二chart・580関係像・例外集合の貼合せの成功状態を保持する。新結果の点検ではE6の大規模生成、735環関係、全奇数積、boundary/HKL checker全体は再実行していない。
 
-**組版と表示。** 2026-11-30にC v0.3をLuaLaTeX・latexmkで組版し、68頁、PDF Author空、未解決の引用・参照・Overfull・Missing character零を確認した。新結果の52・56・57頁を画像で確認し、Bから引用するCの3.4・7.1・7.2の番号も不変だった。A/Bの現行共有文献を含む再組版は未実施で、以下は既存の確認状態である。2026-11-29には共有文献を含めて三稿をLuaLaTeX・latexmkで組版し、A v0.41は208頁、B v0.50は119頁、C v0.2は66頁となった。三稿のPDF Authorは空文字列で、未解決の引用・参照、Overfull、Missing characterは零。Aは本文不変で、既存の選定7頁の画像確認に加え、更新した文献207–208頁を確認した。Bは1・8・101–105・118–119頁、Cは摘要・序論・新定理・残る問題・文献を選定して確認した。Cの先行研究段落追加後には3–5・65–66頁と新定理の配置を再確認した。Aの446ラベルは更新前後で番号不変、Cが引用するBの6.6・6.8・7.1・10.3とBが引用するCの3.4・7.1・7.2も照合した。残る警告はnamerefのlabel定義変更とrsfsの4.5ptフォント代替である。可搬なlatexmk/VS Code設定を保持し、環境で不足するLuaLaTeX formatには既存TeX Live資産を補った。PDFとSyncTeXはbuild/へ生成し、Gitでは追跡しない。VS Code UI操作、全頁の目視、人間による最終チェックは未実施である。
+**組版と表示。** 2026-11-30に共有文献を含めて三稿をLuaLaTeX・latexmkで組版し、A v0.41は208頁、B v0.51は125頁、C v0.3は68頁となった。三稿のPDF Authorは空文字列で、未解決の引用・参照、Overfull、Missing characterは零。Aの既存の選定頁確認を保持し、更新した文献207–208頁を確認した。Bは1・9・113・115–118頁、Cは1・52–53・56–57頁を画像で確認し、各稿の文献末尾も確認した。Aの446・Bの224・Cの215ラベルに重複はなく、inputと現行資料の相対ファイル参照に欠落はない。Cが引用するBの6.6・6.8・7.1・10.3と、Bが引用するCの3.4・7.1・7.2も照合した。残る警告はnamerefのlabel定義変更とrsfsの4.5ptフォント代替である。可搬なlatexmk/VS Code設定を保持し、環境で不足するLuaLaTeX formatには既存TeX Live資産を補った。PDFとSyncTeXはbuild/へ生成し、Gitでは追跡しない。VS Code UI操作、全頁の目視、人間による最終チェックは未実施である。
 
 ## 6. small coneの必要性と正しい選択
 

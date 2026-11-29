@@ -2,7 +2,7 @@
 
 2026-11-30 / v1.18
 
-主原稿Aは [e14.tex](e14.tex)、独立稿Bは [e14-compactifications.tex](e14-compactifications.tex)、独立稿Cは [e14-e7.tex](e14-e7.tex)。日本語LuaLaTeXの公表準備稿で、現行版はA v0.41、B v0.50、C v0.3である。著者欄・PDF著者メタデータ・本シリーズの草稿引用は著者空白とする。既刊文献の著者は維持する。
+主原稿Aは [e14.tex](e14.tex)、独立稿Bは [e14-compactifications.tex](e14-compactifications.tex)、独立稿Cは [e14-e7.tex](e14-e7.tex)。日本語LuaLaTeXの公表準備稿で、現行版はA v0.41、B v0.51、C v0.3である。著者欄・PDF著者メタデータ・本シリーズの草稿引用は著者空白とする。既刊文献の著者は維持する。
 
 ## 各稿の役割と依存
 
@@ -52,6 +52,7 @@
 | Cの標準解消のHodge粗商とΔ7 | [e7_hodge_quotient](sections/e7_hodge_quotient.tex) |
 | 全semitoric模型・E7誘導配置と入れ子閉包・収縮標的・負の鏡因子環 | [looijenga_comparison](sections/looijenga_comparison.tex) |
 | Quartic HKLの完全接表現・有限群・明示部分族のRees模型 | [hkl_transverse_models](sections/hkl_transverse_models.tex) |
+| Quartic HKLの最後のchamberの閉包正規化・Hodge収縮のStein因子 | [hkl_last_chamber](sections/hkl_last_chamber.tex) |
 
 ## Cの読む順序
 
@@ -78,7 +79,7 @@ CM範囲0≤h≤28の十分性はVan den Bergh1991 Theorem1.3(1)からも得ら�
 
 - 共通記法は `R=A(Γ)`、`A=R_even`、`M=R_odd`、`𝒜=R⊕M_det`。奇偶被覆・determinant被覆、coarse・stack、Hodge重さ・有効粗重さを区別する。
 - 分割ファイルのrootは所属する主原稿を指す。Aは `% !TeX root = ../e14.tex`、Bは `../e14-compactifications.tex`、Cは `../e14-e7.tex`。
-- A引用はv0.41、B引用はv0.50、C引用はv0.3に固定する。外部引用は番号を明記し、同じラベル名の別稿定理を内部refで読むことがないよう確認する。Cが引用するB前半の番号はC mainの四つのマクロでまとめて管理する。
+- A引用はv0.41、B引用はv0.51、C引用はv0.3に固定する。外部引用は番号を明記し、同じラベル名の別稿定理を内部refで読むことがないよう確認する。Cが引用するB前半の番号はC mainの四つのマクロでまとめて管理する。
 - Aの既存446ラベルの番号は維持した。以後、定理番号を変更したときは全利用側を照合する。独立組版の成功だけでは外部番号の正しさを保証しない。
 - 有効な証明は現在の論理的な位置に統合する。旧稿・日誌・重複証明を収録しない。主張の状態と実際の確認は [研究ノート](../notes/research_notes.md)、優先順位は [研究方針](../00_research_plan.md) を正本とする。
 

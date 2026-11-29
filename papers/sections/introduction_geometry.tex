@@ -1,5 +1,5 @@
 % !TeX root = ../e14-compactifications.tex
-% 現行稿 2026-11-29 / v0.50。B公表単位の序論。独立した公表稿。
+% 現行稿 2026-11-30 / v0.51。B公表単位の序論。独立した公表稿。
 \subsection{二つのコンパクト化と先行研究}
 同じ周期空間に付随する模型を比較する際には、粗空間の双有理写像と、
 Hodge線束に対する安定化群の作用を同時に扱う必要がある。
@@ -54,7 +54,10 @@ $W_{14}$ は十二次元の負重み変形の射影化であり、
 quartic GITの六次元の $E_{14}$ locus $W_6$ とは区別する。
 本稿では、三つの壁の完全自己同型群と二十次元の接表現を計算し、
 二段階変更と同じRees代数を持つ明示部分族を構成する。
-残る比較は、その部分族と指定されたHKL閉包との同定、および最後のBB収縮である。
+また最後のchamberにおける $Z^7,Z^8,Z^9$ の被約閉包の正規化を決定し、
+正規化後のHodge収縮のStein因子を内在的なBaily--Borel模型と同定する。
+残る比較は、途中の壁をまたぐstrict transformと明示部分族との一致、
+及び正規化前の閉包のscheme構造である。
 粗空間の正の置換模型は一致する一方、quartic側には一般点で二次の慣性が残る。
 
 \subsection{双有理グラフと二種類の例外因子}
@@ -259,6 +262,32 @@ Looijengaの切断と局所Stein性により正の鏡の相対amplenessを確認
 境界上の新たな例外素因子を次元で排除する。
 最後に、共通の $E_8$ 例外付値とその負の相対amplenessを用いて、
 二つの模型を同じ付値ideal環の相対Projとして回復する。
+
+\begin{theorem}[Quartic HKLの最後のchamberの閉包]
+\label{intro:hkl-last-chamber}
+$\widehat{\mathscr F}$ をhyperelliptic・unigonal配置に付随する
+quartic周期空間のsemitoric模型、$C_j$ をその中の $Z^j$ の被約閉包とする。
+この模型は\cite[Theorems~1.1(3), 1.2(1)]{AscherDeVlemingLiu2023Quartic}の
+最後のchamber $0<a<1/9$, $0<b<1$ に等しい。
+自然な有限正規化射により
+\[
+ C_7^\nu\cong\overline M_6^+,\qquad
+ C_8^\nu\cong\Delta_7,\qquad
+ C_9^\nu\cong\overline M_8
+\]
+となる。正規化後のHodge収縮のStein因子は、順に
+$\overline M_6,\overline M_7,\overline M_8$ である。
+\end{theorem}
+
+証明は第\ref{hkl:last-chamber-section}節にある。
+quartic配置の $Q_6$ へのproper restrictionが正確に $\mathcal H_6$ となることと、
+full normalizerのrestriction imageが $O^+(Q_6)$ であることを格子から確認する。
+$\mathbb D_6$ は六つのambient鏡に含まれるため、含有鏡を除いた制限配置と
+cuspでのcone・support spaceの両立を明示し、
+\cite[Propositions~A.5--A.6, Theorem~A.10]{YuZheng2020}の有限延長の議論を適用する。
+一般のsemitoric構成と有限延長は既知の入力であり、ここでの結論は
+その具体的な格子・群・正の模型との同定である。
+閉包自体の正規性、全scheme構造、stackの同型はこの定理には含めない。
 
 quartic HKLとの比較では、壁の対の完全自己同型群を
 $\mathbb G_m\times\mu_2,\mathbb G_m,\mathbb G_m$ と求める。

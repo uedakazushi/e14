@@ -1,11 +1,11 @@
-% 日本語LuaLaTeX現行稿。2026-11-29 / v0.50
+% 日本語LuaLaTeX現行稿。2026-11-30 / v0.51
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \input{styles/common}
 \title{\texorpdfstring{$U\perp E_6(-1)$}{U⊕E6(−1)} 偏極K3曲面の\texorpdfstring{\\}{ }Looijengaコンパクト化とmodular stacks}
 \author{}
 \hypersetup{pdfauthor={}}
-\date{2026年11月29日\quad v0.50（公表準備稿）}
+\date{2026年11月30日\quad v0.51（公表準備稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -22,8 +22,10 @@ Luna sliceと重み付きRees座標を用い、被約境界全体の正規性、
 全ての被約cusp fiber、及び特殊な $j$ 値での横断的な非被約構造を決定する。
 周期orbifoldと保型形式環のstacky Projの差をHodge線束への慣性作用として記述し、
 $E_7,E_8$ 層のCartier性が粗空間で失われる点も明示する。
-最後にquartic HKLの三壁の接表現を求め、明示部分族の局所Rees模型を比較する。
-指定された大域HKL閉包との同定と特殊fiberの全scheme構造は残る問題である。
+quartic HKLの最後のchamberにおける三つの周期層の閉包の正規化を、
+本稿の正の模型とその二つの部分模型に同定し、正規化後のHodge収縮のStein因子も求める。
+さらに三壁の接表現を求め、明示部分族の局所Rees模型を比較する。
+途中の壁でのstrict transformとの同定と特殊fiberの全scheme構造は残る問題である。
 \end{abstract}
 
 \tableofcontents
@@ -65,6 +67,7 @@ $H_6$ はノルム $-6$、divisibility $3$ の原始ベクトルの鏡の和を�
 第\ref{e7proj:hodge-section}節では、別稿\cite{E14E7}の標準解消のHodge粗商を、
 本稿で構成した $E_7$ 境界模型と比較する。
 第\ref{loocomp:section}節でLooijengaの全コンパクト化を比較し、
+第\ref{hkl:last-chamber-section}節でquartic HKLの最後のchamberにおける閉包の正規化とHodge収縮を決定する。
 第\ref{hkl:transverse-section}節でquartic HKLの接表現と明示部分族を調べる。
 BB閉包への延長、像の正規性、被約fiber及びscheme fiberの計算は、それぞれ別に証明する。
 別稿\cite{E14E7}は本稿のBB閉埋め込みと高いVeroneseでの制限を入力とするが、
@@ -87,18 +90,26 @@ BB閉包への延長、像の正規性、被約fiber及びscheme fiberの計算�
 \input{sections/boundary_chambers}
 \input{sections/e7_hodge_quotient}
 \input{sections/looijenga_comparison}
+\input{sections/hkl_last_chamber}
 \input{sections/hkl_transverse_models}
 
 \section{残る問題}
 \label{sec:remaining}
-\paragraph{Quartic HKLの指定閉包との大域比較。}
+\paragraph{Quartic HKLの途中の壁と閉包のscheme構造。}
+最後のchamberでは、定理\ref{hkl:last-chamber-normalizations}により
+$Z^7,Z^8,Z^9$ の被約閉包の正規化を決定し、
+系\ref{hkl:last-chamber-stein}により正規化後のHodge収縮のStein因子も同定した。
 第\ref{hkl:transverse-section}節では、三壁の完全自己同型群と接表現、
 二つの明示部分族の重み付きRees代数を求めた。
-次に問うべきは、指定された大域HKL層のstrict transformの形式的閉包が、
+次に問うべきは、途中の壁をまたぐ大域HKL層のstrict transformの形式的閉包が、
 この部分族と一致するかである。接表現と次元の一致だけでは足りず、
-図式標識、有限商、正規化の順序を揃え、最後のBB収縮のStein因子も比較する必要がある。
+図式標識、有限商、正規化の順序を揃える必要がある。
+最後のchamberの閉包そのものの正規性とscheme構造、及び途中のHKL共通模型と
+$W_2,\overline B$ との比較も残る。
+最後のHodge収縮と $h:W_2\to\overline B$ は、
+注意\ref{hkl:distinct-contractions}のとおり異なる射である。
 quartic側の一般点に残る $\mu_2$ を取り除かずにstack同型を主張することはできない。
-ここで未決定なのは本稿の具体的模型との同定であり、
+ここで未決定なのは以上の具体的な同定と境界構造であり、
 quartic K3全体のHKL問題は\cite{AscherDeVlemingLiu2023Quartic}で解決されている。
 
 \paragraph{Scheme fiberと境界stack。}
