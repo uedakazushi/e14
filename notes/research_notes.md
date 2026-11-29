@@ -1,6 +1,6 @@
 # E14：現在有効な研究ノート
 
-2026-11-30 / ノートv0.52。入口は [研究方針](../00_research_plan.md)。
+2026-11-30 / ノートv0.53。入口は [研究方針](../00_research_plan.md)。
 証明の正本は [環の主原稿A](../papers/e14.tex)、[幾何の独立稿B](../papers/e14-compactifications.tex)、[E7の独立稿C](../papers/e14-e7.tex) と各分割節。ここには論文に重複しない着手情報、障害、検証範囲を置く。
 
 ## 1. 主張の依存と次の作業
@@ -313,15 +313,17 @@ Looijenga §7の領域側arrangement blowupはこの通常blowupであり、有�
 | M. Van den Bergh, *Cohen–Macaulayness of modules of covariants*, Invent. Math. 106 (1991), 389–409, Theorem 5.2.1・Lemmas 6.2–6.7（[DOI](https://doi.org/10.1007/BF01243917)、[著者PDF](https://cantate.be/site/stanley.pdf)）。 | 本稿の欠損消滅・有限停止の主要入力。 | `odd:small-deficiency-support` はBWB次数を保持してi≤2へ強化済み。原典の指数と多重次数を照合し、Hilbert相反・23零錐式から核心定理を独立させた。全後続証明の監査完了は意味しない。 |
 | M. Van den Bergh, 同1991論文 Theorem1.3(1)、strongly criticalの定義（著者稿pp.2–3）。 | 安定点を持つ還元群表現に対するCM十分条件。E7の重さ(−3,−5,1)ではC_hの指標(0,2h)に適用でき、0≤h≤28の全十分範囲を既知判定から回収する。 | Cの `e7cm:strongly-critical-comparison` に端点(2,0),(2,56)の有理証人と凸性による証明を記載。全29整数hの算術を照合した。鋭さ・範囲外のdepth・欠損は別の本文証明による。 |
 | L. Bedratyuk, *Weitzenböck derivations and classical invariant theory: I. Poincaré series*, Serdica Math. J. 36 (2010), 99–120（[出版社PDF](https://www.math.bas.bg/serdica/2010/2010-099-120.pdf)）。§1 pp.100–101、§2 Lemma2.1 p.103・Theorem2.1 p.105。 | Weitzenböck導分の核と二元形式の共変式の同定、SL2文字から最高重さの多重度を求める方法は既知。二つの形式に特化した[arXiv:0904.3344](https://arxiv.org/abs/0904.3344) §2も比較資料。 | 文字公式自体の新規性は主張しない。本稿は次数(5,7)、Jordan blockの大きさ(6,8)と追加トーラス重みに対し、R7上の全H⁰、CM商、H¹消滅、全整数depthを結ぶ。具体的結果の文献上の優先性は未確認。 |
-| M. Van den Bergh, *A converse to Stanley's conjecture for SL2*, Proc. Amer. Math. Soc. 121 (1994), 47–51、Theorem1.1・§2（[著者PDF](https://cantate.be/site/convst.pdf)）。 | SL2共変加群のCM判定と逆判定を、不安定集合に支持する局所cohomologyを用いて扱う。 | 本件は追加トーラスも含む重み零の環R7を基礎環とする。純粋SL2の基礎環・支持idealと異なるので、定理の結論をそのまま転用しない。一般結果から別証明が得られないという意味ではない。 |
-| M. Van den Bergh, *Local Cohomology of Modules of Covariants*, Adv. Math. 144 (1999), 161–220, Theorem2.1・§7.3・Example7.4.2（[DOI](https://doi.org/10.1006/aima.1998.1809)、[著者PDF](https://cantate.be/site/perv.pdf)）。 | Condition(*)の下で局所コホモロジーの構造と指標を扱う。Example7.4.2（著者稿pp.43–44）では純粋SL2に対する(*)の成立範囲を説明する。 | 本件の追加トーラスを含む表現でCondition(*)（不安定部分空間の飽和の区別と誘導射のsmall birational性）は未確認。独立照合の候補にとどめ、現行証明の入力にしない。 |
+| M. Van den Bergh, *A converse to Stanley's conjecture for SL2*, Proc. Amer. Math. Soc. 121 (1994), 47–51、Theorem1.1・§2（[著者PDF](https://cantate.be/site/convst.pdf)）。 | SL2共変加群のCM判定と逆判定を、不安定集合に支持する局所cohomologyを用いて扱う。 | W=V5⊕V7⊕V1について、純粋SL2の判定はs=9+16+1=26から最高重さ0≤μ≤23をCM範囲とする。μは本稿の追加トーラス指標2hとは別である。基礎環も追加トーラス重み零のR7とは異なるため、そのまま転用しない。一般結果から別証明が得られないという意味ではない。 |
+| M. Van den Bergh, *Local Cohomology of Modules of Covariants*, Adv. Math. 144 (1999), 161–220, Theorem2.1・§7.3・Example7.4.2（[DOI](https://doi.org/10.1006/aima.1998.1809)、[著者PDF](https://cantate.be/site/perv.pdf)）。 | Condition(*)の下で局所コホモロジーの構造と指標を扱う。Example7.4.2（著者稿pp.43–44）では純粋SL2に対する(*)の成立範囲を説明する。 | 本件ではCondition(*)の第一条件が不成立。λ=(2,3)、μ=(0,1)は次元13・14の異なる不安定部分空間を与えるが、五次式の根の存在によりG-飽和が一致する。Cの `e7cm:strongly-critical-comparison` に証明を置き、当該公式を直接の証明入力にしない。 |
 | E. Looijenga, *Compactifications defined by arrangements II*, Duke Math. J. 119 (2003), 527–588, §§3–7・Corollary10.1（[著者PDF](https://webspace.science.uu.nl/~looij101/ivarrdmj2a.pdf)）。 | 多項式環・抽象的arrangement構成は既知。現行稿は全semitoric模型を正の鏡因子環と同定し、canonical modificationと結び付ける。正規化arrangement模型=W2と両射の一致も証明済み。 | 2003年著者版Cor7.5の一次元条件は使わずsupport次元を直接検証。収縮標的の同定には2008年の二次元条件も確認。1984年のtriangle singularity論文全体の照合は未完。 |
 | R. Laza–K. O'Grady, *Birational geometry of the moduli space of quartic K3 surfaces*, Compos. Math. 155 (2019), 1655–1710, DOI 10.1112/S0010437X19007516（[arXiv v1](https://arxiv.org/pdf/1607.01324)）。Propositions 1.6.3・1.5.3、式(1.6.7)・(1.5.10)・(1.5.5)。 | M7とM6のHeegner divisor、M8とM7のHeegner divisorの内部coarse同型は既知。群も本件と一致する。 | 当該命題はBB閉包の正規性やstackの閉埋め込みを述べない。刊行版の書誌は確認、本文・番号はpreprintで確認した。 |
 | R. Laza–K. O'Grady, *GIT Versus Baily-Borel Compactification for Quartic K3 Surfaces*, in *Geometry of Moduli*, Abel Symposia 14 (2018), 217–283（[出版者](https://doi.org/10.1007/978-3-319-94881-2_8)）。[arXiv:1612.07432v2](https://arxiv.org/abs/1612.07432v2) §6.3–6.5・Proposition 6.7。 | E13/E14の変形と一回・二回のflip、E8/E7/E6の格子層を関連付ける。本稿の構成と直接比較すべき議論である。 | この箇所は予測・部分的検証の文脈であり、後続の解決と区別する。同じ名前の層であっても、marked/unmarked・算術群・正規化・Hodge重さ・許す極を揃えてから比較する。 |
 | K. Ascher–K. DeVleming–Y. Liu, *K-stability and birational models of moduli of quartic K3 surfaces*, Invent. Math. 232 (2023), 471–552（[出版社](https://doi.org/10.1007/s00222-022-01170-5)）。 | quartic HKLを解決。Theorems3.8/5.12/5.16、Lemma5.4が本稿の接表現・局所VGIT比較の一次入力。 | 20次元接表現と明示部分族は計算・証明済み。Theorems1.1(3),1.2(1)を使い最後のchamberの三層の閉包正規化とHodge収縮を同定した。途中のstrict transformと正規化前のscheme構造は未完であり、局所一致を大域一致と扱わない。 |
 
 
-**関連する分類定理の追加照合。** B. Broer, *Classification of Cohen–Macaulay modules of covariants for systems of binary forms*, Proc. Amer. Math. Soc. **120** (1994), 37–45、[DOI:10.1090/S0002-9939-1994-1189743-X](https://doi.org/10.1090/S0002-9939-1994-1189743-X)。[大学公式出版一覧](https://dms.umontreal.ca/fr/repertoire-departement/professeurs/portrait/broera)で書誌を確認した。AMSの本文取得は403で失敗し、定理の正確な仮定・結論は今回未確認である。本文未確認のため証明入力や本研究との同値性判断には用いない。Van den Bergh1994の序論はSL2に対する部分的な逆判定として同論文を位置付ける。追加トーラス重みを含むR7上のC_hとの関係を、VdB1999のCondition(*)とともに次の照合対象とする。
+**関連する分類定理の追加照合。** B. Broer, *Classification of Cohen–Macaulay modules of covariants for systems of binary forms*, Proc. Amer. Math. Soc. **120** (1994), 37–45、[DOI:10.1090/S0002-9939-1994-1189743-X](https://doi.org/10.1090/S0002-9939-1994-1189743-X)。[大学公式出版一覧](https://dms.umontreal.ca/fr/repertoire-departement/professeurs/portrait/broera)で書誌を確認した。AMSの本文取得は403で失敗し、定理の正確な仮定・結論は今回未確認である。本文未確認のため証明入力や本研究との同値性判断には用いない。Van den Bergh1994序論の部分的な逆判定への参照[1]はBroerの別論文 *On the generating functions associated to a system of binary forms*, Indag. Math. (N.S.) 1 (1990), 15–25であり、1994年の分類論文への参照ではない。追加トーラス重みを含むR7上のC_hとBroer1994の分類との関係は、本文の取得後に照合する。
+
+**追加トーラスによるVdB1999の適用障害。** 多項式環の座標表現は $W=V_5(-3)\oplus V_7(-5)\oplus V_1(1)$、$X=\operatorname{Spec}\operatorname{Sym}W=W^*$ である。原典の規約では、$X_\lambda$ は座標重みと1PSのpairingが負の双対方向で張られる。$\lambda=(2,3)$ のpairingは $a_i:4i-19$、$b_j:4j-29$、$u,v:1,5$、$\mu=(0,1)$ では $-3,-5,1$ である。両1PSは同じ閉Weyl chamberに属する。このため $X_\lambda=\{a_5=u=v=0\}$ と $X_\mu=\{u=v=0\}$ を得る。$a_5=0$ は五次式が固定点に根を持つ条件であり、複素数上の根の存在から $GX_\lambda=X_\mu=GX_\mu$ となる。完全な短い証明と一般次数5のincidence射はCの `e7cm:strongly-critical-comparison` を参照する。この障害はCondition(*)を仮定する公式の直接適用を妨げるが、1991年の十分条件や他の一般的方法を否定せず、個別成果の新規性認定でもない。
 
 #### 格子・群・HKLの比較辞書
 
@@ -983,7 +985,7 @@ Greuel–Laplagne–Seelisch, *Normalization of rings*, Journal of Symbolic Comp
 
 ## 5. 計算・組版の確認範囲
 
-確認日：2026-11-29。以下は現行入力に結び付いた検証範囲であり、作業履歴ではない。全ての計算を公表整理のたびに再実行しているわけではない。実行手順は [scripts/README.md](../scripts/README.md) に集約する。
+確認日：2026-11-30。以下は現行入力に結び付いた検証範囲であり、作業履歴ではない。全ての計算を公表整理のたびに再実行しているわけではない。実行手順は [scripts/README.md](../scripts/README.md) に集約する。
 
 ### E7の全環・関係・det加群とE8制限の確認範囲
 
@@ -1092,15 +1094,28 @@ canonical modificationsの証明と原典GHS Cor2.16・Morrison–Stevens Theore
 
 ### 現行稿の編集・検証状態
 
-現行稿はA v0.41・B v0.51・C v0.3で、全ての著者欄とPDF著者メタデータ、本シリーズ草稿引用の著者欄を空白にしている。Aの有効な補論、Bの全境界、Cの元E7本文の証明は保持する。各稿は相手のauxなしで組版し、固定版の外部定理番号を照合する。以下では既存の確認と2026-11-30の追加確認を区別し、全稿の独立監査・形式証明・人間の最終確認・新規性認定ではない。
+現行稿はA v0.41・B v0.51・C v0.4で、全ての著者欄とPDF著者メタデータ、本シリーズ草稿引用の著者欄を空白にしている。Aの有効な補論、Bの全境界、Cの元E7本文の証明は保持する。各稿は相手のauxなしで組版し、固定版の外部定理番号を照合する。以下では既存の確認とC v0.4の公表準備監査を区別し、全稿の独立監査・形式証明・人間の最終確認・新規性認定ではない。
 
-**数学的点検。** C v0.3ではCM商のannihilatorの逆包含・primary性・一般点での鋭さ、生成次数とNakayamaによる局所非分裂、最初のHodge重さの全範囲を独立に点検した。全nの証明と有限検算を区別し、非零拡大類の完全分類は主張しない。既存のCのČech完全列、有限長性、分母の有限濾過、二変数多項式部分環P上の自由性、CM商、一般点長さ、全sの最低重さ証人、bidualityによる負のC_hのdepthを三つの独立したAI担当が限定して点検した。Hodge shift −72と双対後の+72、n=s+1、m=h−28を照合し、既存のC_−1のH²=Cとも一致した。従来のquartic式による非lift系も保持し、負制限余核と全H⁰の違いを確認した。B v0.51ではquartic配置のproper restriction、normalizerの二段gluing、含有鏡を除く両種cuspのface・support一致を、格子担当と境界担当が独立に点検した。Yu–Zheng A5/A10とLooijengaの一般有理部分空間の記述を確認し、有限正規化射・Hodge収縮のStein因子まで論証した。Bbar→BB6の既存の正次元fiberから、hと最後のHodge収縮の直接同一視を除外した。既存の鏡交叉のstabilizer・有限延長・全fiberを含む局所Stein模型・有限群商によるampleness下降の確認も保持する。これらは限定した数学的論証の点検である。
+**公表準備の重点点検。** 全重さ制限と標準解消から負のdepthへ至る以下の鎖を、本文・明記した一次資料・限定計算に分けて点検した。読んだ範囲で結論を変える誤り・循環・次数ずれは見つからなかったが、入口の全結果を独立に再証明したことや、全稿監査の完了は意味しない。
 
-**一次資料。** 2026-11-30にNakayamaの補題（Stacks Tag00DV）を確認した。既存のČech計算はStacks Lemma30.2.6（Tag01XD）とLemma47.9.1（Section Tag0952）、depthはLemma47.11.1（Tag0AVZ）、bidualityはLemma47.15.3（Tag0A7C）、局所双対性はSection47.18（Tag0A81）を確認した。次数付き式を局所環の完備化付きの印刷式と取り違えず、Hodge成分の双対として用いる。Herzog–Sbarraの逐次CMは定義を参照する。Bedratyuk2010の§§1–2を確認し、既知の文字計算と本稿の加群同定をCの序論で分けた。Looijenga2003 §5A pp.22–23・§7のrestriction、Lemma7.1直後p.32の一般有理部分空間、Proposition7.2・7.3、Lemma3.1・Proposition5.3と、Yu–Zheng arXiv v2 Proposition A.5及びTheorem A.10の証明を確認した。Bの最後のchamberではADL Theorems1.1(3)・1.2(1)とLO2019 arXiv v1 (5.2.23)を一次資料で照合した。VdB1991の既知CM十分範囲・有理証人、VdB1994及び1999の純粋SL2の場合と追加トーラスを持つ本件との相違、VdB1999のCondition(*)未確認を記載した。Broer1994は書誌のみ確認し本文未確認。LS2008とADLの既知HKL解決との区別を維持する。
+| 対象 | 確認した推論・本文の補強 | 今回独立には確認していない入力 |
+| --- | --- | --- |
+| Aの周期比較→BのBB閉像→Cの全重さ制限 | Aの比較がB/Cを使わないこと、Bがincidenceの正次数局所化で正規性を得ること、有限延長・一般単射・像の正規性から閉埋め込みにすることを確認。Cの `e7_foundations` では、共通Veroneseからの整性と重さ8・10を使う分数体への所属を分離し、正規性とVeroneseだけでは不十分な例C[x²]⊊C[x]を示した。 | Aの周期写像の幾何学的補題全体とAlexeev–Engelの適用。69最小生成・関係上界166に追加使用するAの有限認証。 |
+| Cの標準解消→押出し・高次消滅→Ext双対性 | `e7cone:smooth-canonical`、`e7cone:duality-deficiency` の二chart、smallness、標準ねじれ28とHodge shift −72を確認。全整数hの押出しを(ker D7)[a⁻¹]∩(ker D7)[b⁻¹]=ker D7の交叉計算で直接補強した。非負twist消滅と両側の次元12のshift相殺を区別した。 | 全116関係、580関係像、基底環のCM性など入口の証明書全体の再実行。 |
+| Cの欠損→負のdepth | `e7def:torsion-cm-quotient`、`e7def:negative-depth-classification` の使用を追い、m≥1に対しE_(28+m)、s=m−1を照合。h=−1はdepth2、h=−2,−3,−4はdepth4、h≤−5はdepth2となる境界と双対の符号を確認。 | 全sに対する文字計算と有限長部分の分類の全面再検証。 |
+| CM先行研究との比較 | VdB1994/1999の基礎環・指標・座標と双対の規約を照合。Condition(*)の不成立は座標と双対の符号・根incidenceから複数のAI担当が独立に点検し、Cの注意と序論へ証明付きで統合した。 | Broer1994本文、同値な表示を含む網羅的な先行性。 |
 
-**厳密計算。** 2026-11-30に `verify_e7_deficiency_annihilator.py --max-n 12` を独立実行し、四不変式の恒等式・二重次数、I進位数1、n=2,…,12のČech証人・鋭い消滅、各nの11不変式によるannihilator検出が全PASSした。`verify_e7_deficiency_torsion.py --s 5 7 11` も46負制限ブロック・41Čechブロックで全PASS。最初のHodge重さはshift後82,82,86、全Čech余核の次元は1,6,64であった。全範囲の非分裂と最初の重さは本文の証明による。既存の2026-11-29には `verify_e7_deficiency_torsion.py` を独立に実行し、s=0,…,10の全102負制限ブロックと91Čechブロック、a0,b0,G5,G7のlowering恒等式・非image・交換子を有理数上で照合した。全PASS、約21.0秒・最大25.1MiB。範囲外の消失は本文の上昇作用素の定理による。全sの分類は有限範囲の外挿ではない。既存の69生成元・62恒等式、116最小式・2312源恒等式、標準解消checkerの二chart・580関係像・例外集合の貼合せの成功状態を保持する。新結果の点検ではE6の大規模生成、735環関係、全奇数積、boundary/HKL checker全体は再実行していない。
+**保持している数学的点検。** CM商のannihilatorの逆包含・primary性・一般点での鋭さ、生成次数とNakayamaによる局所非分裂、最初のHodge重さの全範囲を独立に点検した。全nの証明と有限検算を区別し、非零拡大類の完全分類は主張しない。既存のCのČech完全列、有限長性、分母の有限濾過、二変数多項式部分環P上の自由性、CM商、一般点長さ、全sの最低重さ証人、bidualityによる負のC_hのdepthを三つの独立したAI担当が限定して点検した。Hodge shift −72と双対後の+72、n=s+1、m=h−28を照合し、既存のC_−1のH²=Cとも一致した。従来のquartic式による非lift系も保持し、負制限余核と全H⁰の違いを確認した。B v0.51ではquartic配置のproper restriction、normalizerの二段gluing、含有鏡を除く両種cuspのface・support一致を、格子担当と境界担当が独立に点検した。Yu–Zheng A5/A10とLooijengaの一般有理部分空間の記述を確認し、有限正規化射・Hodge収縮のStein因子まで論証した。Bbar→BB6の既存の正次元fiberから、hと最後のHodge収縮の直接同一視を除外した。既存の鏡交叉のstabilizer・有限延長・全fiberを含む局所Stein模型・有限群商によるampleness下降の確認も保持する。これらは限定した数学的論証の点検である。
 
-**組版と表示。** 2026-11-30に共有文献を含めて三稿をLuaLaTeX・latexmkで組版し、A v0.41は208頁、B v0.51は125頁、C v0.3は68頁となった。三稿のPDF Authorは空文字列で、未解決の引用・参照、Overfull、Missing characterは零。Aの既存の選定頁確認を保持し、更新した文献207–208頁を確認した。Bは1・9・113・115–118頁、Cは1・52–53・56–57頁を画像で確認し、各稿の文献末尾も確認した。Aの446・Bの224・Cの215ラベルに重複はなく、inputと現行資料の相対ファイル参照に欠落はない。Cが引用するBの6.6・6.8・7.1・10.3と、Bが引用するCの3.4・7.1・7.2も照合した。残る警告はnamerefのlabel定義変更とrsfsの4.5ptフォント代替である。可搬なlatexmk/VS Code設定を保持し、環境で不足するLuaLaTeX formatには既存TeX Live資産を補った。PDFとSyncTeXはbuild/へ生成し、Gitでは追跡しない。VS Code UI操作、全頁の目視、人間による最終チェックは未実施である。
+**一次資料の確認状態。** 既存の確認ではNakayamaの補題（Stacks Tag00DV）を2026-11-30に照合した。既存のČech計算はStacks Lemma30.2.6（Tag01XD）とLemma47.9.1（Section Tag0952）、depthはLemma47.11.1（Tag0AVZ）、bidualityはLemma47.15.3（Tag0A7C）、局所双対性はSection47.18（Tag0A81）を確認した。次数付き式を局所環の完備化付きの印刷式と取り違えず、Hodge成分の双対として用いる。Herzog–Sbarraの逐次CMは定義を参照する。Bedratyuk2010の§§1–2を確認し、既知の文字計算と本稿の加群同定をCの序論で分けた。Looijenga2003 §5A pp.22–23・§7のrestriction、Lemma7.1直後p.32の一般有理部分空間、Proposition7.2・7.3、Lemma3.1・Proposition5.3と、Yu–Zheng arXiv v2 Proposition A.5及びTheorem A.10の証明を確認した。Bの最後のchamberではADL Theorems1.1(3)・1.2(1)とLO2019 arXiv v1 (5.2.23)を一次資料で照合した。VdB1991の既知CM十分範囲・有理証人を保持する。公表準備の重点照合ではVdB1994 Theorem1.1とVdB1999著者版pp.5–7の定義・Condition(*)・Theorem2.1を確認し、本件で(*)が成立しないことを具体的重みから導出した。1999論文の刊行年と著者公開PDFの日付2010-04-17を区別する。Yu–Zheng arXiv v2 Proposition A.6では有限延長とcondition A.3付きのnormalization結論を区別して再確認した。Broer1994は書誌のみ確認し本文未確認。LS2008とADLの既知HKL解決との区別を維持する。
+
+**C v0.4の重点監査で再実行した厳密計算。** `verify_e7_canonical_resolution.py` の `check_charts()` だけを再実行し、二chartの一次遷移・法束・Jacobian・Hodge shiftはPASSした。`check_boundary()`、580関係像の検査、例外集合checker全体は今回実行していない。
+
+**保持している厳密計算。** `verify_e7_deficiency_annihilator.py --max-n 12` の2026-11-30の独立実行では、四不変式の恒等式・二重次数、I進位数1、n=2,…,12のČech証人・鋭い消滅、各nの11不変式によるannihilator検出が全PASSした。`verify_e7_deficiency_torsion.py --s 5 7 11` も46負制限ブロック・41Čechブロックで全PASS。最初のHodge重さはshift後82,82,86、全Čech余核の次元は1,6,64であった。全範囲の非分裂と最初の重さは本文の証明による。既存の2026-11-29には `verify_e7_deficiency_torsion.py` を独立に実行し、s=0,…,10の全102負制限ブロックと91Čechブロック、a0,b0,G5,G7のlowering恒等式・非image・交換子を有理数上で照合した。全PASS、約21.0秒・最大25.1MiB。範囲外の消失は本文の上昇作用素の定理による。全sの分類は有限範囲の外挿ではない。既存の69生成元・62恒等式、116最小式・2312源恒等式、標準解消checkerの二chart・580関係像・例外集合の貼合せの成功状態を保持する。新結果の点検ではE6の大規模生成、735環関係、全奇数積、boundary/HKL checker全体は再実行していない。
+
+**組版と表示。** C v0.4の公表準備監査で共有文献を含めて三稿をLuaLaTeX・latexmkで組版し、A v0.41は208頁、B v0.51は125頁、C v0.4は69頁となった。三稿のPDF Authorは空文字列、PDFと同名のSyncTeXを生成し、未解決の引用・参照、Overfull、Missing characterは零。Aの7・207頁、Bの88・124頁、Cの3・8・41–42・46・69頁をPNG化して目視し、改訂した序論・前提・文献比較・押出しの証明、A/Bの選定表とC v0.4の草稿引用に文字切れ・重なり・表崩れは見られなかった。全頁・全表を目視したわけではない。
+
+Aの446・Bの224・Cの215ラベルに重複はない。C→Bの6.6・6.8・7.1・10.3、B→Cの3.4・7.1・7.2、C→Aの4.23・5.2・4.9・4.17を現在のauxと本文で照合し、全て一致した。Cの新しい番号付き環境はなく、外部固定番号を動かしていない。残る環境警告はnamerefのlabel定義変更、rsfsの4.5ptフォント代替、`lltjp-array: patch FAILED (\@tabular 2)`であり、最後の警告は今回確認したA/Bの表に視覚的な影響がなかった。可搬なlatexmk/VS Code設定は保持し、この実行環境で不足するformat・LuaTeX-ja・フォントを既存TeX Live資産で一時的に補完した。通常の再現にはLuaTeX-jaを含む完全なTeX Live環境を用いる。PDF・SyncTeX・一時cacheはbuild/配下でGitでは追跡しない。VS Code UI操作、人間による最終チェックは未実施である。
 
 ## 6. small coneの必要性と正しい選択
 

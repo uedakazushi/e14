@@ -1,5 +1,5 @@
 % !TeX root = ../e14-e7.tex
-% 現行稿 2026-11-30 / v0.3
+% 現行稿 2026-11-30 / v0.4
 \section{\texorpdfstring{$E_7$}{E7} の全保型形式環と制限の全射性}
 \label{e7ring:section}
 
@@ -2666,7 +2666,7 @@ $\operatorname{Hom}_R(C_h,\omega_R)=C_{28-h}(-72)$ も同じ性質を持つ。
 これは $28-h\ge29$ の場合の結論に反する。
 \end{proof}
 
-\begin{remark}[Van den Berghの十分条件との具体的な比較]
+\begin{remark}[Van den Berghの一般結果との具体的な比較]
 \label{e7cm:strongly-critical-comparison}
 CM範囲の十分性は、Van den Bergh\cite[Theorem~1.3(1)]{VanDenBergh1991Covariants}からも得られる。
 同定理は標数零の還元群表現に安定点が存在することを仮定するが、
@@ -2690,6 +2690,39 @@ $(2,56)\in\mathcal Z$ の証人は、最初の十四重さで $u_\alpha=-201/203
 従って、この範囲でのCM性自体は既存の十分条件の具体例でもある。
 命題\ref{e7cm:window}の独立な証明は、標準加群と制限完全列を用い、
 さらに範囲外での非消滅、depthの正確な値と最初の欠損加群を決定する。
+
+局所コホモロジーの一般公式
+\cite[Condition~$(*)$, Theorem~2.1]{VanDenBergh1999Local}
+については、本件の表現はその仮定Condition~$(*)$を満たさない。
+これを命題\ref{e7ring:reductive}の
+$X=\operatorname{Spec}\mathcal T_7$、$G_7=\mathrm{SL}_2\times\Gm$ で確認する。
+原典の規約で、1PS $\nu$ に対し
+$X_\nu=\{x\in X:\lim_{t\to0}\nu(t)x=0\}$ と置く。
+これは座標重みとの対が負となる双対方向で張られる。
+\[
+ \lambda(t)=\bigl(\operatorname{diag}(t^2,t^{-2}),t^3\bigr),
+ \qquad \mu(t)=(I,t)
+\]
+を取る。この二つは同じ閉Weyl chamberに属する。
+$\lambda$ と座標重みの対は
+$a_i$ で $4i-19$、$b_j$ で $4j-29$、$u,v$ で $1,5$ となるので、
+\[
+ X_\lambda=\{a_5=u=v=0\},\qquad
+ X_\mu=\{u=v=0\}.
+\]
+双対五次表現を二元五次式と同定すると、$a_5=0$ は
+$\mathbf P^1$ の固定点における消失条件である。
+複素数体上の任意の五次二元形式は根を持ち、七次式の成分は任意なので、
+$G_7X_\lambda=X_\mu=G_7X_\mu$ である。
+従って、次元がそれぞれ $13,14$ の異なる部分空間が同じ飽和を持ち、
+Condition~$(*)$の第一条件が成立しない。
+さらに $P_\lambda=B\times\Gm$（$B$ は $\mathrm{SL}_2$ のBorel部分群）に対する
+自然な射 $G_7\times^{P_\lambda}X_\lambda\to G_7X_\lambda$ は、
+五次式とその根を指定するincidence射である。
+一般の五次式は五つの相異なる根を持つため、この射の一般次数は $5$ であり、
+双有理ではない。この障害は有限中心商を取っても変わらない。
+ここで排除したのは当該公式の直接適用であり、
+上で用いた1991年のCM十分条件には影響しない。
 \end{remark}
 
 \begin{corollary}[逆半不変式と反射的多重標準加群]
@@ -3025,7 +3058,24 @@ $h\ge0$ なら
 右辺のHodge shiftとrelative Projのtwist $28-h$ は別の次数である。
 \end{lemma}
 \begin{proof}
-smallnessと反射的延長により、全整数 $h$ で押出しの式が成立する。
+$a,b$ は $B_7$ で互いに素な素元であり、$D_7a=D_7b=0$ なので、
+$D_7$ の核を取ることは $a,b$ による局所化と可換である。
+また $a,b$ のrelative次数は1なので
+$\mathcal C[a^{-1}]=(\ker D_7)[a^{-1}]$、
+$\mathcal C[b^{-1}]=(\ker D_7)[b^{-1}]$ である。
+二chart上で $\mathcal O(h)$ をそれぞれ $a^h,b^h$ により自明化すると、
+その切断は局所化した環のrelative次数 $h$ の成分に対応する。
+従って、$\operatorname{Frac}(B_7)$ 内で交叉を取ることにより
+\[
+ \Gamma(X_7^+,\mathcal O(h))
+ =\bigl((\ker D_7)[a^{-1}]
+         \cap(\ker D_7)[b^{-1}]\bigr)_{\ell=h}
+ =(\ker D_7)_{\ell=h}=C_h.
+\]
+ここで最後の交叉の等式には
+$B_7[a^{-1}]\cap B_7[b^{-1}]=B_7$ を用いた。
+基底 $Z_7=\operatorname{Spec}R$ はaffineなので、
+これは全整数 $h$ に対する所要の押出しの式を与える。
 消滅については
 \[
  Q=\frac{25}{3}G_{12}A^2+\frac{35}{6}F_{10}AB
