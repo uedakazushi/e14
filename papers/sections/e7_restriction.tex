@@ -1,5 +1,5 @@
 % !TeX root = ../e14-compactifications.tex
-% 2026-11-29 / v1.3
+% 2026-11-29 / v1.4
 \section{\texorpdfstring{$E_7$}{E7} の全保型形式環と制限の全射性}
 \label{e7ring:section}
 
@@ -848,8 +848,351 @@ $(k,\ell)$ 次数はそれぞれ $(4,1),(6,1),(10,1)$ である。
 単項式 $A^{h-j}B^j$ と $TA^{h-1-j}B^j$ の像は
 定理\ref{e7semi:minimal-generators}の証明で線形独立と確認した。
 従ってこの全射は同型であり、Hilbert級数も得る。
-なお、これは $R_{7,+}$ を法とした環の全表示であり、
-式\eqref{e7semi:quadratic-identity}だけが $R_7$ 上の全関係を生成するとは主張しない。
+この特殊fiberの表示を大域の関係へ持ち上げるには、
+次小節で構成する116個の一次加群関係も必要である。
+\end{proof}
+
+\subsection{正の半不変式代数の全関係と加群関係の直和分解}
+\label{e7pres:section}
+
+この小節では $R=R_7$、$\mathfrak m=R_+$ と略記する。
+係数半不変式を $a=a_5$、$b=b_7$、$\kappa=K$ と書き、
+$R$ 上の独立変数 $A,B,T$ の次数をそれぞれ
+$(k,\ell)=(4,1),(6,1),(10,1)$ とする。
+したがって $A\mapsto a$、$B\mapsto b$、$T\mapsto\kappa$ により
+$R[A,B,T]\twoheadrightarrow C_+$ を得る。
+本小節の行列は有限個の係数多項式と厳密な割り算で指定される。
+さらに同じ最小関係を既存69生成元で展開する有理数上の計算を後述する。
+
+\begin{lemma}[制限に適合する最小生成系]
+\label{e7pres:adapted-generators}
+$R$ の69個の最小斉次生成元を、重さを保つ変更により
+\[
+ \alpha,\beta,X_1,\ldots,X_{10},Y_1,\ldots,Y_{10},
+ Z_1,\ldots,Z_{47}
+\]
+に取り直せる。その $R_8=\C[u,x_1,\ldots,x_{10}]$ への制限は
+\[
+ \alpha\mapsto u^2,\quad\beta\mapsto u^3,\quad
+ X_i\mapsto x_i,\quad Y_i\mapsto ux_i,\quad Z_\nu\mapsto0
+\]
+である。ここで $\deg\alpha=8$、$\deg\beta=12$、
+$\deg X_i=w_i$、$\deg Y_i=w_i+4$、
+$(w_1,\ldots,w_{10})=(10,12,16,18,22,24,28,30,36,42)$ である。
+$\alpha=-F_8/2$ と選べる。
+\end{lemma}
+\begin{proof}
+$R\twoheadrightarrow S_8$ は非分解商
+$\mathfrak m/\mathfrak m^2\twoheadrightarrow
+S_{8,+}/S_{8,+}^2$ に全射を誘導する。
+後者の22個の基底である $u^2,u^3,x_i,ux_i$ の斉次liftを選ぶと、
+その像は前者で線形独立である。
+これを69次元の非分解商の斉次基底へ拡張し、追加した47個は
+非分解商の写像の核の基底となるように選ぶ。
+追加元の制限は $S_{8,+}^2$ に属するから、22元に関する、
+通常の単項式次数が2以上の重さ斉次多項式として表せる。
+その多項式のliftを引くことにより、非分解商の基底を変えずに
+制限が正確に零となる $Z_\nu$ を得る。
+正次数の帰納法によるgraded Nakayamaの議論から、これらは $R$ 全体を生成する。
+$F_8|_{a=0}=-2u^2$ なので最後の選択も可能である。
+\end{proof}
+
+\begin{proposition}[$R_8$ の二生成加群の全最小表示]
+\label{e7pres:e8-module}
+全射
+\[
+ R\oplus R(-4)\longrightarrow R_8,\qquad (r,s)\longmapsto r+7us
+\]
+の核 $\mathcal L$ は次の116列で最小生成される：
+\begin{align}
+ &(Z_\nu,0),\ (0,Z_\nu) &&(1\le\nu\le47),\notag\\
+ &(-7\beta,\alpha),\quad(-7\alpha^2,\beta),\notag\\
+ &(-7Y_i,X_i),\quad(-7\alpha X_i,Y_i) &&(1\le i\le10).
+ \label{e7pres:e8-columns}
+\end{align}
+列の最大重さは50であり、最後の $i=10$ の列で実現される。
+\end{proposition}
+\begin{proof}
+まず22個の独立変数に関する多項式環を $P_{22}$ とする。
+変数消去により
+\[
+ \frac{P_{22}[u]}{(u^2-\alpha,\ \alpha u-\beta,\ X_i u-Y_i)}
+ \simeq\C[u,X_1,\ldots,X_{10}]
+\]
+である。先に $u^2-\alpha$ を法とすると、商は
+$P_{22}\oplus P_{22}u$ となる。
+残る11個の生成式の $1,u$ 倍を取れば、
+$(1,u)$ に関する22列
+\[
+ (-\beta,\alpha),\quad(-\alpha^2,\beta),\quad
+ (-Y_i,X_i),\quad(-\alpha X_i,Y_i)
+\]
+を得る。これで $P_{22}$ 上の全加群関係を生成する。
+さらに47個の変数 $Z_\nu$ を添加し、それらを零へ送ると、
+$(Z_\nu,0),(0,Z_\nu)$ の94列を追加すればよい。
+
+より明示的には $P_{69}=P_{22}[Z_1,\ldots,Z_{47}]$ としたとき
+\[
+ \frac{P_{69}[u]}{(Z_\nu,\ u^2-\alpha,\ \alpha u-\beta,\ X_i u-Y_i)}
+ =\C[u,X_1,\ldots,X_{10}].
+\]
+$P_{69}\to R$ の全関係は右辺への代入で零となるため、
+この商を $R$ 上へ移しても右辺は変わらない。
+従って116列が $R$ 上でも全関係を生成する。
+第二基底を $u$ から $7u$ に変え、各列を非零定数倍すれば
+式\eqref{e7pres:e8-columns}を得る。
+この証明は $\ker(R\to S_8)$ が47個の $Z_\nu$ だけで生成されることを
+仮定していない。22個のlift間の $S_8$ の関係も上の消去idealに含まれる。
+
+最小性を示す。全ての列は
+$\mathfrak m(R\oplus R(-4))$ に属する。
+それらの $\mathfrak m^2(R\oplus R(-4))$ を法とした像は、
+94個の $Z_\nu$ の両成分と、
+\[
+ (-7\beta,\alpha),\quad(0,\beta),\quad
+ (-7Y_i,X_i),\quad(0,Y_i)
+\]
+の22個である。
+補題\ref{e7pres:adapted-generators}の69元が
+$\mathfrak m/\mathfrak m^2$ の基底をなすことから、これら116個は線形独立である。
+列の定数係数結合が $\mathfrak m\mathcal L$ に入れば、その像は
+$\mathfrak m^2(R\oplus R(-4))$ に入るので、全ての定数係数は零である。
+従って116列は最小である。
+最大重さは $\deg Y_{10}+4=50$ である。
+\end{proof}
+
+\begin{theorem}[$C_1$ の116最小関係]
+\label{e7pres:c1-relations}
+式\eqref{e7pres:e8-columns}の列を $(r_\nu,s_\nu)$ と書き、
+\[
+ c_\nu=-\frac{r_\nu b+s_\nu\kappa}{a}
+ \qquad(1\le\nu\le116)
+\]
+と置く。この割り算の商は全係数空間上の多項式であり、$R$ に属する。
+全射
+\[
+ F_1=R(-4)\oplus R(-6)\oplus R(-10)
+ \longrightarrow C_1,\qquad (c,r,s)\longmapsto ca+rb+s\kappa
+\]
+の核 $K_1$ は、116列 $(c_\nu,r_\nu,s_\nu)$ で最小生成される。
+関係の最大重さは56である。
+重さ $k=18,20,\ldots,56$ における最小関係数は順に
+\[
+ 1,2,3,5,7,8,9,11,9,10,10,8,8,7,6,4,4,2,1,1
+\]
+であり、それ以外は零である。
+\end{theorem}
+\begin{proof}
+$r_\nu+7us_\nu=0$ が $R_8$ 上で成り立つので、
+$r_\nu b+s_\nu\kappa$ は $a=0$ で零になる。
+従って係数多項式環 $B_7$ で $a$ により割り切れる。
+$D_7a=0$ と $B_7$ が整域であることから、その商も $D_7$ で消える。
+商の $\ell$ 重さは零なので $c_\nu\in R$ である。
+
+式\eqref{e7semi:exact}の $h=1$ を使うと、最後の二成分への射影は
+\[
+ K_1\xrightarrow{\ \sim\ }\mathcal L(-6)
+\]
+を与える。実際、任意の $(r,s)\in\mathcal L$ に対して
+$c=-(rb+s\kappa)/a\in R$ が存在し、一意である。
+従って前命題の116列がそのまま $K_1$ の全最小生成元へ移る。
+
+$G_R(t)$ を69最小代数生成元の重さ多項式、
+$G_S(t)=t^8+t^{12}+\sum_i(t^{w_i}+t^{w_i+4})$ を22生成元の重さ多項式とする。
+47個の $Z_\nu$ の重さ多項式は $G_R-G_S$ なので、
+式\eqref{e7pres:e8-columns}から $\mathcal L$ の最小生成元を数える多項式は
+\[
+ (1+t^4)(G_R-G_S)+t^{12}+t^{16}
+ +\sum_i(t^{w_i+4}+t^{w_i+8})
+ =(1+t^4)G_R-G_S
+\]
+となる。従って $K_1$ の多項式は
+\begin{equation}
+ B_1(t)=t^6\bigl((1+t^4)G_R(t)-G_S(t)\bigr).
+ \label{e7pres:c1-betti}
+\end{equation}
+定理\ref{e7ring:minimal-generators}の69元の表を代入すれば表示した分布を得る。
+\end{proof}
+
+\begin{theorem}[全ての $C_h$ の関係加群の直和分解]
+\label{e7pres:all-module-relations}
+$h\ge1$ に対し、自由加群 $F_h$ の基底を
+\[
+ P_j\ (0\le j\le h),\qquad Q_j\ (0\le j\le h-1)
+\]
+とし、$P_j\mapsto a^{h-j}b^j$、
+$Q_j\mapsto a^{h-1-j}b^j\kappa$ により $F_h\twoheadrightarrow C_h$ を定める。
+ここで $Q_j$ の像は式\eqref{e7semi:generators}の $Q_{h,j+1}$ である。
+その核を $K_h$ とする。
+次の写像は次数付き $R$ 加群の同型である：
+\begin{equation}
+ \bigoplus_{j=0}^{h-1}K_1\bigl(-4(h-1-j)-6j\bigr)
+ \xrightarrow{\ \sim\ }K_h,
+ \qquad (c,r,s)\longmapsto cP_j+rP_{j+1}+sQ_j.
+ \label{e7pres:kernel-direct-sum}
+\end{equation}
+従って $C_h$ の全最小一次関係は、$1\le\nu\le116$、$0\le j\le h-1$ に対する
+\begin{equation}
+ c_\nu P_j+r_\nu P_{j+1}+s_\nu Q_j
+ \label{e7pres:band-relations}
+\end{equation}
+の $116h$ 個である。最小関係の最小・最大重さは $4h+14$、$6h+50$ である。
+さらに $\beta_i^R(C_h;t)$ を $R$ 上の最小次数付き自由分解の
+第 $i$ 項の重さ多項式とすると、全ての $i\ge1$ について
+\begin{equation}
+ \beta_i^R(C_h;t)=
+ t^{4(h-1)}(1+t^2+\cdots+t^{2(h-1)})\,\beta_i^R(C_1;t)
+ \label{e7pres:all-betti}
+\end{equation}
+が成り立つ。高次Betti多項式自体を明示計算したという主張ではない。
+\end{theorem}
+\begin{proof}
+$F_h$ のうち $P_0,\ldots,P_{h-1},Q_0,\ldots,Q_{h-2}$ の生成する部分は、
+標準単項式に $A$ を掛けることで $F_{h-1}(-4)$ と同一視できる。
+残る二基底は $P_h,Q_{h-1}$ であり、式\eqref{e7semi:exact}の商への像は
+それぞれ $1,7u$ である。
+従って最後の二係数を取ることで完全列
+\[
+ 0\longrightarrow K_{h-1}(-4)\longrightarrow K_h
+ \longrightarrow\mathcal L(-6h)\longrightarrow0
+\]
+を得る。右端の任意の $(r,s)$ に対して
+$c=-(rb+s\kappa)/a$ と置くと
+\[
+ cP_{h-1}+rP_h+sQ_{h-1}\in K_h
+\]
+となり、これは最後の二係数への射影の $R$ 線形sectionである。
+従って
+\[
+ K_h\simeq K_{h-1}(-4)\oplus K_1(-6(h-1)).
+\]
+これを帰納すれば式\eqref{e7pres:kernel-direct-sum}を得る。
+単射性を直接見るなら、$Q_j$ の係数から各窓の $s_j$ が零となり、
+$P_0$ から $c_0=0$、$ac_0+br_0=0$ と整域性から $r_0=0$ となる。
+これを順に反復すれば全ての窓が零となる。
+
+$F_h\to C_h$ は既証の最小生成系による自由被覆である。
+直和分解は $K_1$ の最小生成系のshiftを $K_h$ の最小生成系へ送るので、
+式\eqref{e7pres:band-relations}の全生成性と最小性が従う。
+最小・最大重さはそれぞれ $18+4(h-1)$、$56+6(h-1)$ で実現する。
+同じ直和分解へ最小自由分解を施せば、全高次Betti数の式も得る。
+\end{proof}
+
+\begin{proposition}[源係数の規格化による最初の加群関係]
+\label{e7pres:first-source-relation}
+既存の源係数の規格化で
+\begin{align*}
+ G_{8,1}&=2a_4^2-5a_3a_5,\\
+ G_{12,2}&=25a_2a_5^2-15a_3a_4a_5+4a_4^3,\\
+ H_{14}&=5G_{14,2}-20G_{14,1}\\
+ &=-175a_2a_5b_7+35a_3a_4b_7
+       +50a_3a_5b_6-20a_4^2b_6
+\end{align*}
+と置く。このとき
+\begin{equation}
+ H_{14}a_5+7G_{12,2}b_7-2G_{8,1}\kappa=0,
+ \qquad \kappa=7a_4b_7-5a_5b_6
+ \label{e7pres:first-source-identity}
+\end{equation}
+である。これは $C_1$ の重さ18の一次元関係空間を張り、
+18未満には関係がない。
+従って任意の $h\ge1$ と $0\le j<h$ に対し
+\begin{equation}
+ H_{14}P_j+7G_{12,2}P_{j+1}-2G_{8,1}Q_j=0
+ \label{e7pres:first-source-family}
+\end{equation}
+は重さ $4h+14+2j$ の最小加群関係である。
+特に $h=28$ の最初の関係は係数重さ126、determinant重さ209であり、
+その次数では $j=0$ の一式が全関係空間を張る。
+\end{proposition}
+\begin{proof}
+式\eqref{e7pres:first-source-identity}は、表示した四つの源多項式を展開すると
+各単項式の係数が相殺することから従う。
+$C_1$ の自由加群の重さ18の成分は5次元、$C_1$ 自身の成分は4次元であり、
+それより下では両者の次元は一致する。
+これは $\mathfrak{sl}_2$ character公式からも、
+定理\ref{e7pres:c1-relations}の最小関係表からも確認できる。
+表示した関係は非零なので一次元の核を張る。
+式\eqref{e7pres:first-source-family}は元の恒等式に
+$a_5^{h-1-j}b_7^j$ を掛けて得られ、
+式\eqref{e7pres:kernel-direct-sum}の直和分解により各々が最小関係として残る。
+\end{proof}
+
+\path{scripts/compute_e7_semicharacter_relations.py} は、
+69個の源多項式の規格化で116個の最小関係の全係数を再生成する。
+重さ56以下の2312個の全核基底について、元の14係数変数への展開恒等式を検算し、
+各重さで下位の $R$ 生成元倍の空間を除いて最小関係を選ぶ。
+選んだ116式の線形部分には、重さごとに非零な整数小行列式も得られる。
+全次数の完全性は定理\ref{e7pres:c1-relations}の停止上界を入力とする。
+この再生成は、determinant生成元の1653個の積を
+69生成元の多項式として全展開したという意味ではない。
+
+\begin{theorem}[非負半不変式代数の117個の全最小相対関係]
+\label{e7pres:positive-algebra}
+$R[A,B,T]\twoheadrightarrow C_+$ の全核は、116個の一次式
+\[
+ L_\nu=c_\nu A+r_\nu B+s_\nu T\qquad(1\le\nu\le116)
+\]
+と、一つの二次式
+\[
+ Q=T^2+\frac{49}{2}F_8B^2
+       -\frac{35}{6}F_{10}AB-\frac{25}{3}G_{12}A^2
+\]
+により生成される。これら117式は重さ斉次idealの最小生成系である。
+一次式のHodge重さは18から56、二次式のHodge重さは20である。
+ここでは $R$ 上の相対表示を述べており、$R$ 自身の69生成元の関係は別に保つ。
+飽和や正規化を追加する必要はない。
+\end{theorem}
+\begin{proof}
+全式が核に属することは構成と式\eqref{e7semi:quadratic-identity}から分かる。
+任意の核の元を $\ell$ 斉次としてよい。
+$Q$ は $T$ についてモニックなので、これを用いて任意の式を
+$T$ 次数が高々1の式へ簡約できる。
+$\ell=h$ の剰余は $F_h$ の標準単項式
+$A^{h-j}B^j$、$TA^{h-1-j}B^j$ の $R$ 線形結合である。
+これが $C_h$ で零なら、前定理により
+$L_\nu A^{h-1-j}B^j$ の $R$ 線形結合である。
+従って全核は表示した117式で生成される。
+
+一次式については $\ell=1$ 部分の核が $K_1$ であり、
+他の式から同じ $\ell$ 次数へ寄与する係数は $R$ に限られるため、
+116式の最小性は $K_1$ の最小性から従う。
+また全一次式の係数は $\mathfrak m$ に属する一方、
+$Q\bmod\mathfrak m=T^2\ne0$ である。
+従って $Q$ は一次式から生成されず、最小系に残る。
+\end{proof}
+
+\begin{proposition}[非負半不変式代数の正規性とCohen--Macaulay性]
+\label{e7pres:positive-cm}
+$C_+$ はHodge重さについて正次数付きの13次元正規Cohen--Macaulay整域である。
+\end{proposition}
+\begin{proof}
+命題\ref{e7ring:reductive}の多項式環
+$\mathcal T_7=\C[V_5\oplus V_7\oplus V_1]$ に、
+$\mathrm{SL}_2$ が自明に作用し、可換トーラスの重さが $-2$、
+Hodge重さが零である変数 $z$ を加える。
+式\eqref{e7ring:roberts}の同型は、$p\in C_h$ を
+トーラス重さ $2h$ の $\mathrm{SL}_2$ 不変式 $\widetilde p$ に送るので、
+\[
+ C_+\xrightarrow{\ \sim\ }
+ \bigl(\mathcal T_7[z]\bigr)^{\mathrm{SL}_2\times\Gm},
+ \qquad p\in C_h\longmapsto\widetilde p\,z^h
+\]
+は乗法とHodge重さを保つ同型である。
+標数零の還元群の多項式不変式環は有限生成かつ正規であり、
+Hochster--Robertsの定理\cite[Main Theorem]{HochsterRoberts1974}により
+Cohen--Macaulayである。
+Hodge重さは係数環 $B_7$ の全変数に正であり、
+その重さ零部分は定数のみなので、$C_+$ の重さ零部分も $\C$ である。
+
+次に $F=\Frac(R)$ とする。
+$R\to R_8$ の核は非零であるから $R_8\otimes_R F=0$ であり、
+式\eqref{e7semi:exact}を $F$ 上へ移すと
+$C_h\otimes_R F=F a^h$ を全ての $h\ge0$ について得る。
+$a$ の冪は相異なる $\ell$ 次数を持つため $F$ 上線形独立であり、
+$C_+\otimes_R F=F[a]$ である。
+従って $\Frac(C_+)=F(a)$、
+$\dim C_+=\dim R+1=13$ となる。
 \end{proof}
 
 \subsection{\texorpdfstring{$E_7$}{E7} のBorcherds積と準引き戻し}
@@ -1330,6 +1673,24 @@ determinant指標の二つの正次数の元の積は重さ390以上である。
 これら126個が代数を生成することは、
 $N_7=R_7\oplus M_*(\Gamma_7,\det)$ から直ちに従う。
 \end{proof}
+
+\begin{corollary}[determinant加群の全最小関係]
+\label{e7pres:det-relations}
+$M_7^{\det}=\xi C_{28}$ の57最小生成元に関する
+$R_7$ 加群の全最小関係は3248個であり、その重さは209から301にわたる。
+全分布を数える多項式は
+\[
+ t^{191}(1+t^2+\cdots+t^{54})B_1(t)
+\]
+である。最大重さ301の最小関係は正確に一つである。
+\end{corollary}
+\begin{proof}
+定理\ref{e7pres:all-module-relations}に $h=28$ を適用し、$\deg\xi=83$ を加える。
+個数は $116\cdot28=3248$、最小重さは $4\cdot28+14+83=209$、
+最大重さは $6\cdot28+50+83=301$ となる。
+$B_1$ の最高項は $t^{56}$ 一つなので、最大重さの個数も一つである。
+\end{proof}
+
 
 \begin{proposition}[determinant部分の全Hilbert係数]
 \label{e7det:hilbert}
@@ -2205,3 +2566,174 @@ $F\,dt=G(s)\,ds/2$ と正則に降下する。
 上の代数的証明は、この説明とは独立に大きな主束開部分から標準加群を計算している。
 \end{remark}
 
+
+\subsection{全指標環の最小関係と鋭い停止重さ510}
+\label{e7full:relations-section}
+
+$R=R_7$、$M=M_*(\Gamma_7,\det)$、$N=R\oplus M$ と略記する。
+$R$ の69最小生成元を $g_i$、式\eqref{e7det:57-generators}の
+$M$ の57最小生成元を $m_\nu$、その重さを $d_\nu$ とする。
+従って $195\le d_\nu\le255$ であり、最大重さ255の生成元は $\Upsilon_{27}$ だけである。
+通常の可換多項式環
+\[
+ S_0=\C[Y_1,\ldots,Y_{69}],\qquad
+ S=S_0[Z_1,\ldots,Z_{57}]
+\]
+から $R,N$ への評価写像の核を、それぞれ $I_R,I_N$ と書く。
+$Y_i$ は自明指標、$Z_\nu$ はdeterminant指標に対応する。
+
+$R$ 上の最小自由被覆とその核を
+\begin{equation}
+ F=\bigoplus_{\nu=1}^{57}R(-d_\nu)
+   \longrightarrow M,\qquad
+ \mathcal K=\ker(F\to M)
+ \label{e7full:module-kernel}
+\end{equation}
+と置く。
+ここで用いるのは $R$ 加群としての関係である。
+$S_0$ 加群としての関係核には
+$I_R\bigl(\bigoplus_\nu S_0(-d_\nu)\bigr)$ も含まれるが、
+それらは環の表示では既に $I_R$ の関係の倍数である。
+従って両者の最小関係数を混同しない。
+
+\begin{theorem}[全最小関係の三部分と最大重さ510]
+\label{e7full:sharp510}
+$I_R$ の最小斉次生成系を $f_\alpha(Y)$ とし、
+$\mathcal K$ の最小斉次 $R$ 加群生成系を $\kappa_\beta$ とする。
+各 $\kappa_\beta$ の係数を $S_0$ に持ち上げた $Z$ について一次の式を
+$L_\beta(Y,Z)$ とする。
+各 $\mu\le\nu$ に対し、$m_\mu m_\nu\in R$ を表す
+同じ重さの多項式 $r_{\mu\nu}(Y)$ を選ぶ。
+このとき
+\begin{equation}
+ f_\alpha(Y),\qquad L_\beta(Y,Z),\qquad
+ Z_\mu Z_\nu-r_{\mu\nu}(Y)\quad(1\le\mu\le\nu\le57)
+ \label{e7full:minimal-relations}
+\end{equation}
+は $I_N$ の最小斉次生成系である。
+
+三部分の重さと個数は次の通りである：
+\[
+\begin{array}{c|c|c}
+ \text{関係の種類}&\text{重さ}&\text{個数}\\\hline
+ R\text{の最小関係}&166\text{以下}&\mu(I_R)\\
+ M\text{の最小}R\text{加群関係}&209\text{から}301&3248\\
+ \text{determinant生成元どうしの積}&390\text{から}510&1653
+\end{array}
+\]
+特に最小関係の最大重さは正確に510であり、重さ510の最小関係は一次元である。
+全最小関係数は $\mu(I_R)+4901$ であり、
+既知の $\mu(I_R)\ge735$ を用いると5636以上となる。
+\end{theorem}
+\begin{proof}
+まず全生成性を示す。二次積の関係を使うと、任意の多項式は
+\[
+ A(Y)+\sum_{\nu=1}^{57}B_\nu(Y)Z_\nu
+\]
+の形へ還元される。
+これが $N=R\oplus M$ で零なら、直和分解により
+$A\in I_R$ であり、$(B_\nu\bmod I_R)_\nu$ は $\mathcal K$ に属する。
+従って前二種類の関係を使って零へ還元できる。
+これで式\eqref{e7full:minimal-relations}が全核を生成する。
+定理\ref{e7can:relations-166}と系\ref{e7pres:det-relations}により、
+最初の二種類の最大重さは、それぞれ高々166、正確に301である。
+二次積の最大重さは $2\cdot255=510$ なので、全関係は510以下で生成される。
+
+次に最小性を示す。
+$\mathfrak m=R_+$、$V=M/\mathfrak mM$ と置くと、$\dim_\C V=57$ である。
+$M^2\subset R_+$ なので
+\begin{equation}
+ N/\mathfrak mN=\C\oplus V,\qquad V^2=0.
+ \label{e7full:square-zero-quotient}
+\end{equation}
+従って全ての $Y_i$ を零にしたときの $I_N$ の像は
+$(Z_1,\ldots,Z_{57})^2$ である。
+$\mathfrak n=S_+$ を $S$ の斉次極大idealとすると、
+評価は次数付き全射
+\begin{equation}
+ I_N/\mathfrak nI_N
+ \longrightarrow
+ \frac{(Z_1,\ldots,Z_{57})^2}{(Z_1,\ldots,Z_{57})^3}
+ \cong\operatorname{Sym}^2_\C V
+ \label{e7full:quadratic-minimality}
+\end{equation}
+を誘導する。
+式\eqref{e7full:minimal-relations}の二次積の関係は、右辺の相異なる単項式へ写る。
+従ってその1653個は全て最小で、相互に独立である。
+特に $\Upsilon_{27}$ に対応する変数の平方を含む重さ510の関係は省けない。
+
+$R$ の最小関係の重さは166以下であり、最小の $Z$ 重さ195より小さい。
+従ってそれらの最小性は $S$ へ変数を加えても変わらない。
+
+最後に $L_\beta$ を考える。
+$M$ の生成系は最小なので、$\mathcal K\subset\mathfrak mF$ である。
+従って $L_\beta$ の各係数は $S_{0,+}$ に取れる。
+ある重さ $k\le301$ の $L_\beta$ の非自明な定数係数一次結合が
+$\mathfrak nI_N$ に属すると仮定する。
+determinant指標の成分を取り出す。
+二次積の関係へdeterminant指標の係数を掛けたものの重さは
+少なくとも $390+195=585$ なので、この重さでは現れない。
+$L_\gamma$ の係数に二つ以上の $Z$ を含む項も同様に現れない。
+従って可能なのは、$L_\gamma$ の $S_{0,+}$ 倍と、
+$f_\alpha$ の $Z$ に関して一次の倍数だけである。
+$I_R$ を法として $Z$ の各係数を取ると、
+仮定した一次結合が $\mathfrak m\mathcal K$ に属することになる。
+これは $\kappa_\beta$ の最小性に反する。
+ゆえに3248個の加群関係も全て環の最小関係として残る。
+
+三種類の重さの範囲は互いに交わらず、それぞれの独立性が得られた。
+生成性と合わせて表示した全系は最小である。
+重さ510には、唯一の重さ255生成元の平方以外の二次積は存在しない。
+したがってその最小関係の次元は1である。
+\end{proof}
+
+\begin{corollary}[関係次数の全分布の分解]
+\label{e7full:betti-polynomial}
+$B_R(t)$ を $I_R/S_{0,+}I_R$ のHilbert多項式とし、
+$G_R(t)$、$G_S(t)$ をそれぞれ $R_7$ の69最小生成元と
+$S_8$ の22最小生成元の重さ多項式とする。
+また
+\[
+ V(t)=\sum_{j=0}^{28}t^{195+2j}
+       +\sum_{j=0}^{27}t^{201+2j}
+\]
+と置く。
+全指標環の最小関係の重さ多項式は
+\begin{equation}
+ B_N(t)=B_R(t)
+ +t^{197}\left(\sum_{j=0}^{27}t^{2j}\right)
+       \bigl((1+t^4)G_R(t)-G_S(t)\bigr)
+ +\frac{V(t)^2+V(t^2)}2.
+ \label{e7full:betti-formula}
+\end{equation}
+第二項は $\operatorname{Tor}_1^{R_7}(M,\C)$、
+第三項は $\operatorname{Sym}^2_\C V$ のHilbert多項式である。
+従って関係の重さ分布について未確定なのは、
+自明指標環 $R_7$ の重さ166以下の最小関係表の残りの部分だけである。
+\end{corollary}
+\begin{proof}
+加群関係の重さ多項式は系\ref{e7pres:det-relations}による。
+対称平方のHilbert多項式は $\bigl(V(t)^2+V(t^2)\bigr)/2$ である。
+定理\ref{e7full:sharp510}で三種類の最小生成系が独立に残ることを示したので、
+これらと $B_R(t)$ の和が全最小関係の分布となる。
+\end{proof}
+
+二次積の係数は源係数上でも指定できる。
+$\mathscr Q_7$ を式\eqref{e7d:q7}の既約判別式とし、
+$K=7a_4b_7-5a_5b_6$ とすると
+\begin{align}
+ \Xi_j\Xi_k
+   &=a_5^{57-j-k}b_7^{j+k}\mathscr Q_7
+       &&(0\le j\le k\le28),\notag\\
+ \Xi_j\Upsilon_k
+   &=a_5^{56-j-k}b_7^{j+k}K\mathscr Q_7
+       &&(0\le j\le28,\ 0\le k\le27),\notag\\
+ \Upsilon_j\Upsilon_k
+   &=a_5^{55-j-k}b_7^{j+k}K^2\mathscr Q_7
+       &&(0\le j\le k\le27).
+ \label{e7full:source-products}
+\end{align}
+右辺はいずれも $R_7$ の係数不変式である。
+従って69生成元の評価行列によって同じ重さの多項式へ持ち上げれば、
+式\eqref{e7full:minimal-relations}の1653個の $r_{\mu\nu}(Y)$ を得る。
+これは有限な構成の指定であり、その全ての疎な係数展開を計算したという主張ではない。

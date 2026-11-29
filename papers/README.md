@@ -1,8 +1,8 @@
 # 二つの公表稿と組版
 
-2026-11-29 / v1.12
+2026-11-29 / v1.13
 
-主原稿Aは [e14.tex](e14.tex)、独立稿Bは [e14-compactifications.tex](e14-compactifications.tex)。いずれも日本語LuaLaTeXの公表準備稿で、Aはv0.40、Bはv0.45。著者は Kenji Hashimoto、Kazushi Ueda。二稿とも本文・abstract・序論・残る問題・AI statement・文献を備える。
+主原稿Aは [e14.tex](e14.tex)、独立稿Bは [e14-compactifications.tex](e14-compactifications.tex)。いずれも日本語LuaLaTeXの公表準備稿で、Aはv0.40、Bはv0.46。著者は Kenji Hashimoto、Kazushi Ueda。二稿とも本文・abstract・序論・残る問題・AI statement・文献を備える。
 
 ## 各稿の役割
 
@@ -54,7 +54,9 @@ E7節では、69生成元の全関係を重さ166以下の有限border行列式�
 
 同じ節の `e7e8:*` では、E8制限の余核を正確に `C(−4)` と決定する。制限像 `S8=C[u²,u³,xi,u xi]` は22個で最小生成され、全関係の最小生成系は121個の二項式、最大重さは92である。正規化は既知の11変数多項式環 `R8=S8[u]`、導手は `(u²,x1,…,x10)R8=S8,+`。S8の頂点の深さは1で、`H¹_(S8,+)(S8)=C(−4)`、ProjはR8と同型である。全h≥1の制限完全列 `e7semi:exact` と二次零の評価商から、C_hの2h+1最小生成を証明する。`e8disc:*` は普遍係数のQ8からb7²を除いた既約因子、特殊化定数−729、Phi252への準引き戻し、既知のE8全指標環を扱う。E7の全次数の有限表示、有限範囲の最小関係計算、E8制限像の全最小表示を区別する。
 
-`loo:interior-arrangement` は内部の通常orbifold blowupと粗グラフを同定する。`phase:*` はcanonical modificationsと実際のCox wall、`loosemi:positive-proj` はLooijengaの全semitoric模型の同定、`looglobal:arrangement-is-w2` は全arrangement模型=W2と両射の整合を証明し、hを標準graph射として同定する。`hkl:*` は完全接表現と明示部分族の局所模型を与え、大域HKL閉包とは区別する。全被約境界の正規性と有理特異点の証明は `cusp:*` に保持する。2026-11-29に現行A v0.40（208頁）とB v0.45（144頁）をLuaLaTeX・latexmkで組版した。最終logに未解決参照・引用とOverfull boxはなく、Bの摘要・全h生成定理・57生成元・type・E8判別式towerの該当頁を画像で確認した。実際の計算・組版・視認の確認範囲は研究ノート第5節に記す。
+**全半不変加群の最小関係と全指標環の表示。** C1の三元a5,b7,Kには116本の全最小関係があり、重さは18〜56である。その関係核K1に対し、C_hの関係核は `K_h=⊕_(j=0)^(h−1) K1(−4(h−1)−2j)` と分解する。従って全hの最小関係数は116h、det57元の最小加群関係は3248本・重さ209〜301である。非負半不変式代数は三元に対する116一次式とK²の一二次式、計117最小相対関係で表示できる。全指標環の最小関係は自明指標環の最小関係、3248加群関係、1653積関係の三部分に分かれ、最高重さは510ちょうど、最小関係総数は `μ(I_R7)+4901` である。116基本式は既存69生成元でQQ展開・検算済み。1653積は係数判別式による三族の公式で指定し、69生成元による全係数展開は未実施である。証明はBの `e7pres:*` と `e7full:*`。
+
+`loo:interior-arrangement` は内部の通常orbifold blowupと粗グラフを同定する。`phase:*` はcanonical modificationsと実際のCox wall、`loosemi:positive-proj` はLooijengaの全semitoric模型の同定、`looglobal:arrangement-is-w2` は全arrangement模型=W2と両射の整合を証明し、hを標準graph射として同定する。`hkl:*` は完全接表現と明示部分族の局所模型を与え、大域HKL閉包とは区別する。全被約境界の正規性と有理特異点の証明は `cusp:*` に保持する。A v0.40（208頁）は既存のLuaLaTeX組版を保持する。2026-11-29にB v0.46を151頁としてLuaLaTeX・latexmkで再組版し、最終logの未解決参照・引用とOverfull boxがないことを確認した。Bの摘要・序論・116基本関係・関係核の直和・117相対関係・3248関係・全指標環の最高重さ510の該当頁を画像確認した。実際の計算・組版・視認の確認範囲は研究ノート第5節に記す。
 
 ## 編集・引用の規約
 
