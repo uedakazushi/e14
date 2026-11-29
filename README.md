@@ -1,6 +1,6 @@
 # E6・E7偏極K3曲面の保型形式環とコンパクト化
 
-2026-11-30 / v1.52。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
+2026-11-30 / v1.53。正本は [`main`](https://github.com/uedakazushi/e14/tree/main)。
 
 **再開時は [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) を最初に読む。** 現在は、以下の三稿を公表に向けて推敲している。各稿の著者欄・PDF著者メタデータと本シリーズの草稿引用の著者欄は空白である。人間による最終確認と公表判断は未了で、リポジトリのprivate設定を維持する。
 
@@ -10,13 +10,15 @@
 
 | 稿・現行版 | 中心となる問題 | 原稿 |
 | --- | --- | --- |
-| A / v0.41 | E6の保型形式環の次数付き欠損、最小生成と全有限表示、Borcherds判別式 | [papers/e14.tex](papers/e14.tex) |
-| B / v0.51 | Looijenga模型の具体的な全域同定、canonical modifications、境界とmodular stacks | [papers/e14-compactifications.tex](papers/e14-compactifications.tex) |
-| C / v0.4 | E7の保型形式環・半不変加群、欠損の完全CM分類、標準解消とE8への制限 | [papers/e14-e7.tex](papers/e14-e7.tex) |
+| A / v0.42 | E6の保型形式環の次数付き欠損、最小生成と全有限表示、Borcherds判別式 | [papers/e14.tex](papers/e14.tex) |
+| B / v0.52 | Looijenga模型の具体的な全域同定、canonical modifications、境界とmodular stacks | [papers/e14-compactifications.tex](papers/e14-compactifications.tex) |
+| C / v0.5 | E7の保型形式環・半不変加群、欠損の完全CM分類、標準解消とE8への制限 | [papers/e14-e7.tex](papers/e14-e7.tex) |
 
 E7の加群論とアフィン錐の解消は一つの論理的な主題をなすため、Cに証明をまとめる。BにはHodge粗商と既存の境界模型を比較する応用を置く。長い証明は複製せず、Aの有効な数学的補論も保持する。各稿は独立に組版できる。
 
-**証明の依存順序：** Aの周期・係数比較 → B前半のBB閉埋め込みと十分高いVeroneseの制限 → Cの全重さ制限・環と解消 → B後半のHodge粗商への応用。Bのsemitoric・arrangement同定と境界の主定理は、この最後の応用を使わない。Cの69最小生成にはAの232生成定理、全関係上界166にはAの有限表示と八元正則列も用いる。論文間の相互紹介と定理の証明依存を区別する。
+**証明の依存順序：** Aの周期・係数比較 → B前半のBB閉埋め込みと十分高いVeroneseの制限 → Cの全重さ制限・環と解消 → B後半のHodge粗商への応用。Bのsemitoric・arrangement同定と境界の主定理は、この最後の応用を使わない。Cの69最小生成にはAの偶数環153元による全生成を用い、奇数部分全体の生成定理は必要ない。全関係上界166にはAの八元正則列、元23式上の214加群生成族と有限表示も用いる。論文間の相互紹介と定理の証明依存を区別する。
+
+公表準備の限定点検では、Aのsmall cone・相対Weierstrass回復・Hartogsの適用と一次資料を照合し、固定埋め込み型の説明とKoecher原理の引用を補った。Cの69生成元と重さ54以下の735最小関係を再実行して一致を確認し、153族の内訳129＋24も保存入力と結合した。次はAのH6局所周期微分・同時解消の同変性、および153・214の有限認証への鎖を重点的に点検する。全稿の包括的監査とは区別する。
 
 ## 主要到達点
 

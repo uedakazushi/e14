@@ -1,5 +1,5 @@
 % !TeX root = ../e14-e7.tex
-% 現行稿 2026-11-30 / v0.4
+% 現行稿 2026-11-30 / v0.5
 \section{\texorpdfstring{$E_7$}{E7} の全保型形式環と制限の全射性}
 \label{e7ring:section}
 
@@ -9,8 +9,8 @@ $E_7$ に対して全ての重さへ強める。
 構造定理の入力は定理\ref{e7base:coefficient-ring}の周期比較と
 命題\ref{e7base:restriction-eventual}であり、
 $E_6$ の232生成元の認証には依存しない。
-69最小生成元と全関係上界166には、\cite{HashimotoUeda2026Rings}の
-生成定理・有限表示・正則列を追加で用いる。
+69最小生成元には\cite{HashimotoUeda2026Rings}の偶数環 $A$ の153元による全生成を用い、
+全関係上界166には同環の正則列・214加群生成元の認証・有限表示を追加で用いる。
 
 \subsection{係数環の制限とその核}
 \label{e7ring:coefficient-subsection}
@@ -247,10 +247,18 @@ $A(\Gamma_7)$ を生成する。
 交わりは $P_7[a_0,\ldots,a_5,b_0,\ldots,b_7]$ の中で取る。
 \end{corollary}
 \begin{proof}
-引用した最小生成表の偶数部分は129個、最大重さ46である。
-残る103個は奇数重さで、制限すると零となる。
-定理\ref{e7ring:modular-surjection}の全射性により、
-偶数重さの129個の像が全環を生成する。
+引用した源係数表の偶数部分は129個、最大重さ46である。
+\cite[命題~9.9]{HashimotoUeda2026Rings}で全生成が認証された
+偶数環 $A$ の153生成元は、この129個と24個の奇数源係数二元の積からなる
+（この族の内訳は同稿の命題~7.25にも明記されている）。
+% A source labels: inv:direct-even-generation-certified, odd:parity-presentation-assembly.
+奇数源係数は $c$ で割り切れるので、後者の24個は $b_8=c^2$ で割り切れ、
+$c=0$ への制限で全て零となる。
+命題\ref{e7ring:coefficient-surjection}の $A\twoheadrightarrow T_7$ と
+定理\ref{e7ring:modular-surjection}の $T_7=A(\Gamma_7)$ により、
+129個の像が全環を生成する。
+ここで使う全生成の入力は偶数環の153元であり、
+奇数加群全体の103元による生成認証は必要ない。
 評価準同型 $P_7\to B_7$、$X_i\mapsto G_i$ の核は、
 そのグラフidealを係数変数について消去したidealに等しいので
 式\eqref{e7ring:elimination}を得る。
@@ -4312,7 +4320,9 @@ $\operatorname{indeg}\omega_A=156$、
 定理\ref{e7can:canonical}によって $\operatorname{indeg}\omega_{R_7}=184$ なので、
 $\operatorname{indeg}K(J_7)=156$、すなわち $a(J_7)=-156$ である。
 
-上記八元列は $J_7$ 上でも正則である。
+以下では上記八元に対応する変数を $Y_1,\ldots,Y_8$ と並べ替え、
+その像を $f_1,\ldots,f_8$ と書く。
+この八元列は $J_7$ 上でも正則である。
 実際、$J_7$ の台は $A$ の全体であり、その八元による商の台の次元は
 $\dim A/(f_1,\ldots,f_8)=5$ に等しい。
 Cohen--Macaulay加群のパラメータ列の判定
@@ -4354,6 +4364,24 @@ $E_6$ の偶数部分環 $A$ は、最大重さ54の153生成元で表示でき�
 \cite[系~7.23]{HashimotoUeda2026Rings}。
 % A source label: odd:minimal-generators-and-relation-bounds.
 この表示を $S_A=\C[Z_1,\ldots,Z_{153}]\twoheadrightarrow A$ とする。
+この $A$ 側の上界に入る有限認証を明記しておく。
+$P$ を前命題の23変数環とし、$t_i$ を対応する多項式環上の
+最小自由分解の第 $i$ 項の最大シフトとする。
+八元正則列と補題\ref{e7can:weighted-module-shifts}から
+$t_1^P(A)\le406-44-196=166$ を得る。
+これに加え、元の23式上の214加群生成族の有限認証
+\cite[定理~9.10]{HashimotoUeda2026Rings}によって $t_0^P(A)=66$ である。
+同じ重さの可逆な変数変換は、この加群生成の上界を変えない。
+$P$ の各変数の像を153生成元の同じ重さの多項式で表し、
+\cite[補題~7.22]{HashimotoUeda2026Rings}の表示変更を適用すると
+\[
+ t_1^{S_A}(A)\le\max\{t_1^P(A),t_0^P(A)+54\}
+ \le\max\{166,66+54\}=166
+\]
+となる。従って、$P$ 上の加群関係の上界を153変数による環の関係上界へ
+移す際には、214加群生成族の有限認証も用いている。
+% A source labels: inv:parameter-module-completion, odd:polynomial-presentation-change.
+
 命題\ref{e7can:kernel-bound}の $J_7$ の生成元を同じ重さの斉次多項式で持ち上げると、
 $K=\ker(S_A\to R_7)$ は、$A$ の関係とこれらの持ち上げによって生成される。
 従って $K$ も重さ166以下で生成される。

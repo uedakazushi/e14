@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Exact rational finite indecomposable calculation for E7 restrictions.
 
-Input: the current E6 232-generator source certificate.  This script sets c=0,
+Input: the current source certificate containing 232 E6 polynomials.  This script sets c=0,
 then calculates the exact polynomial spans of decomposables through the largest
 weight of a surviving source generator.  Global completeness relies separately
-on the proved restriction-surjectivity theorem and source generation theorem.
+on the proved restriction-surjectivity theorem and the 153-generator theorem
+for the even E6 ring: its 24 additional odd-pair products vanish at c=0.
+The all-weight odd E6 generation theorem is not required or checked here.
 """
 import argparse
 import gzip
@@ -234,9 +236,9 @@ def main():
     assert len(relations)==60
 
     certificate={
-        'date':'2026-11-29',
+        'date':'2026-11-30',
         'method':'Exact QQ sparse Gaussian elimination of coefficient polynomials, independently checked against sl2 characters at every bidegree through the source generator bound; all redundant generator identities independently expanded over QQ.',
-        'scope':'Minimality and generation are finite deductions conditional only on the proved all-weight E6→E7 restriction surjectivity and the existing 232 source generator theorem/certificate.',
+        'scope':'Global generation uses the proved all-weight E6→E7 restriction surjectivity and the 153-generator theorem for the even E6 ring; its 24 additional odd-pair products vanish at c=0. This script minimizes the remaining 129 source polynomials over QQ. It does not recheck E6 all-generation certificates and does not require the all-weight odd E6 generation theorem.',
         'source_gzip_sha256':hashlib.sha256(raw).hexdigest(),
         'source_generators':len(source['generators']),
         'surviving_source_generators':len(all_restrictions),
