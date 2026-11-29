@@ -1,7 +1,7 @@
 # E14：現在有効な研究ノート
 
-2026-11-29 / ノートv0.49。入口は [研究方針](../00_research_plan.md)。
-証明の正本は [環の主原稿A](../papers/e14.tex)、[幾何の独立稿B](../papers/e14-compactifications.tex) と各分割節。ここには論文に重複しない着手情報、障害、検証範囲を置く。
+2026-11-29 / ノートv0.50。入口は [研究方針](../00_research_plan.md)。
+証明の正本は [環の主原稿A](../papers/e14.tex)、[幾何の独立稿B](../papers/e14-compactifications.tex)、[E7の独立稿C](../papers/e14-e7.tex) と各分割節。ここには論文に重複しない着手情報、障害、検証範囲を置く。
 
 ## 1. 主張の依存と次の作業
 
@@ -24,6 +24,7 @@
 | E7の最小生成・全関係の有限指定 | R7は12次元の正規CM環で、69最小生成・最大46。重さ54以下に735最小関係があり、全関係は166以下で生成される。源係数による有限行列式で全核を指定済み。54を超える疎な最小関係表は未計算 | `e7ring:minimal-generators`, `e7ring:low-minimal-relations`, `e7can:relations-166`, `e7can:border-determinants` |
 | E7の全determinant加群 | C_h^(7)=(ker D7)_(ell=h)としてM7^det=ξC28^(7)、ξ²=a5Q7、deg ξ=(83,−28)。全指標環はR7[Φ195]の有限正規化。最小重さ195、全最小生成系は29個のtop族と28個のK族の計57個、最大255。全h≥0でC_hの最小数2h+1 | `e7det:full-module`, `e7det:noncyclic`, `e7det:minimal-generators`, `e7det:hilbert` |
 | E7の全最小加群関係と全指標環の関係 | C1は116最小関係、C_hは116h。det57元は3248最小関係・209〜301。C_+は117最小相対関係。N7は自明指標関係・3248加群関係・1653積関係で全表示、最高510は鋭い。 | `e7pres:c1-relations`, `e7pres:all-module-relations`, `e7pres:positive-algebra`, `e7full:sharp510` |
+| E7の高次欠損の非CM性 | h=33,35および全h≥37でE_hは二次元だがdepth0。奇数hでは重さ2h+10、偶数hでは2h+16に非零有限長類。h=31,32,34,36のCM性は未決定。 | `e7def:odd-torsion`, `e7def:all-supports` |
 | E7の因子類群とMCM加群 | R7の大域・頂点のClはZ、標準類28、全標準反射冪の最小数56m+1で非Q-Gorenstein。C_hは0≤h≤28でのみMCM、頂点の階数1 MCMは29種類。K1は階数2の直既約MCM加群。 | `e7plus:r7-class-group`, `e7cm:window`, `e7cm:rank-one-and-indecomposable` |
 | 非負半不変式環の標準類 | C_+は13次元正規CM、type59・a=−188。標準成分C_(h+28)(−72)、Cl=Z[P]・標準類29、通常冪=symbolic power。階数1 MCMはP^0,…,P^29の30種類。全標準反射冪の最小数58m+1で頂点は非Q-Gorenstein。 | `e7plus:canonical`, `e7plus:class-group`, `e7pos:mcm-classes` |
 | E7の標準加群と全指標環 | ωR7=C28^(7)(−72)、a(R7)=−184、CM type=57。M7^det=ωR7(−11)で、全指標環N7は12次元Gorenstein、ωN7=N7(11)、a(N7)=11。N7の最小代数生成数は126 | `e7can:canonical`, `e7can:type57`, `e7can:all-character-gorenstein` |
@@ -83,7 +84,7 @@
 
 ### E7の保型形式環・制限と判別式
 
-証明の正本はBの [E7節](../papers/sections/e7_restriction.tex)。自明指標の制限 `R6→R7` は全重さで全射で、`R7=C[V5⊕V7⊕V1]^(SL2×Gm)`、可換トーラス重さは `(-3,-5,1)` である。従ってR7は12次元の正規Cohen–Macaulay環。核は `b8 C_(ell=-2) ⊕ c C_(ell=-1)` であり、c自身は保型形式でない。全射性は上昇作用素の余核消滅と、既存BB閉埋め込み・高Veronese全射性・正規性から証明する。
+証明の正本はCの [E7本文](../papers/sections/e7_restriction.tex)。自明指標の制限 `R6→R7` は全重さで全射で、`R7=C[V5⊕V7⊕V1]^(SL2×Gm)`、可換トーラス重さは `(-3,-5,1)` である。従ってR7は12次元の正規Cohen–Macaulay環。核は `b8 C_(ell=-2) ⊕ c C_(ell=-1)` であり、c自身は保型形式でない。全射性は上昇作用素の余核消滅と、既存BB閉埋め込み・高Veronese全射性・正規性から証明する。
 
 **最小生成と低重さ関係。** 既存232生成元のうち偶数129元が制限後の全生成系を与え、厳密QQ計算により69個の最小生成元（最大重さ46）へ簡約した。全二重次数の文字次元、分解可能部分の階数、60個の省略恒等式を照合した。69変数の多項式環をP、評価核をIとすると、全ての源単項式の評価からI_kを求め、下位関係の積の全空間(P_+I)_kを除くことで、重さ54以下の735最小関係を全係数付きで決定した。最初は重さ28の二関係で、28未満には関係がない。重さ54では `dim P54=1209, dim R7,54=477, dim I54=732, dim(P_+I)54=621`、新しい最小関係は111個である。各重さの完全な表は `e7ring:low-minimal-relations` を正本とする。全関係空間の基底2452本は源多項式へ独立に展開検算した。735本が全Iを生成するとはしていない。
 
@@ -103,7 +104,7 @@ Iの高さは69−12=57であるから、上記の関係数だけでもR7は完�
 
 **全半不変加群の最小表示。** 制限の非分解商に適合する69生成元を22個のlift `α,β,Xi,Yi` と47個の制限零元 `Zν` に取り直す。R8の二元1,7uの関係は94本の `(Zν,0),(0,Zν)` と22本の `(-7β,α),(-7α²,β),(-7Yi,Xi),(-7αXi,Yi)` で全て生成される。全核性は `R[u]/(Zν,u²−α,αu−β,Xiu−Yi)=R8` の変数消去による。47元だけが `ker(R7→S8)` をideal生成するとは主張しない。116列のm/m²における一次部分が独立なので、この系は最小である。
 
-各列(r,s)を `(-(rb7+sK)/a5,r,s)` へ持ち上げると、C1の116最小関係を得る。商はa5=0での消失とD7不変性からR7の多項式であり、最大係数重さは52。関係重さは18,20,…,56、個数は順に1,2,3,5,7,8,9,11,9,10,10,8,8,7,6,4,4,2,1,1である。`e7pres:kernel-direct-sum` は各(c,r,s)を `cP_j+rP_(j+1)+sQ_j` へ配置してK_hをK1のh個のshiftの直和とする。したがって全最小関係数は116h、全高次Betti多項式も同じshift和に従う。高次Betti多項式自体の値を計算したわけではない。C_+の全関係は116一次式とK²の一二次式で生成され、117式は全て最小である。C_+は17変数多項式環のSL2×Gm不変式環でもあり、13次元正規CM整域である。証明全文はBの `e7pres:*` を参照する。
+各列(r,s)を `(-(rb7+sK)/a5,r,s)` へ持ち上げると、C1の116最小関係を得る。商はa5=0での消失とD7不変性からR7の多項式であり、最大係数重さは52。関係重さは18,20,…,56、個数は順に1,2,3,5,7,8,9,11,9,10,10,8,8,7,6,4,4,2,1,1である。`e7pres:kernel-direct-sum` は各(c,r,s)を `cP_j+rP_(j+1)+sQ_j` へ配置してK_hをK1のh個のshiftの直和とする。したがって全最小関係数は116h、全高次Betti多項式も同じshift和に従う。高次Betti多項式自体の値を計算したわけではない。C_+の全関係は116一次式とK²の一二次式で生成され、117式は全て最小である。C_+は17変数多項式環のSL2×Gm不変式環でもあり、13次元正規CM整域である。証明全文はCの `e7pres:*` を参照する。
 
 **全指標環の全関係。** det57元には3248最小R7加群関係があり、最小209・最大301はいずれも一つの関係で実現する。全N7の最小関係は `I_R7` の最小式、この3248式、57元の対称積に対応する1653式に分かれる。`N7/R7,+N7=C⊕(M/R7,+M)` の二次零性により積関係は全て最小に残り、最高関係重さは510ちょうど、最高成分は一次元。総数は `μ(I_R7)+4901≥5636`。69変数環上のMの関係には既存I_R7の倍も含まれるため、R7上の3248という数と混同しない。積の係数三族は `e7full:source-products` で判別式Q7とa5,b7,Kにより指定する。全1653個の69変数での疎な展開は未実施。
 
@@ -117,7 +118,9 @@ Iの高さは69−12=57であるから、上記の関係数だけでもR7は完�
 
 **標準解消と全高次欠損。** `X7+=Proj_R7 C_+` は二つのA¹²で覆われる滑らかなprojective small解消で、`ω_X=O_X(28)(−72)`。R7の反射的標準環の相対Projでもあり、canonical次数1の57元で生成する。頂点のscheme fiberはP²内の二重直線で、被約P¹の法束も決定した。頂点fiberを除いたHodge粗商は既存のΔ7であり、Hodge twistを保持すると `K_Δ7=28E−184λ` を回復する。C_+の正ell ideal Pのblowupも `Tot_X O_X(−1)` という滑らかなsmall canonical modificationとなる。
 
-**欠損加群の全表示。** `E_h=Ext¹_R7(C_h,ω_R7)` はh=28+n≥29に対し、116基本式から作る `(2n−1)×116(2n+1)` 行列の余核で完全に指定でき、最小生成数は2h−57である。行列の列を全て最小関係と主張しない。E29=C(−72)に続き `E30=C[u,v](−62)`（重さu=4,v=6）をR7作用も含めて同定した。h≥30の全台は `Spec Q0`、`Q0=C⊕(u,v)² C[u,v]` で次元2。E30はCMだがh≥31のCM性・台上の厚みは未決定。負の制限には有限長の障害があり、s=4のquartic invariantが非lift例となる。証明はBの `e7cone:*`、`e7def:*`、`e7proj:*`。
+**欠損加群の全表示。** `E_h=Ext¹_R7(C_h,ω_R7)` はh=28+n≥29に対し、116基本式から作る `(2n−1)×116(2n+1)` 行列の余核で完全に指定でき、最小生成数は2h−57である。行列の列を全て最小関係と主張しない。E29=C(−72)に続き `E30=C[u,v](−62)`（重さu=4,v=6）をR7作用も含めて同定した。h≥30の全台は `Spec Q0`、`Q0=C⊕(u,v)² C[u,v]` で次元2。E30はCMである一方、h=33,35および全h≥37ではdepth0・非CMである。非零有限長類は奇数hで重さ2h+10、偶数hで2h+16にある。h=31,32,34,36のCM性、台上の厚みは未決定。負の制限では二次・三次のquartic invariantの積が全偶数s≥4の非lift例を与える。証明はCの `e7cone:*`、`e7def:*`、`e7proj:*`。
+
+**高次欠損の非CM障害。** Cの `e7def:odd-torsion` はh=33,35および全h≥37で `depth_(R7,+) E_h=0` を与える。負の制限の像I_sはR7部分加群として扱い、R8-idealとは仮定しない。quarticの二次・三次不変式の積により全偶数s≥4で非零有限長商J_s/I_sを得て、`e7def:all-supports` の完全列を通してE_(29+s)へ単射する。奇数s≥11には三次共変式Tを掛けた族を使い、s=9はSym^6(V5)の自明成分が零であることから補う。非零類の重さは奇数hでは2h+10、偶数hでは2h+16。原稿には短い証明を置き、checkerはI,J,TのD8消滅・係数次数・ellと、Sym^6(V5)の重さ0・2の次元がともに32であることを厳密検算する。有限長商と双対完全列を用いた全整数での論証を、その有限計算と区別する。
 
 **被約例外集合。** 全例外集合は二次元境界Spec Q0の被約逆像であり、その正規化はP¹×A²。正規化余核は頂点の被約曲線F≅P¹上のO_F(1)で、頂点以外では同型となる。これはambientな頂点fiberの二重直線のnilradical O_F(−1)と異なる。二chartの像環 `C[w,z,r²,r³,zr]` と `C[α,t,r²,r³,tr]`、正規化の厳密な貼合せを `e7proj:exceptional-normalization` に記す。全例外集合であることはE29・E30によるfiberのcohomologyとStein連結性から証明する。
 
@@ -251,7 +254,7 @@ Looijenga §7の領域側arrangement blowupはこの通常blowupであり、有�
 
 ### 公表に向けた価値と一次資料の比較
 
-公表単位はA＝環・欠損・判別形式、B＝modular stacks・コンパクト化の二本を基本とする。優先順位・達成基準・予定パスは[研究方針第1・3節](../00_research_plan.md)が正本である。二稿の序論は `introduction_algebra.tex` と `introduction_geometry.tex` に置き、各独立主原稿が読み込む。v0.40で本文を分割し、Aに共通基礎と環の証明・数学的補論、Bに短い準備節と幾何の証明を置く。長い証明を複製せず、14種類の外部ラベル依存はB内の定性的な再述とAの固定版の正確な引用へ置き換えた。
+公表単位はA＝E6環・欠損・判別式、B＝コンパクト化・境界・modular stacks、C＝E7環・半不変加群・標準解消の三稿とする。優先順位・達成基準は[研究方針](../00_research_plan.md)が正本である。各稿の序論は `introduction_algebra.tex`、`introduction_geometry.tex`、`introduction_e7.tex`。Aの共通基礎をB/Cで定性的に再述し、B前半のBB閉埋め込み→Cの全重さ制限・解消→B後半のHodge粗商の順に使う。Bの全コンパクト化・境界の証明は最後の応用を使わず、証明依存は循環しない。各稿は固定版の定理番号を引用して独立組版する。著者欄・PDF著者情報・本シリーズ草稿引用は著者空白とし、人間の最終確認は未実施である。
 
 | 比較対象と確認箇所 | 既知の範囲と本稿への意味 | 公表前に区別・確認する点 |
 | --- | --- | --- |
@@ -259,6 +262,8 @@ Looijenga §7の領域側arrangement blowupはこの通常blowupであり、有�
 | H. Wang, *The classification of 2-reflective modular forms*, J. Eur. Math. Soc. 26 (2024), 111–151, §5.2（[DOI](https://doi.org/10.4171/JEMS/1358)、[arXiv v2](https://arxiv.org/pdf/1906.10459v2)）。 | 同節の一般の反射形式のquasi-pullbackのリストにはE8⊕A2も含まれる。Φ168の存在だけを新結果としない。 | 係数判別式との一致、H2+27H6という因子・次数・character、det加群との関係を具体的に比較する。本稿の形式はH6も持つので純粋な2-reflective形式とは呼ばない。 |
 | S. Tsuyumine, *Rings of automorphic forms which are not Cohen–Macaulay I*, J. Math. Soc. Japan 38 (1986), 147–162, Theorem 2（[DOI](https://doi.org/10.2969/jmsj/03810147)）。 | neat群に関するBB境界の次元条件による非CM性と、一般の保型形式環の非CM現象は既知である。 | 本稿ではtorsionを持つ特定の群、粗BBのCM性、cone頂点の有限長次数付き欠損を扱う。neat levelでの定理を、そのままこの群のBBへ適用しない。 |
 | M. Van den Bergh, *Cohen–Macaulayness of modules of covariants*, Invent. Math. 106 (1991), 389–409, Theorem 5.2.1・Lemmas 6.2–6.7（[DOI](https://doi.org/10.1007/BF01243917)、[著者PDF](https://cantate.be/site/stanley.pdf)）。 | 本稿の欠損消滅・有限停止の主要入力。 | `odd:small-deficiency-support` はBWB次数を保持してi≤2へ強化済み。原典の指数と多重次数を照合し、Hilbert相反・23零錐式から核心定理を独立させた。全後続証明の監査完了は意味しない。 |
+| M. Van den Bergh, 同1991論文 Theorem1.3(1)、strongly criticalの定義（著者稿pp.2–3）。 | 安定点を持つ還元群表現に対するCM十分条件。E7の重さ(−3,−5,1)ではC_hの指標(0,2h)に適用でき、0≤h≤28の全十分範囲を既知判定から回収する。 | Cの `e7cm:strongly-critical-comparison` に端点(2,0),(2,56)の有理証人と凸性による証明を記載。全29整数hの算術を照合した。鋭さ・範囲外のdepth・欠損は別の本文証明による。 |
+| M. Van den Bergh, *Local Cohomology of Modules of Covariants*, Adv. Math. 144 (1999), 161–220, Theorem2.1・§7.3（[DOI](https://doi.org/10.1006/aima.1998.1809)、[著者PDF](https://cantate.be/site/perv.pdf)）。 | Condition(*)の下で局所コホモロジーの構造と指標を扱う。 | 本件の表現でCondition(*)（不安定部分空間の飽和の区別と誘導射のsmall birational性）は未確認。独立照合の候補にとどめ、現行証明の入力にしない。 |
 | E. Looijenga, *Compactifications defined by arrangements II*, Duke Math. J. 119 (2003), 527–588, §§3–7・Corollary10.1（[著者PDF](https://webspace.science.uu.nl/~looij101/ivarrdmj2a.pdf)）。 | 多項式環・抽象的arrangement構成は既知。現行稿は全semitoric模型を正の鏡因子環と同定し、canonical modificationと結び付ける。正規化arrangement模型=W2と両射の一致も証明済み。 | 2003年著者版Cor7.5の一次元条件は使わずsupport次元を直接検証。収縮標的の同定には2008年の二次元条件も確認。1984年のtriangle singularity論文全体の照合は未完。 |
 | R. Laza–K. O'Grady, *Birational geometry of the moduli space of quartic K3 surfaces*, Compos. Math. 155 (2019), 1655–1710, DOI 10.1112/S0010437X19007516（[arXiv v1](https://arxiv.org/pdf/1607.01324)）。Propositions 1.6.3・1.5.3、式(1.6.7)・(1.5.10)・(1.5.5)。 | M7とM6のHeegner divisor、M8とM7のHeegner divisorの内部coarse同型は既知。群も本件と一致する。 | 当該命題はBB閉包の正規性やstackの閉埋め込みを述べない。刊行版の書誌は確認、本文・番号はpreprintで確認した。 |
 | R. Laza–K. O'Grady, *GIT Versus Baily-Borel Compactification for Quartic K3 Surfaces*, in *Geometry of Moduli*, Abel Symposia 14 (2018), 217–283（[出版者](https://doi.org/10.1007/978-3-319-94881-2_8)）。[arXiv:1612.07432v2](https://arxiv.org/abs/1612.07432v2) §6.3–6.5・Proposition 6.7。 | E13/E14の変形と一回・二回のflip、E8/E7/E6の格子層を関連付ける。本稿の構成と直接比較すべき議論である。 | この箇所は予測・部分的検証の文脈であり、後続の解決と区別する。同じ名前の層であっても、marked/unmarked・算術群・正規化・Hodge重さ・許す極を揃えてから比較する。 |
@@ -1031,13 +1036,17 @@ canonical modificationsの証明と原典GHS Cor2.16・Morrison–Stevens Theore
 - Python 3.12.14、SymPy 1.14.0で上記計算を実行した。使用バージョンは `requirements.txt` とREADMEに記載。
 - 現行18圧縮入力・証明書を別ディレクトリへ復元し、18組の圧縮・展開SHA256、41個の現行入力参照、18個の名前付き生成元結合が全PASSした。新規8本の生成・独立検算コードはPython構文検査を通過した。A_2の留数分子、全有理恒等式、七パラメータ分子の全係数も別の厳密記号計算で照合した。
 
-### 現行稿の組版状態
+### 現行稿の編集・検証状態
 
-2026-11-29にA v0.40を208頁、B v0.48を171頁としてLuaLaTeX・latexmkで再組版し、両方が終了コード0でPDFとSyncTeXを生成した。両稿の最終logに未解決参照・引用とOverfull boxはない。Bの摘要1頁、改訂序論8–9頁、新しい標準解消・欠損・例外集合とHodge商の73–84頁、文献171頁、Aの文献208頁の計17頁を画像で確認した。そのうちBの74・77・79・81・83・84頁は頁全体を拡大して確認した。全379頁の目視や数学的な全稿監査を実施したという意味ではない。
+2026-11-29の公表推敲では、A v0.41・B v0.49・C v0.1の三稿へ整理し、全ての著者欄とPDF著者メタデータ、本シリーズの草稿引用の著者欄を空白にした。Aの既存446ラベルの番号を維持し、Cが使うA/Bの固定番号、Bが使うCの固定番号を各auxと照合した。元E7本文の184ラベルと67個の証明環境はCとBのHodge応用に全て保持し、VdB比較の注意と高次欠損の系・証明を追加した。証明の移設・編集、数学的点検、計算、組版を区別する。
 
-A本文の版・定理番号は維持し、BはAのv0.40の固定版引用を用いる。保存済みの69生成元・重さ54までの関係認証・116加群関係・判別式の既存確認を保持する。今回は二chartの平滑性、smallness、標準shiftと法束、二重直線、Grothendieck双対性による全欠損の行列表示、E30のresidueによる作用、負制限の有限長障害、全被約例外集合とその正規化余核、Hodge商Δ7の貼合せを独立AI担当と本文で点検した。Stacks Tag 0AU3のproper dualityを一次資料で確認した。新設 `verify_e7_canonical_resolution.py` は既存116式を入力として、580個のE30関係の境界像、二chartの一次遷移・法束・Jacobian determinantとHodge shift、11個の境界座標、非lift例、七不変式・例外集合の両像環と正規化の完全な座標遷移を厳密検算し、全PASSした。n=1,…,30の欠損生成重さも照合した。計測約0.8秒。既存の116式・735式のQQ再生成、E6の大規模全生成、旧boundary/HKL checkerは今回は再実行していない。組版成功、有限計算、主要証明の論理点検、形式証明器による検証を区別する。
+**今回の数学的点検。** Aの混合一次加群の説明を既存命題に照合し、210はT7自由基底、1260は1470元による表示の関係核の自由階数であると訂正した。Cでは標準解消→双対性→全欠損の有限表示→E30のR作用を含む同定→全台→例外集合の正規化の依存鎖を限定して点検した。新系 `e7def:odd-torsion` は複数の独立したAI担当が、非lift性、J_s/I_sの有限長性、E_(29+s)への単射、次数shiftを照合した。h=38の有限文字計算は異なる整数列挙と、重さ0から2への上昇作用素の非零行列式でも独立に確認した。既存の双対完全列・全台の主張を入力とする証明であり、全稿の独立監査・形式証明ではない。
 
-この実行環境ではhostのTeX検索データベースが不完全だったため、TeX Live・LuaTeX-jaのローカルoverlayとlualatex formatを環境変数で指定した。通常の完全なTeX Live / MacTeXではrepoのlatexmk設定を用いる。overlay、PDF、SyncTeX、生成中間物をGitへ追加しない。人間の最終確認、公表承認、形式証明器による検証は未実施である。
+**一次資料。** VdB1991 Theorem1.3(1)とstrongly criticalの定義を確認し、0≤h≤28に対する有理証人を全29整数hで照合した。VdB1999のCondition(*)は未確認で、本文証明へ追加していない。Looijenga2003の§7 p.32のrestriction、Proposition7.3の大域生成、Lemma3.1・Proposition5.3のStein性、LS2008 Theorem4.4、ADL2023の既知のHKL解決と壁の対応を確認した。depth0の一般事実はStacks Lemma47.11.1（Tag0AVZ）を参照する。個別結果の網羅的な新規性認定は未実施である。
+
+**今回再実行した計算。** `verify_e7_generators.py` は既存gzip入力から69元・62恒等式を再確認（約1.9秒）。`compute_e7_semicharacter_relations.py` は116最小式・2312源恒等式・線形部分のQQ階数116を再構成（約35.8秒、最大約94MiB）。`verify_e7_canonical_resolution.py` は新しい三つの四次式の半不変式、Sym^6(V5)の文字係数32=32、二chart・法束・Hodge shift、実際の116式からの580個のE30関係像、全境界座標と例外集合の貼合せを厳密検算し、全PASS（約0.9秒）。VdBの有理証人と文字係数は別の短い整数・有理数実装でも照合した。全hの非CM性は本文の論証による。E6の大規模全生成、735最小環関係、全奇数積、boundary/HKL checkerの全再実行は今回行っておらず、上記の保存済み検証状態と区別する。
+
+**組版と表示。** Aは208頁、Bは117頁、Cは61頁としてLuaLaTeX・latexmkで組版成功し、PDFとSyncTeXを生成した。三稿は未解決参照・引用とOverfull boxがなく、PDF Authorはすべて空文字である。Aの表紙・序論・残る問題の7頁、Bの表紙・序論・Hodge商・Looijenga比較・文献の8頁を画像確認した。Cは表紙・序論・外部入力・VdB比較・標準解消・頂点fiber・追加系・残る問題・文献を画像確認し、最終改訂後は1,5,50,51,60,61頁を再確認した。残る警告はnamerefのlabel再定義とrsfsの小さいフォントサイズの代替である。標準環境にLuaLaTeX formatが不足していたため、既存TeX Live資産を補って実行した。repoの可搬なlatexmk/VS Code設定は環境固有のパスへ変更していない。VS Code UIの操作、全頁の目視、人間による最終チェックは未実施である。
 
 ## 6. small coneの必要性と正しい選択
 

@@ -1,18 +1,19 @@
 # e14 の研究・編集指示
 
-2026-11-29 / v1.17
+2026-11-29 / v1.18
 
 ## 入口と目標
 
 最初に `00_research_plan.md`、`README.md`、必要な `notes/research_notes.md` を読む。
 対象は `P=U⊕E6(-1)` 偏極K3曲面、直交補格子は `Q=2U⊕E8(-1)⊕A2(-1)`。
 主目標は保型形式環の構造・Borcherds判別式と、周期orbifold・stacky Proj・Looijenga模型の比較を、公表価値の高い正確な定理として完成することである。Aの環・欠損の証明と、Bの全境界の局所環・canonical modificationsを維持する。Looijengaの全semitoric模型は正の鏡因子環の相対Projと同定済み。quartic HKLでは三壁の完全接表現と明示部分族のRees模型まで比較済み。正規化した全arrangement模型もW2と同定済み。指定HKL閉包と最後のBB収縮の比較を優先し、局所表現の一致を大域同定と取り違えない。
-主原稿Aは本文を持つ `papers/e14.tex`、独立稿Bは `papers/e14-compactifications.tex`。節は `papers/sections/`、文献は `papers/references.bib`。
+主原稿Aは本文を持つ `papers/e14.tex`、独立稿Bは `papers/e14-compactifications.tex`、独立稿Cは `papers/e14-e7.tex`。節は `papers/sections/`、文献は `papers/references.bib`。
 原稿の構成は `papers/README.md`、計算・証明書の復元と検算は `scripts/README.md` を参照する。
 
 ## 公表計画の運用
 
-- A＝保型形式環・局所コホモロジー・判別形式、B＝modular stacks・コンパクト化の二本を基本とする。A v0.40・B v0.48の二稿に分割済み。Aは `papers/e14.tex`、Bは `papers/e14-compactifications.tex`。Bのgeometry_foundationsでAの定性的入力を再述し、証明は複製しない。両稿は相手のauxなしで独立組版できる。Aの定理番号を変更したときはBの固定版引用を照合する。
+- A＝E6の環・欠損・判別式、B＝Looijengaコンパクト化・境界・modular stacks、C＝E7の環・半不変加群・標準解消の三稿とする。現行版はA v0.41、B v0.49、C v0.1。証明は一か所に保持し、各稿は相手のauxなしで組版する。
+- 証明依存はA→B前半のBB閉埋め込み・高Veronese制限→Cの全重さ制限と標準解消→B後半のHodge粗商の応用。Bの全コンパクト化・境界の主定理はこの応用を使わない。Aの番号、Cが使うB前半の番号、Bが使うCの番号は編集後に照合する。CのE7生成・有限表示にはAの追加定量結果が必要である。
 - 既存の有効な証明と数学的に価値ある補論は保持し、本文・査読対象の補論・再現資産の役割を分ける。頁数のために証明を削らず、同じ本文を複製しない。
 - 非多項式性、反射形式のquasi-pullback、stackの代数化、有理型環の多項式性は既知の入力と具体的成果を区別する。Looijenga、Laza–O'Grady、Ascher–DeVleming–Liuとの対象・群・次数・射の比較を行い、quartic K3のHKL予測が既に解決されていることを踏まえる。
 - `odd:small-deficiency-support` はBWB次数を保持してi≤2へ強化し、核心定理からHilbert相反・23零錐式への依存を除いた。原典・独立点検・小さい整数検算の範囲を保持し、残る周期比較・全境界の射の延長を優先監査する。新しい全scheme fiber、全最小関係表、Fourier絶対規格化の完了を、既存主定理の公表の一律の条件にしない。
@@ -22,13 +23,13 @@
 
 - `looglobal:arrangement-is-w2` は全arrangement模型=W2を証明する。境界での実際の三鏡ideal、fiber次元≤1、境界次元≤3、有限商の分岐指数を保持した−Eのamplenessを入力とし、flat base changeや被約中心idealの二生成性を仮定しない。
 - `loosemi:*` のsemitoric同定には境界support次元と正の鏡のamplenessを用いる。2003年著者版Cor7.5の一次元交叉条件を無確認で援用しない。`hkl:*` の形式的な部分族比較と大域HKL閉包の同定を区別し、quartic側の一般μ2を保持する。
-- 2026-11-29にA v0.40を208頁、B v0.48を171頁としてLuaLaTeX・latexmkで再組版し、両稿の最終logに未解決参照・引用とOverfull boxがないことを確認した。Bの摘要・序論・標準解消・欠損・例外集合・Hodge商・文献の16頁、Aの文献1頁を画像確認した。全頁の目視や全証明の再監査とは区別する。編集後は必要な範囲を再組版し、組版・数学的検証・ソース保存を区別する。
+- 編集後は三稿の必要な範囲を再組版し、外部引用番号と移設した証明を照合する。実際のページ数・画像確認・警告・計算の再実行は研究ノート第5節を正本とする。組版、数学的検証、ソース保存、人間の最終確認を区別する。
 
-- B v0.48の `phase:*` は正負の鏡の相対Proj、BB6/BB7のcanonical modifications、W2の正の模型への(1,3)変更、グラフのCox wallを扱う。正の模型とΔ7のterminal/canonical性と、未確認のW2全域のcanonical性を区別する。一般j（∞を含む）のh scheme fiberは全閉点で被約と証明したが、特殊j0/1728へ無条件に拡張しない。
+- Bの `phase:*` は正負の鏡の相対Proj、BB6/BB7のcanonical modifications、W2の正の模型への(1,3)変更、グラフのCox wallを扱う。正の模型とΔ7のterminal/canonical性と、未確認のW2全域のcanonical性を区別する。一般j（∞を含む）のh scheme fiberは全閉点で被約と証明したが、特殊j0/1728へ無条件に拡張しない。
 
 
 - AI statementに生成AIの利用範囲と人間による最終チェックの未実施を明記する。人間による確認が実際に完了したと明示されるまで、この記載を維持する。
-- 原稿に記載された Kenji Hashimoto、Kazushi Ueda の著者表示を保持する。編集・保存から共著者の公表承認を推定しない。
+- ユーザーの指定により三稿の著者欄、PDF著者メタデータ、本シリーズ草稿を引用する文献の著者欄を空白とする。既刊の文献の著者情報は維持する。編集・保存から公表承認を推定しない。
 - 正定値根格子の符号、領域の連結成分を保つ群、stable/full、det character、粗空間とHodge lineを区別する。
 - `H2` はprimitive norm -2、`H6` はprimitive norm -6 かつ divisibility 3 の鏡。全てのnorm -6ベクトルを一括しない。
 - 周期stack Xj、Hodge線束による相対coarse stack Yj、粗空間、コンパクト化を区別する。frameはdual frame `(λ∨)×` を用いる。内部のcoarse包含はLO2019の既知結果で、BB閉埋め込みはincidence商の正規性から別に証明済み。interiorのstack閉埋め込みだけからboundary stackや全次数の制限全射性を推定しない。E6→E7の全射性は既存BB閉像と係数環の正規性から別に証明済みで、E7→E8の全余核はC(-4)だけと決定済みである。像の22生成・121最小関係と正規化後の多項式環を区別する。
@@ -37,8 +38,9 @@
 - Looijengaの多項式環TはH6に極を許す。E7局所weighted blowupの重みを半分にする操作は粗空間に限り、stackのμ2を消さない。E8のstack重み(2,3)とgeneric coarse重み(1,3)、C一般点側の11重みを区別する。逆写像の不定集合はC全体、順方向はBB8。二段階の正規射影的W2から全グラフへのprojective small Q-factorialization hを構成済みであり、境界で非自明な収縮がある。グラフ自体は有理特異点を持ちCMだが非Q-Gorenstein。有理特異点からfinite quotient singularityを逆に結論しない。第二例外因子はBB8×Cへ同型、第一例外因子はBB7へ写り、その例外曲面S7は全境界点へP¹を収縮する。一般収縮曲線でK_W2·F=29。W側の全被約fiberはpでBB7、Cの他の点でBB8、C外で一点。BB6側の全被約cusp fiberは正規な既約曲面で、境界Z∂≅J14も全域で正規。一般jの実際の環はB=Cで、未正規化像B0とは異なる。ambientなscheme構造は未確定。S7/J14の多重度3・2とΔ7→BB7・hの一般横断長さ4・2を混同しない。hの全閉点のscheme構造を一般点の計算から推定しない。
 - E7の全det加群はξC7,28、全環はR7[Phi195]の正規化である。重さ197の形式が非正規性を示し、detの全最小生成系は29個のtop族と28個のK族、計57個で最大重さ255、全指標環は126最小生成である。全hの2h+1生成・最小性はE8制限完全列と二次零評価から証明する。R7のa=-184・type=57と、全det環のGorenstein性・a=11を区別する。Projは同型であり、次数付き錐の二次拡大を粗周期空間の二重被覆と呼ばない。E8の商判別式Q8にはb7²因子があり、P8=Q8/b7²を既約因子として区別する。Q7の特殊化−729 b7 Q8、Phi252への準引き戻し、係数法線t²=a5/b7の定数±27iとFourier絶対規格化を混同しない。
 - E7のC1には116最小関係、C_hの関係核にはh個のK1のshiftの直和分解があり、det57元には3248最小R7加群関係（209〜301）がある。C_+の全最小相対関係は116一次式と一二次式。全指標環の最小関係は自明指標関係、3248加群関係、1653積関係に分かれ、最高510は鋭い。47個の制限零生成元だけが制限核idealを生成するとは仮定せず、R[u]でのmonic消去を使う。116基本式のQQ展開と、未実行の1653積の69変数全展開を区別する。
+- C_hの0≤h≤28のCM十分性はVdB1991 Theorem1.3(1)のstrongly critical判定でも得られる。`e7cm:strongly-critical-comparison` の有理証人・安定点仮定を保持し、独立証明による鋭さ・欠損と区別する。VdB1999のCondition(*)は未確認であり証明入力にしない。
 - R7とC_+の頂点の因子類群はともにZで、標準類はそれぞれ28・29、頂点はともに非Q-Gorensteinである。R7の階数1 MCM類はC0,…,C28、C_+ではP^0,…,P^29。K1は階数2の直既約MCM加群。C29の最初の欠損H¹¹=C(72)は重さ−72であり、符号を保持する。N7は分岐したdeterminant被覆であってindex-one coverではない。主束・双対性の証明とcheckerの次数照合を区別する。
-- E7の相対標準Projは二つのA¹²で覆われる滑らかなsmall解消で、頂点fiberはP²の二重直線。そのfiberを除いたHodge粗商はΔ7であり、Hodge shift−72と `O_X(1)` の降下 `E−4λ` を保持する。二重線をBBのcusp fiberと混同しない。全欠損E_hは116式の有限行列で指定し、最小生成数2h−57。`E30=C[u,v](−62)`は作用をresidueで同定し、Hilbert級数だけで加群同型としない。h≥31のCM性・非被約な台は未決定。負の制限の一般全射性は成り立たず、I_sをR8-idealと仮定しない。
+- E7の相対標準Projは二つのA¹²で覆われる滑らかなsmall解消で、頂点fiberはP²の二重直線。そのfiberを除いたHodge粗商はΔ7であり、Hodge shift−72と `O_X(1)` の降下 `E−4λ` を保持する。二重線をBBのcusp fiberと混同しない。全欠損E_hは116式の有限行列で指定し、最小生成数2h−57。`E30=C[u,v](−62)`は作用をresidueで同定し、Hilbert級数だけで加群同型としない。h=33,35および全h≥37でdepth0・非CMであり、非零有限長類は奇数hで重さ2h+10、偶数hで2h+16にある。h=31,32,34,36のCM性・非被約な台の厚みは未決定。負の制限の一般全射性は成り立たず、I_sをR8-idealと仮定しない。
 - 係数半不変式環の厳密計算と、保型形式環との周期比較を分ける。有限重さの計算から全生成性・全関係式を結論しない。
 - 共通記法は `R=A(Γ)`、`A=R_even`、`M=R_odd`、`𝒜=R⊕M_det`。奇偶被覆とdeterminant被覆を区別する。全核を指定する行列式表示は既に得られており、未実施の疎な全係数展開・最小化と混同しない。
 - 証明済み、外部定理を入力とする帰結、追加仮定付き、未証明、計算による確認を明示し、新規性の未確認を保持する。

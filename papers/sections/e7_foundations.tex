@@ -1,0 +1,137 @@
+% !TeX root = ../e14-e7.tex
+% 現行稿 2026-11-29 / v0.1
+\section{格子、係数模型と外部入力}
+\label{e7base:section}
+
+本稿は係数環の代数的構造とその標準模型を扱う。
+周期と係数の比較は\cite{HashimotoUeda2026Rings}のv0.41、
+Baily--Borel閉包での幾何学的入力は\cite{HashimotoUeda2026Compactifications}のv0.49を用いる。
+以下では必要な仮定と結論を明記する。
+後者の閉埋め込みの証明は本稿の全重さ制限定理を用いず、
+還元群のincidence商の正規性と周期写像の有限延長によっている。
+
+\subsection{格子とHodge重さ}
+\label{e7base:lattices}
+正定値根格子を $E_j$ とし、K3格子 $\Lambda=3U\perp2E_8(-1)$ の中に
+$P_j=U\perp E_j(-1)$ を原始的に埋め込む。
+$N=2U\perp E_8(-1)$ と置き、$A_2(-1)$ の基底を
+$\alpha^2=\beta^2=-2$、$(\alpha,\beta)=1$ と選ぶと、
+\[
+ Q_6=N\perp A_2(-1),\quad
+ v=\alpha-\beta,\quad r=\alpha+\beta,\quad
+ Q_7=v^\perp=N\perp\Z r,\quad Q_8=N
+\]
+が直交補格子の鎖を与える。
+$v^2=-6$、$\operatorname{div}_{Q_6}(v)=3$、$r^2=-2$ であり、
+$Q_7\perp\Z v\subset Q_6$ の指数は2である。
+対応するtype IV領域の一つの成分を $\D_j$、
+stable直交群を $\Gamma_j=\widetilde{\mathrm O}^{+}(Q_j)$ と書く。
+$Q_7$ の判別群は $\Z/2$、$Q_8$ はunimodularなので、
+$\Gamma_7=\mathrm O^+(Q_7)$、$\Gamma_8=\mathrm O^+(Q_8)$ である。
+中心の $-1$ はこの定義から除かない。
+
+$\D_j^\bullet$ を非零周期錐とする。
+有限位数指標 $\chi$ に対する重さ $k$ の規約は
+\[
+ F(tZ)=t^{-k}F(Z),\qquad
+ F(\gamma Z)=\chi(\gamma)F(Z)
+\]
+であり、境界での正則性にはKoecher原理を用いる。
+自明指標の環を $R_j=A(\Gamma_j)$、determinant指標の加群を
+$M_j^{\det}=\bigoplus_k M_k(\Gamma_j,\det)$ とする。
+特に $R_7,R_8$ の奇数重さ成分は零である。
+次数の移動は $M(q)_k=M_{k+q}$ とする。
+Hodge重さと、次に導入する半不変重さ $\ell$ は別の次数である。
+
+\subsection{周期と係数の定性的比較}
+\label{e7base:coefficient-inputs}
+無限遠に特別なfiberを置いたWeierstrass模型を
+\[
+ z^2=y^3+f(x)y+g(x),\qquad
+ f(x)=\sum_{i=0}^5a_ix^i,\qquad
+ g(x)=c^2x^8+\sum_{j=0}^7b_jx^j
+\]
+と書き、$B=\C[a_0,\ldots,a_5,b_0,\ldots,b_7,c]$ と置く。
+平行移動の導分と二重次数は
+\begin{gather*}
+ D(a_i)=(i+1)a_{i+1}\ (i<5),\quad D(a_5)=0,\\
+ D(b_j)=(j+1)b_{j+1}\ (j<7),\quad D(b_7)=8c^2,\quad D(c)=0,\\
+ \deg a_i=(4,i-4),\qquad \deg b_j=(6,j-6),\qquad\deg c=(3,1)
+\end{gather*}
+であり、成分を $(k,\ell)$ と書く。
+各有限点で $\operatorname{ord}f<4$ または $\operatorname{ord}g<6$ を最小性と呼ぶ。
+無限遠での最小fiberは、順に
+$c\ne0$ で $\mathrm{IV}^*$、$c=0,a_5\ne0$ で $\mathrm{III}^*$、
+$c=a_5=0,b_7\ne0$ で $\mathrm{II}^*$ となる。
+
+\begin{theorem}[外部入力：係数環と周期評価]
+\label{e7base:coefficient-ring}
+$P_6$ の固定した原始埋め込みと、楕円fiber類がnefとなる適合small coneを用いる。
+このときHodge重さを保つ同型
+\[
+ R_6\cong(\ker D)_{\ell=0}
+\]
+があり、右辺は十三次元の有限生成正規整域である。
+独立変数 $b_8$ を導入して $b_8=c^2$ とすると、
+$B_0=\C[a_0,\ldots,a_5,b_0,\ldots,b_8]$ 上の平行移動導分 $D_0$ に対し
+\[
+ R_6=(\ker D_0)_0\oplus c(\ker D_0)_{-1},\qquad
+ R_6^{\mathrm{ev}}=(\ker D_0)_0
+\]
+となる。
+\end{theorem}
+周期比較は\cite[定理~4.23]{HashimotoUeda2026Rings}、
+有限生成性と正規性は同稿の命題~5.2による。
+最後の直和分解は $B=B_0\oplus cB_0$ と導分の作用から得られる。
+
+\begin{proposition}[外部入力：一般の鏡での比較]
+\label{e7base:mirror-comparison}
+$E_7$ に対応する $v^\perp\subset\D_6$ の一般点では、
+$c$ は周期法線座標の単元倍であり、正則Hodge同次函数の係数評価と周期評価は一致する。
+また、単独の $(-2)$ 鏡の一般点での $A_1$ 平滑化座標は
+周期法線座標の平方の単元倍である。
+\end{proposition}
+\cite[命題~4.9, 4.17]{HashimotoUeda2026Rings}による。
+これらの比較を鏡の交叉やBaily--Borel境界へ無条件には延長しない。
+
+\begin{proposition}[外部入力：十分高い共通Veroneseの制限]
+\label{e7base:restriction-eventual}
+$M_j=\Gamma_j\backslash\D_j$、$\overline M_j=\Proj R_j$ とする。
+上記の格子の鎖はBaily--Borelコンパクト化の閉埋め込み
+\[
+ \overline M_8\lhook\joinrel\longrightarrow\overline M_7
+ \lhook\joinrel\longrightarrow\overline M_6
+\]
+を与える。十分可除な正整数 $N$ を一つ固定すると、$j=7,8$ と $n\gg0$ に対し
+$ (R_6)_{nN}\to(R_j)_{nN}$ は全射である。
+\end{proposition}
+閉埋め込みは\cite[定理~\ESevenBBClosedNumber]{HashimotoUeda2026Compactifications}、
+共通Veroneseの結論は同稿の系~\ESevenBBRestrictionNumber による。
+後者はHodge線束の十分可除な冪の引き戻しとSerre消滅定理を使う。
+この命題自体は全重さの全射性を主張しない。
+
+\begin{proposition}[外部入力：一般の $E_8$ 係数slice]
+\label{e7base:e8-slice}
+$c=a_5=0$、$b_7\ne0$、$a_4\ne0$ を満たす最小模型の一般点では、
+適当な不変主開集合上の $\Ga\rtimes\Gm^{(\ell)}$ 商は自由な幾何学的商であり、
+$\Spec R_6$ の開部分と一致する。
+$b_7=1,b_6=0$ はこの商への\'etaleな横断sliceである。
+このsliceで $c=0$ は $E_7$、$c=a_5=0$ は $E_8$ を表し、
+$E_7$ 内の $a_5$ は $E_8$ 増強の係数法線である。
+正規化後のHodge重さは元の重さから $6\ell$ を引いた値となる。
+\end{proposition}
+\cite[命題~\ESevenEEightSliceNumber]{HashimotoUeda2026Compactifications}による。
+この稠密sliceと、一般の最小Weierstrass模型の周期比較だけを本稿の入力とする。
+$E_8$ の既知の全保型形式環と、その係数表示は
+\cite[Sections~3 and~6]{MR4356167}に従う。
+
+\subsection{証明に必要な入力の範囲}
+全重さの $R_6\to R_7$ 制限定理は、上の定性的な比較、
+上昇作用素と還元群不変式環の正規性から証明する。
+69最小生成元の決定には\cite{HashimotoUeda2026Rings}の232生成定理と保存された源係数を用い、
+重さ166の関係生成上界には同稿の有限表示と八元正則列を追加で用いる。
+具体的な定理番号と次数は第\ref{e7presentation:section}節で再掲する。
+全加群関係、標準解消と欠損の式は、本稿内の制限完全列と双対性から証明する。
+本稿の標準解消をHodge商へ移す応用は
+\cite{HashimotoUeda2026Compactifications}に置くが、その応用は
+本節の外部入力の証明には使われない。

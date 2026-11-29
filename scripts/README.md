@@ -1,6 +1,6 @@
 # 計算・証明書の再現案内
 
-2026-11-29 / v1.14
+2026-11-29 / v1.15
 
 本稿の計算は、保存入力の整合性、有限範囲の整数・有理数計算、数学的な停止上界の三層からなる。以下のコマンドはすべて **リポジトリ直下** で実行する。`scripts/` へ移動する必要はない。
 
@@ -17,7 +17,7 @@ python -m pip install -r requirements.txt
 mkdir -p build/checks build/generated
 ```
 
-`build/` と `.venv/` は Git の追跡対象外である。圧縮入力・証明書は `certificates/` に保持し、展開物、再計算結果、ログをそこへ混在させない。TeX の組版は repo 直下の `latexmk` でA/B両稿を対象とする。一方だけなら `latexmk papers/e14.tex` または `latexmk papers/e14-compactifications.tex` を使い、相手のauxなしで組版できる。
+`build/` と `.venv/` は Git の追跡対象外である。圧縮入力・証明書は `certificates/` に保持し、展開物、再計算結果、ログをそこへ混在させない。TeX の組版は repo 直下の `latexmk` でA/B/C三稿を対象とする。個別には `latexmk papers/e14.tex`、`latexmk papers/e14-compactifications.tex`、`latexmk papers/e14-e7.tex` を使い、他稿のauxなしで組版できる。
 
 C++17 コンパイラは `--native` による任意の高速化だけに必要である。`source_quotient_kernel.py` が `CXX`（未指定なら `g++`）を使い、共有ライブラリを `build/native/` に作る。`--compact` は native 実装の圧縮格納を選ぶ。`--exact-blas` は演算前に整数範囲と内積上界を検査した binary64 演算による高速化であり、全生成の最終 checker は整数演算を用いる。
 
@@ -30,9 +30,9 @@ python scripts/verify_e7_generators.py --output build/e7/minimal-generators.json
 python scripts/verify_e7_discriminant.py
 ```
 
-第一の入力は既存 `certificates/inputs/generators.json.gz` 一つだけ。c=0で残る129個をQQ上で簡約し、69最小生成元・最大重さ46を認証する。全二重次数の文字次元と分解可能部分の階数を照合し、60個の省略恒等式と最初の重さ28の二関係、合計62恒等式を独立に展開する。重さ28未満に関係がないことも照合する。出力には選択した69個の係数多項式・元の名前・重さと省略恒等式、および重さ28の二関係を含む。全次数の生成性はAの232生成定理とBの全重さ制限定理による。69元間の全関係表を生成するコマンドではない。
+第一の入力は既存 `certificates/inputs/generators.json.gz` 一つだけ。c=0で残る129個をQQ上で簡約し、69最小生成元・最大重さ46を認証する。全二重次数の文字次元と分解可能部分の階数を照合し、60個の省略恒等式と最初の重さ28の二関係、合計62恒等式を独立に展開する。重さ28未満に関係がないことも照合する。出力には選択した69個の係数多項式・元の名前・重さと省略恒等式、および重さ28の二関係を含む。全次数の生成性はAの232生成定理とCの全重さ制限定理による。69元間の全関係表を生成するコマンドではない。
 
-第二はE8根の射影、theta主部、Weyl重みと判別式の二重次数を検算する。標準Sylvester determinantと座標交換を使って二つの普遍次数低下の例を厳密に確認し、E8増強上の非消失例も確認する。一般の割切れ・既約性と保型形式への同定はBの証明を参照する。両出力は短時間で再生成できるためGitで追跡しない。
+第二はE8根の射影、theta主部、Weyl重みと判別式の二重次数を検算する。標準Sylvester determinantと座標交換を使って二つの普遍次数低下の例を厳密に確認し、E8増強上の非消失例も確認する。一般の割切れ・既約性と保型形式への同定はCの証明を参照する。両出力は短時間で再生成できるためGitで追跡しない。
 
 ### E7の有限範囲の最小関係と全det加群、E8制限像
 
@@ -45,15 +45,15 @@ python scripts/verify_e8_discriminant_tower.py
 
 第一のコマンドは上の `minimal-generators.json` を入力とするPython標準ライブラリのQQ計算である。既存gzip入力のhashと69元の係数を照合し、各二重次数で全源単項式の評価核を計算した後、下位核の生成元倍の厳密な線形包を除く。重さ54までに735最小関係、2452個の全核基底恒等式を得る。恒等式は積の順序を反転した別展開で全て確認する。2026-11-29には独立に再実行した全JSONが一致した。計測例は約68秒・最大209MiB、圧縮出力約0.37MBであり、出力は再生成してGitでは追跡しない。`--estimate-only --max-weight 56` で次の範囲の単項式数を見積もれる。
 
-全関係が166以下で生成されることはBの `e7can:relations-166`、有限border行列式による全核性は `e7can:border-determinants` の数学的証明による。54までの計算から全関係を生成すると主張しない。166までの一律列挙は既定の再現手順に含めない。
+全関係が166以下で生成されることはCの `e7can:relations-166`、有限border行列式による全核性は `e7can:border-determinants` の数学的証明による。54までの計算から全関係を生成すると主張しない。166までの一律列挙は既定の再現手順に含めない。
 
 `verify_e7_determinant.py` はSymPyを用い、分母消去用Hに加え、正ell形式 `K=7a4b7−5a5b6` と全57個の最小候補式を検算する。導分不変性・係数/ell/det/canonicalの重さ、K²恒等式、二次零の評価商における57×57対角小行列式7^28、独立なdet Hilbert係数195〜225を確認する。出力は57式の係数と重さを含む。全生成57・type57・全指標環126生成という結論には、本文の全h制限完全列・最小性・標準加群・既存69生成定理を用いる。checkerの有限算術をそれらの形式証明とは扱わない。
 
-`verify_e7_e8_restriction.py` はSymPyを用い、11個の多項式slice座標と導分・次数を確認する。重さ100までの全234二重次数で制限余核の文字計算を照合し、22生成元の非分解性と121関係の二点fiber・互いに素な二単項式を列挙する。E8の全重さ余核C(-4)、121関係の全核性、導手・局所コホモロジーはBの証明による。両checkerは2026-11-29にPASSした。
+`verify_e7_e8_restriction.py` はSymPyを用い、11個の多項式slice座標と導分・次数を確認する。重さ100までの全234二重次数で制限余核の文字計算を照合し、22生成元の非分解性と121関係の二点fiber・互いに素な二単項式を列挙する。E8の全重さ余核C(-4)、121関係の全核性、導手・局所コホモロジーはCの証明による。両checkerは2026-11-29にPASSした。
 
-`verify_e8_discriminant_tower.py` はSymPyを用い、Sylvester determinantの次数低下の符号、実際の次数(5,7)→(4,7)の特殊化定数−729（b7=1,2,−3）、b7²因子の正確な位数を検算する。E8根数、theta contraction、入力E4²/Deltaの初項、全57元の準引き戻し重さも確認する。h=1,…,30の半不変Hilbert再帰を係数重さ196まで独立な単項式計数と照合する。一般の既約性・準引き戻し・全重さ完全列はBの証明を参照する。2026-11-29に両checkerを独立再実行してPASSした。
+`verify_e8_discriminant_tower.py` はSymPyを用い、Sylvester determinantの次数低下の符号、実際の次数(5,7)→(4,7)の特殊化定数−729（b7=1,2,−3）、b7²因子の正確な位数を検算する。E8根数、theta contraction、入力E4²/Deltaの初項、全57元の準引き戻し重さも確認する。h=1,…,30の半不変Hilbert再帰を係数重さ196まで独立な単項式計数と照合する。一般の既約性・準引き戻し・全重さ完全列はCの証明を参照する。2026-11-29に両checkerを独立再実行してPASSした。
 
-同じ `verify_e8_discriminant_tower.py` は、C_−1のHilbert欠損、C_+の59個の標準生成重さ188〜250、二重Hilbert相反性、h=29の有限双対性のshift −68/−72も検算する。2026-11-29の実行では全項目PASS、約0.7秒であった。標準加群の同型、類群、CM範囲と非Q-Gorenstein性はBの主束・双対性の証明による。相反性の検算は既証のR7標準加群を条件として入力し、Hilbert級数だけで新しい加群同型を認証したとはしない。
+同じ `verify_e8_discriminant_tower.py` は、C_−1のHilbert欠損、C_+の59個の標準生成重さ188〜250、二重Hilbert相反性、h=29の有限双対性のshift −68/−72も検算する。2026-11-29の実行では全項目PASS、約0.7秒であった。標準加群の同型、類群、CM範囲と非Q-Gorenstein性はCの主束・双対性の証明による。相反性の検算は既証のR7標準加群を条件として入力し、Hilbert級数だけで新しい加群同型を認証したとはしない。
 
 ### 全半不変加群の最小関係116本とdetの3248本
 
@@ -66,7 +66,7 @@ python scripts/compute_e7_semicharacter_relations.py
 
 既定の出力 `build/e7/semicharacter-minimal-relations.json` は116最小式の全整数係数、重さ・二重次数・階数・minor・入力hashを含む約0.26MBの再生成物で、Gitでは追跡しない。全核基底も出力する場合は `--include-kernel-bases` を付ける。通常モードでも2312本全てを計算・検算し、JSONに収録するものだけを最小116本へ絞る。2026-11-29に独立した二実行の全JSON一致を確認した。計測例は約34秒・最大94MiB、最大の二重次数ブロックは361列、各最小式の項数は高々24である。
 
-全次数性にはBの `e7pres:c1-relations` の理論上界56を用いる。`e7pres:kernel-direct-sum` により、各C1関係 `cP0+rP1+sQ0` をj=0,…,27に対して `cXi_j+rXi_(j+1)+sUpsilon_j` へ移すと、det57元の3248全最小関係を得る。出力はこの構成と重さ209〜301の全分布を含む。3248式を個別に再展開する計算や、1653積を69変数の多項式に全展開する計算は行っていない。全指標環の最高関係重さ510・1653積関係の最小性は `e7full:sharp510` の証明による。
+全次数性にはCの `e7pres:c1-relations` の理論上界56を用いる。`e7pres:kernel-direct-sum` により、各C1関係 `cP0+rP1+sQ0` をj=0,…,27に対して `cXi_j+rXi_(j+1)+sUpsilon_j` へ移すと、det57元の3248全最小関係を得る。出力はこの構成と重さ209〜301の全分布を含む。3248式を個別に再展開する計算や、1653積を69変数の多項式に全展開する計算は行っていない。全指標環の最高関係重さ510・1653積関係の最小性は `e7full:sharp510` の証明による。
 
 ### E7の標準解消と欠損の検算
 
@@ -74,7 +74,7 @@ python scripts/compute_e7_semicharacter_relations.py
 python scripts/verify_e7_canonical_resolution.py
 ```
 
-Python 3・SymPyと、上記二コマンドの `minimal-generators.json`、`semicharacter-minimal-relations.json` を用いる。入力のhashを結び付け、二chartの一次遷移・法束・Jacobian determinant・Hodge shift、全11個のE8境界座標、負重さ−4の非lift候補のD消滅を厳密に照合する。さらに実際の116基本式から作ったE30の全580関係を境界residueへ送り、すべて零になることを確認する。n=1,…,30の欠損生成重さも照合する。2026-11-29に全PASS、約0.8秒。七つの境界不変式、例外集合の両chartの全係数の像環への所属、正規化の厳密な座標遷移とO(1)のcocycleも同じcheckerで確認する。smallness、全欠損の有限表示・最小性、Grothendieck双対性、Hodge商の大域同定はBの数学的証明による。新たな大量出力や入力は保存しない。
+Python 3・SymPyと、上記二コマンドの `minimal-generators.json`、`semicharacter-minimal-relations.json` を用いる。入力のhashを結び付け、二chartの一次遷移・法束・Jacobian determinant・Hodge shift、全11個のE8境界座標、負重さ−4,−6,−3のquartic半不変式I,J,TのD消滅・係数次数・ellを厳密に照合する。Sym^6(V5)の重さ0・2の次元32も整数で再現する。さらに実際の116基本式から作ったE30の全580関係を境界residueへ送り、すべて零になることを確認する。n=1,…,30の欠損生成重さも照合する。2026-11-29に新しい半不変式・文字計算を含めて再実行し全PASS、約0.9秒。七つの境界不変式、例外集合の両chartの全係数の像環への所属、正規化の厳密な座標遷移とO(1)のcocycleも同じcheckerで確認する。smallness、全欠損の有限表示・最小性、Grothendieck双対性はC、Hodge商の大域同定はBの数学的証明による。h=33,35および全h≥37の欠損のdepth0は、これらの不変式と有限長商の単射を用いるCの `e7def:odd-torsion` の論証による。checker単独で全整数の非CM性を機械証明したとはしない。新たな大量出力や入力は保存しない。
 
 ## modular stack・粗空間・双有理模型の局所計算
 

@@ -1,0 +1,128 @@
+% !TeX root = ../e14-compactifications.tex
+% 現行稿 2026-11-29 / v0.49
+\section{半不変式の標準模型とHodge商}
+\label{e7proj:hodge-section}
+\label{e7proj:boundary-section}
+
+本節では、\cite{E14E7}のv0.1における係数錐の標準解消を既存の境界模型へ結び付ける。
+$B_7=\C[a_0,\ldots,a_5,b_0,\ldots,b_7]$ 上の平行移動導分を $D_7$ とし、
+$C_h=(\ker D_7)_{\ell=h}$、$R_7=C_0$ と置く。
+$\deg a_i=(4,i-4)$、$\deg b_j=(6,j-6)$ の第一成分がHodge重さである。
+$E_7$ の全保型形式環との同定と、以下で用いる二つのaffine chartは同稿の結果を用いる。
+
+
+\begin{proposition}[半不変式の相対Projと既存の境界模型]
+\label{e7proj:hodge-quotient}
+$R=R_7$、$\mathfrak m=R_+$、
+$X=\operatorname{Proj}_R\bigoplus_{h\ge0}C_h$ と置き、
+$\pi:X\to\Spec R$ を構造射とする。
+Hodge重さの $\Gm$ 作用に対して、
+\[
+ X^\circ=X\setminus\pi^{-1}(\mathfrak m)
+\]
+の幾何学的粗商が存在し、$\operatorname{Proj}R=\overline M_7$ 上で
+\[
+ X^\circ/\mathbb G_{m,\mathrm H}\ \simeq\ \Delta_7,
+ \qquad
+ \pi/\mathbb G_{m,\mathrm H}=f_7
+\]
+となる。これは粗空間の同定である。
+元のHodge重さを保った商stackは一般慣性 $\mu_2$ を持つので、
+有効作用の粗重さへ移ることをstackの同定と解釈しない。
+また\cite[命題~7.2]{E14E7}の二重直線
+$\operatorname{Proj}\C[A,B,T]/(T^2)$ は錐の斉次頂点上のfiberであり、
+その全体を除いてからこの商を取る。従ってそれをBaily--Borel境界の
+cusp上のscheme fiberと同一視しない。
+\end{proposition}
+\begin{proof}
+相対Projの二つのaffine chartを $X_a=D_+(a_5)$、$X_b=D_+(b_7)$ とする。
+\cite[定理~7.1]{E14E7}の二つのaffine chartの座標表示を用いる。
+$X_a$ では $a_5=1,a_4=0$ に正規化した係数を座標とし、
+そのHodge重さは
+\[
+ (20,16,12,8;30,26,22,18,14,10,6,2)
+\]
+である。$w=b_7/a_5$ は最後の重さ2の座標である。
+特殊fiberの環 $\C[A,B,T]/(T^2)$、または
+$F=x^5,G=wx^7$ への直接代入から、
+$\pi^{-1}(\mathfrak m)_{\mathrm{red}}\cap X_a$ は
+他の十一座標を零とする $w$ 軸である。
+従ってこの軸を除いた $X_a$ のHodge粗商は
+\[
+ P_7\setminus\{o\},\qquad
+ P_7=\mathbb P(1,3,4,5,6,7,8,9,10,11,13,15),
+ \quad o=[s_2]
+\]
+となる。
+
+$X_b$ では $b_7=1,b_6=0$ に正規化する。
+座標は $\alpha=a_5/b_7$ と十一個の $e_d$ であり、
+\[
+ \operatorname{wt}_{\mathrm H}(\alpha)=-2,
+ \qquad
+ d\in\{4,10,12,16,18,22,24,28,30,36,42\}.
+\]
+このchartで特殊fiberの被約部分は $e_d=0$ の $\alpha$ 軸である。
+従ってその補集合の粗商は
+\[
+ \bigl((\mathbb A^{11}_{e_d}\setminus\{0\})
+          \times\mathbb A^1_\alpha\bigr)/\Gm,
+ \qquad \operatorname{wt}(\alpha,e_d)=(-1,d/2)
+\]
+である。この商は、重み付き射影stack上の
+$\mathcal O(-1)$ の全空間の粗空間として解釈する。
+
+二つのchartの共通部分では、平行移動による四次項または六次項の消去と
+最高係数による正規化が一意である。
+$P_7$ のweight-one chart $s_2\ne0$ では、$a_5=b_7=1$ として
+六次項を消すことにより、十一個の $e_d$ 型のaffine座標を取れる。
+この座標で第二の商からweight-one chartへの射は
+$v_d=\alpha^{d/2}e_d$ となる。
+従って貼合せは命題\ref{csl:positive-phase}の証明で用いた二つのsliceと一致し、
+第二のchartは命題\ref{curve:first-exceptional-qfactorial}の
+$o\in P_7$ における重み
+\[
+ (2,5,6,8,9,11,12,14,15,18,21)
+\]
+のweighted blowupの模型になる。
+この二chartを貼り合わせた粗空間は既存の $\Delta_7$ である。
+各chartの不変式への評価が $R$ の同じ元の評価であるから、
+$\overline M_7$ への射も $f_7$ に一致する。
+全Hodge重さの最大公約数は2なので、元の作用の自明な核は $\mu_2$ である。
+\end{proof}
+
+\begin{remark}[鏡の類とHodgeねじれ]
+\label{e7proj:hodge-twist}
+$J=\ker(R\to S_8)$、$D=V(J)\subset\Spec R$ と置く。
+$J=a_5C_{-1}\simeq C_{-1}(-4)$ は高さ一素idealであり、
+階数一反射的加群の積の公式から、乗法と両立する同型
+\[
+ \mathcal O_{\Spec R}(nD)\simeq C_n(4n),
+ \qquad p\longmapsto p/a_5^n
+\]
+を得る。従って $X$ は $D$ の正の反射的因子環の相対Projでもある。
+これは、$\Delta_7$ の正の鏡因子環による
+定理\ref{phase:canonical-modifications}の表示との具体的な整合である。
+
+$E=\Delta_8|_{\Delta_7}$ とし、$\mathcal O_X(1)$ のHodge商で得られる
+$\mathbb Q$-line bundleの類を $L$ とすると、
+上のねじれを保つことで
+\[
+ L=E-4\lambda
+\]
+となる。標準線束の同変同型
+$\omega_X\simeq\mathcal O_X(28)(-72)$ を降下させれば
+\[
+ K_{\Delta_7}=28L-72\lambda=28E-184\lambda
+ \quad\text{in }\operatorname{Cl}(\Delta_7)\otimes\mathbb Q.
+\]
+ここで商の有効 $\Gm$ 作用は余次元一で自由である。
+実際、上の二chartの粗重さのいずれについても、任意の非自明な
+有限部分群の固定部分は少なくとも二つの座標を零とする。
+従って標準因子の降下に余次元一の分岐補正は生じない。
+既存の $\lambda=(H_7-E)/2$ を代入すると
+$K_{\Delta_7}=-92H_7+120E$ を回復する。
+Hodgeねじれを忘れた $K_X=28\mathcal O_X(1)$ だけから、
+$K_{\Delta_7}=28E$ と結論してはならない。
+\end{remark}
+

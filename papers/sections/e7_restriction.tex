@@ -1,17 +1,16 @@
-% !TeX root = ../e14-compactifications.tex
-% 2026-11-29 / v1.6
+% !TeX root = ../e14-e7.tex
+% 現行稿 2026-11-29 / v0.1
 \section{\texorpdfstring{$E_7$}{E7} の全保型形式環と制限の全射性}
 \label{e7ring:section}
 
-本節では、系\ref{coarse:restriction-eventual}の十分高い次数での全射性を、
+本節では、命題\ref{e7base:restriction-eventual}の十分高い次数での全射性を、
 $E_7$ に対して全ての重さへ強める。
 そのために、制限の像を五次式・七次式の還元群不変式環と同定する。
-構造定理の入力は定理\ref{base:coefficient-ring}の周期比較と
-系\ref{coarse:restriction-eventual}であり、
+構造定理の入力は定理\ref{e7base:coefficient-ring}の周期比較と
+命題\ref{e7base:restriction-eventual}であり、
 $E_6$ の232生成元の認証には依存しない。
-69最小生成元と全関係上界166には、Aの生成定理・有限表示・正則列を追加で用いる。
-後半では判別形式、全determinant加群と標準加群を比較し、
-さらに $E_8$ への制限の唯一の欠損を決定する。
+69最小生成元と全関係上界166には、\cite{HashimotoUeda2026Rings}の
+生成定理・有限表示・正則列を追加で用いる。
 
 \subsection{係数環の制限とその核}
 \label{e7ring:coefficient-subsection}
@@ -28,7 +27,7 @@ $E_6$ の232生成元の認証には依存しない。
  D_0(b_j)=(j+1)b_{j+1}\ (j<8),\quad D_0(b_8)=0
 \]
 で定め、$B_7$ に誘導される導分を $D_7$ とする。
-二重次数は前節までと同じ
+二重次数は第\ref{e7base:section}節と同じ
 \[
  \deg(a_i)=(4,i-4),\qquad \deg(b_j)=(6,j-6)
 \]
@@ -39,7 +38,8 @@ $E_6$ の232生成元の認証には依存しない。
  T_7=(\ker D_7)_{\ell=0}
 \]
 と置く。$C_h$ はHodge重さ $k$ に関しては全ての次数の直和とする。
-定理\ref{base:coefficient-ring}と $b_8=c^2$ により
+この節では $R=R_6$、$A=R_6^{\mathrm{ev}}$ と略記する。
+定理\ref{e7base:coefficient-ring}と $b_8=c^2$ により
 \begin{equation}
  R=C_0\oplus cC_{-1},\qquad A=C_0
  \label{e7ring:e6-decomposition}
@@ -177,7 +177,7 @@ Hodge重さを保つ同型
 $A(\Gamma_7)$ はCohen--Macaulayである。
 \end{theorem}
 \begin{proof}
-まず命題\ref{base:mirror-comparison}により、一般の $E_7$ 周期点で
+まず命題\ref{e7base:mirror-comparison}により、一般の $E_7$ 周期点で
 保型形式の制限と $c=0$ による係数の評価は一致する。
 この一般点集合は既約な係数空間 $\Spec B_7$ と $E_7$ 周期空間の
 それぞれで稠密である。
@@ -198,16 +198,16 @@ $-\mathrm{id}_{Q_7}\in\Gamma_7$ なので、自明指標の奇数重さの形式
 さらに $F_8$ はそのまま $A$ に属し、
 $F_{10}-56a_2b_8$ は $D_0$ で消えるので $F_{10}$ の $A$ へのliftとなる。
 
-系\ref{coarse:restriction-eventual}の整数 $N$ を固定する。
+命題\ref{e7base:restriction-eventual}の整数 $N$ を固定する。
 正の偶数重さ $k$ の任意の $s\in A(\Gamma_7)_k$ に対し、
 $mk$ が $N$ で割り切れ、かつ十分大きくなるよう $m>0$ を選べる。
-同系により $s^m\in T_7$ なので、$s$ は $T_7$ 上整である。
+同命題により $s^m\in T_7$ なので、$s$ は $T_7$ 上整である。
 
 他方、$\gcd(8,10)=2$ であり、非負整数 $a,b$ による $8a+10b$ は
 十分大きな全ての偶数を含む。
 従って $d=8a+10b$ を、$d+k$ が $N$ の十分大きな倍数となるように選べる。
 $t=F_8^aF_{10}^b$ は整域 $T_7$ の非零元であり、
-再び同系によって $st\in T_7$ となる。
+再び同命題によって $st\in T_7$ となる。
 ゆえに $s=(st)/t\in\Frac(T_7)$ である。
 命題\ref{e7ring:reductive}の正規性により $s\in T_7$ を得る。
 重さ零は両環とも $\C$ であり、奇数重さは両環とも零だから、
@@ -527,6 +527,9 @@ $S$ の最小の正重さは8なので、重さ48以下では $(S_+K)_k=0$ で�
 これはHilbert係数からの帰結であり、syzygyの具体的な代表を計算したという主張ではない。
 \end{proof}
 
+\section{E8制限と半不変加群の全表示}
+\label{e7modules:section}
+
 \subsection{E8への制限で欠ける唯一の重さ}
 \label{e7e8:section}
 
@@ -598,14 +601,14 @@ Snake lemmaの連結写像は $a_4\mapsto5$ であり、余核は正確に一次
 $a=0$ では制限は同型である。
 従って係数環の核は $a_5C^{(7)}_{-1}$、余核は重さ4の $\C a_4$ となる。
 
-命題\ref{e8bir:geometric-slice}の稠密な $E_8$ 係数sliceとHodge重さの比較により、
+命題\ref{e7base:e8-slice}の稠密な $E_8$ 係数sliceとHodge重さの比較により、
 この係数制限の像 $S_8$ は保型形式制限の像として $R_8$ に埋め込まれる。
 上で得た全余核の計算から $a_4^2,a_4^3\in S_8$ であり、
 $T_8=S_8[a_4]$ である。
 $a_4=a_4^3/a_4^2$ は $\Frac(S_8)$ に属し、$S_8$ 上整であるから、
 $R_8$ の正規性により $T_8\subset R_8$ となる。
 
-逆の包含には系\ref{coarse:restriction-eventual}を使う。
+逆の包含には命題\ref{e7base:restriction-eventual}を使う。
 十分高い共通Veronese次数では $T_8$ と $R_8$ は一致する。
 $T_8$ は補題\ref{e7e8:polynomial-slice}により正規であり、
 非零元 $A_4,A_3$ の重さは4と10で、その最大公約数は2である。
@@ -1195,6 +1198,9 @@ $C_+\otimes_R F=F[a]$ である。
 $\dim C_+=\dim R+1=13$ となる。
 \end{proof}
 
+\section{判別形式とdeterminant指標}
+\label{e7discriminant:section}
+
 \subsection{\texorpdfstring{$E_7$}{E7} のBorcherds積と準引き戻し}
 \label{e7d:borcherds}
 
@@ -1234,7 +1240,7 @@ determinant指標の正則形式であり、
  \operatorname{div}_{\D_7}\Phi_{195}=H_{7,1}+57H_{7,2}.
  \label{e7d:divisor}
 \end{equation}
-第\ref{stk:e-strata}節の $v\in Q_6$、$v^2=-6$、
+第\ref{e7base:lattices}節の $v\in Q_6$、$v^2=-6$、
 $\operatorname{div}_{Q_6}(v)=3$、$Q_7=v^\perp$ に対し、
 非零定数倍を除いて
 \begin{equation}
@@ -1295,7 +1301,7 @@ $\Gamma_7$ は $-1$ を含み、$\operatorname{rank}Q_7=13$ なので、
 従って重さ195はdeterminant指標と整合する。
 式\eqref{e7d:divisor}の支持は全ての $(-2)$ 鏡であるが、
 被約和 $H_{7,1}+H_{7,2}$ を定義する形式ではない。
-比 $1:57$ は命題\ref{bdry:e7-nonqfactorial}の
+比 $1:57$ は\cite[命題~\ESevenBoundaryRatioNumber]{HashimotoUeda2026Compactifications}の
 境界での $\Q$-Cartier必要条件とも一致する。
 
 準引き戻しの57は、$E_8$ 部分の $A_2$ 法線平面でも見える。
@@ -1461,7 +1467,7 @@ $a_5^{54}\cdot16a_5^3\mathscr Q_7=16\mathscr D_{390}$ となる。
 周期領域上の因子を確認する。
 $H_{7,1}$ の一般点では係数の $A_1$ 平滑化座標は周期法線の平方なので、
 $\mathscr Q_7$ は位数2を持つ。$H_{7,2}$ の一般点では、
-命題\ref{e8bir:geometric-slice}の係数 $a_5$ が $E_8$ 増強の横断座標である。
+命題\ref{e7base:e8-slice}の係数 $a_5$ が $E_8$ 増強の横断座標である。
 $\Gamma_7$ の対応する根反射はHodge frameを固定し、法線の符号を反転するので、
 $a_5$ は周期法線に関して位数2を持つ。
 上で示した通り $\mathscr Q_7$ はこの因子では一般に非零である。
@@ -2082,6 +2088,9 @@ $\Upsilon_{27}=\xi Kb_7^{27}$（重さ255）であり、
 これは $R_8$ が $R_7$ 加群として $1,u$ を必要とすることと一致する。
 一方、$\Phi_{195}=\Xi_0$ からは57次の消失を除いて $\Phi_{252}$ を得る。
 
+\section{標準加群、因子類群とCohen--Macaulay範囲}
+\label{e7canonical:section}
+
 \subsection{標準加群}
 \label{e7can:section}
 
@@ -2657,6 +2666,32 @@ $\operatorname{Hom}_R(C_h,\omega_R)=C_{28-h}(-72)$ も同じ性質を持つ。
 これは $28-h\ge29$ の場合の結論に反する。
 \end{proof}
 
+\begin{remark}[Van den Berghの十分条件との具体的な比較]
+\label{e7cm:strongly-critical-comparison}
+CM範囲の十分性は、Van den Bergh\cite[Theorem~1.3(1)]{VanDenBergh1991Covariants}からも得られる。
+同定理は標数零の還元群表現に安定点が存在することを仮定するが、
+これは補題\ref{e7can:principal-locus}の自由閉軌道部分により満たされる。
+命題\ref{e7ring:reductive}の極大トーラスの座標重さを
+\[
+ \mathcal A=\{(2i-5,-3):0\le i\le5\}
+ \sqcup\{(2j-7,-5):0\le j\le7\}\sqcup\{(-1,1),(1,1)\}
+\]
+とする。Roberts同型により $C_h$ は指標 $\chi_h=(0,2h)$ の成分であり、
+根は $\pm(2,0)$ である。従ってstrongly critical条件は、
+$(0,2h),(\pm2,2h)$ がいずれも
+$\mathcal Z=\{\sum_{\alpha\in\mathcal A}u_\alpha\alpha:-1<u_\alpha\le0\}$ に属することと同値である。
+$(2,0)\in\mathcal Z$ の証人は
+$u_{(-5,-3)}=-2/5$、$u_{(\pm1,1)}=-3/5$、残り $0$ である。
+$(2,56)\in\mathcal Z$ の証人は、最初の十四重さで $u_\alpha=-201/203$ とし、
+ただし $u_{(7,-5)}=-143/203$、最後の二重さで $u_\alpha=0$ とすれば得られる。
+第一座標の符号反転に関する対称性と凸性から、$0\le h\le28$ の三点は全て $\mathcal Z$ に属する。
+逆に $\mathcal Z$ の第二座標は常に $-2<y<58$ なので、整数 $h$ について
+このstrongly critical条件が成り立つ範囲は正確に $0\le h\le28$ である。
+従って、この範囲でのCM性自体は既存の十分条件の具体例でもある。
+命題\ref{e7cm:window}の独立な証明は、標準加群と制限完全列を用い、
+さらに範囲外での非消滅、depthの正確な値と最初の欠損加群を決定する。
+\end{remark}
+
 \begin{corollary}[逆半不変式と反射的多重標準加群]
 \label{e7cm:inverse-and-pluricanonical}
 $C_{-1}^{(7)}$ はdepth 2であり、$i<12$ に対して
@@ -2799,6 +2834,9 @@ $\mathcal C$ のCM性から得る
 \]
 を合わせれば、表示した二重次数と次元を得る。
 \end{proof}
+
+\section{標準模型と局所コホモロジーの欠損}
+\label{e7resolution:section}
 
 \subsection{係数錐の滑らかな標準模型}
 \label{e7cone:section}
@@ -3401,6 +3439,89 @@ $2(-4)+3\cdot2=-2$ であり、有限次元 $\mathfrak{sl}_2$ 加群には
 従って $s=1$ の全射性を全ての負の重さへ拡張することはできない。
 \end{remark}
 
+\begin{corollary}[高い欠損加群に残る有限長部分]
+\label{e7def:odd-torsion}
+$\mathfrak m=R_{7,+}$ とし、$h=33,35$ または $h\ge37$ とする。このとき
+\[
+ H^0_{\mathfrak m}(E_h)_{d_h}\ne0,
+ \qquad \operatorname{depth}_{\mathfrak m}E_h=0,
+ \qquad
+ d_h=\begin{cases}2h+10,&h\text{ が奇数},\\2h+16,&h\text{ が偶数}.\end{cases}
+\]
+従って、これらの $E_h$ は被約二次元境界を台としながら、
+頂点に台を持つ非零の有限長部分加群を含み、Cohen--Macaulayではない。
+\end{corollary}
+\begin{proof}
+$s\ge1$ とし、命題\ref{e7def:all-supports}の証明と同じ
+\[
+ J_s=R_8\cap b_7^sB_8,\qquad
+ I_s=b_7^s\operatorname{im}(C_{-s}^{(7)}\longrightarrow C_{-s}^{(8)})
+\]
+を用いる。$I_s$ は $J_s$ の $R_7$ 部分加群であり、
+$R_8$ のidealであることは用いない。
+同証明により $J_s/I_s$ は有限長であり、そこにある単射の合成は
+\[
+ (J_s/I_s)(6s-68)\lhook\joinrel\longrightarrow
+ (R_8/I_s)(6s-68)\lhook\joinrel\longrightarrow E_{29+s}
+\]
+を与える。
+
+$E_8$ 側の四次式の係数に対し
+\begin{align*}
+ \mathscr I&=12a_0a_4-3a_1a_3+a_2^2,\\
+ \mathscr J&=72a_0a_2a_4+9a_1a_2a_3
+                  -27a_0a_3^2-27a_1^2a_4-2a_2^3,\\
+ \mathscr T&=a_3^3-4a_2a_3a_4+8a_1a_4^2
+\end{align*}
+と置く。直接微分すると三式はいずれも $D_8$ で消える。
+それらの $a_i$ に関する次数は順に $2,3,3$、半不変重さは $-4,-6,-3$ である。
+任意の偶数 $s\ge4$ は $s=4p+6q$ ($p,q\ge0$) と書けるので、
+\[
+ F=\mathscr I^p\mathscr J^q\in C_{-s}^{(8)}
+\]
+は非零で、係数次数は $(a,b)=(s/2,0)$ となる。
+同じ係数次数と半不変重さを持つ $E_7$ 側の最高重さは
+\[
+ 2(-s)+3(s/2)=-s/2<0
+\]
+である。有限次元 $\mathfrak{sl}_2$ 加群の最高重さは非負なので、
+その $C_{-s}^{(7)}$ 成分は零である。
+
+次に奇数 $s\ge11$ は $s=3+4p+6q$ ($p,q\ge0$) と書ける。
+この場合は $F=\mathscr T\mathscr I^p\mathscr J^q$ を使う。
+係数次数は $((s+3)/2,0)$、半不変重さは $-s$ であり、
+$E_7$ 側の最高重さは
+\[
+ -2s+3(s+3)/2=(9-s)/2<0
+\]
+なので、やはり同じ源成分は零である。
+
+最後に $s=9$ では $F=\mathscr T\mathscr J$ を取る。
+係数次数は $(6,0)$ で、$E_7$ 側のCartan重さは0となる。
+この源成分が零であることは、次の有限文字計算で確認する：
+\[
+ [t^6z^0]\prod_{i=0}^{5}\frac1{1-tz^{2i-5}}
+ =32
+ =[t^6z^2]\prod_{i=0}^{5}\frac1{1-tz^{2i-5}}.
+\]
+両係数は、$\sum_{i=0}^5 n_i=6$ を満たす非負整数組のうち
+$\sum_{i=0}^5(2i-5)n_i=0,2$ となるものをそれぞれ数えた値である。
+従って $\operatorname{Sym}^6V_5$ の自明表現の重複度は $32-32=0$ であり、
+Cartan重さ0の最高重さベクトルは存在しない。
+これは有限な整数係数の計算であり、有限次数から全次数への外挿を用いない。
+
+いずれの場合も制限は係数次数を保つため $F$ はliftせず、
+$b_7^sF$ は $J_s/I_s$ の非零元を与える。
+ここでは整域 $B_8$ 内の $b_7^s$ による乗法の単射性を用いた。
+$F$ のHodge重さは、偶数 $s$ なら $2s$、奇数 $s$ なら $2s+6$ である。
+従って上の移動 $(6s-68)$ によって、$E_{29+s}$ 内の像の重さは順に
+$2s+68=2h+10$、$2s+74=2h+16$ となる。
+この像は有限長部分加群に含まれるので $H^0_{\mathfrak m}$ の非零元である。
+従ってdepthは0である\cite[Lemma~47.11.1, Tag 0AVZ]{StacksProject}。
+命題\ref{e7def:all-supports}による $\dim E_{29+s}=2$ と合わせると、
+Cohen--Macaulayでないことも従う。
+\end{proof}
+
 \subsection{被約例外集合の正規化}
 \label{e7proj:exceptional-section}
 
@@ -3464,7 +3585,13 @@ $X_a=D_+(a_5)$ では $a_5=1,a_4=0$ のsliceを使う。
  G=(x-r)^6\bigl(w(x-r)+b\bigr),\qquad a=5r
 \]
 と書ける。$z=b-7wr$ と置くと、
-命題\ref{e7bd:normalization}と同じ係数展開から、その像環は正確に
+係数を展開すると
+\[
+ [x^3]F=-10r^2,\qquad [x^2]F=20r^3,\qquad
+ [x^5]G=-21wr^2-6zr
+\]
+を得る。最高係数は $w$ と $z$ であり、残る係数も
+$w,z,r^2,r^3,zr$ の多項式なので、その像環は正確に
 \[
  S_a=\C[w,z,r^2,r^3,zr]\subset\C[w,z,r]
       =\C[w,a,b]
@@ -3560,123 +3687,8 @@ nilradical $\mathcal O_{\mathbb P^1}(-1)$ を持つ二重直線である。
 これは既存の境界曲面 $S_7\subset\Delta_7$ の正規性と両立する。
 \end{remark}
 
-\subsection{Hodge商と既存の境界模型}
-\label{e7proj:boundary-section}
-
-
-\begin{proposition}[半不変式の相対Projと既存の境界模型]
-\label{e7proj:hodge-quotient}
-$R=R_7$、$\mathfrak m=R_+$、
-$X=\operatorname{Proj}_R\bigoplus_{h\ge0}C_h$ と置き、
-$\pi:X\to\Spec R$ を構造射とする。
-Hodge重さの $\Gm$ 作用に対して、
-\[
- X^\circ=X\setminus\pi^{-1}(\mathfrak m)
-\]
-の幾何学的粗商が存在し、$\operatorname{Proj}R=\overline M_7$ 上で
-\[
- X^\circ/\mathbb G_{m,\mathrm H}\ \simeq\ \Delta_7,
- \qquad
- \pi/\mathbb G_{m,\mathrm H}=f_7
-\]
-となる。これは粗空間の同定である。
-元のHodge重さを保った商stackは一般慣性 $\mu_2$ を持つので、
-有効作用の粗重さへ移ることをstackの同定と解釈しない。
-また式\eqref{e7cone:double-line}のfiberは錐の斉次頂点上のものであり、
-その全体を除いてからこの商を取る。従ってそれをBaily--Borel境界の
-cusp上のscheme fiberと同一視しない。
-\end{proposition}
-\begin{proof}
-相対Projの二つのaffine chartを $X_a=D_+(a_5)$、$X_b=D_+(b_7)$ とする。
-式\eqref{e7cone:two-charts}の座標表示を用いる。
-$X_a$ では $a_5=1,a_4=0$ に正規化した係数を座標とし、
-そのHodge重さは
-\[
- (20,16,12,8;30,26,22,18,14,10,6,2)
-\]
-である。$w=b_7/a_5$ は最後の重さ2の座標である。
-特殊fiberの環 $\C[A,B,T]/(T^2)$、または
-$F=x^5,G=wx^7$ への直接代入から、
-$\pi^{-1}(\mathfrak m)_{\mathrm{red}}\cap X_a$ は
-他の十一座標を零とする $w$ 軸である。
-従ってこの軸を除いた $X_a$ のHodge粗商は
-\[
- P_7\setminus\{o\},\qquad
- P_7=\mathbb P(1,3,4,5,6,7,8,9,10,11,13,15),
- \quad o=[s_2]
-\]
-となる。
-
-$X_b$ では $b_7=1,b_6=0$ に正規化する。
-座標は $\alpha=a_5/b_7$ と十一個の $e_d$ であり、
-\[
- \operatorname{wt}_{\mathrm H}(\alpha)=-2,
- \qquad
- d\in\{4,10,12,16,18,22,24,28,30,36,42\}.
-\]
-このchartで特殊fiberの被約部分は $e_d=0$ の $\alpha$ 軸である。
-従ってその補集合の粗商は
-\[
- \bigl((\mathbb A^{11}_{e_d}\setminus\{0\})
-          \times\mathbb A^1_\alpha\bigr)/\Gm,
- \qquad \operatorname{wt}(\alpha,e_d)=(-1,d/2)
-\]
-である。この商は、重み付き射影stack上の
-$\mathcal O(-1)$ の全空間の粗空間として解釈する。
-
-二つのchartの共通部分では、平行移動による四次項または六次項の消去と
-最高係数による正規化が一意である。
-$P_7$ のweight-one chart $s_2\ne0$ では、$a_5=b_7=1$ として
-六次項を消すことにより、十一個の $e_d$ 型のaffine座標を取れる。
-この座標で第二の商からweight-one chartへの射は
-$v_d=\alpha^{d/2}e_d$ となる。
-従って貼合せは命題\ref{csl:positive-phase}の証明で用いた二つのsliceと一致し、
-第二のchartは命題\ref{curve:first-exceptional-qfactorial}の
-$o\in P_7$ における重み
-\[
- (2,5,6,8,9,11,12,14,15,18,21)
-\]
-のweighted blowupの模型になる。
-この二chartを貼り合わせた粗空間は既存の $\Delta_7$ である。
-各chartの不変式への評価が $R$ の同じ元の評価であるから、
-$\overline M_7$ への射も $f_7$ に一致する。
-全Hodge重さの最大公約数は2なので、元の作用の自明な核は $\mu_2$ である。
-\end{proof}
-
-\begin{remark}[鏡の類とHodgeねじれ]
-\label{e7proj:hodge-twist}
-$J=\ker(R\to S_8)$、$D=V(J)\subset\Spec R$ と置く。
-$J=a_5C_{-1}\simeq C_{-1}(-4)$ は高さ一素idealであり、
-階数一反射的加群の積の公式から、乗法と両立する同型
-\[
- \mathcal O_{\Spec R}(nD)\simeq C_n(4n),
- \qquad p\longmapsto p/a_5^n
-\]
-を得る。従って $X$ は $D$ の正の反射的因子環の相対Projでもある。
-これは、$\Delta_7$ の正の鏡因子環による
-定理\ref{phase:canonical-modifications}の表示との具体的な整合である。
-
-$E=\Delta_8|_{\Delta_7}$ とし、$\mathcal O_X(1)$ のHodge商で得られる
-$\mathbb Q$-line bundleの類を $L$ とすると、
-上のねじれを保つことで
-\[
- L=E-4\lambda
-\]
-となる。標準線束の同変同型
-$\omega_X\simeq\mathcal O_X(28)(-72)$ を降下させれば
-\[
- K_{\Delta_7}=28L-72\lambda=28E-184\lambda
- \quad\text{in }\operatorname{Cl}(\Delta_7)\otimes\mathbb Q.
-\]
-ここで商の有効 $\Gm$ 作用は余次元一で自由である。
-実際、上の二chartの粗重さのいずれについても、任意の非自明な
-有限部分群の固定部分は少なくとも二つの座標を零とする。
-従って標準因子の降下に余次元一の分岐補正は生じない。
-既存の $\lambda=(H_7-E)/2$ を代入すると
-$K_{\Delta_7}=-92H_7+120E$ を回復する。
-Hodgeねじれを忘れた $K_X=28\mathcal O_X(1)$ だけから、
-$K_{\Delta_7}=28E$ と結論してはならない。
-\end{remark}
+\section{全関係の生成上界と全指標環}
+\label{e7presentation:section}
 
 \subsection{全関係の有限生成重さ}
 \label{e7can:finite-bound-section}

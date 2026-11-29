@@ -1,0 +1,174 @@
+% !TeX root = ../e14-e7.tex
+% 現行稿 2026-11-29 / v0.1
+\section{序論}
+\label{e7intro:section}
+
+保型形式環の明示的な記述には、生成元だけでなく、制限写像の像、
+階数1の反射的加群と、それらのCohen--Macaulay欠損を同時に調べる意義がある。
+本稿は $U\perp E_7(-1)$ 偏極K3曲面の十一次元周期空間を例として、
+これらを一つの半不変式代数に結び付ける。
+中心となるのは、$E_8$ への制限でただ一つの重さが欠けるという事実と、
+その欠損が標準解消上の二重直線のcohomologyへ移る構造である。
+
+\subsection{先行研究と本稿の位置付け}
+格子を $Q_j=(U\perp E_j(-1))^\perp$、stable直交群を $\Gamma_j$ とし、
+自明指標の保型形式環を $R_j=A(\Gamma_j)$ と書く。
+群、周期領域と次数の規約は第\ref{e7base:section}節で固定する。
+$E_8$ の場合には、Hashimoto--Ueda\cite{MR4356167}により
+\[
+ R_8=\C[u,x_1,\ldots,x_{10}],\qquad
+ \deg u=4,\qquad
+ (\deg x_i)=(10,12,16,18,22,24,28,30,36,42)
+\]
+という多項式表示が知られている。
+$E_7$ では正定値成分 $E_8\perp A_1$ の階数が9であり、
+Wang\cite[Theorem~4.3]{Wang2021}の階数上界8から自由な保型形式環にはならない。
+Wang--Williams\cite[Theorem~1.4]{WangWilliams2024}の非自由環の生成定理も、
+根格子の既約成分に $E_8$ を含まない場合を対象とするので、そのまま本件に適用するものではない。
+
+本稿の出発点は、\cite{HashimotoUeda2026Rings}における $E_6$ の周期と
+Weierstrass係数の比較、および\cite{HashimotoUeda2026Compactifications}における
+Baily--Borel閉包の閉埋め込みである。
+後者の幾何学的な閉埋め込みから直接得られるのは、十分高い共通Veroneseでの全射性である。
+本稿では上昇作用素の全射範囲と還元群不変式環の正規性を用い、
+$E_6\to E_7$ の制限を全重さへ強める。
+
+反射形式そのものについては、重さ195のBorcherds積は
+Wang\cite[Remark~3.7(a)]{Wang2019Reflective}の既知の形式である。
+$E_8$ の重さ252の形式と全指標環も
+\cite{MR4356167,DieckmannKriegWoitalla2019}に現れる。
+本稿はその存在を新たな成果とせず、準引き戻し、係数判別式、
+determinant指標の全加群の生成元と関係式を比較する。
+
+半不変加群のCM性には、Van den Bergh\cite[Theorem~1.3(1)]{VanDenBergh1991Covariants}
+の一般的な十分条件がある。
+本件ではstrongly critical条件を具体的に評価すると、後述する $0\le h\le28$ の
+全範囲のCM性が同定理からも従う（注意\ref{e7cm:strongly-critical-comparison}）。
+本稿では、この十分範囲が正確であること、範囲外のdepthと欠損加群、
+全ての正の半不変加群の関係核、および滑らかなsmall標準解消を明示的に求める。
+主束降下、類群と反射的加群の対応、Grothendieck双対性には既存の一般論を用いる。
+以下の具体的な表示・同定の文献上の優先性は、同値な記述も含めて最終照合を要する。
+
+\subsection{三群の中心結果}
+$B_7=\C[a_0,\ldots,a_5,b_0,\ldots,b_7]$ とし、
+平行移動導分を $D_7(a_i)=(i+1)a_{i+1}$、$D_7(b_j)=(j+1)b_{j+1}$ とする。
+最高添字の像は零とし、二重次数を
+$\deg a_i=(4,i-4)$、$\deg b_j=(6,j-6)$ と定める。
+第一成分はHodge重さ、第二成分は半不変重さである。
+\[
+ C_h=C_h^{(7)}=(\ker D_7)_{\ell=h},\qquad
+ \mathcal C=\bigoplus_{h\ge0}C_h
+\]
+と置く。次の三群の結果を、本文で完全な証明または明記した厳密計算によって示す。
+
+\paragraph{I：制限環と有限表示。}
+定理\ref{e7ring:modular-surjection}により $R_6\twoheadrightarrow R_7$ は全重さで全射であり、
+\[
+ R_7=C_0\cong
+ \C[V_5\oplus V_7\oplus V_1]^{\mathrm{SL}_2\times\Gm}
+\]
+となる。可換トーラスの座標重さは $(-3,-5,1)$、Hodge重さは $(4,6,0)$ である。
+従って $R_7$ は十二次元の正規CM整域である。
+69個の最小生成元の最大重さは46、全関係の生成重さは166以下である。
+重さ54以下の最小関係は735個であり、有理数上の計算により認証する。
+全関係の生成上界と、有限範囲での最小関係表は区別する。
+
+一方、$R_7\to R_8$ の余核は正確に $\C(-4)$ である。
+その像は
+\[
+ S_8=\C[u^2,u^3,x_i,ux_i:1\le i\le10]
+\]
+であり、22最小生成元・121最小二項関係を持つ。
+正規化は $R_8$ で、正規化の欠損は錐の頂点にのみ残る。
+これらは定理\ref{e7e8:restriction}と定理\ref{e7e8:image-relations}で証明する。
+
+\paragraph{II：全半不変加群、標準類と指標。}
+$a=a_5$、$b=b_7$、$K=7a_4b_7-5a_5b_6$ とすると、
+$C_h$ は $h\ge0$ に対して
+\[
+ a^{h-j}b^j\ (0\le j\le h),\qquad
+ Ka^{h-1-j}b^j\ (0\le j<h)
+\]
+の $2h+1$ 個で最小生成される。
+$C_1$ の116本の最小関係を明示すると、$C_h$ の全関係核は
+その関係核の $h$ 個のshiftの直和となる
+（定理\ref{e7pres:all-module-relations}）。
+従って最小関係数は $116h$ であり、$\mathcal C$ 自身も
+$a,b,K$ に対する116本の一次式と一つの二次式で表示できる。
+
+標準加群と類群は
+\[
+ \omega_{R_7}\cong C_{28}(-72),\qquad
+ \operatorname{Cl}(R_7)\cong\operatorname{Cl}((R_7)_{R_{7,+}})
+ \cong\Z[C_1]
+\]
+であり、標準類は28倍となる。
+$C_h$ がMCMとなる整数は正確に $0\le h\le28$ であり、
+$h\ge29$ ではdepthは11である。
+頂点の階数1 MCM加群は29種類、$C_1$ の基本関係核は
+階数2の直既約MCM加群となる。
+非負半不変式環 $\mathcal C$ も正規CMで、typeは59、
+その頂点の階数1 MCM加群は30種類である。
+
+determinant指標の全加群は $\xi C_{28}$ と同定され、
+$\xi^2=a_5\mathscr Q_7$、$\deg\xi=(83,-28)$ となる。
+従って57個の最小生成元と3248本の最小加群関係を持つ。
+$R_7$ のtypeは57である一方、全指標環 $N_7=R_7\oplus M_7^{\det}$ はGorensteinで、
+$\omega_{N_7}\cong N_7(11)$ となる。
+その最小代数生成元は126個、最小関係の最高重さは正確に510である
+（定理\ref{e7full:sharp510}）。
+
+\paragraph{III：標準解消と全高次欠損。}
+半不変重さを用いる相対Proj
+\[
+ X_7^+=\operatorname{Proj}_{R_7}\mathcal C
+ \xrightarrow{\pi_7}\operatorname{Spec}R_7
+\]
+は、二つの $\mathbb A^{12}$ で覆われる滑らかなprojective small解消であり、
+\[
+ \omega_{X_7^+}\cong\mathcal O_{X_7^+}(28)(-72),\qquad
+ X_7^+\cong\operatorname{Proj}_{R_7}
+                  \bigoplus_{m\ge0}\omega_{R_7}^{[m]}
+\]
+となる（定理\ref{e7cone:smooth-canonical}）。
+頂点のscheme fiberは $\Proj\C[A,B,T]/(T^2)$ という二重直線である。
+被約例外集合の正規化は $\mathbb P^1\times\mathbb A^2$ であり、
+正規化余核は頂点上の被約直線 $F$ に支持された $\mathcal O_F(1)$ となる。
+
+$E_h=\operatorname{Ext}^1_{R_7}(C_h,\omega_{R_7})$ とすると、
+双対性は $E_h=R^1\pi_{7*}\mathcal O(28-h)(-72)$ を与える。
+$h=28+n\ge29$ では、116本の基本関係から作る
+$(2n-1)\times116(2n+1)$ 行列の余核が $E_h$ を完全に指定し、
+最小生成数は $2h-57$ である。
+最初の二つは
+\[
+ E_{29}\cong\C(-72),\qquad
+ E_{30}\cong\C[u,v](-62),\qquad\deg(u,v)=(4,6)
+\]
+である。$h\ge30$ の全ての台は
+$\Spec\bigl(\C\oplus(u,v)^2\C[u,v]\bigr)$ である。
+さらに $h=33,35$ または $h\ge37$ では、$E_h$ は頂点に台を持つ非零の有限長部分加群を含み、
+depthは0となる（系\ref{e7def:odd-torsion}）。
+従って、最初の二次元欠損 $E_{30}$ のCM性は一般の高い欠損へは続かない。
+表示行列は完全な表示を与えるが、その全ての列が最小関係であるとは主張しない。
+
+\subsection{構成、依存関係と計算の範囲}
+第\ref{e7base:section}節で外部入力を固定し、
+第\ref{e7ring:section}節で全重さの制限と69最小生成元を求める。
+第\ref{e7modules:section}節では $E_8$ への制限と半不変加群の全関係を扱い、
+第\ref{e7discriminant:section}節で判別形式とdeterminant指標を比較する。
+第\ref{e7canonical:section}節は標準加群、類群とCM範囲、
+第\ref{e7resolution:section}節は標準解消、欠損と例外集合の証明を収める。
+最後に第\ref{e7presentation:section}節で有限関係の生成上界と全指標環をまとめる。
+
+全重さ制限定理と標準解消の構造証明には、$E_6$ の232生成元の認証を使わない。
+69最小生成元と全関係上界166の証明には、前者の生成定理と正則列の結果を追加で使う。
+本文の証明、源係数の厳密な有理数計算、保存証明書の検査と形式証明器による検証は別である。
+ここでは形式証明器による検証を行っていない。
+計算に必要な源係数・入力・実行手順は同じリポジトリの
+\texttt{certificates/} と \texttt{scripts/README.md} に置く。
+有限次数の計算結果を、証明なしに全次数へ外挿しない。
+
+外部稿のBaily--Borel閉埋め込みから本稿の環論を導き、
+本稿の標準解消から外部稿のHodge商の応用を導く。
+この二段階の使用は区別され、Hodge商の応用を閉埋め込みの証明へ戻すことはない。

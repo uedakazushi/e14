@@ -1,0 +1,84 @@
+% 日本語LuaLaTeX現行稿。2026-11-29 / v0.1
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\input{styles/common}
+% 外部引用番号はB v0.49に固定し、相手のauxには依存しない。
+\newcommand{\ESevenBBClosedNumber}{6.6}
+\newcommand{\ESevenBBRestrictionNumber}{6.8}
+\newcommand{\ESevenEEightSliceNumber}{7.1}
+\newcommand{\ESevenBoundaryRatioNumber}{10.3}
+\title{\texorpdfstring{$U\perp E_7(-1)$}{U⊕E7(−1)} 偏極K3曲面の\texorpdfstring{\\}{ }保型形式環・半不変加群と標準解消}
+\author{}
+\date{2026年11月29日\quad v0.1（公表準備稿）}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+$U\perp E_7(-1)$ 偏極K3曲面の自明指標保型形式環を、五次式・七次式の
+係数に付随する還元群不変式環として記述する。
+$E_6$ からの制限の全重さでの全射性と、$E_8$ への制限の唯一の欠損を決定する。
+半不変加群の全最小表示、Cohen--Macaulayとなる正確な範囲、因子類群と標準加群を求める。
+標準反射環の相対Projは二つのアフィン空間で覆われる滑らかなsmall解消であり、
+頂点のfiberは二重直線となる。その双対性から全ての高い半不変重さの
+欠損加群を有限行列で指定し、最小生成数、二番目の欠損の加群構造及び全欠損の台を決定する。
+半不変重さ $h=33,35$ または $h\ge37$ では、欠損加群に非零の有限長部分が残ることも示す。
+また、既知のBorcherds積を係数判別式と比較し、determinant指標を含む全環の
+最小生成元、全加群関係と最小関係の最高重さを求める。
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\input{sections/introduction_e7}
+\input{sections/e7_foundations}
+\input{sections/e7_restriction}
+
+\section{残る問題}
+\label{e7:remaining}
+\paragraph{高い半不変重さの欠損の境界構造。}
+全ての $h\ge29$ の $E_h=\operatorname{Ext}^1_{R_7}(C_h,\omega_{R_7})$ は
+定理\ref{e7def:all-presentations}の行列で完全に指定される。
+最小生成数は $2h-57$ であり、$E_{30}\cong\C[u,v](-62)$ は次元2のCM加群である。
+$h\ge31$ でも同じ被約二次元境界を台とする。
+系\ref{e7def:odd-torsion}により、$h=33,35$ または $h\ge37$ では頂点に有限長部分が残り、
+depthは0である。CM性の未決定範囲は $h=31,32,34,36$ の四つであり、
+境界上の厚みと最小関係の全重さもこの表示からさらに調べる必要がある。
+負の半不変重さの制限には有限長の余核があり、
+注意\ref{e7def:negative-obstruction}の非lift例が、全射性による一律の帰納法を妨げる。
+二つのchartのcohomologyとこの有限長余核を合わせることが具体的な着手点である。
+
+\paragraph{最小関係の展開と判別形式の規格化。}
+$R_7$ の69変数による全関係は重さ166以下の有限行列式で指定した。
+重さ54までの735個の最小関係は有理数上で計算したが、
+それを越える最小関係の個数と最大重さは未決定である。
+全指標環の関係は、$R_7$ の関係、3248本の最小加群関係、
+1653本の積の関係からなり、その最高重さは正確に510である。
+残る計算課題は $R_7$ の最小関係表の必要な範囲と、係数式で指定した
+1653個の積を69生成元の多項式として疎に展開することである。
+Borcherds積と係数判別式を結ぶ絶対的なFourier規格化も別の課題である。
+
+\paragraph{射影模型のscheme fiber。}
+本稿では係数錐の頂点fiber、その被約例外集合の正規化と正規化欠損を決定した。
+頂点fiberを除いたHodge商の幾何は
+\cite{HashimotoUeda2026Compactifications}の $E_7$ 境界模型への応用として扱う。
+錐の頂点上の二重直線、被約例外集合の正規化欠損、
+Baily--Borel境界上のambientなscheme fiberはそれぞれ異なる対象である。
+後者の特殊な $j$ 値における全閉点での構造は、本稿の錐の計算だけからは結論しない。
+
+\section*{AI statement（生成AIの利用）}
+本稿の作成では、ChatGPTを文献調査、証明案の検討、計算コードの作成・検算、
+および原稿編集の補助に用いた。
+本文に記載した数学的証明、個別の論理点検、有理数上の計算、
+整数による証明書の検査を区別する。
+生成AIによる検討を形式証明器による検証としては扱っていない。
+現時点では、本稿の数学的主張・証明・計算結果および文献の引用について、
+人間による最終チェックはまだ行われていない。
+従って、本稿はその確認を経る前の研究草稿である。
+
+\begingroup
+\small
+\interlinepenalty=10000
+\bibliographystyle{alpha}
+\bibliography{references}
+\endgroup
+\end{document}

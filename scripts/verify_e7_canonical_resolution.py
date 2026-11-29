@@ -71,16 +71,34 @@ def check_boundary():
         want = sp.Rational((6-j)*sp.binomial(7,j)*(-1)**(6-j), 7**(7-j))*v**(7-j)
         assert sp.denom(bj).is_number and sp.expand(bj.subs(b, 0)-want) == 0
     a0,a1,a2,a3,a4 = sp.symbols('a0:5')
-    invariant = 12*a0*a4-3*a1*a3+a2**2
-    deriv = sum((i+1)*[a1,a2,a3,a4][i]*sp.diff(invariant, [a0,a1,a2,a3][i])
-                for i in range(4))
-    assert sp.expand(deriv) == 0
-    # On Sym^2 V5 the proposed lift would have highest weight 2*(-4)+3*2=-2.
-    assert 2*(-4)+3*2 == -2
+    quartic_invariants = [
+        12*a0*a4-3*a1*a3+a2**2,
+        72*a0*a2*a4+9*a1*a2*a3-27*a0*a3**2-27*a1**2*a4-2*a2**3,
+        a3**3-4*a2*a3*a4+8*a1*a4**2,
+    ]
+    aa = [a0,a1,a2,a3,a4]
+    for (degree, semiweight), invariant in zip(((2,-4),(3,-6),(3,-3)), quartic_invariants):
+        deriv = sum((i+1)*aa[i+1]*sp.diff(invariant, aa[i]) for i in range(4))
+        assert sp.expand(deriv) == 0 and invariant != 0
+        for exponents, _ in sp.Poly(invariant, *aa).terms():
+            assert sum(exponents) == degree
+            assert sum(e*(i-4) for i,e in enumerate(exponents)) == semiweight
+    # Character of Sym^6(V5), computed by the geometric-series product.
+    # Equal dimensions in weights 0 and 2 exclude a trivial constituent.
+    character = {(0,0): 1}
+    for weight in (-5,-3,-1,1,3,5):
+        next_character = {}
+        for (degree, old_weight), multiplicity in character.items():
+            for exponent in range(7-degree):
+                key = (degree+exponent, old_weight+exponent*weight)
+                next_character[key] = next_character.get(key, 0)+multiplicity
+        character = next_character
+    assert character[(6,0)] == character[(6,2)] == 32
     t = sp.symbols('t')
     h_norm = 1/((1-t**4)*(1-t**6))
     assert sp.cancel(t**62*(h_norm-t**6)+t**68-t**62*h_norm) == 0
-    print('PASS: all 11 boundary coordinates, nonlift quartic invariant and E30 Hilbert series')
+    print('PASS: all 11 boundary coordinates, three quartic semi-invariants and E30 Hilbert series')
+    print('PASS: Sym^6(V5) weights 0 and 2 both have dimension 32; no invariant lift for E38')
 
 
 def add(p, q):
