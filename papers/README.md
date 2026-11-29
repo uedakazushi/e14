@@ -1,17 +1,17 @@
 # 二つの公表稿と組版
 
-2026-11-29 / v1.10
+2026-11-29 / v1.11
 
-主原稿Aは [e14.tex](e14.tex)、独立稿Bは [e14-compactifications.tex](e14-compactifications.tex)。いずれも日本語LuaLaTeXの公表準備稿で、Aはv0.40、Bはv0.43。著者は Kenji Hashimoto、Kazushi Ueda。二稿とも本文・abstract・序論・残る問題・AI statement・文献を備える。
+主原稿Aは [e14.tex](e14.tex)、独立稿Bは [e14-compactifications.tex](e14-compactifications.tex)。いずれも日本語LuaLaTeXの公表準備稿で、Aはv0.40、Bはv0.44。著者は Kenji Hashimoto、Kazushi Ueda。二稿とも本文・abstract・序論・残る問題・AI statement・文献を備える。
 
 ## 各稿の役割
 
 | 原稿 | 中心結果 | 独立読解のための基礎 |
 | --- | --- | --- |
 | A：保型形式環とCohen–Macaulay欠損 | 全中間局所コホモロジー・Buchsbaum性・全Veronese分類、232最小生成と全核の行列式表示、係数判別式とBorcherds積 | 群・small cone・Weierstrass模型・周期比較・係数半不変式環を証明する |
-| B：modular stacksとコンパクト化 | 全域の二段階変更とsmall収縮・有理特異点、内部arrangement比較・全jの境界局所商・全被約境界の正規性、orbifold/Hodge stack/coarseでのE7/E8層 | [geometry_foundations](sections/geometry_foundations.tex) にAの定性的入力・係数・最小性・Hodge重さ・二つのchartを再述し、Aのv0.40の定理番号を指定する |
+| B：modular stacksとコンパクト化 | E7の69最小生成・全関係上界166・標準加群と全指標環、E8制限の全欠損と像の全最小表示。全域の二段階変更とsmall収縮・有理特異点、内部arrangement比較・全jの境界局所商・全被約境界の正規性、orbifold/Hodge stack/coarseでのE7/E8層 | 定性的入力・係数・最小性・Hodge重さ・二つのchartを [geometry_foundations](sections/geometry_foundations.tex) に再述する。生成・有限表示・正則列の追加入力はE7節でAのv0.40の定理番号を指定する |
 
-Bの大域的幾何とE7構造定理は232生成元や全関係の大規模計算に依存しない。E7の69最小生成の数値だけがAの232生成定理を追加で使う。Aの証明はBを使わない。Aの序論によるBの紹介は証明への入力ではない。長い証明は一か所に保持し、二稿で共有するソースは組版の [common.tex](styles/common.tex) と [references.bib](references.bib) だけである。
+Bの大域的幾何とE7の全射性・環構造の同定は、Aの定性的入力から証明する。E7の69最小生成はAの232生成定理を、全関係上界166はAの生成・有限表示・八元正則列の結果も追加で使う。重さ54以下の735最小関係は別の厳密QQ計算であり、その有限範囲の計算から全関係の生成性を推定しない。Aの証明はBを使わない。Aの序論によるBの紹介は証明への入力ではない。長い証明は一か所に保持し、二稿で共有するソースは組版の [common.tex](styles/common.tex) と [references.bib](references.bib) だけである。
 
 ## Aの読む順序
 
@@ -40,7 +40,7 @@ Bの大域的幾何とE7構造定理は232生成元や全関係の大規模計�
 | 周期orbifold・Hodge相対coarse・E7/E8慣性 | [modular_stacks](sections/modular_stacks.tex)、[modular_strata](sections/modular_strata.tex) |
 | Looijengaの有理型多項式環と基底曲線 | [meromorphic_models](sections/meromorphic_models.tex) |
 | 粗空間とBB閉包の包含 | [coarse_modular_varieties](sections/coarse_modular_varieties.tex) |
-| E7の全環・制限全射性・69最小生成・Φ195と係数判別式 | [e7_restriction](sections/e7_restriction.tex)。構造は定性的入力、最小生成数はAの232生成定理を追加使用 |
+| E7の全環・69最小生成・関係上界166・Φ195・全det加群・標準加群、E8制限像の全最小表示 | [e7_restriction](sections/e7_restriction.tex)。全射性と環構造の同定は定性的入力、69最小生成と上界166にはAの生成・有限表示・八元正則列の結果を追加使用 |
 | E8局所模型・端点・大域的グラフ | [e8_birational](sections/e8_birational.tex)、[curve_endpoint_models](sections/curve_endpoint_models.tex)、[e8_global_modification](sections/e8_global_modification.tex) |
 | 鏡のQ-Cartier比と境界 | [boundary_modifications](sections/boundary_modifications.tex) |
 | small収縮と反射的標準環 | [e7_boundary_contraction](sections/e7_boundary_contraction.tex) |
@@ -50,13 +50,17 @@ Bの大域的幾何とE7構造定理は232生成元や全関係の大規模計�
 | 全semitoric模型・収縮標的・負の鏡因子環 | [looijenga_comparison](sections/looijenga_comparison.tex) |
 | Quartic HKLの完全接表現・有限群・明示部分族のRees模型 | [hkl_transverse_models](sections/hkl_transverse_models.tex) |
 
-`loo:interior-arrangement` は内部の通常orbifold blowupと粗グラフを同定する。`phase:*` はcanonical modificationsと実際のCox wall、`loosemi:positive-proj` はLooijengaの全semitoric模型の同定、`looglobal:arrangement-is-w2` は全arrangement模型=W2と両射の整合を証明し、hを標準graph射として同定する。`hkl:*` は完全接表現と明示部分族の局所模型を与え、大域HKL閉包とは区別する。全被約境界の正規性と有理特異点の証明は `cusp:*` に保持する。現行A v0.40（208頁）とB v0.43（125頁）は2026-11-29にLuaLaTeX・latexmkで組版済み。最終logの未解決参照・引用とOverfull boxはない。新E7節36–45頁、摘要、修正したHKL数式を画像で確認した。
+E7節では、69生成元の全関係を重さ166以下の有限border行列式で指定する。厳密QQ計算による735最小関係は重さ54以下の結果であり、全次数の疎な最小関係表は未構成である。この関係数からR7は完全交叉でない。`C^(7)_h=(ker D7)_(ell=h)` と置くと全det加群は `ξ C^(7)_28`、`ξ²=a5 Q7`、`deg ξ=(83,−28)` であり、全指標環は `R7[Phi195]` の正規化である。det加群はΦ195一元では生成されず、最小生成数は少なくとも30。標準加群は `ω_R7=C^(7)_28(−72)`、`a(R7)=−184`、typeは少なくとも30なのでR7はGorensteinでない。一方、全指標環N7はGorensteinで `ω_N7=N7(11)`、`a(N7)=11` となる。
+
+同じ節の `e7e8:*` では、E8制限の余核を正確に `C(−4)` と決定する。制限像 `S8=C[u²,u³,xi,u xi]` は22個で最小生成され、全関係の最小生成系は121個の二項式、最大重さは92である。正規化は既知の11変数多項式環 `R8=S8[u]`、導手は `(u²,x1,…,x10)R8=S8,+`。S8の頂点の深さは1で、`H¹_(S8,+)(S8)=C(−4)`、ProjはR8と同型である。E7の全次数の有限表示、有限範囲の最小関係計算、E8制限像の全最小表示を区別する。
+
+`loo:interior-arrangement` は内部の通常orbifold blowupと粗グラフを同定する。`phase:*` はcanonical modificationsと実際のCox wall、`loosemi:positive-proj` はLooijengaの全semitoric模型の同定、`looglobal:arrangement-is-w2` は全arrangement模型=W2と両射の整合を証明し、hを標準graph射として同定する。`hkl:*` は完全接表現と明示部分族の局所模型を与え、大域HKL閉包とは区別する。全被約境界の正規性と有理特異点の証明は `cusp:*` に保持する。2026-11-29に現行A v0.40（208頁）とB v0.44（138頁）をLuaLaTeX・latexmkで組版した。最終logに未解決参照・引用とOverfull boxはなく、Bの摘要と新規関係表・det/canonical・E8表示の頁を画像で確認した。実際の計算・組版・視認の確認範囲は研究ノート第5節に記す。
 
 ## 編集・引用の規約
 
 - 共通記法は `R=A(Γ)`、`A=R_even`、`M=R_odd`、`𝒜=R⊕M_det`。奇偶被覆とdeterminant被覆、coarseとstack、重みの共通因子を除いた次数を区別する。
 - Aの分割ファイルは `% !TeX root = ../e14.tex`、Bは `% !TeX root = ../e14-compactifications.tex` とする。共通preambleは独立した主原稿ではない。
-- BからAへの引用はbibliographyの固定版v0.40を指す。Aの定理番号・版が変わったらgeometry_foundations内の引用番号と版を一緒に照合する。相手のauxへの依存は作らない。
+- BからAへの引用はbibliographyの固定版v0.40を指す。Aの定理番号・版が変わったらgeometry_foundationsとe7_restrictionの引用番号・版を一緒に照合する。相手のauxへの依存は作らない。
 - 新しい成果は適切な節へ統合し、旧版・編集記録・重複証明を現行資料へ追加しない。主張の状態と検証範囲は [研究ノート](../notes/research_notes.md)、優先順位は [研究方針](../00_research_plan.md) を正本とする。
 
 ## 組版

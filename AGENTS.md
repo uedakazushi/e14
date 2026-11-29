@@ -1,6 +1,6 @@
 # e14 の研究・編集指示
 
-2026-11-29 / v1.12
+2026-11-29 / v1.13
 
 ## 入口と目標
 
@@ -12,29 +12,30 @@
 
 ## 公表計画の運用
 
-- A＝保型形式環・局所コホモロジー・判別形式、B＝modular stacks・コンパクト化の二本を基本とする。A v0.40・B v0.43の二稿に分割済み。Aは `papers/e14.tex`、Bは `papers/e14-compactifications.tex`。Bのgeometry_foundationsでAの定性的入力を再述し、証明は複製しない。両稿は相手のauxなしで独立組版できる。Aの定理番号を変更したときはBの固定版引用を照合する。
+- A＝保型形式環・局所コホモロジー・判別形式、B＝modular stacks・コンパクト化の二本を基本とする。A v0.40・B v0.44の二稿に分割済み。Aは `papers/e14.tex`、Bは `papers/e14-compactifications.tex`。Bのgeometry_foundationsでAの定性的入力を再述し、証明は複製しない。両稿は相手のauxなしで独立組版できる。Aの定理番号を変更したときはBの固定版引用を照合する。
 - 既存の有効な証明と数学的に価値ある補論は保持し、本文・査読対象の補論・再現資産の役割を分ける。頁数のために証明を削らず、同じ本文を複製しない。
 - 非多項式性、反射形式のquasi-pullback、stackの代数化、有理型環の多項式性は既知の入力と具体的成果を区別する。Looijenga、Laza–O'Grady、Ascher–DeVleming–Liuとの対象・群・次数・射の比較を行い、quartic K3のHKL予測が既に解決されていることを踏まえる。
 - `odd:small-deficiency-support` はBWB次数を保持してi≤2へ強化し、核心定理からHilbert相反・23零錐式への依存を除いた。原典・独立点検・小さい整数検算の範囲を保持し、残る周期比較・全境界の射の延長を優先監査する。新しい全scheme fiber、全最小関係表、Fourier絶対規格化の完了を、既存主定理の公表の一律の条件にしない。
-- 相対Projによる特徴付け、Hodge cohomologyとSerre双対性、鏡比と標準類の関係はv0.39に証明付きで統合した。一般原理の既知性、具体的適用、新規性の未確認を区別する。E7全環は `e7ring:modular-surjection` で同定しCM性を証明した。69最小生成・最大46は `verify_e7_generators.py` のQQ認証を用いる。全関係idealの消去表示と未展開の疎な最小関係表を区別する。Φ195の存在はWangの既知結果、係数比較と生成数の先行性は未確認。分割・数学的再検証・計算再実行・公表承認は別々に報告する。
+- 相対Projによる特徴付け、Hodge cohomologyとSerre双対性、鏡比と標準類の関係はv0.39に証明付きで統合した。一般原理の既知性、具体的適用、新規性の未確認を区別する。E7全環は `e7ring:modular-surjection` で同定しCM性を証明した。69最小生成・最大46は `verify_e7_generators.py` のQQ認証を用いる。全関係は重さ166以下の有限border行列式で指定する。735最小関係のQQ計算は重さ54までであり、全次数の最小表と区別する。69生成にはAの232生成定理、166上界にはAの有限表示・八元正則列を追加使用する。Φ195の存在はWangの既知結果、係数比較と生成数の先行性は未確認。分割・数学的再検証・計算再実行・公表承認は別々に報告する。
 
 ## 正確性と共同原稿
 
 - `looglobal:arrangement-is-w2` は全arrangement模型=W2を証明する。境界での実際の三鏡ideal、fiber次元≤1、境界次元≤3、有限商の分岐指数を保持した−Eのamplenessを入力とし、flat base changeや被約中心idealの二生成性を仮定しない。
 - `loosemi:*` のsemitoric同定には境界support次元と正の鏡のamplenessを用いる。2003年著者版Cor7.5の一次元交叉条件を無確認で援用しない。`hkl:*` の形式的な部分族比較と大域HKL閉包の同定を区別し、quartic側の一般μ2を保持する。
-- 現行A v0.40（208頁）とB v0.43（125頁）は2026-11-29にLuaLaTeX・latexmkで組版済み。新E7節を画像で確認し、未解決参照・引用とOverfull boxはない。編集後は必要な範囲を再組版し、組版・数学的検証・ソース保存を区別する。
+- 現行A v0.40（208頁）とB v0.44（138頁）は2026-11-29にLuaLaTeX・latexmkで組版済み。最終logの未解決参照・引用とOverfull boxはなく、Bの摘要と新規関係表・det/canonical・E8表示の頁を画像確認した。編集後は必要な範囲を再組版し、組版・数学的検証・ソース保存を区別する。
 
-- B v0.43の `phase:*` は正負の鏡の相対Proj、BB6/BB7のcanonical modifications、W2の正の模型への(1,3)変更、グラフのCox wallを扱う。正の模型とΔ7のterminal/canonical性と、未確認のW2全域のcanonical性を区別する。一般j（∞を含む）のh scheme fiberは全閉点で被約と証明したが、特殊j0/1728へ無条件に拡張しない。
+- B v0.44の `phase:*` は正負の鏡の相対Proj、BB6/BB7のcanonical modifications、W2の正の模型への(1,3)変更、グラフのCox wallを扱う。正の模型とΔ7のterminal/canonical性と、未確認のW2全域のcanonical性を区別する。一般j（∞を含む）のh scheme fiberは全閉点で被約と証明したが、特殊j0/1728へ無条件に拡張しない。
 
 
 - AI statementに生成AIの利用範囲と人間による最終チェックの未実施を明記する。人間による確認が実際に完了したと明示されるまで、この記載を維持する。
 - 原稿に記載された Kenji Hashimoto、Kazushi Ueda の著者表示を保持する。編集・保存から共著者の公表承認を推定しない。
 - 正定値根格子の符号、領域の連結成分を保つ群、stable/full、det character、粗空間とHodge lineを区別する。
 - `H2` はprimitive norm -2、`H6` はprimitive norm -6 かつ divisibility 3 の鏡。全てのnorm -6ベクトルを一括しない。
-- 周期stack Xj、Hodge線束による相対coarse stack Yj、粗空間、コンパクト化を区別する。frameはdual frame `(λ∨)×` を用いる。内部のcoarse包含はLO2019の既知結果で、BB閉埋め込みはincidence商の正規性から別に証明済み。interiorのstack閉埋め込みだけからboundary stackや全次数の制限全射性を推定しない。E6→E7の全射性は既存BB閉像と係数環の正規性から別に証明済みで、E8には重さ4の障害が残る。
+- 周期stack Xj、Hodge線束による相対coarse stack Yj、粗空間、コンパクト化を区別する。frameはdual frame `(λ∨)×` を用いる。内部のcoarse包含はLO2019の既知結果で、BB閉埋め込みはincidence商の正規性から別に証明済み。interiorのstack閉埋め込みだけからboundary stackや全次数の制限全射性を推定しない。E6→E7の全射性は既存BB閉像と係数環の正規性から別に証明済みで、E7→E8の全余核はC(-4)だけと決定済みである。像の22生成・121最小関係と正規化後の多項式環を区別する。
 - H6のorbifold上の正規化はX7、Sing_red(H6)=X8×BS3。通常X8の自然な射を閉埋め込みと書かない。Y8⊂Y7⊂Y6はinteriorでの閉埋め込みである。
 - 粗空間は内部でQ-factorialだが、M7⊂M6とM8⊂M7は一般にはCartierでない。μ4周期点の指数2・13生成元の反例を保持する。BB全体のrational singularitiesと内部のquotient singularitiesを区別する。BB6・BB7は境界で非Q-Gorenstein、鏡のQ-Cartier比は一般一次元cuspでそれぞれ1:27・1:57である。Lunaの係数商はj∞も含むが、零次元cuspの算術境界stackとの同定は別問題。
 - Looijengaの多項式環TはH6に極を許す。E7局所weighted blowupの重みを半分にする操作は粗空間に限り、stackのμ2を消さない。E8のstack重み(2,3)とgeneric coarse重み(1,3)、C一般点側の11重みを区別する。逆写像の不定集合はC全体、順方向はBB8。二段階の正規射影的W2から全グラフへのprojective small Q-factorialization hを構成済みであり、境界で非自明な収縮がある。グラフ自体は有理特異点を持ちCMだが非Q-Gorenstein。有理特異点からfinite quotient singularityを逆に結論しない。第二例外因子はBB8×Cへ同型、第一例外因子はBB7へ写り、その例外曲面S7は全境界点へP¹を収縮する。一般収縮曲線でK_W2·F=29。W側の全被約fiberはpでBB7、Cの他の点でBB8、C外で一点。BB6側の全被約cusp fiberは正規な既約曲面で、境界Z∂≅J14も全域で正規。一般jの実際の環はB=Cで、未正規化像B0とは異なる。ambientなscheme構造は未確定。S7/J14の多重度3・2とΔ7→BB7・hの一般横断長さ4・2を混同しない。hの全閉点のscheme構造を一般点の計算から推定しない。
+- E7の全det加群はξC7,28、全環はR7[Phi195]の正規化である。重さ197の形式が非正規性を示し、det生成数は30以上だが全最小表は未決定。R7のa=-184・type≥30と、全det環のGorenstein性・a=11を区別する。Projは同型であり、次数付き錐の二次拡大を粗周期空間の二重被覆と呼ばない。
 - 係数半不変式環の厳密計算と、保型形式環との周期比較を分ける。有限重さの計算から全生成性・全関係式を結論しない。
 - 共通記法は `R=A(Γ)`、`A=R_even`、`M=R_odd`、`𝒜=R⊕M_det`。奇偶被覆とdeterminant被覆を区別する。全核を指定する行列式表示は既に得られており、未実施の疎な全係数展開・最小化と混同しない。
 - 証明済み、外部定理を入力とする帰結、追加仮定付き、未証明、計算による確認を明示し、新規性の未確認を保持する。
